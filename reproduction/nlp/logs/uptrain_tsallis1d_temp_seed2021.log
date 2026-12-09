@@ -1,0 +1,12 @@
+[ModernBERT N=512 tsallis1d_temp] step 1/1000 | loss=2.8719 | gnorm=82.010 | tok/s/gpu=4,628
+[ModernBERT N=512 tsallis1d_temp] step 100/1000 | loss=1.7874 | gnorm=2.100 | tok/s/gpu=15,009
+[ModernBERT N=512 tsallis1d_temp] step 200/1000 | loss=1.7832 | gnorm=1.962 | tok/s/gpu=15,001
+[ModernBERT N=512 tsallis1d_temp] step 300/1000 | loss=1.5162 | gnorm=1.720 | tok/s/gpu=14,986
+[ModernBERT N=512 tsallis1d_temp] step 400/1000 | loss=1.4915 | gnorm=1.629 | tok/s/gpu=14,989
+[ModernBERT N=512 tsallis1d_temp] step 500/1000 | loss=1.5695 | gnorm=1.598 | tok/s/gpu=15,001
+[ModernBERT N=512 tsallis1d_temp] step 600/1000 | loss=1.5853 | gnorm=1.604 | tok/s/gpu=15,008
+[ModernBERT N=512 tsallis1d_temp] step 700/1000 | loss=1.5224 | gnorm=1.701 | tok/s/gpu=14,990
+[ModernBERT N=512 tsallis1d_temp] step 800/1000 | loss=1.6071 | gnorm=1.888 | tok/s/gpu=14,987
+[ModernBERT N=512 tsallis1d_temp] step 900/1000 | loss=1.5162 | gnorm=1.691 | tok/s/gpu=15,018
+[ModernBERT N=512 tsallis1d_temp] step 1000/1000 | loss=1.6631 | gnorm=1.778 | tok/s/gpu=14,989
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/nlp/uptrain_runs/uptrain_tsallis1d_temp_seed2021.json

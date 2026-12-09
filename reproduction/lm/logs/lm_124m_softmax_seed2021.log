@@ -1,0 +1,13 @@
+[LM 124m N=512 softmax] step 1/1221 | loss=10.9532 | gnorm=3.300 | tok/s/gpu=20,747
+[LM 124m N=512 softmax] step 122/1221 | loss=6.5772 | gnorm=0.525 | tok/s/gpu=24,762
+[LM 124m N=512 softmax] step 244/1221 | loss=5.8302 | gnorm=0.428 | tok/s/gpu=24,866
+[LM 124m N=512 softmax] step 366/1221 | loss=5.3665 | gnorm=0.355 | tok/s/gpu=24,812
+[LM 124m N=512 softmax] step 488/1221 | loss=5.1964 | gnorm=0.338 | tok/s/gpu=24,814
+[LM 124m N=512 softmax] step 610/1221 | loss=4.8214 | gnorm=0.363 | tok/s/gpu=24,842
+[LM 124m N=512 softmax] step 732/1221 | loss=4.6916 | gnorm=0.323 | tok/s/gpu=24,827
+[LM 124m N=512 softmax] step 854/1221 | loss=4.6182 | gnorm=0.338 | tok/s/gpu=24,840
+[LM 124m N=512 softmax] step 976/1221 | loss=4.4839 | gnorm=0.340 | tok/s/gpu=24,843
+[LM 124m N=512 softmax] step 1098/1221 | loss=4.3633 | gnorm=0.327 | tok/s/gpu=24,826
+[LM 124m N=512 softmax] step 1220/1221 | loss=4.2659 | gnorm=0.294 | tok/s/gpu=24,838
+[LM 124m N=512 softmax] step 1221/1221 | loss=4.1492 | gnorm=0.296 | tok/s/gpu=24,836
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/lm/runs/lm_124m_softmax_seed2021.json

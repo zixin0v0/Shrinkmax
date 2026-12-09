@@ -1,0 +1,13 @@
+[LM 124m N=512 tsallis1d_temp] step 1/1221 | loss=10.9640 | gnorm=3.006 | tok/s/gpu=14,023
+[LM 124m N=512 tsallis1d_temp] step 122/1221 | loss=6.5090 | gnorm=0.497 | tok/s/gpu=22,051
+[LM 124m N=512 tsallis1d_temp] step 244/1221 | loss=5.7986 | gnorm=0.382 | tok/s/gpu=22,088
+[LM 124m N=512 tsallis1d_temp] step 366/1221 | loss=5.3125 | gnorm=0.346 | tok/s/gpu=22,103
+[LM 124m N=512 tsallis1d_temp] step 488/1221 | loss=5.1297 | gnorm=0.362 | tok/s/gpu=22,065
+[LM 124m N=512 tsallis1d_temp] step 610/1221 | loss=4.7470 | gnorm=0.371 | tok/s/gpu=22,057
+[LM 124m N=512 tsallis1d_temp] step 732/1221 | loss=4.6411 | gnorm=0.330 | tok/s/gpu=22,060
+[LM 124m N=512 tsallis1d_temp] step 854/1221 | loss=4.5636 | gnorm=0.334 | tok/s/gpu=22,082
+[LM 124m N=512 tsallis1d_temp] step 976/1221 | loss=4.4432 | gnorm=0.324 | tok/s/gpu=22,087
+[LM 124m N=512 tsallis1d_temp] step 1098/1221 | loss=4.3247 | gnorm=0.323 | tok/s/gpu=22,077
+[LM 124m N=512 tsallis1d_temp] step 1220/1221 | loss=4.2193 | gnorm=0.294 | tok/s/gpu=22,060
+[LM 124m N=512 tsallis1d_temp] step 1221/1221 | loss=4.1000 | gnorm=0.297 | tok/s/gpu=22,046
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/lm/runs/lm_124m_tsallis1d_temp_seed2021.json

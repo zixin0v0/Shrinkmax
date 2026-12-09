@@ -1,0 +1,13 @@
+[LM 124m N=512 entmax15] step 1/1221 | loss=10.9742 | gnorm=5.969 | tok/s/gpu=17,570
+[LM 124m N=512 entmax15] step 122/1221 | loss=6.6382 | gnorm=0.586 | tok/s/gpu=24,831
+[LM 124m N=512 entmax15] step 244/1221 | loss=5.9488 | gnorm=0.442 | tok/s/gpu=24,862
+[LM 124m N=512 entmax15] step 366/1221 | loss=5.4261 | gnorm=0.322 | tok/s/gpu=24,866
+[LM 124m N=512 entmax15] step 488/1221 | loss=5.2457 | gnorm=0.344 | tok/s/gpu=24,839
+[LM 124m N=512 entmax15] step 610/1221 | loss=4.8645 | gnorm=0.366 | tok/s/gpu=24,848
+[LM 124m N=512 entmax15] step 732/1221 | loss=4.7221 | gnorm=0.335 | tok/s/gpu=24,864
+[LM 124m N=512 entmax15] step 854/1221 | loss=4.6334 | gnorm=0.332 | tok/s/gpu=24,837
+[LM 124m N=512 entmax15] step 976/1221 | loss=4.5045 | gnorm=0.338 | tok/s/gpu=24,831
+[LM 124m N=512 entmax15] step 1098/1221 | loss=4.3714 | gnorm=0.316 | tok/s/gpu=24,869
+[LM 124m N=512 entmax15] step 1220/1221 | loss=4.2764 | gnorm=0.292 | tok/s/gpu=24,872
+[LM 124m N=512 entmax15] step 1221/1221 | loss=4.1604 | gnorm=0.300 | tok/s/gpu=24,846
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/lm/runs/lm_124m_entmax15_seed2021.json

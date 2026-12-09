@@ -1,0 +1,130 @@
+[LM 124m N=512 softmax] step 1/100 | loss=10.9753 | gnorm=3.565 | tok/s/gpu=17,589
+[LM 124m N=512 softmax] step 10/100 | loss=8.3598 | gnorm=1.217 | tok/s/gpu=24,778
+[LM 124m N=512 softmax] step 20/100 | loss=7.7666 | gnorm=0.742 | tok/s/gpu=24,855
+[LM 124m N=512 softmax] step 30/100 | loss=7.7394 | gnorm=0.664 | tok/s/gpu=24,814
+[LM 124m N=512 softmax] step 40/100 | loss=7.4382 | gnorm=0.730 | tok/s/gpu=24,697
+[LM 124m N=512 softmax] step 50/100 | loss=7.3234 | gnorm=0.628 | tok/s/gpu=24,674
+[LM 124m N=512 softmax] step 60/100 | loss=7.1623 | gnorm=0.863 | tok/s/gpu=24,623
+[LM 124m N=512 softmax] step 70/100 | loss=6.9456 | gnorm=0.776 | tok/s/gpu=24,602
+[LM 124m N=512 softmax] step 80/100 | loss=6.9548 | gnorm=0.671 | tok/s/gpu=24,456
+[LM 124m N=512 softmax] step 90/100 | loss=6.9108 | gnorm=0.692 | tok/s/gpu=24,499
+[LM 124m N=512 softmax] step 100/100 | loss=6.7530 | gnorm=0.514 | tok/s/gpu=24,486
+Updated pilot report -> results/lm/pilot_report.json
+[LM 124m N=512 asentmax] step 1/100 | loss=10.9830 | gnorm=22.373 | tok/s/gpu=6,348
+[LM 124m N=512 asentmax] step 10/100 | loss=8.7821 | gnorm=1.451 | tok/s/gpu=22,928
+[LM 124m N=512 asentmax] step 20/100 | loss=7.7184 | gnorm=0.624 | tok/s/gpu=22,876
+[LM 124m N=512 asentmax] step 30/100 | loss=7.7271 | gnorm=0.900 | tok/s/gpu=22,855
+[LM 124m N=512 asentmax] step 40/100 | loss=7.4791 | gnorm=0.637 | tok/s/gpu=22,844
+[LM 124m N=512 asentmax] step 50/100 | loss=7.3922 | gnorm=0.719 | tok/s/gpu=22,831
+[LM 124m N=512 asentmax] step 60/100 | loss=7.2845 | gnorm=0.579 | tok/s/gpu=22,790
+[LM 124m N=512 asentmax] step 70/100 | loss=7.0675 | gnorm=0.803 | tok/s/gpu=22,814
+[LM 124m N=512 asentmax] step 80/100 | loss=7.1155 | gnorm=0.890 | tok/s/gpu=22,802
+[LM 124m N=512 asentmax] step 90/100 | loss=7.0391 | gnorm=0.609 | tok/s/gpu=22,803
+[LM 124m N=512 asentmax] step 100/100 | loss=6.8702 | gnorm=0.536 | tok/s/gpu=22,795
+Updated pilot report -> results/lm/pilot_report.json
+[LM 124m N=512 shrinkmax_learnable] step 1/100 | loss=10.9853 | gnorm=3.686 | tok/s/gpu=5,160
+[LM 124m N=512 shrinkmax_learnable] step 10/100 | loss=8.4522 | gnorm=1.256 | tok/s/gpu=6,330
+[LM 124m N=512 shrinkmax_learnable] step 20/100 | loss=7.7246 | gnorm=0.694 | tok/s/gpu=6,330
+[LM 124m N=512 shrinkmax_learnable] step 30/100 | loss=7.6865 | gnorm=0.642 | tok/s/gpu=6,327
+[LM 124m N=512 shrinkmax_learnable] step 40/100 | loss=7.3854 | gnorm=0.867 | tok/s/gpu=6,331
+[LM 124m N=512 shrinkmax_learnable] step 50/100 | loss=7.2667 | gnorm=0.861 | tok/s/gpu=6,333
+[LM 124m N=512 shrinkmax_learnable] step 60/100 | loss=7.1190 | gnorm=0.885 | tok/s/gpu=6,352
+[LM 124m N=512 shrinkmax_learnable] step 70/100 | loss=6.8968 | gnorm=0.693 | tok/s/gpu=6,355
+[LM 124m N=512 shrinkmax_learnable] step 80/100 | loss=6.9110 | gnorm=0.642 | tok/s/gpu=6,344
+[LM 124m N=512 shrinkmax_learnable] step 90/100 | loss=6.8814 | gnorm=0.829 | tok/s/gpu=6,341
+[LM 124m N=512 shrinkmax_learnable] step 100/100 | loss=6.7042 | gnorm=0.543 | tok/s/gpu=6,342
+Updated pilot report -> results/lm/pilot_report.json
+[LM 124m N=1024 softmax] step 1/100 | loss=10.9539 | gnorm=4.028 | tok/s/gpu=17,198
+[LM 124m N=1024 softmax] step 10/100 | loss=8.3089 | gnorm=1.183 | tok/s/gpu=19,870
+[LM 124m N=1024 softmax] step 20/100 | loss=7.6764 | gnorm=0.839 | tok/s/gpu=19,852
+[LM 124m N=1024 softmax] step 30/100 | loss=7.6526 | gnorm=0.931 | tok/s/gpu=19,827
+[LM 124m N=1024 softmax] step 40/100 | loss=7.3400 | gnorm=0.550 | tok/s/gpu=19,815
+[LM 124m N=1024 softmax] step 50/100 | loss=7.1621 | gnorm=0.747 | tok/s/gpu=19,847
+[LM 124m N=1024 softmax] step 60/100 | loss=6.9854 | gnorm=0.526 | tok/s/gpu=19,867
+[LM 124m N=1024 softmax] step 70/100 | loss=6.7892 | gnorm=0.477 | tok/s/gpu=19,912
+[LM 124m N=1024 softmax] step 80/100 | loss=6.8863 | gnorm=0.518 | tok/s/gpu=19,928
+[LM 124m N=1024 softmax] step 90/100 | loss=6.7662 | gnorm=0.753 | tok/s/gpu=19,944
+[LM 124m N=1024 softmax] step 100/100 | loss=6.6362 | gnorm=0.451 | tok/s/gpu=19,933
+Updated pilot report -> results/lm/pilot_report.json
+[LM 124m N=1024 asentmax] step 1/100 | loss=10.9798 | gnorm=24.829 | tok/s/gpu=12,483
+[LM 124m N=1024 asentmax] step 10/100 | loss=8.7693 | gnorm=1.503 | tok/s/gpu=16,544
+[LM 124m N=1024 asentmax] step 20/100 | loss=7.6356 | gnorm=0.708 | tok/s/gpu=16,463
+[LM 124m N=1024 asentmax] step 30/100 | loss=7.6820 | gnorm=0.690 | tok/s/gpu=16,436
+[LM 124m N=1024 asentmax] step 40/100 | loss=7.4600 | gnorm=0.721 | tok/s/gpu=16,433
+[LM 124m N=1024 asentmax] step 50/100 | loss=7.2753 | gnorm=0.595 | tok/s/gpu=16,421
+[LM 124m N=1024 asentmax] step 60/100 | loss=7.1474 | gnorm=0.659 | tok/s/gpu=16,429
+[LM 124m N=1024 asentmax] step 70/100 | loss=6.9366 | gnorm=0.617 | tok/s/gpu=16,433
+[LM 124m N=1024 asentmax] step 80/100 | loss=7.0356 | gnorm=0.708 | tok/s/gpu=16,426
+[LM 124m N=1024 asentmax] step 90/100 | loss=6.8954 | gnorm=0.618 | tok/s/gpu=16,429
+[LM 124m N=1024 asentmax] step 100/100 | loss=6.7506 | gnorm=0.502 | tok/s/gpu=16,420
+Updated pilot report -> results/lm/pilot_report.json
+Traceback (most recent call last):
+  File "/home/caowenbo/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 272, in <module>
+    main()
+  File "/home/caowenbo/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 249, in main
+    report = run_train_or_pilot(args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 147, in run_train_or_pilot
+    _, loss = model(x, y)
+              ^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/reproduction/lm/model.py", line 196, in forward
+    loss = F.cross_entropy(logits.view(-1, logits.shape[-1]), targets.view(-1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/.venv/lib/python3.11/site-packages/torch/nn/functional.py", line 3479, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 786.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 585.94 MiB is free. Including non-PyTorch memory, this process has 22.86 GiB memory in use. Of the allocated memory 21.66 GiB is allocated by PyTorch, and 899.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[LM 124m N=1024 shrinkmax_learnable] step 1/100 | loss=10.9705 | gnorm=3.637 | tok/s/gpu=2,531
+[LM 124m N=1024 shrinkmax_learnable] step 10/100 | loss=8.3818 | gnorm=1.192 | tok/s/gpu=2,637
+[LM 124m N=1024 shrinkmax_learnable] step 20/100 | loss=7.6315 | gnorm=1.196 | tok/s/gpu=2,622
+[LM 124m N=1024 shrinkmax_learnable] step 30/100 | loss=7.5491 | gnorm=1.006 | tok/s/gpu=2,634
+[LM 124m N=1024 shrinkmax_learnable] step 40/100 | loss=7.2455 | gnorm=0.632 | tok/s/gpu=2,644
+[LM 124m N=1024 shrinkmax_learnable] step 50/100 | loss=7.0874 | gnorm=0.780 | tok/s/gpu=2,644
+[LM 124m N=1024 shrinkmax_learnable] step 60/100 | loss=6.9422 | gnorm=0.947 | tok/s/gpu=2,649
+[LM 124m N=1024 shrinkmax_learnable] step 70/100 | loss=6.7393 | gnorm=0.581 | tok/s/gpu=2,647
+[LM 124m N=1024 shrinkmax_learnable] step 80/100 | loss=6.8403 | gnorm=0.777 | tok/s/gpu=2,644
+[LM 124m N=1024 shrinkmax_learnable] step 90/100 | loss=6.7041 | gnorm=0.566 | tok/s/gpu=2,643
+[LM 124m N=1024 shrinkmax_learnable] step 100/100 | loss=6.5795 | gnorm=0.522 | tok/s/gpu=2,642
+Updated pilot report -> results/lm/pilot_report.json
+[LM 60m N=512 softmax] step 1/100 | loss=10.9257 | gnorm=2.674 | tok/s/gpu=29,348
+[LM 60m N=512 softmax] step 10/100 | loss=9.0566 | gnorm=1.790 | tok/s/gpu=54,875
+[LM 60m N=512 softmax] step 20/100 | loss=7.7262 | gnorm=0.475 | tok/s/gpu=54,856
+[LM 60m N=512 softmax] step 30/100 | loss=7.7466 | gnorm=0.540 | tok/s/gpu=54,769
+[LM 60m N=512 softmax] step 40/100 | loss=7.5053 | gnorm=0.629 | tok/s/gpu=54,758
+[LM 60m N=512 softmax] step 50/100 | loss=7.4042 | gnorm=0.455 | tok/s/gpu=54,876
+[LM 60m N=512 softmax] step 60/100 | loss=7.2545 | gnorm=0.727 | tok/s/gpu=54,757
+[LM 60m N=512 softmax] step 70/100 | loss=7.0255 | gnorm=0.501 | tok/s/gpu=54,787
+[LM 60m N=512 softmax] step 80/100 | loss=7.0380 | gnorm=0.611 | tok/s/gpu=54,735
+[LM 60m N=512 softmax] step 90/100 | loss=6.9782 | gnorm=0.459 | tok/s/gpu=54,756
+[LM 60m N=512 softmax] step 100/100 | loss=6.8260 | gnorm=0.392 | tok/s/gpu=54,695
+Updated pilot report -> results/lm/pilot_report.json
+[LM 60m N=512 asentmax] step 1/100 | loss=10.9304 | gnorm=11.248 | tok/s/gpu=18,537
+[LM 60m N=512 asentmax] step 10/100 | loss=9.4051 | gnorm=1.861 | tok/s/gpu=51,286
+[LM 60m N=512 asentmax] step 20/100 | loss=7.8692 | gnorm=0.666 | tok/s/gpu=51,264
+[LM 60m N=512 asentmax] step 30/100 | loss=7.8020 | gnorm=0.676 | tok/s/gpu=51,102
+[LM 60m N=512 asentmax] step 40/100 | loss=7.6259 | gnorm=0.397 | tok/s/gpu=51,120
+[LM 60m N=512 asentmax] step 50/100 | loss=7.5718 | gnorm=0.600 | tok/s/gpu=51,130
+[LM 60m N=512 asentmax] step 60/100 | loss=7.4379 | gnorm=0.697 | tok/s/gpu=51,096
+[LM 60m N=512 asentmax] step 70/100 | loss=7.2269 | gnorm=0.489 | tok/s/gpu=51,076
+[LM 60m N=512 asentmax] step 80/100 | loss=7.2455 | gnorm=0.562 | tok/s/gpu=51,117
+[LM 60m N=512 asentmax] step 90/100 | loss=7.1695 | gnorm=0.546 | tok/s/gpu=51,059
+[LM 60m N=512 asentmax] step 100/100 | loss=7.0083 | gnorm=0.410 | tok/s/gpu=51,008
+Updated pilot report -> results/lm/pilot_report.json
+[LM 60m N=512 shrinkmax_learnable] step 1/100 | loss=10.9328 | gnorm=2.726 | tok/s/gpu=9,398
+[LM 60m N=512 shrinkmax_learnable] step 10/100 | loss=9.1286 | gnorm=1.805 | tok/s/gpu=14,193
+[LM 60m N=512 shrinkmax_learnable] step 20/100 | loss=7.7251 | gnorm=0.480 | tok/s/gpu=14,193
+[LM 60m N=512 shrinkmax_learnable] step 30/100 | loss=7.7377 | gnorm=0.499 | tok/s/gpu=14,104
+[LM 60m N=512 shrinkmax_learnable] step 40/100 | loss=7.5587 | gnorm=0.752 | tok/s/gpu=14,132
+[LM 60m N=512 shrinkmax_learnable] step 50/100 | loss=7.4797 | gnorm=0.535 | tok/s/gpu=14,166
+[LM 60m N=512 shrinkmax_learnable] step 60/100 | loss=7.3375 | gnorm=0.709 | tok/s/gpu=14,208
+[LM 60m N=512 shrinkmax_learnable] step 70/100 | loss=7.1181 | gnorm=0.578 | tok/s/gpu=14,206
+[LM 60m N=512 shrinkmax_learnable] step 80/100 | loss=7.1286 | gnorm=0.646 | tok/s/gpu=14,177
+[LM 60m N=512 shrinkmax_learnable] step 90/100 | loss=7.0572 | gnorm=0.528 | tok/s/gpu=14,183
+[LM 60m N=512 shrinkmax_learnable] step 100/100 | loss=6.8986 | gnorm=0.391 | tok/s/gpu=14,233
+Updated pilot report -> results/lm/pilot_report.json

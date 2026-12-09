@@ -1,0 +1,12 @@
+[ModernBERT N=512 diffmax] step 1/1000 | loss=1.6059 | gnorm=1.640 | tok/s/gpu=5,488
+[ModernBERT N=512 diffmax] step 100/1000 | loss=1.6974 | gnorm=1.622 | tok/s/gpu=16,633
+[ModernBERT N=512 diffmax] step 200/1000 | loss=1.8268 | gnorm=1.662 | tok/s/gpu=16,612
+[ModernBERT N=512 diffmax] step 300/1000 | loss=1.7810 | gnorm=1.908 | tok/s/gpu=16,609
+[ModernBERT N=512 diffmax] step 400/1000 | loss=1.9511 | gnorm=2.303 | tok/s/gpu=16,623
+[ModernBERT N=512 diffmax] step 500/1000 | loss=2.3650 | gnorm=3.064 | tok/s/gpu=16,592
+[ModernBERT N=512 diffmax] step 600/1000 | loss=2.2182 | gnorm=2.677 | tok/s/gpu=16,634
+[ModernBERT N=512 diffmax] step 700/1000 | loss=2.0146 | gnorm=2.136 | tok/s/gpu=16,663
+[ModernBERT N=512 diffmax] step 800/1000 | loss=2.1127 | gnorm=2.323 | tok/s/gpu=16,652
+[ModernBERT N=512 diffmax] step 900/1000 | loss=2.0027 | gnorm=2.260 | tok/s/gpu=16,647
+[ModernBERT N=512 diffmax] step 1000/1000 | loss=2.0840 | gnorm=2.360 | tok/s/gpu=16,619
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/nlp/uptrain_runs/uptrain_diffmax_seed2021.json

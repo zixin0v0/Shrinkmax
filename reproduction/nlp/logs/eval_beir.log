@@ -1,0 +1,7 @@
+Loading 5 BEIR datasets...
+BEIR protocols: {'scifact': 'full_corpus (N=5183)', 'nfcorpus': 'full_corpus (N=3633)', 'fiqa': 'full_corpus (N=57638)', 'trec-covid': 'judged_docs_plus_10000_distractors (N=45480)', 'arguana': 'full_corpus (N=8674)'}
+=== [EXP-N1 BEIR] normalizer=softmax seed=2021 ===
+  [BEIR ft softmax s=2021] step 1/400 | loss=3.6216
+  [BEIR ft softmax s=2021] step 100/400 | loss=0.6788
+  [BEIR ft softmax s=2021] step 200/400 | loss=0.4762
+  [BEIR ft softmax s=2021] step 300/400 | loss=0.6331

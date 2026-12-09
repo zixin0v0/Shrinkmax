@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shrinkmax"
+version = "0.1.0"
+description = "Shrinkmax: breaking the Plateau-Tail Coupling in attention normalization"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["attention", "normalization", "shrinkmax", "sparsemax", "tsallis", "pytorch"]
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "scipy>=1.10",
+]
+experiments = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

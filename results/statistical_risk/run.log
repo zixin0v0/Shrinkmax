@@ -1,0 +1,42 @@
+Statistical risk audit completed in 33.794s
+=== Convergence Slopes ===
+    dist                          operator  mse_log_slope_m32_512  mse_512
+ uniform                           Softmax              -0.079043 0.076389
+ uniform                         Sparsemax               0.086849 1.805044
+ uniform     Shrinkmax(b=0.25,a=2,h_match)              -0.740791 0.005405
+ uniform     Shrinkmax(b=0.50,a=2,h_match)              -0.990975 0.002212
+ uniform     Shrinkmax(b=0.80,a=2,h_match)              -1.003548 0.002090
+ uniform Shrinkmax(b=0.80,a=2,h_tight=1.2)               0.303084 1.732385
+gaussian                           Softmax              -0.079044 0.081339
+gaussian                         Sparsemax               0.282423 4.625276
+gaussian     Shrinkmax(b=0.25,a=2,h_match)              -0.692615 0.005867
+gaussian     Shrinkmax(b=0.50,a=2,h_match)              -0.923834 0.002342
+gaussian     Shrinkmax(b=0.80,a=2,h_match)              -0.939580 0.002139
+gaussian Shrinkmax(b=0.80,a=2,h_tight=1.2)               0.519083 4.099304
+=== Unreachable R* > (N-m)/N Audit ===
+{
+  "Shrinkmax(0.8,0.5)": {
+    "mse": 0.02740164808153775,
+    "R_mean": 0.15387887203471423,
+    "m_eff_mean": 63.995782738860456,
+    "sel_score_bias_sq": 0.0007808231814100166
+  },
+  "Shrinkmax(0.8,1.0)": {
+    "mse": 0.03736240913978318,
+    "R_mean": 0.012305781677636239,
+    "m_eff_mean": 63.99483022955835,
+    "sel_score_bias_sq": 0.0007813266704610361
+  },
+  "Shrinkmax(0.8,2.0)": {
+    "mse": 0.03834573172937277,
+    "R_mean": 7.031412489292658e-17,
+    "m_eff_mean": 63.88367563843189,
+    "sel_score_bias_sq": 0.0008455076593113241
+  },
+  "Oracle_Uniform_All": {
+    "mse": 0.02453270266062252,
+    "R_mean": 0.2,
+    "m_eff_mean": 64.0,
+    "sel_score_bias_sq": 0.0007799225397626274
+  }
+}

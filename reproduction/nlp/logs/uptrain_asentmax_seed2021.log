@@ -1,0 +1,12 @@
+[ModernBERT N=512 asentmax] step 1/1000 | loss=7.1029 | gnorm=17466.748 | tok/s/gpu=4,803
+[ModernBERT N=512 asentmax] step 100/1000 | loss=4.1790 | gnorm=730.003 | tok/s/gpu=13,428
+[ModernBERT N=512 asentmax] step 200/1000 | loss=2.4518 | gnorm=51.921 | tok/s/gpu=13,468
+[ModernBERT N=512 asentmax] step 300/1000 | loss=1.9173 | gnorm=5.302 | tok/s/gpu=13,431
+[ModernBERT N=512 asentmax] step 400/1000 | loss=1.8119 | gnorm=3.952 | tok/s/gpu=13,455
+[ModernBERT N=512 asentmax] step 500/1000 | loss=1.8577 | gnorm=3.654 | tok/s/gpu=13,424
+[ModernBERT N=512 asentmax] step 600/1000 | loss=1.8239 | gnorm=3.411 | tok/s/gpu=13,444
+[ModernBERT N=512 asentmax] step 700/1000 | loss=1.7614 | gnorm=2.599 | tok/s/gpu=13,436
+[ModernBERT N=512 asentmax] step 800/1000 | loss=1.8527 | gnorm=3.045 | tok/s/gpu=13,424
+[ModernBERT N=512 asentmax] step 900/1000 | loss=1.7664 | gnorm=3.216 | tok/s/gpu=13,451
+[ModernBERT N=512 asentmax] step 1000/1000 | loss=1.8794 | gnorm=3.344 | tok/s/gpu=13,449
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/nlp/uptrain_runs/uptrain_asentmax_seed2021.json

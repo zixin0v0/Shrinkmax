@@ -1,0 +1,13 @@
+[LM 124m N=512 shrinkmax_learnable] step 1/1221 | loss=10.9647 | gnorm=3.153 | tok/s/gpu=5,691
+[LM 124m N=512 shrinkmax_learnable] step 122/1221 | loss=6.5195 | gnorm=0.455 | tok/s/gpu=6,359
+[LM 124m N=512 shrinkmax_learnable] step 244/1221 | loss=5.8221 | gnorm=0.433 | tok/s/gpu=6,353
+[LM 124m N=512 shrinkmax_learnable] step 366/1221 | loss=5.3380 | gnorm=0.337 | tok/s/gpu=6,359
+[LM 124m N=512 shrinkmax_learnable] step 488/1221 | loss=5.1613 | gnorm=0.338 | tok/s/gpu=6,349
+[LM 124m N=512 shrinkmax_learnable] step 610/1221 | loss=4.7789 | gnorm=0.371 | tok/s/gpu=6,361
+[LM 124m N=512 shrinkmax_learnable] step 732/1221 | loss=4.6713 | gnorm=0.338 | tok/s/gpu=6,358
+[LM 124m N=512 shrinkmax_learnable] step 854/1221 | loss=4.5907 | gnorm=0.342 | tok/s/gpu=6,350
+[LM 124m N=512 shrinkmax_learnable] step 976/1221 | loss=4.4657 | gnorm=0.322 | tok/s/gpu=6,357
+[LM 124m N=512 shrinkmax_learnable] step 1098/1221 | loss=4.3389 | gnorm=0.324 | tok/s/gpu=6,355
+[LM 124m N=512 shrinkmax_learnable] step 1220/1221 | loss=4.2352 | gnorm=0.296 | tok/s/gpu=6,352
+[LM 124m N=512 shrinkmax_learnable] step 1221/1221 | loss=4.1240 | gnorm=0.298 | tok/s/gpu=6,352
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/lm/runs/lm_124m_shrinkmax_learnable_seed2021.json

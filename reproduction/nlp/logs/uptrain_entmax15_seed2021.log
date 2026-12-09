@@ -1,0 +1,12 @@
+[ModernBERT N=512 entmax15] step 1/1000 | loss=1.6059 | gnorm=1.640 | tok/s/gpu=5,237
+[ModernBERT N=512 entmax15] step 100/1000 | loss=1.6718 | gnorm=1.805 | tok/s/gpu=16,339
+[ModernBERT N=512 entmax15] step 200/1000 | loss=1.7748 | gnorm=2.081 | tok/s/gpu=16,407
+[ModernBERT N=512 entmax15] step 300/1000 | loss=1.5519 | gnorm=1.972 | tok/s/gpu=16,471
+[ModernBERT N=512 entmax15] step 400/1000 | loss=1.5838 | gnorm=2.098 | tok/s/gpu=16,490
+[ModernBERT N=512 entmax15] step 500/1000 | loss=1.7203 | gnorm=2.655 | tok/s/gpu=16,505
+[ModernBERT N=512 entmax15] step 600/1000 | loss=1.7058 | gnorm=2.534 | tok/s/gpu=17,582
+[ModernBERT N=512 entmax15] step 700/1000 | loss=1.6506 | gnorm=2.254 | tok/s/gpu=17,569
+[ModernBERT N=512 entmax15] step 800/1000 | loss=1.7425 | gnorm=2.369 | tok/s/gpu=17,574
+[ModernBERT N=512 entmax15] step 900/1000 | loss=1.6309 | gnorm=2.146 | tok/s/gpu=17,570
+[ModernBERT N=512 entmax15] step 1000/1000 | loss=1.7757 | gnorm=4.400 | tok/s/gpu=17,586
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/nlp/uptrain_runs/uptrain_entmax15_seed2021.json

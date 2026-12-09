@@ -1,0 +1,16 @@
+{
+  "beta_eff_at_075_alpha05": 0.7445877108337681,
+  "beta_eff_at_075_alpha10": 0.7352367275249589,
+  "beta_eff_at_075_alpha20": 0.7155525571146707,
+  "uncomp_beta_eff_at_075_alpha20": -0.26476325782815685,
+  "sparse_plateau_m256_meff_ratio_shrinkmax": 0.9999967375202269,
+  "sparse_plateau_m256_meff_ratio_sparsemax": 0.1068412358546377,
+  "thm52_noisy_active_R_min": 0.24040115823788577,
+  "thm52_noisy_dR_db_alpha05": 5.811936432120746e-06,
+  "thm52_noisy_dR_db_alpha10": 4.923363738917885e-05,
+  "thm52_noisy_dR_db_alpha15": 5.6930878178373945e-05,
+  "thm52_noisy_dR_db_alpha20": 1.1102230246251565e-13,
+  "thm52_noisy_dR_db_alpha25": -1.970361485081895e-06,
+  "thm52_max_rel_err_nonzero": 0.0008242458988733134,
+  "elapsed_sec": 21.251
+}

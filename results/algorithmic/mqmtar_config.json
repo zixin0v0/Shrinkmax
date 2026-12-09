@@ -1,0 +1,43 @@
+{
+  "methods": [
+    "softmax",
+    "entmax15",
+    "sparsemax",
+    "diffmax",
+    "assmax",
+    "asentmax",
+    "harmonic_owl",
+    "sparse_owl",
+    "tsallis1d_temp",
+    "shrinkmax_heavy",
+    "shrinkmax_exp",
+    "shrinkmax_sparse",
+    "shrinkmax_learnable"
+  ],
+  "seeds": [
+    2021,
+    2022,
+    2023
+  ],
+  "train_len": 63,
+  "eval_lens": [
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "d_model": 256,
+  "n_heads": 8,
+  "n_layers": 2,
+  "d_ff": 512,
+  "h": 0.5,
+  "abc_size": 64,
+  "kv_vocab_size": 1024,
+  "pool_batches": 512,
+  "steps": 5000,
+  "batch_size": 128,
+  "lr": 0.001,
+  "eval_every": 1000,
+  "eval_samples": 256,
+  "out_prefix": "mqmtar"
+}

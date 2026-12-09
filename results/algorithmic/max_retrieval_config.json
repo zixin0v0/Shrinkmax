@@ -1,0 +1,42 @@
+{
+  "methods": [
+    "softmax",
+    "entmax15",
+    "sparsemax",
+    "diffmax",
+    "assmax",
+    "asentmax",
+    "harmonic_owl",
+    "sparse_owl",
+    "tsallis1d_temp",
+    "shrinkmax_heavy",
+    "shrinkmax_exp",
+    "shrinkmax_sparse",
+    "shrinkmax_learnable"
+  ],
+  "seeds": [
+    2021,
+    2022,
+    2023
+  ],
+  "train_len": 64,
+  "eval_lens": [
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "num_classes": 32,
+  "d_model": 64,
+  "n_heads": 4,
+  "n_layers": 1,
+  "d_ff": 128,
+  "h": 0.5,
+  "steps": 4000,
+  "batch_size": 128,
+  "lr": 0.002,
+  "eval_every": 500,
+  "val_samples": 512,
+  "test_samples": 256,
+  "out_prefix": "max_retrieval"
+}

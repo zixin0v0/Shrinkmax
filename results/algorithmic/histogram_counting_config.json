@@ -1,0 +1,47 @@
+{
+  "methods": [
+    "softmax",
+    "entmax15",
+    "sparsemax",
+    "diffmax",
+    "assmax",
+    "asentmax",
+    "harmonic_owl",
+    "sparse_owl",
+    "tsallis1d_temp",
+    "shrinkmax_heavy",
+    "shrinkmax_exp",
+    "shrinkmax_sparse",
+    "shrinkmax_learnable",
+    "tsallis1d",
+    "shrinkmax_uncomp",
+    "fixed_contraction"
+  ],
+  "seeds": [
+    2021,
+    2022,
+    2023
+  ],
+  "vocab_a": 64,
+  "d_model": 16,
+  "n_heads": 2,
+  "n_layers": 2,
+  "d_ff": 64,
+  "h": 0.5,
+  "min_train_len": 16,
+  "train_len": 64,
+  "max_count": 32,
+  "eval_lens": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "pool_batches": 512,
+  "steps": 8000,
+  "batch_size": 128,
+  "lr": 0.003,
+  "eval_every": 2000,
+  "eval_samples": 256,
+  "out_prefix": "histogram_counting"
+}

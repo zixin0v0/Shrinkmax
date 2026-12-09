@@ -1,0 +1,21 @@
+In file included from /tmp/tmpvozrpnhs/main.c:4:
+In file included from /home/caowenbo/.local/share/uv/python/cpython-3.11.17-linux-x86_64-gnu/include/python3.11/Python.h:12:
+/home/caowenbo/.local/share/uv/python/cpython-3.11.17-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: '_POSIX_C_SOURCE' macro redefined [-Wmacro-redefined]
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^
+/home/caowenbo/.local/zig-cc-env/lib/python3.11/site-packages/ziglang/lib/libc/include/generic-glibc/features.h:324:10: note: previous definition is here
+  324 | # define _POSIX_C_SOURCE        202405L
+      |          ^
+1 warning generated.
+[ModernBERT N=512 shrinkmax_learnable] step 1/1000 | loss=1.6060 | gnorm=1.754 | tok/s/gpu=2,564
+[ModernBERT N=512 shrinkmax_learnable] step 100/1000 | loss=1.6357 | gnorm=1.553 | tok/s/gpu=3,840
+[ModernBERT N=512 shrinkmax_learnable] step 200/1000 | loss=1.6903 | gnorm=1.902 | tok/s/gpu=3,827
+[ModernBERT N=512 shrinkmax_learnable] step 300/1000 | loss=1.4549 | gnorm=1.363 | tok/s/gpu=3,828
+[ModernBERT N=512 shrinkmax_learnable] step 400/1000 | loss=1.4516 | gnorm=1.398 | tok/s/gpu=3,828
+[ModernBERT N=512 shrinkmax_learnable] step 500/1000 | loss=1.5109 | gnorm=1.389 | tok/s/gpu=3,829
+[ModernBERT N=512 shrinkmax_learnable] step 600/1000 | loss=1.5475 | gnorm=1.334 | tok/s/gpu=3,823
+[ModernBERT N=512 shrinkmax_learnable] step 700/1000 | loss=1.4672 | gnorm=1.348 | tok/s/gpu=3,829
+[ModernBERT N=512 shrinkmax_learnable] step 800/1000 | loss=1.5472 | gnorm=1.390 | tok/s/gpu=3,824
+[ModernBERT N=512 shrinkmax_learnable] step 900/1000 | loss=1.4673 | gnorm=1.445 | tok/s/gpu=3,830
+[ModernBERT N=512 shrinkmax_learnable] step 1000/1000 | loss=1.6252 | gnorm=1.446 | tok/s/gpu=3,833
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/nlp/uptrain_runs/uptrain_shrinkmax_learnable_seed2021.json

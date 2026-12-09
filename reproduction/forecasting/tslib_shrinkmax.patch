@@ -1,0 +1,925 @@
+diff --git a/data_provider/data_loader.py b/data_provider/data_loader.py
+index 5c2b4c5..c0c0182 100644
+--- a/data_provider/data_loader.py
++++ b/data_provider/data_loader.py
+@@ -9,11 +9,20 @@ from sklearn.preprocessing import StandardScaler
+ from utils.timefeatures import time_features
+ from data_provider.m4 import M4Dataset, M4Meta
+ from data_provider.uea import subsample, interpolate_missing, Normalizer
+-from sktime.datasets import load_from_tsfile_to_dataframe
++try:
++    from sktime.datasets import load_from_tsfile_to_dataframe
++except ImportError:
++    load_from_tsfile_to_dataframe = None
+ import warnings
+ from utils.augmentation import run_augmentation_single
+-from datasets import load_dataset
+-from huggingface_hub import hf_hub_download
++try:
++    from datasets import load_dataset
++except ImportError:
++    load_dataset = None
++try:
++    from huggingface_hub import hf_hub_download
++except ImportError:
++    hf_hub_download = None
+ warnings.filterwarnings('ignore')
+ 
+ HUGGINGFACE_REPO = "thuml/Time-Series-Library"
+diff --git a/data_provider/m4.py b/data_provider/m4.py
+index eb2842a..8fadc60 100644
+--- a/data_provider/m4.py
++++ b/data_provider/m4.py
+@@ -23,14 +23,24 @@ from glob import glob
+ 
+ import numpy as np
+ import pandas as pd
+-import patoolib
+-from tqdm import tqdm
++try:
++    import patoolib
++except ImportError:
++    patoolib = None
++try:
++    from tqdm import tqdm
++except ImportError:
++    def tqdm(x, *args, **kwargs):
++        return x
+ import logging
+ import os
+ import pathlib
+ import sys
+ from urllib import request
+-from huggingface_hub import hf_hub_download
++try:
++    from huggingface_hub import hf_hub_download
++except ImportError:
++    hf_hub_download = None
+ 
+ HUGGINGFACE_REPO = "thuml/Time-Series-Library"
+ 
+diff --git a/exp/exp_long_term_forecasting.py b/exp/exp_long_term_forecasting.py
+index 96f9e5f..18884c9 100644
+--- a/exp/exp_long_term_forecasting.py
++++ b/exp/exp_long_term_forecasting.py
+@@ -170,6 +170,10 @@ class Exp_Long_Term_Forecast(Exp_Basic):
+         if self.args.use_amp:
+             scaler = torch.cuda.amp.GradScaler()
+ 
++        if torch.cuda.is_available() and self.device.type == 'cuda':
++            torch.cuda.reset_peak_memory_stats(self.device)
++        epoch_times = []
++
+         for epoch in range(self.args.train_epochs):
+             iter_count = 0
+             train_loss = []
+@@ -241,7 +245,9 @@ class Exp_Long_Term_Forecast(Exp_Basic):
+ 
+                     model_optim.step()
+ 
+-            print("Epoch: {} cost time: {}".format(epoch + 1, time.time() - epoch_time))
++            ep_cost = time.time() - epoch_time
++            epoch_times.append(ep_cost)
++            print("Epoch: {} cost time: {}".format(epoch + 1, ep_cost))
+             train_loss = np.average(train_loss)
+             vali_loss = self.vali(vali_data, vali_loader, criterion)
+             test_loss = self.vali(test_data, test_loader, criterion)
+@@ -260,6 +266,18 @@ class Exp_Long_Term_Forecast(Exp_Basic):
+         best_model_path = path + '/' + 'checkpoint.pth'
+         self.model.load_state_dict(torch.load(best_model_path))
+ 
++        avg_ep = float(np.mean(epoch_times)) if epoch_times else 0.0
++        peak_vram_gib = (
++            float(torch.cuda.max_memory_allocated(self.device) / (1024 ** 3))
++            if torch.cuda.is_available() and self.device.type == 'cuda'
++            else 0.0
++        )
++        print(
++            "Train summary | epochs={} | avg_sec_per_epoch={:.3f} | peak_vram_gib={:.4f}".format(
++                len(epoch_times), avg_ep, peak_vram_gib
++            )
++        )
++
+         return self.model
+ 
+     def test(self, setting, test=0):
+diff --git a/layers/SelfAttention_Family.py b/layers/SelfAttention_Family.py
+index 386b599..431634d 100644
+--- a/layers/SelfAttention_Family.py
++++ b/layers/SelfAttention_Family.py
+@@ -3,15 +3,136 @@ import torch.nn as nn
+ import numpy as np
+ from math import floor, log2, sqrt
+ from utils.masking import TriangularCausalMask, ProbMask
+-from reformer_pytorch import LSHSelfAttention
++try:
++    from reformer_pytorch import LSHSelfAttention
++except ImportError:
++    LSHSelfAttention = None
+ from einops import rearrange, repeat
+-from entmax import entmax15, sparsemax
+ 
+ try:
+-    from diffmax import diffmax_bisect
+-    DIFFMAX_AVAILABLE = True
++    from shrinkmax import Shrinkmax, shrinkmax as shrinkmax_op, tsallis_normalize
++    from shrinkmax.baselines import (
++        ASEntmaxModule,
++        ASSMaxModule,
++        FixedContractionModule,
++        LearnableTsallis1DModule,
++    )
++    SHRINKMAX_AVAILABLE = True
+ except ImportError:
+-    DIFFMAX_AVAILABLE = False
++    SHRINKMAX_AVAILABLE = False
++    Shrinkmax = None
++    shrinkmax_op = None
++    tsallis_normalize = None
++    ASEntmaxModule = None
++    ASSMaxModule = None
++    FixedContractionModule = None
++    LearnableTsallis1DModule = None
++
++
++SHRINKMAX_NORMALIZERS = (
++    "diffmax",
++    "sparsemax",
++    "entmax15",
++    "shrinkmax",
++    "shrinkmax_learnable",
++    "tsallis1d_temp",
++    "tsallis1d",
++    "assmax",
++    "asentmax",
++    "shrinkmax_uncomp",
++    "fixed_contraction",
++)
++
++
++def build_tslib_normalizer_module(
++    variant,
++    n_heads=None,
++    shrinkmax_init_beta=0.5,
++    shrinkmax_init_alpha=1.25,
++    shrinkmax_h=0.5,
++):
++    if variant == "shrinkmax_learnable":
++        return Shrinkmax(
++            beta=shrinkmax_init_beta,
++            alpha=shrinkmax_init_alpha,
++            h=shrinkmax_h,
++            dim=-1,
++            learnable=True,
++            num_heads=n_heads,
++            compensated=True,
++        )
++    if variant == "shrinkmax_uncomp":
++        return Shrinkmax(
++            beta=shrinkmax_init_beta,
++            alpha=shrinkmax_init_alpha,
++            h=shrinkmax_h,
++            dim=-1,
++            learnable=True,
++            num_heads=n_heads,
++            compensated=False,
++        )
++    if variant == "tsallis1d_temp":
++        return LearnableTsallis1DModule(
++            num_heads=n_heads,
++            alpha_init=shrinkmax_init_alpha,
++            learnable_temp=True,
++            dim=-1,
++        )
++    if variant == "tsallis1d":
++        return LearnableTsallis1DModule(
++            num_heads=n_heads,
++            alpha_init=shrinkmax_init_alpha,
++            learnable_temp=False,
++            dim=-1,
++        )
++    if variant == "assmax":
++        return ASSMaxModule(num_heads=n_heads, dim=-1)
++    if variant == "asentmax":
++        return ASEntmaxModule(num_heads=n_heads, alpha=1.5, dim=-1)
++    if variant == "fixed_contraction":
++        return FixedContractionModule(
++            num_heads=n_heads,
++            alpha_init=shrinkmax_init_alpha,
++            h=shrinkmax_h,
++            dim=-1,
++        )
++    return None
++
++
++def normalize_attention_scores(
++    scores,
++    variant,
++    norm_module=None,
++    diffmax_alpha=0.5,
++    diffmax_n_iter=50,
++    shrinkmax_beta=0.5,
++    shrinkmax_alpha=1.0,
++    shrinkmax_h=1.0,
++):
++    if norm_module is not None:
++        return norm_module(scores)
++    if variant in ["softmax", "alibi_bias", "powerlaw_bias"]:
++        return torch.softmax(scores, dim=-1)
++    if variant == "sparsemax":
++        return tsallis_normalize(scores, alpha=2.0, dim=-1)
++    if variant == "entmax15":
++        return tsallis_normalize(scores, alpha=1.5, dim=-1)
++    if variant == "diffmax":
++        return tsallis_normalize(
++            scores,
++            alpha=diffmax_alpha,
++            dim=-1,
++            n_iter=diffmax_n_iter,
++        )
++    if variant == "shrinkmax":
++        return shrinkmax_op(
++            scores,
++            beta=shrinkmax_beta,
++            alpha=shrinkmax_alpha,
++            h=shrinkmax_h,
++            dim=-1,
++        )
++    raise ValueError(f"unknown attention variant: {variant}")
+ 
+ 
+ def get_alibi_slopes(n_heads):
+@@ -113,6 +234,12 @@ class FullAttention(nn.Module):
+         powerlaw_lambda=0.5,
+         diffmax_alpha=0.1,
+         diffmax_n_iter=50,
++        shrinkmax_beta=0.5,
++        shrinkmax_alpha=1.0,
++        shrinkmax_h=1.0,
++        shrinkmax_init_beta=0.5,
++        shrinkmax_init_alpha=1.25,
++        n_heads=None,
+         attention_site="generic",
+         label_len=None,
+     ):
+@@ -128,48 +255,51 @@ class FullAttention(nn.Module):
+         self.powerlaw_lambda = powerlaw_lambda
+         self.diffmax_alpha = diffmax_alpha
+         self.diffmax_n_iter = diffmax_n_iter
++        self.shrinkmax_beta = shrinkmax_beta
++        self.shrinkmax_alpha = shrinkmax_alpha
++        self.shrinkmax_h = shrinkmax_h
++        self.shrinkmax_init_beta = shrinkmax_init_beta
++        self.shrinkmax_init_alpha = shrinkmax_init_alpha
++        self.n_heads = n_heads
+         self.attention_site = attention_site
+         self.label_len = label_len
+ 
+-        if self.attention_variant == "diffmax":
+-            self.normalizer = "diffmax"
+-        elif self.attention_variant in [
+-            "softmax",
+-            "alibi_bias",
+-            "powerlaw_bias",
+-            "sparsemax",
+-            "entmax15",
+-        ]:
++        if self.attention_variant in SHRINKMAX_NORMALIZERS:
++            self.normalizer = self.attention_variant
++        elif self.attention_variant in ["softmax", "alibi_bias", "powerlaw_bias"]:
+             self.normalizer = "softmax"
+ 
+-        if self.normalizer == "diffmax" and not DIFFMAX_AVAILABLE:
++        if self.normalizer in SHRINKMAX_NORMALIZERS and not SHRINKMAX_AVAILABLE:
+             raise ImportError(
+-                "diffmax not installed; install with: pip install -e <path-to-diffmax>"
++                "shrinkmax not installed; install with: pip install -e <path-to-Shrinkmax>"
++            )
++
++        self.norm_module = (
++            build_tslib_normalizer_module(
++                self.attention_variant,
++                n_heads=n_heads,
++                shrinkmax_init_beta=shrinkmax_init_beta,
++                shrinkmax_init_alpha=shrinkmax_init_alpha,
++                shrinkmax_h=shrinkmax_h,
+             )
++            if SHRINKMAX_AVAILABLE
++            else None
++        )
+ 
+     def _get_alpha(self, scores):
+         return self.diffmax_alpha
+ 
+     def _normalize(self, scores):
+-        if self.attention_variant in ["softmax", "alibi_bias", "powerlaw_bias"]:
+-            return torch.softmax(scores, dim=-1)
+-
+-        if self.attention_variant == "sparsemax":
+-            return sparsemax(scores, dim=-1)
+-
+-        if self.attention_variant == "entmax15":
+-            return entmax15(scores, dim=-1)
+-
+-        if self.attention_variant == "diffmax":
+-            alpha = self._get_alpha(scores)
+-            return diffmax_bisect(
+-                scores,
+-                alpha=alpha,
+-                dim=-1,
+-                n_iter=self.diffmax_n_iter,
+-            )
+-
+-        raise ValueError(f"unknown attention variant: {self.attention_variant}")
++        return normalize_attention_scores(
++            scores,
++            self.attention_variant,
++            norm_module=self.norm_module,
++            diffmax_alpha=self._get_alpha(scores),
++            diffmax_n_iter=self.diffmax_n_iter,
++            shrinkmax_beta=self.shrinkmax_beta,
++            shrinkmax_alpha=self.shrinkmax_alpha,
++            shrinkmax_h=self.shrinkmax_h,
++        )
+ 
+     def _distance_matrix(self, L, S, device, dtype):
+         query_index = torch.arange(L, device=device, dtype=dtype)
+@@ -250,6 +380,12 @@ class ProbAttention(nn.Module):
+         normalizer="softmax",
+         diffmax_alpha=0.85,
+         diffmax_n_iter=50,
++        shrinkmax_beta=0.5,
++        shrinkmax_alpha=1.0,
++        shrinkmax_h=1.0,
++        shrinkmax_init_beta=0.5,
++        shrinkmax_init_alpha=1.25,
++        n_heads=None,
+     ):
+         super(ProbAttention, self).__init__()
+         self.factor = factor
+@@ -261,29 +397,44 @@ class ProbAttention(nn.Module):
+         self.normalizer = normalizer
+         self.diffmax_alpha = diffmax_alpha
+         self.diffmax_n_iter = diffmax_n_iter
++        self.shrinkmax_beta = shrinkmax_beta
++        self.shrinkmax_alpha = shrinkmax_alpha
++        self.shrinkmax_h = shrinkmax_h
++        self.shrinkmax_init_beta = shrinkmax_init_beta
++        self.shrinkmax_init_alpha = shrinkmax_init_alpha
++        self.n_heads = n_heads
+ 
+-        if normalizer == "diffmax" and not DIFFMAX_AVAILABLE:
++        if normalizer in SHRINKMAX_NORMALIZERS and not SHRINKMAX_AVAILABLE:
+             raise ImportError(
+-                "diffmax not installed; install with: pip install -e <path-to-diffmax>"
++                "shrinkmax not installed; install with: pip install -e <path-to-Shrinkmax>"
+             )
+ 
++        self.norm_module = (
++            build_tslib_normalizer_module(
++                self.normalizer,
++                n_heads=n_heads,
++                shrinkmax_init_beta=shrinkmax_init_beta,
++                shrinkmax_init_alpha=shrinkmax_init_alpha,
++                shrinkmax_h=shrinkmax_h,
++            )
++            if SHRINKMAX_AVAILABLE
++            else None
++        )
++
+     def _get_alpha(self, scores):
+         return self.diffmax_alpha
+ 
+     def _normalize(self, scores):
+-        if self.normalizer == "softmax":
+-            return torch.softmax(scores, dim=-1)
+-
+-        if self.normalizer == "diffmax":
+-            alpha = self._get_alpha(scores)
+-            return diffmax_bisect(
+-                scores,
+-                alpha=alpha,
+-                dim=-1,
+-                n_iter=self.diffmax_n_iter,
+-            )
+-
+-        raise ValueError(f"unknown normalizer: {self.normalizer}")
++        return normalize_attention_scores(
++            scores,
++            self.normalizer,
++            norm_module=self.norm_module,
++            diffmax_alpha=self._get_alpha(scores),
++            diffmax_n_iter=self.diffmax_n_iter,
++            shrinkmax_beta=self.shrinkmax_beta,
++            shrinkmax_alpha=self.shrinkmax_alpha,
++            shrinkmax_h=self.shrinkmax_h,
++        )
+ 
+     def _prob_QK(self, Q, K, sample_k, n_top):  # n_top: c*ln(L_q)
+         # Q [B, H, L, D]
+@@ -469,8 +620,15 @@ class TwoStageAttentionLayer(nn.Module):
+                 attention_dropout=configs.dropout,
+                 output_attention=False,
+                 normalizer=configs.normalizer,
++                attention_variant=getattr(configs, 'attention_variant', configs.normalizer),
+                 diffmax_alpha=configs.diffmax_alpha,
+                 diffmax_n_iter=configs.diffmax_n_iter,
++                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                n_heads=n_heads,
+             ),
+             d_model,
+             n_heads,
+@@ -483,8 +641,15 @@ class TwoStageAttentionLayer(nn.Module):
+                 attention_dropout=configs.dropout,
+                 output_attention=False,
+                 normalizer=configs.normalizer,
++                attention_variant=getattr(configs, 'attention_variant', configs.normalizer),
+                 diffmax_alpha=configs.diffmax_alpha,
+                 diffmax_n_iter=configs.diffmax_n_iter,
++                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                n_heads=n_heads,
+             ),
+             d_model,
+             n_heads,
+@@ -497,8 +662,15 @@ class TwoStageAttentionLayer(nn.Module):
+                 attention_dropout=configs.dropout,
+                 output_attention=False,
+                 normalizer=configs.normalizer,
++                attention_variant=getattr(configs, 'attention_variant', configs.normalizer),
+                 diffmax_alpha=configs.diffmax_alpha,
+                 diffmax_n_iter=configs.diffmax_n_iter,
++                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                n_heads=n_heads,
+             ),
+             d_model,
+             n_heads,
+diff --git a/layers/TimeBridge_layers.py b/layers/TimeBridge_layers.py
+index b9307eb..70672d3 100644
+--- a/layers/TimeBridge_layers.py
++++ b/layers/TimeBridge_layers.py
+@@ -7,11 +7,12 @@ import torch.nn as nn
+ import torch.nn.functional as F
+ from einops import rearrange
+ 
+-try:
+-    from diffmax import diffmax_bisect
+-    DIFFMAX_AVAILABLE = True
+-except ImportError:
+-    DIFFMAX_AVAILABLE = False
++from layers.SelfAttention_Family import (
++    SHRINKMAX_AVAILABLE,
++    SHRINKMAX_NORMALIZERS,
++    build_tslib_normalizer_module,
++    normalize_attention_scores,
++)
+ 
+ 
+ class PatchEmbed(nn.Module):
+@@ -40,6 +41,12 @@ class ResAttention(nn.Module):
+         normalizer="softmax",
+         diffmax_alpha=0.5,
+         diffmax_n_iter=50,
++        shrinkmax_beta=0.5,
++        shrinkmax_alpha=1.0,
++        shrinkmax_h=1.0,
++        shrinkmax_init_beta=0.5,
++        shrinkmax_init_alpha=1.25,
++        n_heads=None,
+     ):
+         super(ResAttention, self).__init__()
+         self.scale = scale
+@@ -47,25 +54,41 @@ class ResAttention(nn.Module):
+         self.normalizer = normalizer
+         self.diffmax_alpha = diffmax_alpha
+         self.diffmax_n_iter = diffmax_n_iter
++        self.shrinkmax_beta = shrinkmax_beta
++        self.shrinkmax_alpha = shrinkmax_alpha
++        self.shrinkmax_h = shrinkmax_h
++        self.shrinkmax_init_beta = shrinkmax_init_beta
++        self.shrinkmax_init_alpha = shrinkmax_init_alpha
++        self.n_heads = n_heads
+ 
+-        if normalizer == "diffmax" and not DIFFMAX_AVAILABLE:
++        if normalizer in SHRINKMAX_NORMALIZERS and not SHRINKMAX_AVAILABLE:
+             raise ImportError(
+-                "diffmax not installed; install with: pip install -e <path-to-diffmax>"
++                "shrinkmax not installed; install with: pip install -e <path-to-Shrinkmax>"
+             )
+ 
+-    def _normalize(self, scores):
+-        if self.normalizer == "softmax":
+-            return torch.softmax(scores, dim=-1)
+-
+-        if self.normalizer == "diffmax":
+-            return diffmax_bisect(
+-                scores,
+-                alpha=self.diffmax_alpha,
+-                dim=-1,
+-                n_iter=self.diffmax_n_iter,
++        self.norm_module = (
++            build_tslib_normalizer_module(
++                self.normalizer,
++                n_heads=n_heads,
++                shrinkmax_init_beta=shrinkmax_init_beta,
++                shrinkmax_init_alpha=shrinkmax_init_alpha,
++                shrinkmax_h=shrinkmax_h,
+             )
++            if SHRINKMAX_AVAILABLE
++            else None
++        )
+ 
+-        raise ValueError(f"unknown normalizer: {self.normalizer}")
++    def _normalize(self, scores):
++        return normalize_attention_scores(
++            scores,
++            self.normalizer,
++            norm_module=self.norm_module,
++            diffmax_alpha=self.diffmax_alpha,
++            diffmax_n_iter=self.diffmax_n_iter,
++            shrinkmax_beta=self.shrinkmax_beta,
++            shrinkmax_alpha=self.shrinkmax_alpha,
++            shrinkmax_h=self.shrinkmax_h,
++        )
+ 
+     def forward(self, queries, keys, values, res=False, attn=None):
+         _, _, _, head_dim = queries.shape
+diff --git a/models/PatchTST.py b/models/PatchTST.py
+index 4989896..400211c 100644
+--- a/models/PatchTST.py
++++ b/models/PatchTST.py
+@@ -60,8 +60,15 @@ class Model(nn.Module):
+                             attention_dropout=configs.dropout,
+                             output_attention=False,
+                             normalizer=configs.normalizer,
++                            attention_variant=getattr(configs, 'attention_variant', configs.normalizer),
+                             diffmax_alpha=configs.diffmax_alpha,
+-                            diffmax_n_iter=configs.diffmax_n_iter
++                            diffmax_n_iter=configs.diffmax_n_iter,
++                            shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                            shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                            shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                            shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                            shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                            n_heads=configs.n_heads
+                         ),
+                         d_model=configs.d_model,
+                         n_heads=configs.n_heads
+diff --git a/models/TimeBridge.py b/models/TimeBridge.py
+index eb1c8d5..2f486ba 100644
+--- a/models/TimeBridge.py
++++ b/models/TimeBridge.py
+@@ -59,6 +59,12 @@ class Model(nn.Module):
+                 normalizer=configs.normalizer,
+                 diffmax_alpha=configs.diffmax_alpha,
+                 diffmax_n_iter=configs.diffmax_n_iter,
++                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                n_heads=configs.n_heads,
+             ),
+             configs.d_model,
+             configs.n_heads,
+diff --git a/models/Transformer.py b/models/Transformer.py
+index f9281a5..e37a3c2 100644
+--- a/models/Transformer.py
++++ b/models/Transformer.py
+@@ -40,6 +40,12 @@ class Model(nn.Module):
+                             powerlaw_lambda=powerlaw_lambda,
+                             diffmax_alpha=configs.diffmax_alpha,
+                             diffmax_n_iter=configs.diffmax_n_iter,
++                            shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                            shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                            shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                            shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                            shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                            n_heads=configs.n_heads,
+                             attention_site="encoder_self",
+                             label_len=configs.label_len,
+                         ),
+@@ -81,6 +87,12 @@ class Model(nn.Module):
+                                 powerlaw_lambda=powerlaw_lambda,
+                                 diffmax_alpha=configs.diffmax_alpha,
+                                 diffmax_n_iter=configs.diffmax_n_iter,
++                                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                                n_heads=configs.n_heads,
+                                 attention_site="decoder_self",
+                                 label_len=configs.label_len,
+                             ),
+@@ -99,6 +111,12 @@ class Model(nn.Module):
+                                 powerlaw_lambda=powerlaw_lambda,
+                                 diffmax_alpha=configs.diffmax_alpha,
+                                 diffmax_n_iter=configs.diffmax_n_iter,
++                                shrinkmax_beta=getattr(configs, 'shrinkmax_beta', 0.5),
++                                shrinkmax_alpha=getattr(configs, 'shrinkmax_alpha', 1.0),
++                                shrinkmax_h=getattr(configs, 'shrinkmax_h', 1.0),
++                                shrinkmax_init_beta=getattr(configs, 'shrinkmax_init_beta', 0.5),
++                                shrinkmax_init_alpha=getattr(configs, 'shrinkmax_init_alpha', 1.25),
++                                n_heads=configs.n_heads,
+                                 attention_site="decoder_cross",
+                                 label_len=configs.label_len,
+                             ),
+diff --git a/results_text/result_long_term_forecast_PatchTST_ETTh2.txt b/results_text/result_long_term_forecast_PatchTST_ETTh2.txt
+index 0df5ab4..f2128fc 100644
+--- a/results_text/result_long_term_forecast_PatchTST_ETTh2.txt
++++ b/results_text/result_long_term_forecast_PatchTST_ETTh2.txt
+@@ -595,3 +595,81 @@ mse:0.8251834511756897, mae:0.6343029141426086, dtw:Not calculated
+ long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.3_niter50_lr0.00012_seed2021_tune_diffmax_a0.3_lr0.00012_0  
+ mse:0.8253033757209778, mae:0.6316956877708435, dtw:Not calculated
+ 
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.5_lr0.00012_seed2021_smoke_0  
++mse:0.37574800848960876, mae:0.41584017872810364, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.00012_seed2021_audit_0  
++mse:0.34644392132759094, mae:0.39728695154190063, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.34644392132759094, mae:0.39728695154190063, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.25_niter50_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.3326912522315979, mae:0.3889312446117401, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.4022339880466461, mae:0.43786656856536865, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.3458944857120514, mae:0.3969176709651947, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.3855595588684082, mae:0.42636561393737793, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.0_a0.25_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.33265334367752075, mae:0.38889002799987793, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.4489247798919678, mae:0.4517406225204468, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.2_niter50_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.440252423286438, mae:0.4489913284778595, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.4245186746120453, mae:0.4361518919467926, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.4504912197589874, mae:0.4529213607311249, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.4133717715740204, mae:0.43169423937797546, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl192_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.05_a0.2_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.44104301929473877, mae:0.44931355118751526, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.5944221019744873, mae:0.5396507978439331, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.2_niter50_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.5108085870742798, mae:0.48973286151885986, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.48428842425346375, mae:0.4723830223083496, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.5808938145637512, mae:0.5317405462265015, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.5425146818161011, mae:0.5118798017501831, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.05_a0.2_h0.25_lr0.0002_seed2021_shrinkmax_bench_0  
++mse:0.5097694993019104, mae:0.48945629596710205, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.8707065582275391, mae:0.6414139270782471, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.05_niter50_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.8241231441497803, mae:0.6319350600242615, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.9864231944084167, mae:0.7184848785400391, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.8706315159797668, mae:0.6415845155715942, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.9874563217163086, mae:0.7190141677856445, dtw:Not calculated
++
++long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.2_a0.05_h0.25_lr0.00012_seed2021_shrinkmax_bench_0  
++mse:0.8243874311447144, mae:0.6320075392723083, dtw:Not calculated
++
+diff --git a/results_text/result_long_term_forecast_TimeBridge_PEMS04.txt b/results_text/result_long_term_forecast_TimeBridge_PEMS04.txt
+index 6c703c3..6ee2ef0 100644
+--- a/results_text/result_long_term_forecast_TimeBridge_PEMS04.txt
++++ b/results_text/result_long_term_forecast_TimeBridge_PEMS04.txt
+@@ -676,3 +676,24 @@ mse:0.14754585921764374, mae:0.2614610195159912, dtw:Not calculated
+ long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl96_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnsoftmax_lr0.0006_seed2021_case_repro_cur_0  
+ mse:0.2252989113330841, mae:0.3319595754146576, dtw:Not calculated
+ 
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl48_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.5_lr0.001_seed2021_smoke_0  
++mse:1.6095882654190063, mae:1.0794093608856201, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl48_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnsoftmax_lr0.001_seed2021_audit_0  
++mse:0.3084791898727417, mae:0.3939376771450043, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl12_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnsoftmax_lr0.001_seed2021_shrinkmax_bench_0  
++mse:0.08004411309957504, mae:0.18483637273311615, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl12_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attndiffmax_alpha0.8_niter50_lr0.001_seed2021_shrinkmax_bench_0  
++mse:0.07996709644794464, mae:0.18469484150409698, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl12_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.001_seed2021_shrinkmax_bench_0  
++mse:0.5390622019767761, mae:0.5428318977355957, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl12_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.5_lr0.001_seed2021_shrinkmax_bench_0  
++mse:0.08006451278924942, mae:0.18509574234485626, dtw:Not calculated
++
++long_term_forecast_TimeBridge_PEMS_ftM_sl96_ll48_pl12_dm512_nh32_el2_dl1_df512_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.5_lr0.001_seed2021_shrinkmax_bench_0  
++mse:0.08522075414657593, mae:0.19202286005020142, dtw:Not calculated
++
+diff --git a/results_text/result_long_term_forecast_Transformer_ETTh2.txt b/results_text/result_long_term_forecast_Transformer_ETTh2.txt
+index a1d7d69..b43e206 100644
+--- a/results_text/result_long_term_forecast_Transformer_ETTh2.txt
++++ b/results_text/result_long_term_forecast_Transformer_ETTh2.txt
+@@ -1342,3 +1342,90 @@ mse:3.6919562816619873, mae:1.5760685205459595, dtw:Not calculated
+ long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.5_niter50_lr5e-05_seed2021_case_repro_0  
+ mse:3.3509063720703125, mae:1.5503097772598267, dtw:Not calculated
+ 
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.5_lr5e-05_seed2021_smoke_0  
++mse:2.7349066734313965, mae:1.3553208112716675, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr5e-05_seed2021_audit_0  
++mse:2.808588743209839, mae:1.3714606761932373, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0001_seed2021_audit_0  
++mse:5.128472805023193, mae:1.8630081415176392, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr5e-05_seed2021_audit_0  
++mse:2.808588743209839, mae:1.3714606761932373, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0001_seed2021_audit_0  
++mse:5.128472805023193, mae:1.8630081415176392, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.808588743209839, mae:1.3714606761932373, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.2_niter50_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.692052125930786, mae:1.3237015008926392, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.191532611846924, mae:1.20881986618042, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.799021005630493, mae:1.3694697618484497, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.107645273208618, mae:1.1893751621246338, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.05_a0.2_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:2.6905202865600586, mae:1.3231593370437622, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:5.933308124542236, mae:2.005603790283203, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.2_niter50_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.915771007537842, mae:1.6105307340621948, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.1880757808685303, mae:1.3929330110549927, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:5.527706146240234, mae:1.9221522808074951, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.7664527893066406, mae:1.5227378606796265, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.05_a0.2_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:4.062008380889893, mae:1.653860092163086, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:5.128472805023193, mae:1.8630081415176392, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.2_niter50_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.4003849029541016, mae:1.5107921361923218, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.304056167602539, mae:1.4465610980987549, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:5.381002902984619, mae:1.9015374183654785, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.0725836753845215, mae:1.3752349615097046, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b1.05_a0.2_h0.25_lr0.0001_seed2021_shrinkmax_bench_0  
++mse:3.4080867767333984, mae:1.5125397443771362, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:3.717852830886841, mae:1.5738108158111572, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attndiffmax_alpha0.5_niter50_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:3.3519368171691895, mae:1.5509510040283203, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnsparsemax_sparsemax_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:4.864089012145996, mae:1.8142409324645996, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a1.0_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:3.6886587142944336, mae:1.569420337677002, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.5_a2.0_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:4.231110095977783, mae:1.6693544387817383, dtw:Not calculated
++
++long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_b0.75_a0.5_h0.25_lr5e-05_seed2021_shrinkmax_bench_0  
++mse:3.350156784057617, mae:1.5504341125488281, dtw:Not calculated
++
+diff --git a/run.py b/run.py
+index e76540a..9f97fb4 100644
+--- a/run.py
++++ b/run.py
+@@ -171,20 +171,32 @@ if __name__ == '__main__':
+     parser.add_argument('--top_p', type=float, default=0.5, help='Dynamic Routing in MoE')
+     parser.add_argument('--pos', type=int, choices=[0, 1], default=1, help='Positional Embedding. Set pos to 0 or 1')
+ 
+-    parser.add_argument('--normalizer', type=str, default='softmax', choices=['softmax', 'diffmax'], help='attention normalizer')
++    _normalizer_choices = [
++        'softmax', 'diffmax', 'sparsemax', 'entmax15', 'shrinkmax',
++        'shrinkmax_learnable', 'tsallis1d_temp', 'tsallis1d',
++        'assmax', 'asentmax', 'shrinkmax_uncomp', 'fixed_contraction',
++    ]
++    parser.add_argument('--normalizer', type=str, default='softmax',
++                        choices=_normalizer_choices,
++                        help='attention normalizer')
+     parser.add_argument('--attention_variant', type=str, default=None,
+-                        choices=['softmax', 'alibi_bias', 'powerlaw_bias', 'sparsemax', 'entmax15', 'diffmax'],
++                        choices=_normalizer_choices + ['alibi_bias', 'powerlaw_bias'],
+                         help='attention score-to-weight variant; defaults to --normalizer for compatibility')
+     parser.add_argument('--alibi_scale', type=float, default=1.0, help='scale for ALiBi-style linear attention bias')
+     parser.add_argument('--powerlaw_lambda', type=float, default=0.5, help='lambda for WCMHA-style power-law attention bias')
+     parser.add_argument('--diffmax_alpha', type=float, default=0.5, help='alpha for diffmax (0 < alpha < 1)')
+     parser.add_argument('--diffmax_n_iter', type=int, default=50, help='number of bisection iterations for diffmax')
++    parser.add_argument('--shrinkmax_beta', type=float, default=0.5, help='intra-plateau attenuation beta for shrinkmax')
++    parser.add_argument('--shrinkmax_alpha', type=float, default=1.0, help='tail exponent alpha for shrinkmax')
++    parser.add_argument('--shrinkmax_h', type=float, default=1.0, help='kernel bandwidth h for shrinkmax')
++    parser.add_argument('--shrinkmax_init_beta', type=float, default=0.5, help='initial beta for learnable shrinkmax')
++    parser.add_argument('--shrinkmax_init_alpha', type=float, default=1.25, help='initial alpha for learnable shrinkmax/tsallis1d')
+ 
+     args = parser.parse_args()
+     if args.attention_variant is None:
+         args.attention_variant = args.normalizer
+-    if args.attention_variant == 'diffmax':
+-        args.normalizer = 'diffmax'
++    if args.attention_variant in _normalizer_choices and args.attention_variant != 'softmax':
++        args.normalizer = args.attention_variant
+     elif args.attention_variant in ['softmax', 'alibi_bias', 'powerlaw_bias']:
+         args.normalizer = 'softmax'
+ 
+@@ -227,6 +239,20 @@ if __name__ == '__main__':
+     variant_suffix = ""
+     if args.attention_variant == 'diffmax':
+         variant_suffix = f"_alpha{args.diffmax_alpha}_niter{args.diffmax_n_iter}"
++    elif args.attention_variant == 'shrinkmax':
++        variant_suffix = f"_b{args.shrinkmax_beta}_a{args.shrinkmax_alpha}_h{args.shrinkmax_h}"
++    elif args.attention_variant in ['shrinkmax_learnable', 'shrinkmax_uncomp']:
++        variant_suffix = f"_{args.attention_variant}_ib{args.shrinkmax_init_beta}_ia{args.shrinkmax_init_alpha}_h{args.shrinkmax_h}"
++    elif args.attention_variant in ['tsallis1d_temp', 'tsallis1d']:
++        variant_suffix = f"_{args.attention_variant}_ia{args.shrinkmax_init_alpha}"
++    elif args.attention_variant == 'fixed_contraction':
++        variant_suffix = f"_fixed_contraction_ia{args.shrinkmax_init_alpha}_h{args.shrinkmax_h}"
++    elif args.attention_variant in ['assmax', 'asentmax']:
++        variant_suffix = f"_{args.attention_variant}"
++    elif args.attention_variant == 'sparsemax':
++        variant_suffix = "_sparsemax"
++    elif args.attention_variant == 'entmax15':
++        variant_suffix = "_entmax15"
+     elif args.attention_variant == 'alibi_bias':
+         variant_suffix = f"_scale{args.alibi_scale}"
+     elif args.attention_variant == 'powerlaw_bias':
+diff --git a/utils/augmentation.py b/utils/augmentation.py
+index e574f35..7d53def 100644
+--- a/utils/augmentation.py
++++ b/utils/augmentation.py
+@@ -1,5 +1,9 @@
+ import numpy as np
+-from tqdm import tqdm
++try:
++    from tqdm import tqdm
++except ImportError:
++    def tqdm(x, *args, **kwargs):
++        return x
+ 
+ def jitter(x, sigma=0.03):
+     # https://arxiv.org/pdf/1706.00527.pdf

@@ -1,0 +1,13 @@
+[LM 124m N=512 softpick] step 1/1221 | loss=10.9747 | gnorm=4.115 | tok/s/gpu=15,324
+[LM 124m N=512 softpick] step 122/1221 | loss=6.5715 | gnorm=0.677 | tok/s/gpu=17,575
+[LM 124m N=512 softpick] step 244/1221 | loss=5.8460 | gnorm=0.398 | tok/s/gpu=17,585
+[LM 124m N=512 softpick] step 366/1221 | loss=5.3635 | gnorm=76.880 | tok/s/gpu=17,583
+[LM 124m N=512 softpick] step 488/1221 | loss=5.2162 | gnorm=0.329 | tok/s/gpu=17,585
+[LM 124m N=512 softpick] step 610/1221 | loss=4.8574 | gnorm=0.344 | tok/s/gpu=17,585
+[LM 124m N=512 softpick] step 732/1221 | loss=4.7202 | gnorm=0.334 | tok/s/gpu=17,581
+[LM 124m N=512 softpick] step 854/1221 | loss=4.6416 | gnorm=0.326 | tok/s/gpu=17,581
+[LM 124m N=512 softpick] step 976/1221 | loss=4.5078 | gnorm=0.342 | tok/s/gpu=17,585
+[LM 124m N=512 softpick] step 1098/1221 | loss=4.3763 | gnorm=0.320 | tok/s/gpu=17,586
+[LM 124m N=512 softpick] step 1220/1221 | loss=4.2828 | gnorm=0.298 | tok/s/gpu=17,588
+[LM 124m N=512 softpick] step 1221/1221 | loss=4.1667 | gnorm=0.300 | tok/s/gpu=17,580
+Saved run metadata -> /home/caowenbo/workplace/a-Diffmax/results/lm/runs/lm_124m_softpick_seed2021.json
