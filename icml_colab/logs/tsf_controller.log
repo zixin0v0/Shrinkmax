@@ -493,3 +493,30 @@ TimeoutExpired after 90s
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=354, ckpts=276)
+[main 6f30d59] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 28 files changed, 7870 insertions(+), 2207 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (64%)
+ rewrite icml_colab/live_telemetry.json (94%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (64%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm.json (68%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=Tesla T4 (15.0GiB, 2CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=22, pending=47 ==========
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-alg' not found.
+
+STDERR:
+); re-acquiring GPU ['L4']...
+[ACQUIRE rnd=1] Requesting Colab GPU=L4 [] as 'shrinkmax-alg'...
+[ACQUIRE] Acquired L4 []: {'gpu_name': 'NVIDIA L4', 'vram_gib': 22.49, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 52.96, 'python_version': '3.13.18'}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (145.06 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[PHASE1] Saved /home/caowenbo/workplace/a-Diffmax/icml_colab/phase1_status.json
+[TSF-GROUP wave4_tsf_formal] GPU=L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=354, ckpts=276)

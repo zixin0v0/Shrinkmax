@@ -1,14 +1,14 @@
 {
   "phase": "PHASE_I_COMPLETE",
-  "updated_at": "2026-12-10T16:37:32Z",
+  "updated_at": "2026-12-10T16:41:28Z",
   "session_name": "shrinkmax-alg",
-  "gpu_tier": "T4",
+  "gpu_tier": "L4",
   "hw_info": {
-    "gpu_name": "Tesla T4",
-    "vram_gib": 15.0,
-    "bf16_supported": false,
-    "cpu_count": 2,
-    "ram_gib": 12.67,
+    "gpu_name": "NVIDIA L4",
+    "vram_gib": 22.49,
+    "bf16_supported": true,
+    "cpu_count": 12,
+    "ram_gib": 52.96,
     "python_version": "3.13.18"
   },
   "backend_info": {
@@ -19,11 +19,11 @@
   },
   "cu_snapshot": {
     "initial_balance_cu": 1022.94,
-    "current_balance_cu": 913.66,
-    "cumulative_spent_cu": 97.2632,
-    "current_rate_cu_per_hr": 4.05,
-    "remaining_primary_cu": 352.7368,
-    "remaining_authorized_cu": 402.7368
+    "current_balance_cu": 913.37,
+    "cumulative_spent_cu": 97.5126,
+    "current_rate_cu_per_hr": 5.46,
+    "remaining_primary_cu": 352.4874,
+    "remaining_authorized_cu": 402.4874
   },
   "remote_repo_root": "/content/workplace/a-Diffmax",
   "remote_tslib_root": "/content/workplace/Time-Series-Library-shrinkmax"

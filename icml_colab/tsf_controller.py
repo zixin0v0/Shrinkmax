@@ -182,7 +182,7 @@ def wait_for_inflight_wave3(session_name: str) -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--session", default="shrinkmax-alg")
-    p.add_argument("--gpus", nargs="+", default=["L4", "G4", "A100", "H100", "T4"])
+    p.add_argument("--gpus", nargs="+", default=["L4"])
     p.add_argument("--include_pems04", action="store_true", default=False)
     p.add_argument("--stop_when_done", action="store_true", default=True)
     args = p.parse_args()

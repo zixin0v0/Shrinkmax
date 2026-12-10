@@ -229,3 +229,7 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
 [POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
 [POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=99.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G

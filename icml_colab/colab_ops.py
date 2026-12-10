@@ -152,7 +152,7 @@ def acquire_gpu_session(
                 pre_rate = float(cu_ledger.query_colab_usage(retries=2).get("usage_rate_cu_per_hr", 0.0))
                 args = ["new", "-s", session_name, "--gpu", gpu, *extra]
                 print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} {extra} as '{session_name}'...", flush=True)
-                proc = colab_cmd(args, timeout=90, check=False, retries=1)
+                proc = colab_cmd(args, timeout=120, check=False, retries=1)
                 if proc.returncode == 0:
                     time.sleep(3)
                     hw = probe_remote_hw(session_name)
