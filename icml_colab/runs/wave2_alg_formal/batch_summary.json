@@ -1,0 +1,48 @@
+{
+  "batch_file": "/content/chunk_wave2_alg_formal_0.json",
+  "completed": 14,
+  "failed": 0,
+  "k_star": 2,
+  "total_wall_sec": 1163.32,
+  "jobs_per_hr": 43.32,
+  "jobs_per_cu_est": 15.87,
+  "ramp_log": [
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 0.318,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.0142,
+        "gpu_util_pct": 14.0,
+        "mem_util_pct": 2.0,
+        "temperature_c": 52.0,
+        "power_draw_w": 35.48,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.0577,
+      "proj_vram_frac_next": 0.0283,
+      "agg_metric": 14.0,
+      "jobs_per_cu_est": null
+    },
+    {
+      "k": 2,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 0.637,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.0283,
+        "gpu_util_pct": 94.0,
+        "mem_util_pct": 10.0,
+        "temperature_c": 56.0,
+        "power_draw_w": 45.62,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.0771,
+      "proj_vram_frac_next": 0.0425,
+      "agg_metric": 94.0,
+      "jobs_per_cu_est": null
+    }
+  ],
+  "failures": []
+}

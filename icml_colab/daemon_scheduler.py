@@ -56,6 +56,7 @@ def run_wave_with_recovery(
     gpu_preference: list[str],
     wave_name: str,
     tasks: list[dict[str, Any]],
+    start_k: int,
     max_k: int,
     fixed_k: int,
     ramp_probe_sec: float,
@@ -84,6 +85,7 @@ def run_wave_with_recovery(
                 session_name=session_name,
                 wave_name=wave_name,
                 tasks=tasks,
+                start_k=start_k,
                 max_k=max_k,
                 fixed_k=fixed_k,
                 ramp_probe_sec=ramp_probe_sec,
@@ -145,13 +147,12 @@ def main() -> None:
 
             if wname == "wave2_alg_formal":
                 tasks = orchestrator.build_wave2_alg_formal_and_ablations()
-                # Counting & Trigger have already shown K*=3 saturates L4 at 100% GPU util;
-                # run in chunks of 30 with adaptive ramp up to 6 so Trigger can ramp higher if beneficial.
+                # Direct high concurrency (K=10 start, widen up to 16) with continuous single-queue fill
                 run_wave_with_recovery(
                     state, args.session, args.gpus, wname, tasks,
-                    max_k=6, fixed_k=0, ramp_probe_sec=15.0,
+                    start_k=10, max_k=16, fixed_k=0, ramp_probe_sec=45.0,
                     workstream_tag="WS1_WS2_WS7_WS8_alg",
-                    sync_checkpoints=True, chunk_size=30,
+                    sync_checkpoints=True, chunk_size=130,
                 )
                 orchestrator.git_checkpoint_push(
                     "feat(icml-colab): complete Wave 2 (WS1 Counting 12k, WS2 Trigger 3-seed, WS7/WS8 alg ablations)"
@@ -161,9 +162,9 @@ def main() -> None:
                 tasks = orchestrator.build_wave3_ws3_tsf_val()
                 run_wave_with_recovery(
                     state, args.session, args.gpus, wname, tasks,
-                    max_k=6, fixed_k=0, ramp_probe_sec=25.0,
+                    start_k=10, max_k=14, fixed_k=0, ramp_probe_sec=60.0,
                     workstream_tag="WS3_tsf",
-                    sync_checkpoints=False, chunk_size=30,
+                    sync_checkpoints=False, chunk_size=90,
                 )
                 tsf_sel = orchestrator.select_val_winners("tsf_", higher_is_better=False)
                 print("[WS3-TSF] Val winners locked (zero test leakage):", json.dumps({k: v["selected_params"] for k, v in tsf_sel.items()}, indent=2), flush=True)
@@ -175,9 +176,9 @@ def main() -> None:
                 tasks = orchestrator.build_wave4_tsf_formal_and_ablations()
                 run_wave_with_recovery(
                     state, args.session, args.gpus, wname, tasks,
-                    max_k=6, fixed_k=0, ramp_probe_sec=25.0,
+                    start_k=10, max_k=14, fixed_k=0, ramp_probe_sec=60.0,
                     workstream_tag="WS4_WS7_WS8_tsf",
-                    sync_checkpoints=True, chunk_size=30,
+                    sync_checkpoints=True, chunk_size=120,
                 )
                 orchestrator.git_checkpoint_push(
                     "feat(icml-colab): complete Wave 4 (WS4 core 3-seed TSF + WS7/WS8 ETTh2 H336 ablations)"

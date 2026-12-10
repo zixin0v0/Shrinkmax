@@ -502,17 +502,27 @@ def parse_task_result(task: dict[str, Any], out_dir: Path, log_text: str, wall_s
 def run_batch(
     batch_file: Path,
     out_dir: Path,
-    max_k: int = 8,
+    start_k: int = 10,
+    max_k: int = 16,
     fixed_k: int = 0,
-    ramp_probe_sec: float = 25.0,
-    cu_rate_per_hr: float = 4.8,
+    ramp_probe_sec: float = 45.0,
+    cu_rate_per_hr: float = 2.73,
 ) -> dict[str, Any]:
-    """Execute a batch of formal training jobs with adaptive K=1->2->... concurrency ramp."""
+    """Execute a batch of formal training jobs with high-utilization dynamic concurrency.
+
+    Starts directly at `start_k` (default 10) to saturate GPU immediately without slow ramp-up,
+    keeps worker slots continuously filled, and dynamically adapts K up to `max_k` or backs off
+    based on actual aggregate throughput, VRAM/RAM headroom, and runtime stability (OOM/failures).
+    """
     tasks: list[dict[str, Any]] = json.loads(batch_file.read_text())
     out_dir.mkdir(parents=True, exist_ok=True)
     log_dir = out_dir / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     done_jsonl = out_dir / "completed.jsonl"
+    stop_file = out_dir / "STOP"
+    target_k_file = out_dir / "TARGET_K"
+    if stop_file.exists():
+        stop_file.unlink()
 
     done_ids: set[str] = set()
     if done_jsonl.exists():
@@ -526,16 +536,20 @@ def run_batch(
     queue = [t for t in tasks if t["run_id"] not in done_ids]
     print(f"[RUNNER] Batch {batch_file.name}: total={len(tasks)}, skipped_done={len(tasks)-len(queue)}, pending={len(queue)}", flush=True)
     if not queue:
-        return {"completed": 0, "failed": 0, "k_star": fixed_k or 1, "ramp_log": []}
+        return {"completed": 0, "failed": 0, "k_star": fixed_k or start_k, "ramp_log": []}
 
-    # Dynamic concurrency ramp state
-    cur_k = fixed_k if fixed_k > 0 else 1
-    ramp_done = (fixed_k > 0) or (max_k <= 1) or (len(queue) <= 1)
+    # Start directly at high target concurrency (default 10) bounded by max_k and pending queue
+    init_k = fixed_k if fixed_k > 0 else max(1, min(start_k, max_k, len(queue)))
+    cur_k = init_k
+    best_k = cur_k
+    best_jph = 0.0
+    adapt_enabled = (fixed_k <= 0) and (max_k > 1)
     ramp_log: list[dict[str, Any]] = []
-    single_vram_est: float | None = None
-    last_ramp_ts = time.perf_counter()
-    prev_throughput_score: float | None = None
-    completed_at_k: dict[int, list[float]] = {}
+    last_adapt_ts = time.perf_counter()
+    window_start_ts = time.perf_counter()
+    window_done = 0
+    window_oom_or_fail = 0
+    prev_window_jph: float | None = None
 
     active: dict[str, dict[str, Any]] = {}
     recent_done: list[dict[str, Any]] = []
@@ -558,11 +572,25 @@ def run_batch(
             "t0": time.perf_counter(),
             "k_launch": k_now,
         }
-        print(f"[LAUNCH K={k_now} active={len(active)}] {task['run_id']}", flush=True)
+        print(f"[LAUNCH K={k_now} active={len(active)} pending={len(queue)}] {task['run_id']}", flush=True)
 
-    stop_file = out_dir / "STOP"
+    # Immediately launch initial K processes (staggered by 0.6s to avoid simultaneous Python import spike)
+    while len(active) < cur_k and queue and not stop_file.exists():
+        _launch_one(queue.pop(0), cur_k)
+        if len(active) < cur_k and queue:
+            time.sleep(0.6)
 
     while queue or active:
+        # Check live manual/external override file TARGET_K if present
+        if target_k_file.exists():
+            try:
+                ov_k = int(target_k_file.read_text().strip())
+                if 1 <= ov_k <= 32 and ov_k != cur_k:
+                    print(f"[OVERRIDE] TARGET_K updated cur_k: {cur_k} -> {ov_k}", flush=True)
+                    cur_k = ov_k
+            except Exception:
+                pass
+
         # 1. Reap finished subprocesses
         finished_ids = []
         for rid, info in list(active.items()):
@@ -581,7 +609,7 @@ def run_batch(
                     with done_jsonl.open("a") as f:
                         f.write(json.dumps(rec) + "\n")
                     completed_cnt += 1
-                    completed_at_k.setdefault(info["k_launch"], []).append(wall)
+                    window_done += 1
                     recent_done.append({
                         "run_id": rid,
                         "workstream": info["task"].get("workstream", ""),
@@ -600,75 +628,82 @@ def run_batch(
                     )
                 except Exception as e:
                     failed_cnt += 1
+                    window_oom_or_fail += 1
                     failures.append({"run_id": rid, "error": str(e), "tail": log_text[-1000:]})
                     print(f"[PARSE_FAIL] {rid}: {e}", flush=True)
             else:
-                failed_cnt += 1
-                failures.append({"run_id": rid, "rc": rc, "tail": log_text[-1500:]})
-                print(f"[FAIL rc={rc}] {rid} (wall={wall:.1f}s)\n{log_text[-600:]}", flush=True)
-
-        # 2. Check adaptive concurrency ramp-up (Step 2)
-        if not ramp_done and len(active) == cur_k and queue and not stop_file.exists():
-            now = time.perf_counter()
-            if now - last_ramp_ts >= ramp_probe_sec:
-                tel = query_gpu_telemetry()
-                ram_frac = query_host_ram_frac()
-                # Estimate per-process VRAM from K=1 measurement
-                if single_vram_est is None:
-                    single_vram_est = max(tel["vram_used_gib"], 0.25)
-                proj_vram_next = (cur_k + 1) * max(tel["vram_used_gib"] / max(cur_k, 1), single_vram_est)
-                proj_frac_next = proj_vram_next / max(tel["vram_total_gib"], 1.0)
-
-                # Proxy aggregate throughput: either completed rate or GPU SM util * K balance
-                if completed_at_k.get(cur_k):
-                    mean_wall = sum(completed_at_k[cur_k]) / len(completed_at_k[cur_k])
-                    agg_jobs_per_hr = cur_k * 3600.0 / max(mean_wall, 1.0)
+                is_oom = ("out of memory" in log_text.lower()) or ("cuda error" in log_text.lower()) or (rc == -9)
+                retries_done = int(info["task"].get("_retries", 0))
+                if is_oom and retries_done < 2:
+                    # Auto back-off concurrency and re-queue task on transient OOM
+                    new_k = max(2, cur_k - 2)
+                    print(f"[OOM BACKOFF] {rid} hit OOM/kill (rc={rc}); reducing K: {cur_k} -> {new_k} and re-queuing", flush=True)
+                    cur_k = new_k
+                    window_oom_or_fail += 1
+                    t_retry = dict(info["task"])
+                    t_retry["_retries"] = retries_done + 1
+                    queue.append(t_retry)
                 else:
-                    # Use live GPU utilization proxy before first completion
-                    agg_jobs_per_hr = max(tel["gpu_util_pct"], 1.0)
+                    failed_cnt += 1
+                    window_oom_or_fail += 1
+                    failures.append({"run_id": rid, "rc": rc, "tail": log_text[-1500:]})
+                    print(f"[FAIL rc={rc}] {rid} (wall={wall:.1f}s)\n{log_text[-600:]}", flush=True)
 
-                entry = {
-                    "k": cur_k,
-                    "telemetry": tel,
-                    "ram_frac": ram_frac,
-                    "proj_vram_frac_next": round(proj_frac_next, 4),
-                    "agg_metric": round(agg_jobs_per_hr, 2),
-                    "jobs_per_cu_est": round(agg_jobs_per_hr / max(cu_rate_per_hr, 0.1), 2) if completed_at_k.get(cur_k) else None,
-                }
+        # 2. Dynamic throughput & stability adaptation (no gpu_util false ceiling!)
+        now = time.perf_counter()
+        if adapt_enabled and queue and not stop_file.exists() and (now - last_adapt_ts >= ramp_probe_sec):
+            tel = query_gpu_telemetry()
+            ram_frac = query_host_ram_frac()
+            win_sec = max(now - window_start_ts, 1.0)
+            win_jph = round(window_done * 3600.0 / win_sec, 2) if window_done > 0 else 0.0
+            per_proc_vram = tel["vram_used_gib"] / max(len(active), 1)
+            proj_next_frac = ((cur_k + 2) * max(per_proc_vram, 0.25)) / max(tel["vram_total_gib"], 1.0)
 
-                # Check scaling criterion V(K+1)/V(K) >= 1.10 when measured on same metric
-                cpu_cap = max(1, (os.cpu_count() or 4) - 1)
-                can_ramp = (
-                    cur_k < min(max_k, cpu_cap)
-                    and proj_frac_next <= 0.82
-                    and ram_frac <= 0.85
-                    and tel["gpu_util_pct"] < 94.0
-                )
-                if prev_throughput_score is not None and completed_at_k.get(cur_k) and completed_at_k.get(cur_k - 1):
-                    ratio = agg_jobs_per_hr / max(prev_throughput_score, 1e-6)
-                    entry["scaling_ratio"] = round(ratio, 3)
-                    if ratio < 1.10:
-                        can_ramp = False
-                        entry["stop_reason"] = f"scaling_ratio={ratio:.3f} < 1.10"
-
-                ramp_log.append(entry)
-                print(
-                    f"[RAMP K={cur_k}] vram={tel['vram_used_gib']:.2f}/{tel['vram_total_gib']:.1f}GiB "
-                    f"({tel['vram_frac']*100:.1f}%), gpu_util={tel['gpu_util_pct']:.0f}%, ram={ram_frac*100:.1f}%, "
-                    f"proj_next_vram={proj_frac_next*100:.1f}% -> {'RAMP UP' if can_ramp else 'SETTLE'}",
-                    flush=True,
-                )
-                if can_ramp:
-                    if completed_at_k.get(cur_k):
-                        prev_throughput_score = agg_jobs_per_hr
-                    cur_k += 1
-                    last_ramp_ts = now
+            action = "HOLD"
+            if tel["vram_frac"] > 0.85 or ram_frac > 0.88 or window_oom_or_fail > 0:
+                if cur_k > 2:
+                    cur_k = max(2, cur_k - 2)
+                    action = f"BACKOFF->{cur_k}"
+            elif window_done >= max(4, cur_k // 2):
+                if win_jph > best_jph:
+                    best_jph = win_jph
+                    best_k = cur_k
+                if prev_window_jph is not None and win_jph < prev_window_jph * 0.92 and cur_k > best_k:
+                    # Aggregate throughput dropped; settle back to best_k
+                    cur_k = best_k
+                    adapt_enabled = False
+                    action = f"SETTLE_BEST->{cur_k}"
+                elif cur_k < max_k and proj_next_frac <= 0.80 and ram_frac <= 0.80:
+                    prev_window_jph = win_jph
+                    cur_k = min(max_k, cur_k + 2)
+                    action = f"WIDEN->{cur_k}"
                 else:
-                    ramp_done = True
+                    prev_window_jph = win_jph
+                window_start_ts = now
+                window_done = 0
+                window_oom_or_fail = 0
 
-        # 3. Fill open worker slots up to cur_k
+            ramp_log.append({
+                "k": cur_k,
+                "telemetry": tel,
+                "ram_frac": ram_frac,
+                "window_jph": win_jph,
+                "jobs_per_cu_est": round(win_jph / max(cu_rate_per_hr, 0.1), 2) if win_jph > 0 else None,
+                "action": action,
+            })
+            print(
+                f"[ADAPT K={cur_k}] vram={tel['vram_used_gib']:.2f}/{tel['vram_total_gib']:.1f}GiB "
+                f"({tel['vram_frac']*100:.1f}%), util={tel['gpu_util_pct']:.0f}%, pwr={tel.get('power_draw_w')}W, "
+                f"ram={ram_frac*100:.1f}%, win_jph={win_jph} -> {action}",
+                flush=True,
+            )
+            last_adapt_ts = now
+
+        # 3. Keep worker slots continuously filled up to cur_k
         while len(active) < cur_k and queue and not stop_file.exists():
             _launch_one(queue.pop(0), cur_k)
+            if len(active) < cur_k and queue:
+                time.sleep(0.3)
 
         if stop_file.exists() and not active:
             print("[RUNNER] STOP signal detected and all in-flight jobs finished cleanly.", flush=True)
@@ -694,7 +729,7 @@ def run_batch(
                 pass
             last_tel_ts = now_tel
 
-        time.sleep(2.0)
+        time.sleep(1.5)
 
     try:
         write_live_telemetry(
@@ -710,6 +745,7 @@ def run_batch(
         "completed": completed_cnt,
         "failed": failed_cnt,
         "k_star": cur_k,
+        "best_k": best_k,
         "total_wall_sec": round(total_wall, 2),
         "jobs_per_hr": round(completed_cnt * 3600.0 / max(total_wall, 1.0), 2),
         "jobs_per_cu_est": round((completed_cnt * 3600.0 / max(total_wall, 1.0)) / max(cu_rate_per_hr, 0.1), 2),
@@ -725,14 +761,16 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--batch_file", type=Path, required=True)
     p.add_argument("--out_dir", type=Path, required=True)
-    p.add_argument("--max_k", type=int, default=8)
+    p.add_argument("--start_k", type=int, default=10)
+    p.add_argument("--max_k", type=int, default=16)
     p.add_argument("--fixed_k", type=int, default=0)
-    p.add_argument("--ramp_probe_sec", type=float, default=25.0)
-    p.add_argument("--cu_rate_per_hr", type=float, default=4.8)
+    p.add_argument("--ramp_probe_sec", type=float, default=45.0)
+    p.add_argument("--cu_rate_per_hr", type=float, default=2.73)
     args = p.parse_args()
     run_batch(
         args.batch_file,
         args.out_dir,
+        start_k=args.start_k,
         max_k=args.max_k,
         fixed_k=args.fixed_k,
         ramp_probe_sec=args.ramp_probe_sec,

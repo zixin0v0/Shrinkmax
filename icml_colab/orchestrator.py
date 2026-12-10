@@ -613,14 +613,15 @@ def execute_wave_on_colab(
     session_name: str,
     wave_name: str,
     tasks: list[dict[str, Any]],
-    max_k: int = 8,
+    start_k: int = 10,
+    max_k: int = 16,
     fixed_k: int = 0,
-    ramp_probe_sec: float = 25.0,
+    ramp_probe_sec: float = 45.0,
     workstream_tag: str = "WS",
     sync_checkpoints: bool = True,
-    chunk_size: int = 36,
+    chunk_size: int = 120,
 ) -> dict[str, Any]:
-    """Execute a wave in checkpointed sub-chunks with continuous local sync and CU guard."""
+    """Execute a wave in large high-concurrency chunks with continuous local sync and CU guard."""
     done = load_all_completed_runs()
     pending = [t for t in tasks if t["run_id"] not in done]
     print(f"\n========== WAVE {wave_name}: total={len(tasks)}, already_done={len(tasks)-len(pending)}, pending={len(pending)} ==========", flush=True)
@@ -633,9 +634,9 @@ def execute_wave_on_colab(
     remote_wave_dir = f"/content/workplace/a-Diffmax/icml_colab/runs/{wave_name}"
 
     total_new = 0
-    k_used = fixed_k
+    k_used = start_k
 
-    # Split into chunks so we sync results + check CU budget every ~10-20 minutes!
+    # Large chunks keep worker pool continuously filled without tail-idle stalls
     for c_idx in range(0, len(pending), chunk_size):
         chunk = pending[c_idx : c_idx + chunk_size]
         allowed, led = cu_ledger.can_claim_new_work(estimated_cu=1.0, allow_elastic=False)
@@ -643,23 +644,22 @@ def execute_wave_on_colab(
             print(f"[BUDGET STOP] Stopping wave {wave_name} before chunk {c_idx}: spent={led['cumulative_spent_cu']} CU", flush=True)
             break
 
-        rate = max(float(led.get("current_rate_cu_per_hr", 4.8)), 1.0)
+        rate = max(float(led.get("current_rate_cu_per_hr", 2.73)), 1.0)
         chunk_file = WAVES_DIR / f"{wave_name}_chunk{c_idx}.json"
         chunk_file.write_text(json.dumps(chunk, indent=2))
 
         remote_chunk_json = f"/content/chunk_{wave_name}_{c_idx}.json"
         colab_ops.colab_cmd(["upload", "-s", session_name, str(chunk_file), remote_chunk_json], timeout=180)
 
-        # After first chunk measures K*, reuse K* for subsequent chunks of same wave!
-        use_fixed_k = k_used if (c_idx > 0 and k_used > 0) else fixed_k
         run_py = f"""
 import subprocess, sys
 cmd = [
     sys.executable, "-u", "/content/workplace/a-Diffmax/icml_colab/remote_runner.py",
     "--batch_file", {remote_chunk_json!r},
     "--out_dir", {remote_wave_dir!r},
+    "--start_k", "{k_used}",
     "--max_k", "{max_k}",
-    "--fixed_k", "{use_fixed_k}",
+    "--fixed_k", "{fixed_k}",
     "--ramp_probe_sec", "{ramp_probe_sec}",
     "--cu_rate_per_hr", "{rate}",
 ]
@@ -667,7 +667,7 @@ rc = subprocess.run(cmd).returncode
 if rc != 0:
     sys.exit(rc)
 """
-        print(f"[WAVE {wave_name}] Running chunk {c_idx // chunk_size + 1}/{(len(pending) + chunk_size - 1) // chunk_size} ({len(chunk)} tasks, fixed_k={use_fixed_k}, max_k={max_k})...", flush=True)
+        print(f"[WAVE {wave_name}] Running chunk {c_idx // chunk_size + 1}/{(len(pending) + chunk_size - 1) // chunk_size} ({len(chunk)} tasks, start_k={k_used}, max_k={max_k})...", flush=True)
         # Allow generous timeout (4 hours) since runner prints live stdout continuously
         proc = colab_ops.colab_cmd(
             ["exec", "-s", session_name, "--timeout", "1800"],

@@ -1,0 +1,15 @@
+[STEP] entmax15 seed=2021 step=1/12000 loss=3.62925 sps=0.4 tps=1315
+[STEP] entmax15 seed=2021 step=1000/12000 loss=1.45496 sps=59.1 tps=305005
+[STEP] entmax15 seed=2021 step=2000/12000 loss=1.14877 sps=68.8 tps=358837
+[STEP] entmax15 seed=2021 step=3000/12000 loss=1.02420 sps=72.8 tps=380670
+[STEP] entmax15 seed=2021 step=4000/12000 loss=0.43396 sps=75.1 tps=392750
+[STEP] entmax15 seed=2021 step=5000/12000 loss=0.94781 sps=76.5 tps=400678
+[STEP] entmax15 seed=2021 step=6000/12000 loss=0.43117 sps=77.4 tps=405414
+[STEP] entmax15 seed=2021 step=7000/12000 loss=0.32939 sps=78.1 tps=408296
+[STEP] entmax15 seed=2021 step=8000/12000 loss=0.07998 sps=78.3 tps=408689
+[STEP] entmax15 seed=2021 step=9000/12000 loss=0.22568 sps=78.3 tps=409061
+[STEP] entmax15 seed=2021 step=10000/12000 loss=0.19767 sps=78.7 tps=410107
+[STEP] entmax15 seed=2021 step=11000/12000 loss=0.13897 sps=78.9 tps=410727
+[STEP] entmax15 seed=2021 step=12000/12000 loss=0.11048 sps=79.1 tps=411515
+[EXP-A3] entmax15                 seed=2021 | val=97.72% | L=64:96.89%(0.03) | L=128:97.39%(0.03) | L=256:95.66%(0.05) | L=512:86.37%(0.15) | 151.7s | 0.05 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_entmax15_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_entmax15_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_entmax15_s2021.json

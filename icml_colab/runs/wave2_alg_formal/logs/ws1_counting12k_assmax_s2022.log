@@ -1,0 +1,15 @@
+[STEP] assmax seed=2022 step=1/12000 loss=3.66311 sps=0.5 tps=3525
+[STEP] assmax seed=2022 step=1000/12000 loss=2.33354 sps=59.8 tps=311084
+[STEP] assmax seed=2022 step=2000/12000 loss=1.10823 sps=64.0 tps=328487
+[STEP] assmax seed=2022 step=3000/12000 loss=1.30547 sps=65.8 tps=336323
+[STEP] assmax seed=2022 step=4000/12000 loss=1.08205 sps=67.0 tps=342951
+[STEP] assmax seed=2022 step=5000/12000 loss=1.03368 sps=67.5 tps=347109
+[STEP] assmax seed=2022 step=6000/12000 loss=0.83386 sps=67.9 tps=349391
+[STEP] assmax seed=2022 step=7000/12000 loss=0.66415 sps=68.1 tps=350545
+[STEP] assmax seed=2022 step=8000/12000 loss=0.24188 sps=67.9 tps=349687
+[STEP] assmax seed=2022 step=9000/12000 loss=0.33668 sps=68.0 tps=349934
+[STEP] assmax seed=2022 step=10000/12000 loss=0.39447 sps=67.9 tps=350503
+[STEP] assmax seed=2022 step=11000/12000 loss=0.29490 sps=67.9 tps=350711
+[STEP] assmax seed=2022 step=12000/12000 loss=0.05701 sps=68.0 tps=351427
+[EXP-A3] assmax                   seed=2022 | val=89.69% | L=64:90.93%(0.09) | L=128:80.91%(0.19) | L=256:63.60%(0.56) | L=512:32.99%(2.95) | 176.6s | 0.07 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_assmax_s2022.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_assmax_s2022_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_assmax_s2022.json

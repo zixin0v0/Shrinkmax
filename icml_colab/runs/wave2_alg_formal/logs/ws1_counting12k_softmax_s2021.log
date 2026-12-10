@@ -1,0 +1,15 @@
+[STEP] softmax seed=2021 step=1/12000 loss=3.63373 sps=0.4 tps=1600
+[STEP] softmax seed=2021 step=1000/12000 loss=1.45850 sps=67.8 tps=349902
+[STEP] softmax seed=2021 step=2000/12000 loss=1.27484 sps=74.1 tps=386328
+[STEP] softmax seed=2021 step=3000/12000 loss=1.24687 sps=76.4 tps=399246
+[STEP] softmax seed=2021 step=4000/12000 loss=0.49203 sps=77.3 tps=404401
+[STEP] softmax seed=2021 step=5000/12000 loss=1.20714 sps=78.3 tps=410104
+[STEP] softmax seed=2021 step=6000/12000 loss=0.61353 sps=78.9 tps=413083
+[STEP] softmax seed=2021 step=7000/12000 loss=0.53490 sps=79.3 tps=414520
+[STEP] softmax seed=2021 step=8000/12000 loss=0.10298 sps=79.7 tps=416383
+[STEP] softmax seed=2021 step=9000/12000 loss=0.42419 sps=80.0 tps=418049
+[STEP] softmax seed=2021 step=10000/12000 loss=0.27568 sps=80.2 tps=418310
+[STEP] softmax seed=2021 step=11000/12000 loss=0.21616 sps=80.4 tps=418877
+[STEP] softmax seed=2021 step=12000/12000 loss=0.32934 sps=80.6 tps=419286
+[EXP-A3] softmax                  seed=2021 | val=91.33% | L=64:92.36%(0.08) | L=128:71.58%(0.35) | L=256:32.44%(1.70) | L=512:4.83%(8.01) | 148.9s | 0.05 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_softmax_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_softmax_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_softmax_s2021.json
