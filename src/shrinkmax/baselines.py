@@ -481,12 +481,17 @@ class LearnableTsallis1DModule(nn.Module):
         scores_moved = scores.movedim(real_dim, -1)
         alpha, tau = self.current_params()
         alpha_b = _align_head_param(alpha.to(dtype=cdtype), scores_moved)
+        mask_bool = _prepare_mask_from_arg(scores_moved, mask, real_dim)
         if tau is not None:
             tau_b = _align_head_param(tau.to(dtype=cdtype), scores_moved)
-            scaled_moved = scores_moved.to(dtype=cdtype) * tau_b
+            s_c = scores_moved.to(dtype=cdtype)
+            finite_mask = s_c > -1e30
+            if mask_bool is not None:
+                finite_mask = finite_mask & mask_bool
+            s_fin = torch.where(finite_mask, s_c, torch.zeros_like(s_c))
+            scaled_moved = torch.where(finite_mask, s_fin * tau_b, torch.full_like(s_fin, float("-inf")))
         else:
             scaled_moved = scores_moved.to(dtype=cdtype)
-        mask_bool = _prepare_mask_from_arg(scores_moved, mask, real_dim)
         out_moved = tsallis_normalize(scaled_moved, alpha=alpha_b, dim=-1, mask=mask_bool, is_causal=is_causal)
         return out_moved.movedim(-1, real_dim).to(dtype=out_dtype)
 
@@ -848,7 +853,12 @@ class Shrinkmax2DTempModule(nn.Module):
         tau = F.softplus(self.raw_tau)
         tau_b = _align_head_param(tau.to(dtype=cdtype), scores_moved)
         mask_bool = _prepare_mask_from_arg(scores_moved, mask, real_dim)
-        scaled_moved = scores_moved.to(dtype=cdtype) * tau_b
+        s_c = scores_moved.to(dtype=cdtype)
+        finite_mask = s_c > -1e30
+        if mask_bool is not None:
+            finite_mask = finite_mask & mask_bool
+        s_fin = torch.where(finite_mask, s_c, torch.zeros_like(s_c))
+        scaled_moved = torch.where(finite_mask, s_fin * tau_b, torch.full_like(s_fin, float("-inf")))
         out_moved = self.shrinkmax_op(scaled_moved, mask=mask_bool, is_causal=is_causal)
         return out_moved.movedim(-1, real_dim).to(dtype=out_dtype)
 
