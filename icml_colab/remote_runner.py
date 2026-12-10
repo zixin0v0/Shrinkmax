@@ -24,35 +24,215 @@ REMOTE_TSLIB = Path("/content/workplace/Time-Series-Library-shrinkmax")
 REMOTE_RESULTS_DIR = REMOTE_REPO / "icml_colab" / "remote_runs"
 
 VALI_LOSS_RE = re.compile(r"Vali Loss:\s*([0-9eE.+\-]+)")
+TRAIN_LOSS_TSF_RE = re.compile(r"Epoch:\s*(\d+),\s*Steps:\s*\d+\s*\|\s*Train Loss:\s*([0-9eE.+\-]+)\s*Vali Loss:\s*([0-9eE.+\-]+)")
+ITER_LOSS_TSF_RE = re.compile(r"iters:\s*(\d+),\s*epoch:\s*(\d+)\s*\|\s*loss:\s*([0-9eE.+\-]+)")
+STEP_ALG_RE = re.compile(r"\[STEP\]\s+\S+\s+seed=\d+\s+step=(\d+)/(\d+)\s+loss=([0-9eE.+\-]+)\s+sps=([0-9.]+)\s+tps=([0-9.]+)")
+STEP_LM_RE = re.compile(r"\[LM\s+[^\]]+\]\s+step\s+(\d+)/(\d+)\s*\|\s*loss=([0-9eE.+\-]+)\s*\|\s*gnorm=[^\s|]+\s*\|\s*tok/s/gpu=([0-9,]+)")
 METRIC_RE = re.compile(r"mse:([0-9eE.+\-]+),\s*mae:([0-9eE.+\-]+)")
 SUMMARY_RE = re.compile(r"Train summary \| epochs=(\d+) \| avg_sec_per_epoch=([0-9.]+) \| peak_vram_gib=([0-9.]+)")
 SETTING_RE = re.compile(r"start training : ([^\s>]+)")
+LIVE_TELEMETRY_PATH = REMOTE_REPO / "icml_colab" / "live_telemetry.json"
 
 
-def query_gpu_telemetry() -> dict[str, float]:
-    """Query live GPU VRAM and SM utilization via nvidia-smi."""
+def query_gpu_telemetry() -> dict[str, Any]:
+    """Query live GPU name, VRAM, SM util, temperature, and power draw via nvidia-smi."""
     try:
         out = subprocess.check_output(
             [
                 "nvidia-smi",
-                "--query-gpu=memory.used,memory.total,utilization.gpu,utilization.memory",
+                "--query-gpu=name,memory.used,memory.total,utilization.gpu,utilization.memory,temperature.gpu,power.draw,power.limit",
                 "--format=csv,noheader,nounits",
             ],
             text=True,
             timeout=10,
         ).strip().splitlines()[0]
-        parts = [float(x.strip()) for x in out.split(",")]
-        used_gib = parts[0] / 1024.0
-        total_gib = parts[1] / 1024.0
+        parts = [x.strip() for x in out.split(",")]
+        gpu_name = parts[0]
+        used_gib = float(parts[1]) / 1024.0
+        total_gib = float(parts[2]) / 1024.0
+        gpu_util = float(parts[3])
+        mem_util = float(parts[4])
+        temp_c = float(parts[5]) if parts[5] not in ("N/A", "[N/A]", "") else None
+        pwr_w = float(parts[6]) if parts[6] not in ("N/A", "[N/A]", "") else None
+        pwr_lim = float(parts[7]) if parts[7] not in ("N/A", "[N/A]", "") else None
         return {
+            "gpu_name": gpu_name,
             "vram_used_gib": round(used_gib, 3),
             "vram_total_gib": round(total_gib, 3),
             "vram_frac": round(used_gib / max(total_gib, 1e-6), 4),
-            "gpu_util_pct": parts[2],
-            "mem_util_pct": parts[3],
+            "gpu_util_pct": gpu_util,
+            "mem_util_pct": mem_util,
+            "temperature_c": temp_c,
+            "power_draw_w": pwr_w,
+            "power_limit_w": pwr_lim,
         }
     except Exception:
-        return {"vram_used_gib": 0.0, "vram_total_gib": 24.0, "vram_frac": 0.0, "gpu_util_pct": 0.0, "mem_util_pct": 0.0}
+        return {
+            "gpu_name": "UNKNOWN",
+            "vram_used_gib": 0.0,
+            "vram_total_gib": 24.0,
+            "vram_frac": 0.0,
+            "gpu_util_pct": 0.0,
+            "mem_util_pct": 0.0,
+            "temperature_c": None,
+            "power_draw_w": None,
+            "power_limit_w": None,
+        }
+
+
+def parse_live_process_log(log_path: Path, kind: str, wall_sec: float) -> dict[str, Any]:
+    """Extract live progress, loss curve points, throughput, and ETA from an active subprocess log."""
+    info: dict[str, Any] = {
+        "progress_pct": 0.0,
+        "step": 0,
+        "total_steps": 0,
+        "latest_loss": None,
+        "throughput": None,
+        "throughput_unit": "",
+        "eta_sec": None,
+        "loss_curve": [],
+    }
+    if not log_path.exists():
+        return info
+    try:
+        txt = log_path.read_text(errors="replace")
+    except Exception:
+        return info
+    if len(txt) > 64000:
+        txt = txt[-64000:]
+
+    if kind in ("counting", "trigger"):
+        matches = STEP_ALG_RE.findall(txt)
+        if matches:
+            curve = []
+            for st_s, tot_s, loss_s, sps_s, tps_s in matches[-40:]:
+                curve.append([int(st_s), float(loss_s)])
+            st, tot, loss_v, sps_v, tps_v = int(matches[-1][0]), int(matches[-1][1]), float(matches[-1][2]), float(matches[-1][3]), float(matches[-1][4])
+            info["step"] = st
+            info["total_steps"] = tot
+            info["progress_pct"] = round(100.0 * st / max(tot, 1), 1)
+            info["latest_loss"] = loss_v
+            info["throughput"] = round(tps_v, 0)
+            info["throughput_unit"] = "tok/s"
+            if sps_v > 0 and tot > st:
+                info["eta_sec"] = round((tot - st) / sps_v, 1)
+            info["loss_curve"] = curve
+    elif kind == "tsf":
+        ep_matches = TRAIN_LOSS_TSF_RE.findall(txt)
+        it_matches = ITER_LOSS_TSF_RE.findall(txt)
+        curve = []
+        if ep_matches:
+            for ep_s, tr_l, val_l in ep_matches[-25:]:
+                curve.append([int(ep_s), float(tr_l), float(val_l)])
+            ep = int(ep_matches[-1][0])
+            info["step"] = ep
+            info["total_steps"] = 20
+            info["progress_pct"] = round(min(99.0, 100.0 * ep / 20.0), 1)
+            info["latest_loss"] = float(ep_matches[-1][1])
+            info["latest_val_loss"] = float(ep_matches[-1][2])
+            if ep > 0 and wall_sec > 0:
+                sec_per_ep = wall_sec / ep
+                info["throughput"] = round(1.0 / max(sec_per_ep, 1e-6), 3)
+                info["throughput_unit"] = "ep/s"
+                info["eta_sec"] = round(max(0, 10 - ep) * sec_per_ep, 1)
+        elif it_matches:
+            for idx_m, (it_s, ep_s, l_s) in enumerate(it_matches[-25:], 1):
+                curve.append([idx_m, float(l_s)])
+            info["step"] = int(it_matches[-1][1])
+            info["total_steps"] = 20
+            info["progress_pct"] = round(min(95.0, 5.0 * info["step"]), 1)
+            info["latest_loss"] = float(it_matches[-1][2])
+        info["loss_curve"] = curve
+    elif kind == "lm":
+        matches = STEP_LM_RE.findall(txt)
+        if matches:
+            curve = []
+            for st_s, tot_s, l_s, tps_s in matches[-60:]:
+                curve.append([int(st_s), float(l_s)])
+            st = int(matches[-1][0])
+            tot = int(matches[-1][1])
+            loss_v = float(matches[-1][2])
+            tps_v = float(matches[-1][3].replace(",", ""))
+            info["step"] = st
+            info["total_steps"] = tot
+            info["progress_pct"] = round(100.0 * st / max(tot, 1), 1)
+            info["latest_loss"] = loss_v
+            info["throughput"] = round(tps_v, 0)
+            info["throughput_unit"] = "tok/s"
+            if st > 0 and wall_sec > 0:
+                sps = st / wall_sec
+                info["eta_sec"] = round((tot - st) / max(sps, 1e-6), 1)
+            info["loss_curve"] = curve
+    return info
+
+
+def write_live_telemetry(
+    batch_name: str,
+    cur_k: int,
+    max_k: int,
+    total_tasks: int,
+    completed_cnt: int,
+    failed_cnt: int,
+    pending_cnt: int,
+    active: dict[str, dict[str, Any]],
+    recent_done: list[dict[str, Any]],
+    batch_t0: float,
+    cu_rate_per_hr: float,
+) -> None:
+    """Atomically write live telemetry JSON on VM for non-blocking colab download polling."""
+    now = time.perf_counter()
+    tel = query_gpu_telemetry()
+    ram_frac = query_host_ram_frac()
+    active_list = []
+    for rid, info in active.items():
+        wall = now - info["t0"]
+        parsed = parse_live_process_log(info["log_path"], info["task"]["kind"], wall)
+        active_list.append({
+            "run_id": rid,
+            "workstream": info["task"].get("workstream", ""),
+            "kind": info["task"]["kind"],
+            "label": info["task"].get("label", info["task"].get("normalizer", "")),
+            "seed": info["task"].get("seed"),
+            "pid": info["proc"].pid,
+            "wall_sec": round(wall, 1),
+            "k_launch": info["k_launch"],
+            **parsed,
+        })
+    elapsed = now - batch_t0
+    jobs_per_hr = round(completed_cnt * 3600.0 / max(elapsed, 1.0), 2) if completed_cnt > 0 else 0.0
+    eta_batch_sec = round((pending_cnt + len(active)) * 3600.0 / jobs_per_hr, 1) if jobs_per_hr > 0 else None
+    payload = {
+        "updated_epoch": round(time.time(), 2),
+        "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "batch_name": batch_name,
+        "gpu": tel,
+        "host": {
+            "cpu_count": os.cpu_count(),
+            "ram_frac": ram_frac,
+        },
+        "concurrency": {
+            "current_k": cur_k,
+            "max_k": max_k,
+            "active_workers": len(active),
+        },
+        "batch_progress": {
+            "total": total_tasks,
+            "completed": completed_cnt,
+            "failed": failed_cnt,
+            "running": len(active),
+            "pending": pending_cnt,
+            "elapsed_sec": round(elapsed, 1),
+            "jobs_per_hr": jobs_per_hr,
+            "jobs_per_cu_est": round(jobs_per_hr / max(cu_rate_per_hr, 0.1), 2) if jobs_per_hr > 0 else 0.0,
+            "eta_sec": eta_batch_sec,
+        },
+        "active_processes": active_list,
+        "recent_completed": recent_done[-15:],
+    }
+    LIVE_TELEMETRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = LIVE_TELEMETRY_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, indent=2))
+    tmp.replace(LIVE_TELEMETRY_PATH)
 
 
 def query_host_ram_frac() -> float:
@@ -358,10 +538,12 @@ def run_batch(
     completed_at_k: dict[int, list[float]] = {}
 
     active: dict[str, dict[str, Any]] = {}
+    recent_done: list[dict[str, Any]] = []
     completed_cnt = 0
     failed_cnt = 0
     failures: list[dict[str, Any]] = []
     batch_t0 = time.perf_counter()
+    last_tel_ts = 0.0
 
     def _launch_one(task: dict[str, Any], k_now: int) -> None:
         cmd, cwd, env = build_task_command(task, out_dir)
@@ -400,6 +582,17 @@ def run_batch(
                         f.write(json.dumps(rec) + "\n")
                     completed_cnt += 1
                     completed_at_k.setdefault(info["k_launch"], []).append(wall)
+                    recent_done.append({
+                        "run_id": rid,
+                        "workstream": info["task"].get("workstream", ""),
+                        "kind": info["task"]["kind"],
+                        "label": info["task"].get("label", ""),
+                        "seed": info["task"].get("seed"),
+                        "wall_sec": round(wall, 1),
+                        "val_metric_name": rec.get("val_metric_name"),
+                        "val_metric_value": rec.get("val_metric_value"),
+                        "k": info["k_launch"],
+                    })
                     print(
                         f"[DONE {completed_cnt}/{len(tasks)-len(done_ids)}] {rid} | "
                         f"wall={wall:.1f}s | val={rec.get('val_metric_value')} | K={info['k_launch']}",
@@ -481,7 +674,35 @@ def run_batch(
             print("[RUNNER] STOP signal detected and all in-flight jobs finished cleanly.", flush=True)
             break
 
+        now_tel = time.perf_counter()
+        if now_tel - last_tel_ts >= 10.0:
+            try:
+                write_live_telemetry(
+                    batch_file.name,
+                    cur_k,
+                    max_k,
+                    len(tasks) - len(done_ids),
+                    completed_cnt,
+                    failed_cnt,
+                    len(queue),
+                    active,
+                    recent_done,
+                    batch_t0,
+                    cu_rate_per_hr,
+                )
+            except Exception:
+                pass
+            last_tel_ts = now_tel
+
         time.sleep(2.0)
+
+    try:
+        write_live_telemetry(
+            batch_file.name, cur_k, max_k, len(tasks) - len(done_ids),
+            completed_cnt, failed_cnt, len(queue), active, recent_done, batch_t0, cu_rate_per_hr,
+        )
+    except Exception:
+        pass
 
     total_wall = time.perf_counter() - batch_t0
     summary = {

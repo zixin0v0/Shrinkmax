@@ -238,6 +238,13 @@ def run_one(
         sched.step()
         tokens_done += int(xb.numel())
 
+        if step == 1 or step % 1000 == 0 or step == args.steps:
+            el = max(time.perf_counter() - t0, 1e-6)
+            print(
+                f"[STEP] {norm_name} seed={seed} step={step}/{args.steps} loss={float(loss.item()):.5f} sps={step/el:.1f} tps={tokens_done/el:.0f}",
+                flush=True,
+            )
+
         if step % args.eval_every == 0 or step == args.steps:
             val_acc, _ = evaluate_split(model, val_xy[0], val_xy[1], device)
             if val_acc > best_val:

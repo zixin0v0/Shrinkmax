@@ -229,6 +229,13 @@ def run_one(
         tokens_done += args.batch_size * args.train_len
         steps_run = step
 
+        if step == 1 or step % 1000 == 0 or step == args.max_steps:
+            el = max(time.perf_counter() - t0, 1e-6)
+            print(
+                f"[STEP] {norm_name} seed={seed} step={step}/{args.max_steps} loss={float(loss.item()):.6e} sps={step/el:.1f} tps={tokens_done/el:.0f}",
+                flush=True,
+            )
+
         if step % args.eval_every == 0 or step == args.max_steps:
             u_mse, t_mse, _ = evaluate_split(model, val_xyj, device)
             val_total = u_mse + t_mse
