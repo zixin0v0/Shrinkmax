@@ -1,5 +1,5 @@
 {
-  "n_colab_completed": 543,
+  "n_colab_completed": 544,
   "n_reused_local_tsf": 287,
   "n_reused_local_trigger_rows": 360,
   "n_reused_local_counting_d2_rows": 168,
@@ -14129,6 +14129,25 @@
       "checkpoint_path": "reproduction/lm/checkpoints/lm_60m_N512_entmax15_160M_entmax15_seed2021.pt",
       "config": {
         "normalizer": "entmax15",
+        "tier": "60m",
+        "steps": 4883,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws5_lm51m_160M_assmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS5",
+      "kind": "lm",
+      "label": "assmax",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 6443.19,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 48.3779,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_60m_N512_assmax_160M_assmax_seed2021.pt",
+      "config": {
+        "normalizer": "assmax",
         "tier": "60m",
         "steps": 4883,
         "h": 0.5

@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T18:57:36Z",
+  "started_at": "2026-12-10T20:33:07Z",
   "active_session": "shrinkmax-alg",
   "planned_waves": [
     "wave3_tsf_val",
@@ -14,31 +14,11 @@
   "completed_waves": [
     {
       "wave": "wave4_tsf_formal",
-      "finished_at": "2026-12-10T18:58:51Z",
+      "finished_at": "2026-12-10T20:33:33Z",
       "result": {
         "wave": "wave4_tsf_formal",
         "completed_new": 0,
         "skipped": 36,
-        "budget_stopped": false
-      }
-    },
-    {
-      "wave": "wave4_tsf_formal",
-      "finished_at": "2026-12-10T18:59:11Z",
-      "result": {
-        "wave": "wave4_tsf_formal",
-        "completed_new": 0,
-        "skipped": 69,
-        "budget_stopped": false
-      }
-    },
-    {
-      "wave": "wave4_tsf_formal",
-      "finished_at": "2026-12-10T20:27:33Z",
-      "result": {
-        "wave": "wave4_tsf_formal",
-        "completed_new": 61,
-        "k_star": 24,
         "budget_stopped": false
       }
     }
@@ -49,7 +29,7 @@
   "last_error": null,
   "log_file": "icml_colab/logs/tsf_controller.log",
   "tmux_session": "shrinkmax-train",
-  "updated_at": "2026-12-10T20:27:33Z",
-  "updated_epoch": 1796934453.24,
-  "pid": 2273171
+  "updated_at": "2026-12-10T20:33:33Z",
+  "updated_epoch": 1796934813.5,
+  "pid": 2328755
 }

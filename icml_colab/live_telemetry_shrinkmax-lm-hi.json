@@ -1,131 +1,39 @@
 {
-  "updated_epoch": 1796934447.13,
-  "updated_utc": "2026-12-10T20:27:27Z",
+  "updated_epoch": 1796934797.79,
+  "updated_utc": "2026-12-10T20:33:17Z",
   "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 12.58,
+    "vram_used_gib": 0.0,
     "vram_total_gib": 40.0,
-    "vram_frac": 0.3145,
-    "gpu_util_pct": 99.0,
-    "mem_util_pct": 54.0,
-    "temperature_c": 50.0,
-    "power_draw_w": 255.44,
+    "vram_frac": 0.0,
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "temperature_c": 39.0,
+    "power_draw_w": 46.15,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0653
+    "ram_frac": 0.0485
   },
   "concurrency": {
     "current_k": 3,
     "max_k": 3,
-    "active_workers": 1
+    "active_workers": 0
   },
   "batch_progress": {
     "total": 3,
-    "completed": 2,
+    "completed": 3,
     "failed": 0,
-    "running": 1,
+    "running": 0,
     "pending": 0,
-    "elapsed_sec": 6575.3,
-    "jobs_per_hr": 1.1,
-    "jobs_per_cu_est": 0.05,
-    "eta_sec": 3272.7
+    "elapsed_sec": 6926.0,
+    "jobs_per_hr": 1.56,
+    "jobs_per_cu_est": 0.07,
+    "eta_sec": 0.0
   },
-  "active_processes": [
-    {
-      "run_id": "ws5_lm51m_160M_tsallis1d_temp_val_s2021",
-      "workstream": "WS5",
-      "kind": "lm",
-      "label": "tsallis1d_temp_val",
-      "seed": 2021,
-      "pid": 1985,
-      "wall_sec": 6575.3,
-      "k_launch": 3,
-      "progress_pct": 84.9,
-      "step": 4148,
-      "total_steps": 4883,
-      "latest_loss": 3.9431,
-      "throughput": 65493.0,
-      "throughput_unit": "tok/s",
-      "eta_sec": 1165.1,
-      "loss_curve": [
-        [
-          1,
-          10.9298
-        ],
-        [
-          244,
-          5.9922
-        ],
-        [
-          488,
-          5.1471
-        ],
-        [
-          732,
-          4.8328
-        ],
-        [
-          976,
-          4.5143
-        ],
-        [
-          1220,
-          4.3765
-        ],
-        [
-          1464,
-          4.4
-        ],
-        [
-          1708,
-          4.2789
-        ],
-        [
-          1952,
-          4.254
-        ],
-        [
-          2196,
-          4.1377
-        ],
-        [
-          2440,
-          4.1223
-        ],
-        [
-          2684,
-          4.1316
-        ],
-        [
-          2928,
-          4.0309
-        ],
-        [
-          3172,
-          3.9966
-        ],
-        [
-          3416,
-          4.0449
-        ],
-        [
-          3660,
-          3.9386
-        ],
-        [
-          3904,
-          4.0391
-        ],
-        [
-          4148,
-          3.9431
-        ]
-      ]
-    }
-  ],
+  "active_processes": [],
   "recent_completed": [
     {
       "run_id": "ws5_lm51m_160M_entmax15_s2021",
@@ -147,6 +55,17 @@
       "wall_sec": 6443.2,
       "val_metric_name": "val_ppl",
       "val_metric_value": 48.3779,
+      "k": 3
+    },
+    {
+      "run_id": "ws5_lm51m_160M_tsallis1d_temp_val_s2021",
+      "workstream": "WS5",
+      "kind": "lm",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "wall_sec": 6924.5,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 48.3558,
       "k": 3
     }
   ]
