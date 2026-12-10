@@ -176,7 +176,7 @@ def main() -> None:
                 tasks = orchestrator.build_wave4_tsf_formal_and_ablations()
                 run_wave_with_recovery(
                     state, args.session, args.gpus, wname, tasks,
-                    start_k=10, max_k=14, fixed_k=0, ramp_probe_sec=60.0,
+                    start_k=6, max_k=12, fixed_k=0, ramp_probe_sec=60.0,
                     workstream_tag="WS4_WS7_WS8_tsf",
                     sync_checkpoints=True, chunk_size=120,
                 )

@@ -24,19 +24,32 @@ def colab_cmd(args: list[str], timeout: int = 300, check: bool = True, input_tex
     cmd = ["colab", "--auth=adc", *args]
     proc = None
     for attempt in range(1, retries + 1):
-        proc = subprocess.run(
-            cmd,
-            input=input_text,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        try:
+            proc = subprocess.run(
+                cmd,
+                input=input_text,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired as te:
+            proc = subprocess.CompletedProcess(
+                cmd, returncode=124,
+                stdout=(te.stdout.decode(errors="replace") if isinstance(te.stdout, bytes) else (te.stdout or "")),
+                stderr=f"TimeoutExpired after {timeout}s",
+            )
+            if check:
+                if attempt < retries and args and args[0] != "new":
+                    time.sleep(3 * attempt)
+                    continue
+                raise RuntimeError(f"Command timed out ({timeout}s): {' '.join(cmd)}")
+            return proc
         if proc.returncode == 0:
             return proc
         err_blob = (proc.stdout or "") + "\n" + (proc.stderr or "")
         # Retry only on transient ADC / network errors (not on explicit GPU quota 400 or remote python crash)
         transient = any(tok in err_blob for tok in ("No valid default credentials", "Connection", "EOF", "Timeout", "502", "503", "504", "429"))
-        if transient and attempt < retries:
+        if transient and attempt < retries and (not args or args[0] != "new"):
             time.sleep(3 * attempt)
             continue
         break
@@ -116,33 +129,26 @@ def acquire_gpu_session(
     last_err = ""
     for rnd in range(1, max_rounds + 1):
         for gpu in gpu_preference:
-            args = ["new", "-s", session_name, "--gpu", gpu]
-            if high_mem and gpu in ("T4", "A100", "H100", "G4"):
-                args.append("--high-mem")
-            print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} (high_mem={high_mem}) as '{session_name}'...", flush=True)
-            proc = colab_cmd(args, timeout=180, check=False)
-            if proc.returncode == 0:
-                time.sleep(3)
-                hw = probe_remote_hw(session_name)
-                # Query usage rate after 5s to see live rate
-                time.sleep(5)
-                cu_ledger.log_session_start(session_name, gpu, hw)
-                print(f"[ACQUIRE] Acquired {gpu}: {hw}", flush=True)
-                return gpu, hw
-            last_err = (proc.stdout + "\n" + proc.stderr).strip()
-            print(f"[ACQUIRE] GPU={gpu} failed (rc={proc.returncode}): {last_err[:300]}", flush=True)
-            # Retry without --high-mem if high-mem failed
-            if high_mem and gpu in ("T4", "A100", "H100", "G4"):
-                proc2 = colab_cmd(["new", "-s", session_name, "--gpu", gpu], timeout=180, check=False)
-                if proc2.returncode == 0:
+            # Try standard shape first (allocates much faster), or high-mem if requested explicitly
+            variants = (
+                [[], ["--high-mem"]] if (high_mem and gpu in ("A100", "H100", "G4")) else [[]]
+            )
+            for extra in variants:
+                args = ["new", "-s", session_name, "--gpu", gpu, *extra]
+                print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} {extra} as '{session_name}'...", flush=True)
+                proc = colab_cmd(args, timeout=90, check=False)
+                if proc.returncode == 0:
                     time.sleep(3)
                     hw = probe_remote_hw(session_name)
                     time.sleep(5)
                     cu_ledger.log_session_start(session_name, gpu, hw)
-                    print(f"[ACQUIRE] Acquired {gpu} (std mem): {hw}", flush=True)
+                    print(f"[ACQUIRE] Acquired {gpu} {extra}: {hw}", flush=True)
                     return gpu, hw
-                last_err = (proc2.stdout + "\n" + proc2.stderr).strip()
-                print(f"[ACQUIRE] GPU={gpu} std-mem also failed: {last_err[:250]}", flush=True)
+                last_err = (proc.stdout + "\n" + proc.stderr).strip()
+                print(f"[ACQUIRE] GPU={gpu} {extra} failed (rc={proc.returncode}): {last_err[:300]}", flush=True)
+                # Clean up any partial session allocation if timed out
+                if proc.returncode == 124:
+                    colab_cmd(["stop", "-s", session_name], timeout=45, check=False)
         if rnd < max_rounds:
             wait_s = backoff_sec * rnd
             print(f"[ACQUIRE] Backing off {wait_s}s before round {rnd+1}...", flush=True)
