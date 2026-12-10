@@ -82,14 +82,14 @@
     },
     "lm51m:shrinkmax_2d": {
       "val_metric_name": "val_ppl",
-      "n_candidates": 1,
-      "best_val_metric": 157.6472,
+      "n_candidates": 9,
+      "best_val_metric": 147.8542,
       "selected_params": {
         "normalizer": "shrinkmax_learnable",
         "init_beta": 0.5,
-        "init_alpha": 1.5,
+        "init_alpha": 1.0,
         "init_tau": null,
-        "h": 1.0
+        "h": 0.25
       },
       "zero_test_leakage_verified": true
     },
@@ -1629,23 +1629,23 @@
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_assmax_160M_assmax_seed2021.pt",
+      "size_mb": 146.466,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_entmax15_160M_entmax15_seed2021.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_60m_N512_softmax_160M_softmax_seed2021.pt",
       "size_mb": 146.457,
       "exists": true
     },
     {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2021.pt",
-      "size_mb": 682.382,
-      "exists": true
-    },
-    {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_entmax15_s2021.pt",
-      "size_mb": 682.354,
-      "exists": true
-    },
-    {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt",
-      "size_mb": 682.381,
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_tsallis1d_temp_160M_tsallis1d_temp_val_seed2021.pt",
+      "size_mb": 146.465,
       "exists": true
     }
   ]

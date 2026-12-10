@@ -155,7 +155,7 @@ def run_lm_subwave(
             print(f"[LM-BUDGET] Budget cap reached ({led['cumulative_spent_cu']} CU) before {wave_name}.", flush=True)
             return {"wave": wave_name, "budget_stopped": True, "completed_new": 0}
         try:
-            gpu_tier, hw = ensure_lm_session(session_name, gpu_preference)
+            gpu_tier, hw = ensure_lm_session(session_name, gpu_preference, max_rounds=120)
             vram = float(hw.get("vram_gib", 40.0))
             mb, ga, start_k, max_k = choose_lm_packing(tier, is_shrinkmax_heavy, vram)
             adj_tasks = apply_batch_params(tasks, mb, ga)
@@ -424,19 +424,28 @@ def main() -> None:
                     )
                     orchestrator.git_checkpoint_push(f"feat(icml-colab): sync {gname} on A100 ({g['workstream_tag']})")
 
-            elif stg == "lm124m_formal":
+            elif stg == "stop_and_upgrade_to_g4":
+                print(f"[A100->G4] All TSF work complete on {args.session}; releasing A100 cleanly to free slot 3 and upgrading strictly to G4 96GB for LM!", flush=True)
+                try:
+                    colab_ops.stop_gpu_session(args.session)
+                except Exception as se:
+                    print(f"[A100->G4 WARN] stop_gpu_session: {se}", flush=True)
+                args.gpus = ["G4"]
+                state["gpu_preference"] = ["G4"]
+                state["gpu_tier"] = "WAITING_G4"
+                write_state(state)
+
+            elif stg in ("lm124m_formal", "lm124m_formal_heavy", "lm124m_formal_fast"):
                 wait_for_inflight_lm(args.session, "wave6_lm124m_390M")
                 sels_now = orchestrator.load_val_selections()
                 s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
                 tasks = lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)
                 done = orchestrator.load_all_completed_runs()
                 rem = [t for t in tasks if t["run_id"] not in done and (s2d_ready or t["label"] != "shrinkmax_2d_val")]
-                # Execute in priority order: core contenders seed 2021 -> remaining seed 2021 -> 3-seed closing
-                # Group consecutive fast vs heavy tasks so VRAM packing stays optimal while preserving priority!
-                fast_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
-                heavy_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
-                fast_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
-                heavy_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
+                fast_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_heavy" else []
+                heavy_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_fast" else []
+                fast_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_heavy" else []
+                heavy_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_fast" else []
 
                 for tag_sub, sub_tasks, is_h in [
                     ("s2021_heavy", heavy_s2021, True),

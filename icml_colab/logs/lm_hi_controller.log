@@ -434,3 +434,157 @@ STDOUT:
 
 STDERR:
 
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=8, already_done=0, pending=8 ==========
+[LM-SUBWAVE RETRY 2/4] wave5b_lm51m_160M error: Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: 400 Client Error: Bad Request for url: https://8080-gpu-a100-s-usw4b0-3sgrmg54qqp3p-b.us-west4.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6ImRFT1ZDUSJ9.eyJhdWQiOiJncHUtYTEwMC1zLXVzdzRiMC0zc2dybWc1NHFxcDNwIiwiZXhwIjoxNzk2OTM4Mzk1LCJwb3J0Ijo4MDgwfQ.LvrWgOlxl6PV-iTL1jtF8zUiGsK0dlMQiw1z8vZ_8UzVHcW-3jQnRnIfGNUFX96a3AQPxgrNNHEwtSoXBPsv_Q
+
+STDERR:
+
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=8, already_done=0, pending=8 ==========
+[LM-SUBWAVE RETRY 3/4] wave5b_lm51m_160M error: Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+
+STDERR:
+
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=8, already_done=0, pending=8 ==========
+[LM-SUBWAVE RETRY 4/4] wave5b_lm51m_160M error: Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: 400 Client Error: Bad Request for url: https://8080-gpu-a100-s-usw4b0-3sgrmg54qqp3p-b.us-west4.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6ImRFT1ZDUSJ9.eyJhdWQiOiJncHUtYTEwMC1zLXVzdzRiMC0zc2dybWc1NHFxcDNwIiwiZXhwIjoxNzk2OTM4NTk0LCJwb3J0Ijo4MDgwfQ.cTbUuqjlWISwivf3DUDCYj8RcsTw1rgaGCQlsOhLxgZLd-kFlj3h_oYmBID1lbegRe9OmyQgMzBRX3ZPJQxRTg
+
+STDERR:
+
+[LM-CTRL FATAL] Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: 400 Client Error: Bad Request for url: https://8080-gpu-a100-s-usw4b0-3sgrmg54qqp3p-b.us-west4.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6ImRFT1ZDUSJ9.eyJhdWQiOiJncHUtYTEwMC1zLXVzdzRiMC0zc2dybWc1NHFxcDNwIiwiZXhwIjoxNzk2OTM4NTk0LCJwb3J0Ijo4MDgwfQ.cTbUuqjlWISwivf3DUDCYj8RcsTw1rgaGCQlsOhLxgZLd-kFlj3h_oYmBID1lbegRe9OmyQgMzBRX3ZPJQxRTg
+
+STDERR:
+
+detached(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/icml_colab/orchestrator.py", line 741, in execute_wave_detached
+    colab_ops.upload_lm_resume_checkpoints(session_name, chunk)
+  File "/home/caowenbo/workplace/a-Diffmax/icml_colab/colab_ops.py", line 850, in upload_lm_resume_checkpoints
+    if rp.exists() and rp.stat().st_size > 1024:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caowenbo/workplace/a-Diffmax/icml_colab/colab_ops.py", line 77, in colab_cmd
+    raise RuntimeError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\nSTDOUT:\n{proc.stdout[-2000:]}\nSTDERR:\n{proc.stderr[-2000:]}")
+RuntimeError: Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: 400 Client Error: Bad Request for url: https://8080-gpu-a100-s-usw4b0-3sgrmg54qqp3p-b.us-west4.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6ImRFT1ZDUSJ9.eyJhdWQiOiJncHUtYTEwMC1zLXVzdzRiMC0zc2dybWc1NHFxcDNwIiwiZXhwIjoxNzk2OTM4NTk0LCJwb3J0Ijo4MDgwfQ.cTbUuqjlWISwivf3DUDCYj8RcsTw1rgaGCQlsOhLxgZLd-kFlj3h_oYmBID1lbegRe9OmyQgMzBRX3ZPJQxRTg
+
+STDERR:
+
+
+[LM-HANDOFF] Session 'shrinkmax-lm-hi' KEPT ALIVE for peer 4141c619-30d6-4c78-9411-a7894005a4f1 -> /home/caowenbo/workplace/a-Diffmax/icml_colab/A100_READY_FOR_HANDOFF.json
+[LM-CTRL EXIT] rc=1
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-CTRL lm51m_formal_fast] lm51m:shrinkmax_2d still tuning (<9/9); filtering to zero-leakage independent tasks!
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=7, already_done=0, pending=7 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/3 (3 tasks, start_k=3, max_k=3, fixed_k=3)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 37122, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-10T20:43:13Z', 'started_epoch': 1796935393.82}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=37.535/40.0G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM->TSF] Staging TSLib datasets on shrinkmax-lm-hi before remaining Wave 4 TSF...
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.97 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA A100-SXM4-40GB (40.0GiB, 12CPU) -> start_k=9, max_k=11, chunk=40
+
+========== DETACHED WAVE wave4_tsf_formal: total=66, already_done=0, pending=66 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/2 (40 tasks, start_k=9, max_k=11, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 39235, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T20:50:46Z', 'started_epoch': 1796935846.53}
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=0.0% VRAM=21.489/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=0.0% VRAM=33.079/40.0G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA A100-SXM4-40GB (40.0GiB, 12CPU) -> start_k=9, max_k=11, chunk=40
+
+========== DETACHED WAVE wave4_tsf_formal: total=66, already_done=0, pending=66 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/2 (40 tasks, start_k=9, max_k=11, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 39235, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T20:50:46Z', 'started_epoch': 1796935846.53, 'reattached': True}
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=0.0% VRAM=33.079/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=30.0% VRAM=33.136/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.526/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.718/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.72/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.72/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.72/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.724/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=0/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.729/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=30.061/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=4/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.722/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=4/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.722/40.0G
+[INCR-SYNC shrinkmax-lm-hi/wave4_tsf_formal] Merged 4 newly completed records locally.
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=5/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.72/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=7/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=30.126/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=7/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.095/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=8/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=33.093/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[INCR-SYNC shrinkmax-lm-hi/wave4_tsf_formal] Merged 5 newly completed records locally.
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=9/40 run=9 fail=0 | K=9 | GPU=100.0% VRAM=32.78/40.0G

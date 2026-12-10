@@ -1,7 +1,9 @@
 {
-  "status": "RUNNING",
-  "pid": 87040,
+  "status": "DONE",
+  "pid": 7907,
+  "exitcode": 0,
   "batch_file": "/content/chunk_wave5a_lm51m_val_0.json",
-  "started_utc": "2026-12-10T14:15:48Z",
-  "started_epoch": 1796912148.11
+  "started_utc": "2026-12-10T20:37:24Z",
+  "finished_utc": "2026-12-10T21:37:14Z",
+  "wall_sec": 3590.7
 }

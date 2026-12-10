@@ -1280,3 +1280,143 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=141, already_done=141, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=544, ckpts=282)
+[main 4406701] feat(icml-colab): sync wave4_ws4_patchtst (WS4_PatchTST)
+ 7 files changed, 87 insertions(+), 46 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_ws4_patchtst (WS4_PatchTST)
+[G4-ROLE-SWAP] PatchTST 141/141 complete! Switching G4 (shrinkmax-alg) immediately to Big-VRAM LM (wave5a -> WS5 Shrinkmax -> WS6 124M)!
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 116.2s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5a_lm51m_val] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) heavy=True -> mb=16, ga=4 (eff=64), K=4..4, chunk=8
+
+========== DETACHED WAVE wave5a_lm51m_val: total=8, already_done=0, pending=8 ==========
+[DETACHED wave5a_lm51m_val] Launching chunk 1/1 (8 tasks, start_k=4, max_k=4, fixed_k=4)...
+[DETACHED wave5a_lm51m_val] Launched: {'status': 'RUNNING', 'pid': 7907, 'batch_file': '/content/chunk_wave5a_lm51m_val_0.json', 'started_utc': '2026-12-10T20:37:24Z', 'started_epoch': 1796935044.3}
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=1 fail=0 | K=1 | GPU=99.0% VRAM=87.281/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=3/69 run=22 fail=0 | K=2 | GPU=99.0% VRAM=87.174/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=95.0% VRAM=65.432/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=70.631/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=73.432/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=73.432/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 fail=0 | K=4 | GPU=99.0% VRAM=69.302/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5a_lm51m_val (pid=7907) on shrinkmax-alg...
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5a_lm51m_val (pid=7907) on shrinkmax-alg...
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=0/8 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=53.292/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=4/8 run=4 | VRAM=69.302/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=RUNNING | done=5/8 run=3 | VRAM=51.978/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5a_lm51m_val] st=DONE | done=8/8 run=0 | VRAM=0.0/95.593G
+[SYNC] Synced 24 new files (0.01 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[ATTACH-LM] Attached wave5a_lm51m_val batch completed and synced.
+[WS3-LM51M] Locked 30/30 val winners: {
+  "lm51m:shrinkmax_2d": {
+    "normalizer": "shrinkmax_learnable",
+    "init_beta": 0.5,
+    "init_alpha": 1.0,
+    "init_tau": null,
+    "h": 0.25
+  },
+  "lm51m:shrinkmax_fixed": {
+    "normalizer": "shrinkmax_fixed",
+    "init_beta": 0.5,
+    "init_alpha": 1.0,
+    "init_tau": null,
+    "h": 0.25
+  },
+  "lm51m:tsallis1d_temp": {
+    "normalizer": "tsallis1d_temp",
+    "init_beta": null,
+    "init_alpha": 1.0,
+    "init_tau": 2.0,
+    "h": 0.5
+  }
+}
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=565, ckpts=282)

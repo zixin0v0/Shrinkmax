@@ -1,3 +1,43 @@
-[RUNNER] Batch chunk_wave5a_lm51m_val_0.json: total=4, skipped_done=0, pending=4
-[LAUNCH K=2 active=1 pending=3] ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021
-[LAUNCH K=2 active=2 pending=2] ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021
+[RUNNER] Batch chunk_wave5a_lm51m_val_0.json: total=8, skipped_done=0, pending=8
+[LAUNCH K=4 active=1 pending=7] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021
+[LAUNCH K=4 active=2 pending=6] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021
+[LAUNCH K=4 active=3 pending=5] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021
+[LAUNCH K=4 active=4 pending=4] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021 hit OOM/kill (rc=1); reducing K: 4 -> 2 and re-queuing
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021 hit OOM/kill (rc=1); reducing K: 2 -> 1 and re-queuing
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021
+[OOM BACKOFF] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=7] ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021
+[OVERRIDE] TARGET_K updated cur_k: 1 -> 4
+[LAUNCH K=4 active=2 pending=6] ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021
+[LAUNCH K=4 active=3 pending=5] ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021
+[LAUNCH K=4 active=4 pending=4] ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021
+[DONE 1/8] ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021 | wall=1775.0s | val=148.403 | K=1
+[LAUNCH K=4 active=4 pending=3] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021
+[DONE 2/8] ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021 | wall=1786.7s | val=160.1745 | K=4
+[DONE 3/8] ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021 | wall=1786.4s | val=167.8619 | K=4
+[LAUNCH K=4 active=3 pending=2] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021
+[LAUNCH K=4 active=4 pending=1] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021
+[DONE 4/8] ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021 | wall=1790.3s | val=148.7455 | K=4
+[LAUNCH K=4 active=4 pending=0] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021
+[DONE 5/8] ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021 | wall=1681.4s | val=147.8542 | K=4
+[DONE 6/8] ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021 | wall=1675.4s | val=208.8547 | K=4
+[DONE 7/8] ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021 | wall=1676.6s | val=217.9502 | K=4
+[DONE 8/8] ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021 | wall=1673.6s | val=203.2007 | K=4
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave5a_lm51m_val_0.json", "completed": 8, "failed": 0, "k_star": 4, "best_k": 4, "total_wall_sec": 3590.61, "jobs_per_hr": 8.02, "jobs_per_cu_est": 0.25, "ramp_log": []}

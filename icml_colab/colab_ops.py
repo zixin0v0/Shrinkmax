@@ -840,16 +840,70 @@ print("RESUME_META:" + json.dumps({"count": count, "size_bytes": size_bytes, "pa
 
 
 def upload_lm_resume_checkpoints(session_name: str, tasks: list[dict[str, Any]]) -> int:
-    """Re-upload any locally saved resume_*.pt checkpoints for pending LM tasks onto a newly acquired VM."""
+    """Re-upload any locally saved resume_*.pt checkpoints for pending LM tasks onto a newly acquired VM.
+    Skips files already present remotely with matching size, and uses 8MB chunked upload so Colab proxy
+    never hits HTTP 400 / timeout on 600MB+ optimizer checkpoints."""
     ckpt_dir = REPO_ROOT / "reproduction" / "lm" / "checkpoints"
-    uploaded = 0
+    candidates = []
     for t in tasks:
         rp = ckpt_dir / f"resume_{t['run_id']}.pt"
         if rp.exists() and rp.stat().st_size > 1024:
-            remote_p = f"/content/workplace/a-Diffmax/reproduction/lm/checkpoints/{rp.name}"
-            colab_cmd(["upload", "-s", session_name, str(rp), remote_p], timeout=600, retries=3)
+            candidates.append(rp)
+    if not candidates:
+        return 0
+    # Check which files already exist on remote VM with matching size
+    chk_code = (
+        "import json, os\n"
+        f"names = {json.dumps([p.name for p in candidates])}\n"
+        "base = '/content/workplace/a-Diffmax/reproduction/lm/checkpoints'\n"
+        "os.makedirs(base, exist_ok=True)\n"
+        "res = {n: (os.path.getsize(os.path.join(base, n)) if os.path.isfile(os.path.join(base, n)) else -1) for n in names}\n"
+        "print('RCHK:' + json.dumps(res))\n"
+    )
+    remote_sizes: dict[str, int] = {}
+    p_chk = colab_cmd(["exec", "-s", session_name, "--timeout", "45"], input_text=chk_code, timeout=60, check=False, retries=1)
+    for line in (p_chk.stdout or "").splitlines():
+        if line.startswith("RCHK:"):
+            remote_sizes = json.loads(line[5:])
+
+    uploaded = 0
+    chunk_bytes = 8 * 1024 * 1024
+    for rp in candidates:
+        local_sz = rp.stat().st_size
+        if remote_sizes.get(rp.name, -1) == local_sz:
+            print(f"[RESUME-UPLOAD] {rp.name} already present on {session_name} ({local_sz/1e6:.1f} MB); skipping upload.", flush=True)
+            continue
+        try:
+            parts_remote: list[str] = []
+            with rp.open("rb") as rf:
+                idx = 0
+                while True:
+                    buf = rf.read(chunk_bytes)
+                    if not buf:
+                        break
+                    lpart = ICML_DIR / f".up_resume_{session_name}_{idx:03d}"
+                    lpart.write_bytes(buf)
+                    rpart = f"/content/_up_res_{idx:03d}"
+                    colab_cmd(["upload", "-s", session_name, str(lpart), rpart], timeout=120, retries=3)
+                    lpart.unlink(missing_ok=True)
+                    parts_remote.append(rpart)
+                    idx += 1
+            join_code = (
+                "import os\nfrom pathlib import Path\n"
+                f"parts = {json.dumps(parts_remote)}\n"
+                f"dst = Path('/content/workplace/a-Diffmax/reproduction/lm/checkpoints/{rp.name}')\n"
+                "dst.parent.mkdir(parents=True, exist_ok=True)\n"
+                "with dst.open('wb') as wf:\n"
+                "    for p in parts:\n"
+                "        wf.write(Path(p).read_bytes())\n"
+                "        os.remove(p)\n"
+                "print('JOIN_OK', dst.stat().st_size)\n"
+            )
+            colab_cmd(["exec", "-s", session_name, "--timeout", "120"], input_text=join_code, timeout=150, retries=2)
             uploaded += 1
-            print(f"[RESUME-UPLOAD] Uploaded {rp.name} to {session_name}", flush=True)
+            print(f"[RESUME-UPLOAD] Uploaded {rp.name} ({len(parts_remote)} parts) to {session_name}", flush=True)
+        except Exception as e:
+            print(f"[RESUME-UPLOAD WARN] Could not upload {rp.name} ({e}); task will train cleanly from step 0.", flush=True)
     return uploaded
 
 
