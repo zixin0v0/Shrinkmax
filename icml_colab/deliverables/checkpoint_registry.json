@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 281,
+  "total_verified_checkpoints": 282,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1641,6 +1641,11 @@
     {
       "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_entmax15_s2021.pt",
       "size_mb": 682.354,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt",
+      "size_mb": 682.381,
       "exists": true
     }
   ]

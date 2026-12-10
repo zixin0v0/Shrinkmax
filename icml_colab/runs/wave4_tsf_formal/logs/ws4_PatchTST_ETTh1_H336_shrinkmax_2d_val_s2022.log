@@ -1,0 +1,114 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh1_96_336Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2022
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax_learnable Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      6e-05               
+  Des:                icml_abd22888       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2022_icml_abd22888_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.6108142
+	speed: 0.0791s/iter; left time: 805.5778s
+	iters: 200, epoch: 1 | loss: 0.5533813
+	speed: 0.0596s/iter; left time: 600.5738s
+	iters: 300, epoch: 1 | loss: 0.6000577
+	speed: 0.0516s/iter; left time: 514.8741s
+	iters: 400, epoch: 1 | loss: 0.6255280
+	speed: 0.0543s/iter; left time: 536.5881s
+	iters: 500, epoch: 1 | loss: 0.4789155
+	speed: 0.0585s/iter; left time: 571.7465s
+Epoch: 1 cost time: 31.17565679550171
+Epoch: 1, Steps: 514 | Train Loss: 0.6019073 Vali Loss: 1.0597160 Test Loss: 0.5412101
+Validation loss decreased (inf --> 1.059716).  Saving model ...
+Updating learning rate to 6e-05
+	iters: 100, epoch: 2 | loss: 0.6220332
+	speed: 0.2751s/iter; left time: 2659.5518s
+	iters: 200, epoch: 2 | loss: 0.5771561
+	speed: 0.0594s/iter; left time: 567.9408s
+	iters: 300, epoch: 2 | loss: 0.4369511
+	speed: 0.0580s/iter; left time: 548.8134s
+	iters: 400, epoch: 2 | loss: 0.5513247
+	speed: 0.0576s/iter; left time: 539.8918s
+	iters: 500, epoch: 2 | loss: 0.4371856
+	speed: 0.0612s/iter; left time: 567.3525s
+Epoch: 2 cost time: 31.642454862594604
+Epoch: 2, Steps: 514 | Train Loss: 0.5359669 Vali Loss: 1.0627106 Test Loss: 0.5122342
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6e-05
+	iters: 100, epoch: 3 | loss: 0.5157621
+	speed: 0.3166s/iter; left time: 2897.9984s
+	iters: 200, epoch: 3 | loss: 0.5000947
+	speed: 0.0654s/iter; left time: 592.4947s
+	iters: 300, epoch: 3 | loss: 0.5108818
+	speed: 0.0582s/iter; left time: 520.6615s
+	iters: 400, epoch: 3 | loss: 0.6102021
+	speed: 0.0569s/iter; left time: 503.9721s
+	iters: 500, epoch: 3 | loss: 0.5769569
+	speed: 0.0647s/iter; left time: 566.2665s
+Epoch: 3 cost time: 33.08006811141968
+Epoch: 3, Steps: 514 | Train Loss: 0.5185770 Vali Loss: 1.1543783 Test Loss: 0.4924375
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6e-05
+	iters: 100, epoch: 4 | loss: 0.4716628
+	speed: 0.3150s/iter; left time: 2720.9295s
+	iters: 200, epoch: 4 | loss: 0.4918827
+	speed: 0.0644s/iter; left time: 550.0138s
+	iters: 300, epoch: 4 | loss: 0.4879025
+	speed: 0.0589s/iter; left time: 497.2662s
+	iters: 400, epoch: 4 | loss: 0.5006893
+	speed: 0.0575s/iter; left time: 479.8604s
+	iters: 500, epoch: 4 | loss: 0.5016704
+	speed: 0.0541s/iter; left time: 445.5844s
+Epoch: 4 cost time: 31.842183113098145
+Epoch: 4, Steps: 514 | Train Loss: 0.5062892 Vali Loss: 1.1301661 Test Loss: 0.4973598
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=4 | avg_sec_per_epoch=31.935 | peak_vram_gib=0.2010
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2022_icml_abd22888_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.5414265394210815, mae:0.51764315366745, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2022/long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2022_icml_abd22888_0

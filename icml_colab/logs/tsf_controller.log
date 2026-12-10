@@ -966,3 +966,217 @@ i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
 [CU LEDGER] Balance=871.44 CU | Spent=119.39 / 500.00 CU | RemPrimary=330.61 CU | Rate=21.91 CU/hr
 [UPGRADE HANDOFF] First chunk of wave4_tsf_formal completed & synced; returning cleanly for L4 -> G4 upgrade!
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=481, ckpts=281)
+[main 9a3c0db] feat(icml-colab): sync wave4_ws4_patchtst (WS4_PatchTST)
+ 102 files changed, 14114 insertions(+), 2928 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (83%)
+ rewrite icml_colab/live_telemetry.json (82%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (82%)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_assmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_assmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_diffmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_diffmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_entmax15_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_entmax15_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_sparsemax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H192_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_assmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_assmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_assmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_diffmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_diffmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_entmax15_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_entmax15_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_softmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_softmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2023.log
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_ws4_patchtst (WS4_PatchTST)
+[TSF-UPGRADE] PatchTST Chunk 1 (80/80) synced on L4; releasing L4 cleanly to free slot 3 and acquiring G4 96GB!
+[STOP] Stopping Colab session 'shrinkmax-alg'...
+[STOP] Balance=871.44 CU | Spent=119.45 CU | Active=2
+[TSF-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-alg' not found.
+
+STDERR:
+); re-acquiring GPU ['G4']...
+[2026-12-10T19:09:40Z] [acquire] attempt=1 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:10:14Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:10:16Z] [acquire] backing off 51s (next=2026-12-10T19:11:05Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:11:13Z] [acquire] attempt=2 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:11:47Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:11:49Z] [acquire] backing off 112s (next=2026-12-10T19:13:39Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:13:49Z] [acquire] attempt=3 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:14:24Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:14:27Z] [acquire] backing off 185s (next=2026-12-10T19:17:29Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:17:37Z] [acquire] attempt=4 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:18:10Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:18:12Z] [acquire] backing off 276s (next=2026-12-10T19:22:46Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:22:55Z] [acquire] attempt=5 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:23:27Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:23:31Z] [acquire] backing off 284s (next=2026-12-10T19:28:11Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:28:22Z] [acquire] attempt=6 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:28:55Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:28:57Z] [acquire] backing off 284s (next=2026-12-10T19:33:39Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:33:47Z] [acquire] attempt=7 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:33:54Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1): /ins>
+  <p>The server encountered a temporary error and could not complete your request.<p>Please try again in 30 seconds.  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 502 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:33:57Z] [acquire] backing off 281s (next=2026-12-10T19:38:35Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:38:43Z] [acquire] attempt=8 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:39:16Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:39:19Z] [acquire] backing off 331s (next=2026-12-10T19:44:47Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:44:57Z] [acquire] attempt=9 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:45:30Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:45:33Z] [acquire] backing off 290s (next=2026-12-10T19:50:20Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:50:29Z] [acquire] attempt=10 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:51:02Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:51:04Z] [acquire] backing off 300s (next=2026-12-10T19:56:02Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T19:56:09Z] [acquire] attempt=11 session=shrinkmax-alg tier=G4 []
+[2026-12-10T19:56:45Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T19:56:48Z] [acquire] backing off 344s (next=2026-12-10T20:02:29Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T20:02:39Z] [acquire] attempt=12 session=shrinkmax-alg tier=G4 []
+[2026-12-10T20:03:12Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T20:03:14Z] [acquire] backing off 313s (next=2026-12-10T20:08:25Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T20:08:33Z] [acquire] attempt=13 session=shrinkmax-alg tier=G4 []
+[2026-12-10T20:09:06Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T20:09:08Z] [acquire] backing off 297s (next=2026-12-10T20:14:03Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T20:14:11Z] [acquire] attempt=14 session=shrinkmax-alg tier=G4 []
+[ACQUIRE] Acquired G4 []: {'gpu_name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'vram_gib': 95.59, 'bf16_supported': True, 'cpu_count': 48, 'ram_gib': 176.88, 'python_version': '3.13.18', 'workspace_ready': False, 'tslib_ready': False}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.97 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[PHASE1] Saved /home/caowenbo/workplace/a-Diffmax/icml_colab/phase1_status.json
+[TSF-GROUP wave4_tsf_formal] GPU=G4 (95.6GiB, 48CPU) -> start_k=20, max_k=24, chunk=80
+
+========== DETACHED WAVE wave4_tsf_formal: total=141, already_done=80, pending=61 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (61 tasks, start_k=20, max_k=24, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 972, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T20:15:01Z', 'started_epoch': 1796933701.59}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/61 run=20 fail=0 | K=20 | GPU=90.0% VRAM=17.193/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/61 run=20 fail=0 | K=20 | GPU=88.0% VRAM=17.193/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/61 run=20 fail=0 | K=20 | GPU=88.0% VRAM=17.193/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=8/61 run=20 fail=0 | K=20 | GPU=88.0% VRAM=15.431/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/61 run=22 fail=0 | K=22 | GPU=89.0% VRAM=18.13/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=19/61 run=22 fail=0 | K=22 | GPU=88.0% VRAM=19.108/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=19/61 run=22 fail=0 | K=22 | GPU=89.0% VRAM=19.116/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=20/61 run=22 fail=0 | K=22 | GPU=89.0% VRAM=18.802/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=33/61 run=24 fail=0 | K=24 | GPU=88.0% VRAM=20.946/95.593G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 33 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=39/61 run=22 fail=0 | K=24 | GPU=89.0% VRAM=19.423/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=41/61 run=20 fail=0 | K=24 | GPU=88.0% VRAM=17.691/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=51/61 run=10 fail=0 | K=24 | GPU=89.0% VRAM=8.886/95.593G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=DONE | done=61/61 run=0 fail=0 | K=24 | GPU=0.0% VRAM=0.0/95.593G
+[DETACHED wave4_tsf_formal] Chunk finished with state: {'status': 'DONE', 'pid': 972, 'exitcode': 0, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T20:15:01Z', 'finished_utc': '2026-12-10T20:26:24Z', 'wall_sec': 683.3}
+[SYNC] Synced 68 new files (0.04 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=845.69 CU | Spent=134.61 / 500.00 CU | RemPrimary=315.39 CU | Rate=31.53 CU/hr
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=543, ckpts=282)

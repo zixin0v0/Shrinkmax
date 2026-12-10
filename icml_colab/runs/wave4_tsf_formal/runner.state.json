@@ -1,9 +1,9 @@
 {
   "status": "DONE",
-  "pid": 18149,
+  "pid": 972,
   "exitcode": 0,
   "batch_file": "/content/chunk_wave4_tsf_formal_0.json",
-  "started_utc": "2026-12-10T18:18:56Z",
-  "finished_utc": "2026-12-10T19:07:43Z",
-  "wall_sec": 2927.0
+  "started_utc": "2026-12-10T20:15:01Z",
+  "finished_utc": "2026-12-10T20:26:24Z",
+  "wall_sec": 683.3
 }

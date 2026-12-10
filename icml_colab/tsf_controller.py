@@ -196,6 +196,7 @@ def main() -> None:
     p.add_argument("--include_pems04", action="store_true", default=False)
     p.add_argument("--stop_when_done", action="store_true", default=True)
     p.add_argument("--upgrade_to_g4_after_patchtst", action="store_true", default=False)
+    p.add_argument("--handoff_g4_to_big_lm_after_patchtst", action="store_true", default=False)
     args = p.parse_args()
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -284,6 +285,24 @@ def main() -> None:
                     stop_after_first_chunk=False,
                 )
                 orchestrator.git_checkpoint_push(f"feat(icml-colab): complete {gname} on G4 ({g['workstream_tag']})")
+
+            # Per user directive: G4 96GB handles Big-VRAM LM (WS3 s2d -> WS5/WS7 Shrinkmax -> WS6 124M),
+            # while A100-40GB handles Small/Medium-VRAM Fast LM + remaining Wave 4 Transformer/A3 TSF!
+            if args.handoff_g4_to_big_lm_after_patchtst and gname == "wave4_ws4_patchtst":
+                print("[G4-ROLE-SWAP] PatchTST 141/141 complete! Switching G4 (shrinkmax-alg) immediately to Big-VRAM LM (wave5a -> WS5 Shrinkmax -> WS6 124M)!", flush=True)
+                state["status"] = "HANDED_OFF_TO_BIG_LM"
+                state["current_wave"] = "big_lm_on_g4"
+                write_state(state)
+                cmd_lm = [
+                    sys.executable, "-u", str(ICML_DIR / "lm_controller.py"),
+                    "--session", args.session,
+                    "--gpus", "G4", "H100",
+                    "--stages", "lm51m_val", "lm51m_formal_heavy", "lm124m_formal",
+                    "--handoff_peer", "4141c619-30d6-4c78-9411-a7894005a4f1",
+                    "--state_file", str(ICML_DIR / "lm_scheduler_state.json"),
+                    "--max_acquire_rounds", "120",
+                ]
+                os.execv(sys.executable, cmd_lm)
 
         # 3. Run WS4 TimeBridge PEMS04 (H12 & H48)
         if args.include_pems04 and state["status"] == "RUNNING":

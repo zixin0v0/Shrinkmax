@@ -1,17 +1,17 @@
 {
   "phase": "PHASE_I_COMPLETE",
-  "updated_at": "2026-12-10T17:24:36Z",
+  "updated_at": "2026-12-10T20:14:55Z",
   "session_name": "shrinkmax-alg",
-  "gpu_tier": "NVIDIA L4",
+  "gpu_tier": "G4",
   "hw_info": {
-    "gpu_name": "NVIDIA L4",
-    "vram_gib": 22.49,
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gib": 95.59,
     "bf16_supported": true,
-    "cpu_count": 12,
-    "ram_gib": 52.96,
+    "cpu_count": 48,
+    "ram_gib": 176.88,
     "python_version": "3.13.18",
-    "workspace_ready": true,
-    "tslib_ready": true
+    "workspace_ready": false,
+    "tslib_ready": false
   },
   "backend_info": {
     "cpu_backend": "pytorch_scan_reference",
@@ -21,11 +21,11 @@
   },
   "cu_snapshot": {
     "initial_balance_cu": 1022.94,
-    "current_balance_cu": 897.68,
-    "cumulative_spent_cu": 108.0447,
-    "current_rate_cu_per_hr": 24.67,
-    "remaining_primary_cu": 341.9553,
-    "remaining_authorized_cu": 391.9553
+    "current_balance_cu": 850.66,
+    "cumulative_spent_cu": 129.9911,
+    "current_rate_cu_per_hr": 31.53,
+    "remaining_primary_cu": 320.0089,
+    "remaining_authorized_cu": 370.0089
   },
   "remote_repo_root": "/content/workplace/a-Diffmax",
   "remote_tslib_root": "/content/workplace/Time-Series-Library-shrinkmax"

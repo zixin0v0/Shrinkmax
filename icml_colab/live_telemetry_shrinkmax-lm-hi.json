@@ -1,37 +1,37 @@
 {
-  "updated_epoch": 1796929716.74,
-  "updated_utc": "2026-12-10T19:08:36Z",
+  "updated_epoch": 1796934447.13,
+  "updated_utc": "2026-12-10T20:27:27Z",
   "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 36.088,
+    "vram_used_gib": 12.58,
     "vram_total_gib": 40.0,
-    "vram_frac": 0.9022,
-    "gpu_util_pct": 100.0,
-    "mem_util_pct": 50.0,
-    "temperature_c": 48.0,
-    "power_draw_w": 237.18,
+    "vram_frac": 0.3145,
+    "gpu_util_pct": 99.0,
+    "mem_util_pct": 54.0,
+    "temperature_c": 50.0,
+    "power_draw_w": 255.44,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0953
+    "ram_frac": 0.0653
   },
   "concurrency": {
     "current_k": 3,
     "max_k": 3,
-    "active_workers": 3
+    "active_workers": 1
   },
   "batch_progress": {
     "total": 3,
-    "completed": 0,
+    "completed": 2,
     "failed": 0,
-    "running": 3,
+    "running": 1,
     "pending": 0,
-    "elapsed_sec": 1844.9,
-    "jobs_per_hr": 0.0,
-    "jobs_per_cu_est": 0.0,
-    "eta_sec": null
+    "elapsed_sec": 6575.3,
+    "jobs_per_hr": 1.1,
+    "jobs_per_cu_est": 0.05,
+    "eta_sec": 3272.7
   },
   "active_processes": [
     {
@@ -41,15 +41,15 @@
       "label": "tsallis1d_temp_val",
       "seed": 2021,
       "pid": 1985,
-      "wall_sec": 1844.9,
+      "wall_sec": 6575.3,
       "k_launch": 3,
-      "progress_pct": 20.0,
-      "step": 976,
+      "progress_pct": 84.9,
+      "step": 4148,
       "total_steps": 4883,
-      "latest_loss": 4.5143,
-      "throughput": 29903.0,
+      "latest_loss": 3.9431,
+      "throughput": 65493.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 7385.3,
+      "eta_sec": 1165.1,
       "loss_curve": [
         [
           1,
@@ -70,55 +70,73 @@
         [
           976,
           4.5143
+        ],
+        [
+          1220,
+          4.3765
+        ],
+        [
+          1464,
+          4.4
+        ],
+        [
+          1708,
+          4.2789
+        ],
+        [
+          1952,
+          4.254
+        ],
+        [
+          2196,
+          4.1377
+        ],
+        [
+          2440,
+          4.1223
+        ],
+        [
+          2684,
+          4.1316
+        ],
+        [
+          2928,
+          4.0309
+        ],
+        [
+          3172,
+          3.9966
+        ],
+        [
+          3416,
+          4.0449
+        ],
+        [
+          3660,
+          3.9386
+        ],
+        [
+          3904,
+          4.0391
+        ],
+        [
+          4148,
+          3.9431
         ]
       ]
-    },
+    }
+  ],
+  "recent_completed": [
     {
       "run_id": "ws5_lm51m_160M_entmax15_s2021",
       "workstream": "WS5",
       "kind": "lm",
       "label": "entmax15",
       "seed": 2021,
-      "pid": 1991,
-      "wall_sec": 1844.3,
-      "k_launch": 3,
-      "progress_pct": 30.0,
-      "step": 1464,
-      "total_steps": 4883,
-      "latest_loss": 4.4167,
-      "throughput": 27438.0,
-      "throughput_unit": "tok/s",
-      "eta_sec": 4307.2,
-      "loss_curve": [
-        [
-          1,
-          10.9321
-        ],
-        [
-          244,
-          6.0999
-        ],
-        [
-          488,
-          5.2427
-        ],
-        [
-          732,
-          4.8765
-        ],
-        [
-          976,
-          4.5341
-        ],
-        [
-          1220,
-          4.3946
-        ],
-        [
-          1464,
-          4.4167
-        ]
-      ]
+      "wall_sec": 6123.2,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 48.8632,
+      "k": 3
     },
     {
       "run_id": "ws5_lm51m_160M_assmax_s2021",
@@ -126,43 +144,10 @@
       "kind": "lm",
       "label": "assmax",
       "seed": 2021,
-      "pid": 1993,
-      "wall_sec": 1843.7,
-      "k_launch": 3,
-      "progress_pct": 25.0,
-      "step": 1220,
-      "total_steps": 4883,
-      "latest_loss": 4.3695,
-      "throughput": 24811.0,
-      "throughput_unit": "tok/s",
-      "eta_sec": 5535.7,
-      "loss_curve": [
-        [
-          1,
-          10.9315
-        ],
-        [
-          244,
-          5.9535
-        ],
-        [
-          488,
-          5.1152
-        ],
-        [
-          732,
-          4.8165
-        ],
-        [
-          976,
-          4.5143
-        ],
-        [
-          1220,
-          4.3695
-        ]
-      ]
+      "wall_sec": 6443.2,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 48.3779,
+      "k": 3
     }
-  ],
-  "recent_completed": []
+  ]
 }

@@ -1,0 +1,114 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh1_96_336Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax_learnable Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      6e-05               
+  Des:                icml_4f777b8e       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2021_icml_4f777b8e_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.6783983
+	speed: 0.0719s/iter; left time: 731.6038s
+	iters: 200, epoch: 1 | loss: 0.5755942
+	speed: 0.0680s/iter; left time: 685.2592s
+	iters: 300, epoch: 1 | loss: 0.5675585
+	speed: 0.0596s/iter; left time: 595.1185s
+	iters: 400, epoch: 1 | loss: 0.5457010
+	speed: 0.0513s/iter; left time: 507.1805s
+	iters: 500, epoch: 1 | loss: 0.5475848
+	speed: 0.0539s/iter; left time: 526.8747s
+Epoch: 1 cost time: 31.37958312034607
+Epoch: 1, Steps: 514 | Train Loss: 0.5981154 Vali Loss: 1.0829410 Test Loss: 0.4944956
+Validation loss decreased (inf --> 1.082941).  Saving model ...
+Updating learning rate to 6e-05
+	iters: 100, epoch: 2 | loss: 0.5975002
+	speed: 0.2596s/iter; left time: 2509.7336s
+	iters: 200, epoch: 2 | loss: 0.5266861
+	speed: 0.0711s/iter; left time: 679.7913s
+	iters: 300, epoch: 2 | loss: 0.4721844
+	speed: 0.0596s/iter; left time: 564.3256s
+	iters: 400, epoch: 2 | loss: 0.4827985
+	speed: 0.0575s/iter; left time: 538.2412s
+	iters: 500, epoch: 2 | loss: 0.5629352
+	speed: 0.0574s/iter; left time: 531.6426s
+Epoch: 2 cost time: 32.63195037841797
+Epoch: 2, Steps: 514 | Train Loss: 0.5401191 Vali Loss: 1.1034782 Test Loss: 0.5116888
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 6e-05
+	iters: 100, epoch: 3 | loss: 0.5980034
+	speed: 0.3012s/iter; left time: 2756.8571s
+	iters: 200, epoch: 3 | loss: 0.5577787
+	speed: 0.0760s/iter; left time: 688.0647s
+	iters: 300, epoch: 3 | loss: 0.5440880
+	speed: 0.0663s/iter; left time: 593.3781s
+	iters: 400, epoch: 3 | loss: 0.5510063
+	speed: 0.0584s/iter; left time: 516.6723s
+	iters: 500, epoch: 3 | loss: 0.4747969
+	speed: 0.0563s/iter; left time: 492.9576s
+Epoch: 3 cost time: 34.16796660423279
+Epoch: 3, Steps: 514 | Train Loss: 0.5194021 Vali Loss: 1.1015802 Test Loss: 0.4666567
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6e-05
+	iters: 100, epoch: 4 | loss: 0.6270127
+	speed: 0.3033s/iter; left time: 2619.9359s
+	iters: 200, epoch: 4 | loss: 0.6312743
+	speed: 0.0762s/iter; left time: 650.5655s
+	iters: 300, epoch: 4 | loss: 0.5043804
+	speed: 0.0653s/iter; left time: 551.0241s
+	iters: 400, epoch: 4 | loss: 0.4688453
+	speed: 0.0586s/iter; left time: 488.7074s
+	iters: 500, epoch: 4 | loss: 0.5515102
+	speed: 0.0577s/iter; left time: 475.1426s
+Epoch: 4 cost time: 34.550820112228394
+Epoch: 4, Steps: 514 | Train Loss: 0.5072137 Vali Loss: 1.1188692 Test Loss: 0.4832056
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=4 | avg_sec_per_epoch=33.183 | peak_vram_gib=0.2010
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2021_icml_4f777b8e_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.49391335248947144, mae:0.46983933448791504, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2021/long_term_forecast_PatchTST_ETTh1_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr6e-05_seed2021_icml_4f777b8e_0

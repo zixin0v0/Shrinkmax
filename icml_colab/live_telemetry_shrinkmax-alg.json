@@ -1,204 +1,204 @@
 {
-  "updated_epoch": 1796929663.69,
-  "updated_utc": "2026-12-10T19:07:43Z",
+  "updated_epoch": 1796934384.91,
+  "updated_utc": "2026-12-10T20:26:24Z",
   "batch_name": "chunk_wave4_tsf_formal_0.json",
   "gpu": {
-    "gpu_name": "NVIDIA L4",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
     "vram_used_gib": 0.0,
-    "vram_total_gib": 22.494,
+    "vram_total_gib": 95.593,
     "vram_frac": 0.0,
     "gpu_util_pct": 0.0,
     "mem_util_pct": 0.0,
-    "temperature_c": 68.0,
-    "power_draw_w": 23.45,
-    "power_limit_w": 72.0
+    "temperature_c": 38.0,
+    "power_draw_w": 50.83,
+    "power_limit_w": 600.0
   },
   "host": {
-    "cpu_count": 12,
-    "ram_frac": 0.0332
+    "cpu_count": 48,
+    "ram_frac": 0.0165
   },
   "concurrency": {
-    "current_k": 20,
-    "max_k": 20,
+    "current_k": 24,
+    "max_k": 24,
     "active_workers": 0
   },
   "batch_progress": {
-    "total": 80,
-    "completed": 80,
+    "total": 61,
+    "completed": 61,
     "failed": 0,
     "running": 0,
     "pending": 0,
-    "elapsed_sec": 2926.9,
-    "jobs_per_hr": 98.4,
-    "jobs_per_cu_est": 7.99,
+    "elapsed_sec": 683.3,
+    "jobs_per_hr": 321.39,
+    "jobs_per_cu_est": 10.19,
     "eta_sec": 0.0
   },
   "active_processes": [],
   "recent_completed": [
     {
-      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2023",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "shrinkmax_fixed_val",
-      "seed": 2023,
-      "wall_sec": 889.0,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.6753002,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_sparsemax_s2023",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "sparsemax",
-      "seed": 2023,
-      "wall_sec": 578.7,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8777435,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2021",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "shrinkmax_2d_val",
-      "seed": 2021,
-      "wall_sec": 882.9,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.6792665,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2022",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "shrinkmax_2d_val",
-      "seed": 2022,
-      "wall_sec": 882.9,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.6826703,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_diffmax_s2023",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "diffmax",
-      "seed": 2023,
-      "wall_sec": 678.5,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8719489,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2022",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "assmax",
-      "seed": 2022,
-      "wall_sec": 452.5,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8765598,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_entmax15_s2023",
+      "run_id": "ws4_PatchTST_ETTh1_H720_entmax15_s2021",
       "workstream": "WS4",
       "kind": "tsf",
       "label": "entmax15",
-      "seed": 2023,
-      "wall_sec": 529.6,
+      "seed": 2021,
+      "wall_sec": 224.6,
       "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8755849,
-      "k": 20
+      "val_metric_value": 1.197855,
+      "k": 22
     },
     {
-      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2023",
+      "run_id": "ws4_PatchTST_ETTh1_H720_assmax_s2023",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "wall_sec": 199.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1780781,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2022",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "wall_sec": 193.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.2121281,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2023",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "wall_sec": 192.8,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1754459,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2022",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "wall_sec": 189.8,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.2043616,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2023",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "wall_sec": 185.2,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1794789,
+      "k": 24
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_assmax_s2021",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "wall_sec": 227.7,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.2003285,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2022",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "wall_sec": 178.9,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.2041051,
+      "k": 24
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2021",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "wall_sec": 220.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1924069,
+      "k": 22
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2023",
       "workstream": "WS4",
       "kind": "tsf",
       "label": "shrinkmax_2d_val",
       "seed": 2023,
-      "wall_sec": 925.1,
+      "wall_sec": 160.9,
       "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.6739393,
-      "k": 20
+      "val_metric_value": 1.1799665,
+      "k": 24
     },
     {
-      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2021",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "asentmax",
-      "seed": 2021,
-      "wall_sec": 303.9,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8926963,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2021",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "assmax",
-      "seed": 2021,
-      "wall_sec": 530.9,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8917219,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2022",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "asentmax",
-      "seed": 2022,
-      "wall_sec": 296.3,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8728084,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2023",
-      "workstream": "WS4",
-      "kind": "tsf",
-      "label": "assmax",
-      "seed": 2023,
-      "wall_sec": 329.4,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8703615,
-      "k": 20
-    },
-    {
-      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2021",
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2021",
       "workstream": "WS4",
       "kind": "tsf",
       "label": "shrinkmax_fixed_val",
       "seed": 2021,
-      "wall_sec": 208.1,
+      "wall_sec": 206.3,
       "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8968087,
-      "k": 20
+      "val_metric_value": 1.1903691,
+      "k": 22
     },
     {
-      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2022",
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2021",
       "workstream": "WS4",
       "kind": "tsf",
-      "label": "shrinkmax_fixed_val",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "wall_sec": 194.0,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1950781,
+      "k": 24
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2022",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
       "seed": 2022,
-      "wall_sec": 203.6,
+      "wall_sec": 153.4,
       "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8734743,
-      "k": 20
+      "val_metric_value": 1.2140312,
+      "k": 24
     },
     {
-      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2023",
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2023",
       "workstream": "WS4",
       "kind": "tsf",
-      "label": "asentmax",
+      "label": "tsallis1d_temp_val",
       "seed": 2023,
-      "wall_sec": 232.3,
+      "wall_sec": 151.9,
       "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.8759387,
-      "k": 20
+      "val_metric_value": 1.1807186,
+      "k": 24
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2021",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "wall_sec": 162.4,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1974982,
+      "k": 24
     }
   ]
 }

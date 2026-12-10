@@ -85,8 +85,8 @@ def choose_lm_packing(tier: str, is_shrinkmax_heavy: bool, vram_gib: float) -> t
     """
     if tier == "60m":
         if is_shrinkmax_heavy:
-            if vram_gib >= 90.0:      # G4 96GB Blackwell: mb=16 (~15.2G) x K=4 = 61 GiB -> K=5 = 76 GiB (79% VRAM!)
-                return 16, 4, 4, 5
+            if vram_gib >= 90.0:      # G4 96GB Blackwell: mb=16 (~17.5G) x K=4 = ~70 GiB (73% VRAM, safe eval headroom!)
+                return 16, 4, 4, 4
             elif vram_gib >= 75.0:    # H100 / A100-80GB: mb=16 (~15.2G) x K=4 = 60.8 GiB (76% VRAM!)
                 return 16, 4, 4, 4
             elif vram_gib >= 38.0:    # A100-40GB: empirically verified mb=32 K=1 (29.4G/73.5% VRAM) -> 17.85k tok/s beats mb=16 K=2 (34.3G) -> 15.84k tok/s (+12.6% output/CU!)
@@ -325,7 +325,7 @@ def main() -> None:
                 print("[WS3-LM51M] Locked 30/30 val winners:", json.dumps({k: v["selected_params"] for k, v in lm_sel.items()}, indent=2), flush=True)
                 orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 30/30 51M LM validation tuning (zero test leakage)")
 
-            elif stg == "lm51m_formal":
+            elif stg in ("lm51m_formal", "lm51m_formal_fast", "lm51m_formal_heavy"):
                 wait_for_inflight_lm(args.session, "wave5b_lm51m_160M")
                 sels_now = orchestrator.load_val_selections()
                 s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
@@ -338,14 +338,12 @@ def main() -> None:
                     "A4a_comp_b0.5_a2.0", "A4a_uncomp_b0.5_a2.0",
                 }
                 if not s2d_ready:
-                    print("[LM-CTRL] lm51m:shrinkmax_2d still tuning on L4 (<9/9); running all 13 independent WS5/WS7-LM tasks first (zero leakage)!", flush=True)
+                    print(f"[LM-CTRL {stg}] lm51m:shrinkmax_2d still tuning (<9/9); filtering to zero-leakage independent tasks!", flush=True)
                     rem = [t for t in tasks if t["run_id"] not in done and t["label"] not in s2d_dep_labels]
                 else:
                     rem = [t for t in tasks if t["run_id"] not in done]
-                # Run Fast non-Shrinkmax methods packed at high K first (finishes all baselines + A1/A3 super fast!),
-                # then Shrinkmax core contenders (3-seed closed cells!) + A2/A4a ablations!
-                fast_rem = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
-                heavy_rem = [t for t in rem if t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
+                fast_rem = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm51m_formal_heavy" else []
+                heavy_rem = [t for t in rem if t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm51m_formal_fast" else []
                 if fast_rem:
                     r1 = run_lm_subwave(
                         args.session, args.gpus, "wave5b_lm51m_160M", fast_rem,
@@ -357,7 +355,6 @@ def main() -> None:
                         state["status"] = "BUDGET_STOP"
                         break
                 if heavy_rem:
-                    # Order heavy_rem so 3-seed core Shrinkmax-2D & Shrinkmax-Fixed cells close before A4a!
                     def _prio(t: dict[str, Any]) -> tuple[int, int, str]:
                         lbl = t["label"]
                         if lbl == "shrinkmax_2d_val":
@@ -378,8 +375,7 @@ def main() -> None:
                         state["status"] = "BUDGET_STOP"
                         break
 
-                # Re-check if s2d finished while we ran independent tasks; if so, run s2d-dependent wave5b tasks now!
-                if not s2d_ready and state["status"] == "RUNNING":
+                if stg == "lm51m_formal" and not s2d_ready and state["status"] == "RUNNING":
                     sels_after = orchestrator.load_val_selections()
                     if int(sels_after.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9:
                         tasks2 = lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)
@@ -400,6 +396,33 @@ def main() -> None:
                                 sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=8.0,
                             )
                         orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token remaining s2d/ablation runs")
+
+            elif stg == "tsf_remaining":
+                # Run remaining small/medium-VRAM Wave 4 TSF (Transformer + FP64 A3) cleanly on A100!
+                import tsf_controller
+                hw_now = colab_ops.probe_remote_hw(args.session)
+                if not hw_now.get("tslib_ready"):
+                    print(f"[LM->TSF] Staging TSLib datasets on {args.session} before remaining Wave 4 TSF...", flush=True)
+                    colab_ops.setup_remote_env(args.session, include_tsf_data=True)
+                for g in orchestrator.build_wave4_grouped_specs():
+                    done_t = orchestrator.load_all_completed_runs()
+                    rem_t = [t for t in g["tasks"] if t["run_id"] not in done_t]
+                    if not rem_t:
+                        continue
+                    allowed_t, led_t = cu_ledger.can_claim_new_work(estimated_cu=1.0, allow_elastic=False)
+                    if not allowed_t:
+                        state["status"] = "BUDGET_STOP"
+                        break
+                    gname = g["group_name"]
+                    is_heavy_t = ("transformer" in gname) or ("a3_fp64" in gname)
+                    tsf_controller.run_detached_group_with_recovery(
+                        state, args.session, args.gpus, "wave4_tsf_formal", rem_t,
+                        base_l4_start_k=g["l4_start_k"], base_l4_max_k=g["l4_max_k"],
+                        is_heavy_vram=is_heavy_t, workstream_tag=g["workstream_tag"],
+                        sync_checkpoints=g["sync_checkpoints"], chunk_size=g["chunk_size"],
+                        max_acquire_rounds=args.max_acquire_rounds,
+                    )
+                    orchestrator.git_checkpoint_push(f"feat(icml-colab): sync {gname} on A100 ({g['workstream_tag']})")
 
             elif stg == "lm124m_formal":
                 wait_for_inflight_lm(args.session, "wave6_lm124m_390M")

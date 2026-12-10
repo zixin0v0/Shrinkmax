@@ -1,7 +1,11 @@
 {
-  "status": "ACQUIRED_EXISTING",
+  "status": "ACQUIRED",
   "session": "shrinkmax-alg",
-  "hardware": "NVIDIA L4",
-  "timestamp": "2026-12-10T17:22:14Z",
-  "cu_balance": 899.66
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "tier": "G4",
+  "attempts": 14,
+  "timestamp": "2026-12-10T20:14:31Z",
+  "cu_balance": 850.66,
+  "account_usage_rate_per_hr": 31.53,
+  "shrinkmax_spent_cu": 129.8454
 }
