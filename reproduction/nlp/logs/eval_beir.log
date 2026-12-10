@@ -53,3 +53,16 @@ BEIR protocols: {'scifact': 'full_corpus (N=5183)', 'nfcorpus': 'full_corpus (N=
   [BEIR ft diffmax s=2023] step 100/400 | loss=0.9893
   [BEIR ft diffmax s=2023] step 200/400 | loss=0.7377
   [BEIR ft diffmax s=2023] step 300/400 | loss=0.3841
+  [BEIR ft diffmax s=2023] step 400/400 | loss=0.4706
+=== [EXP-N1 BEIR] normalizer=asentmax seed=2021 ===
+  [BEIR ft asentmax s=2021] step 1/400 | loss=3.8018
+  [BEIR ft asentmax s=2021] step 100/400 | loss=0.8619
+  [BEIR ft asentmax s=2021] step 200/400 | loss=0.6080
+  [BEIR ft asentmax s=2021] step 300/400 | loss=0.7475
+  [BEIR ft asentmax s=2021] step 400/400 | loss=0.3294
+=== [EXP-N1 BEIR] normalizer=asentmax seed=2022 ===
+  [BEIR ft asentmax s=2022] step 1/400 | loss=3.8130
+  [BEIR ft asentmax s=2022] step 100/400 | loss=1.0658
+  [BEIR ft asentmax s=2022] step 200/400 | loss=0.5242
+  [BEIR ft asentmax s=2022] step 300/400 | loss=0.2942
+  [BEIR ft asentmax s=2022] step 400/400 | loss=0.5597
