@@ -645,3 +645,30 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
+[main 09e9297] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 10 files changed, 183 insertions(+), 293 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=27, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=14, max_k=20, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'FAILED', 'pid': 1850, 'exitcode': 1, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:17:45Z', 'finished_utc': '2026-12-10T17:17:45Z', 'wall_sec': 0.1}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=FAILED | done=?/? run=? fail=? | K=? | GPU=?% VRAM=?/?G
+[DETACHED wave4_tsf_formal] Chunk finished with state: {'status': 'FAILED', 'pid': 1850, 'exitcode': 1, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:17:45Z', 'finished_utc': '2026-12-10T17:17:45Z', 'wall_sec': 0.1}
+[SYNC] Synced 7 new files (0.00 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=899.66 CU | Spent=106.75 / 500.00 CU | RemPrimary=343.25 CU | Rate=24.67 CU/hr
+[TSF-GROUP wave4_tsf_formal] 42 tasks still pending (prior transient failure); retrying at safer K=13...
+
+========== DETACHED WAVE wave4_tsf_formal: total=42, already_done=0, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=13, max_k=14, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'FAILED', 'pid': 2297, 'exitcode': 1, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:19:34Z', 'finished_utc': '2026-12-10T17:19:34Z', 'wall_sec': 0.1}
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-SETUP] Session 'shrinkmax-alg' alive but workspace/TSLib missing; running setup_remote_env...
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.97 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[PHASE1] Saved /home/caowenbo/workplace/a-Diffmax/icml_colab/phase1_status.json
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)

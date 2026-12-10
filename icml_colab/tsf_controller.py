@@ -41,6 +41,10 @@ def write_state(payload: dict[str, Any]) -> None:
 def ensure_tsf_session(session_name: str, gpu_preference: list[str]) -> tuple[str, dict[str, Any]]:
     try:
         hw = colab_ops.probe_remote_hw(session_name)
+        if not hw.get("workspace_ready") or not hw.get("tslib_ready"):
+            print(f"[TSF-SETUP] Session '{session_name}' alive but workspace/TSLib missing; running setup_remote_env...", flush=True)
+            backend = colab_ops.setup_remote_env(session_name, include_tsf_data=True)
+            colab_ops.save_phase1_status(session_name, hw.get("gpu_name", gpu_preference[0]), hw, backend)
         return hw.get("gpu_name", gpu_preference[0]), hw
     except Exception as e:
         print(f"[TSF-RECOVERY] Probe failed on '{session_name}' ({e}); re-acquiring GPU {gpu_preference}...", flush=True)

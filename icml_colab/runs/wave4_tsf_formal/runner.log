@@ -1,0 +1,33 @@
+[RUNNER] Batch chunk_wave4_tsf_formal_0.json: total=42, skipped_done=0, pending=42
+Traceback (most recent call last):
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 793, in <module>
+    main()
+    ~~~~^^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 781, in main
+    run_batch(
+    ~~~~~~~~~^
+        args.batch_file,
+        ^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        cu_rate_per_hr=args.cu_rate_per_hr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 590, in run_batch
+    _launch_one(queue.pop(0), cur_k)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 577, in _launch_one
+    proc = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdout=lf, stderr=subprocess.STDOUT)
+  File "/usr/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/content/workplace/Time-Series-Library-shrinkmax'

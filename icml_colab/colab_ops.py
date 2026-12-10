@@ -90,9 +90,11 @@ def build_workspace_bundle(include_tsf_data: bool = True) -> Path:
             tf.add(src, arcname=arcname)
             return
         for p in sorted(src.rglob("*")):
-            if any(part in ("__pycache__", ".git", ".venv", ".pytest_cache", "checkpoints", "checkpoints_default", "logs", "node_modules") for part in p.parts):
+            if p.is_dir():
                 continue
-            if p.suffix in (".pyc", ".pt", ".pth", ".bin", ".log", ".tmp", ".zip"):
+            if any(part in ("__pycache__", ".git", ".venv", ".pytest_cache", "checkpoints", "checkpoints_default", "logs", "node_modules", "data", "results") for part in p.parts):
+                continue
+            if p.suffix in (".pyc", ".pt", ".pth", ".bin", ".log", ".tmp", ".zip", ".png", ".pdf"):
                 continue
             rel = p.relative_to(src)
             tf.add(p, arcname=f"{arcname}/{rel}")
@@ -114,7 +116,6 @@ def build_workspace_bundle(include_tsf_data: bool = True) -> Path:
                 for ds_rel in (
                     "dataset/ETT-small/ETTh1.csv",
                     "dataset/ETT-small/ETTh2.csv",
-                    "dataset/PEMS/PEMS04.npz",
                 ):
                     ds_file = TSLIB_ROOT / ds_rel
                     if ds_file.exists():
@@ -324,6 +325,8 @@ info = {
     "cpu_count": os.cpu_count(),
     "ram_gib": round(mem_kb / (1024**2), 2),
     "python_version": platform.python_version(),
+    "workspace_ready": os.path.isdir("/content/workplace/a-Diffmax/src/shrinkmax"),
+    "tslib_ready": os.path.isfile("/content/workplace/Time-Series-Library-shrinkmax/dataset/ETT-small/ETTh2.csv"),
 }
 print("HW_JSON:" + json.dumps(info))
 """

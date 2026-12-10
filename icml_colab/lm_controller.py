@@ -60,6 +60,10 @@ def ensure_lm_session(
     try:
         hw = colab_ops.probe_remote_hw(session_name)
         gpu_tier = hw.get("gpu_name", gpu_preference[0])
+        if not hw.get("workspace_ready"):
+            print(f"[LM-SETUP] Session '{session_name}' alive but workspace missing; running setup_remote_env...", flush=True)
+            backend = colab_ops.setup_remote_env(session_name, include_tsf_data=False)
+            print(f"[LM-SCHED] Setup complete on {session_name}: backend={backend}", flush=True)
     except Exception as e:
         print(f"[LM-RECOVERY] Probe failed on '{session_name}' ({e}); acquiring GPU {gpu_preference}...", flush=True)
         gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False, max_rounds=max_rounds)
