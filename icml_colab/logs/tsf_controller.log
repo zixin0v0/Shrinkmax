@@ -910,3 +910,15 @@ i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=446, ckpts=276)
+[main a62d754] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 22 files changed, 7868 insertions(+), 1243 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (64%)
+ rewrite icml_colab/acquire_shrinkmax-lm-hi.status.json (96%)
+ rewrite icml_colab/live_telemetry.json (64%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (64%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm-hi.json (68%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20, chunk=80
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=69, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=446, ckpts=276)
