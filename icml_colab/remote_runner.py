@@ -253,6 +253,7 @@ def build_task_command(task: dict[str, Any], out_dir: Path) -> tuple[list[str], 
     env["MKL_NUM_THREADS"] = "1"
     env["OPENBLAS_NUM_THREADS"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
     kind = task["kind"]
     run_id = task["run_id"]
@@ -539,8 +540,16 @@ def run_batch(
     if not queue:
         return {"completed": 0, "failed": 0, "k_star": fixed_k or start_k, "ramp_log": []}
 
-    # Start directly at high target concurrency (default 10) bounded by max_k and pending queue
+    # Start directly at high target concurrency, respecting TARGET_K override if already present
     init_k = fixed_k if fixed_k > 0 else max(1, min(start_k, max_k, len(queue)))
+    if target_k_file.exists():
+        try:
+            ov_k = int(target_k_file.read_text().strip())
+            if 1 <= ov_k <= 32:
+                init_k = min(ov_k, len(queue))
+                print(f"[OVERRIDE] Using initial TARGET_K={init_k}", flush=True)
+        except Exception:
+            pass
     cur_k = init_k
     best_k = cur_k
     best_jph = 0.0
@@ -635,9 +644,9 @@ def run_batch(
             else:
                 is_oom = ("out of memory" in log_text.lower()) or ("cuda error" in log_text.lower()) or (rc == -9)
                 retries_done = int(info["task"].get("_retries", 0))
-                if is_oom and retries_done < 2:
+                if is_oom and retries_done < 4:
                     # Auto back-off concurrency and re-queue task on transient OOM
-                    new_k = max(2, cur_k - 2)
+                    new_k = max(1, cur_k - 1 if cur_k <= 3 else cur_k - 2)
                     print(f"[OOM BACKOFF] {rid} hit OOM/kill (rc={rc}); reducing K: {cur_k} -> {new_k} and re-queuing", flush=True)
                     cur_k = new_k
                     window_oom_or_fail += 1

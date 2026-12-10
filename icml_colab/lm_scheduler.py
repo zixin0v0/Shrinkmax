@@ -409,21 +409,25 @@ def main() -> None:
                     ga_51m = 64 // mb_51m
                     mb_124m = 16 if vram >= 38.0 else 8
                     ga_124m = 64 // mb_124m
-                    # On 80GB A100/H100, run K=3 for 51M LM (each ~15 GiB); on 40GB A100, K=2; on L4, K=1
+                    # On 80GB A100/H100, run K=2 for 51M LM (mb=32 takes ~30 GiB); on 40GB A100 or L4, K=1 avoids OOM and already hits 100% GPU util!
                     if vram >= 75.0:
-                        k_51m = max(args.lm51m_k, 3)
-                    elif vram >= 38.0:
-                        k_51m = args.lm51m_k
+                        k_51m = max(args.lm51m_k, 2)
                     else:
                         k_51m = 1
 
                     if stg == "lm51m_val":
                         tasks = build_wave5a_lm51m_val_tuning(args.val_steps, mb_51m, ga_51m)
-                        orchestrator.execute_wave_on_colab(
-                            args.session, "wave5a_lm51m_val", tasks,
-                            start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
-                            workstream_tag="WS3_lm51m", sync_checkpoints=False, chunk_size=10,
-                        )
+                        # Ensure all 30 candidates complete (retrying any prior OOM'd tasks cleanly at K=1)
+                        for _pass in range(3):
+                            done_now = orchestrator.load_all_completed_runs()
+                            rem = [t for t in tasks if t["run_id"] not in done_now]
+                            if not rem:
+                                break
+                            orchestrator.execute_wave_on_colab(
+                                args.session, "wave5a_lm51m_val", rem,
+                                start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
+                                workstream_tag="WS3_lm51m", sync_checkpoints=False, chunk_size=10,
+                            )
                         lm_sel = orchestrator.select_val_winners("lm51m:", higher_is_better=False)
                         print("[WS3-LM51M] Locked val winners:", json.dumps({k: v["selected_params"] for k, v in lm_sel.items()}, indent=2), flush=True)
                         orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 51M LM iso-budget validation tuning")

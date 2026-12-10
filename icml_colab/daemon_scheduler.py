@@ -160,12 +160,16 @@ def main() -> None:
 
             elif wname == "wave3_tsf_val":
                 tasks = orchestrator.build_wave3_ws3_tsf_val()
-                run_wave_with_recovery(
-                    state, args.session, args.gpus, wname, tasks,
-                    start_k=10, max_k=14, fixed_k=0, ramp_probe_sec=60.0,
-                    workstream_tag="WS3_tsf",
-                    sync_checkpoints=False, chunk_size=90,
-                )
+                for _pass in range(3):
+                    rem = [t for t in tasks if t["run_id"] not in orchestrator.load_all_completed_runs()]
+                    if not rem:
+                        break
+                    run_wave_with_recovery(
+                        state, args.session, args.gpus, wname, rem,
+                        start_k=5, max_k=10, fixed_k=0, ramp_probe_sec=60.0,
+                        workstream_tag="WS3_tsf",
+                        sync_checkpoints=False, chunk_size=90,
+                    )
                 tsf_sel = orchestrator.select_val_winners("tsf_", higher_is_better=False)
                 print("[WS3-TSF] Val winners locked (zero test leakage):", json.dumps({k: v["selected_params"] for k, v in tsf_sel.items()}, indent=2), flush=True)
                 orchestrator.git_checkpoint_push(
