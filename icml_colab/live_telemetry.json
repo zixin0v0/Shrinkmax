@@ -1,21 +1,21 @@
 {
-  "updated_epoch": 1796929108.83,
-  "updated_utc": "2026-12-10T18:58:28Z",
+  "updated_epoch": 1796929140.57,
+  "updated_utc": "2026-12-10T18:59:00Z",
   "batch_name": "chunk_wave4_tsf_formal_0.json",
   "gpu": {
     "gpu_name": "NVIDIA L4",
-    "vram_used_gib": 7.087,
+    "vram_used_gib": 7.57,
     "vram_total_gib": 22.494,
-    "vram_frac": 0.3151,
+    "vram_frac": 0.3365,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 25.0,
+    "mem_util_pct": 24.0,
     "temperature_c": 77.0,
-    "power_draw_w": 72.22,
+    "power_draw_w": 71.21,
     "power_limit_w": 72.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.4971
+    "ram_frac": 0.5287
   },
   "concurrency": {
     "current_k": 20,
@@ -28,10 +28,10 @@
     "failed": 0,
     "running": 20,
     "pending": 6,
-    "elapsed_sec": 2372.0,
-    "jobs_per_hr": 81.95,
-    "jobs_per_cu_est": 6.65,
-    "eta_sec": 1142.2
+    "elapsed_sec": 2403.8,
+    "jobs_per_hr": 80.87,
+    "jobs_per_cu_est": 6.56,
+    "eta_sec": 1157.4
   },
   "active_processes": [
     {
@@ -41,7 +41,7 @@
       "label": "tsallis1d_temp_val",
       "seed": 2021,
       "pid": 25854,
-      "wall_sec": 711.9,
+      "wall_sec": 743.6,
       "k_launch": 20,
       "progress_pct": 30.0,
       "step": 6,
@@ -49,7 +49,7 @@
       "latest_loss": 0.6614833,
       "throughput": 0.008,
       "throughput_unit": "ep/s",
-      "eta_sec": 474.6,
+      "eta_sec": 495.7,
       "loss_curve": [
         [
           1,
@@ -91,15 +91,15 @@
       "label": "shrinkmax_fixed_val",
       "seed": 2021,
       "pid": 26403,
-      "wall_sec": 595.3,
+      "wall_sec": 627.0,
       "k_launch": 20,
       "progress_pct": 20.0,
       "step": 4,
       "total_steps": 20,
       "latest_loss": 0.4236365,
-      "throughput": 0.007,
+      "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 892.9,
+      "eta_sec": 940.5,
       "loss_curve": [
         [
           1,
@@ -131,7 +131,7 @@
       "label": "shrinkmax_fixed_val",
       "seed": 2022,
       "pid": 26491,
-      "wall_sec": 577.1,
+      "wall_sec": 608.8,
       "k_launch": 20,
       "progress_pct": 20.0,
       "step": 4,
@@ -139,7 +139,7 @@
       "latest_loss": 0.424165,
       "throughput": 0.007,
       "throughput_unit": "ep/s",
-      "eta_sec": 865.6,
+      "eta_sec": 913.2,
       "loss_curve": [
         [
           1,
@@ -171,7 +171,7 @@
       "label": "shrinkmax_fixed_val",
       "seed": 2023,
       "pid": 26958,
-      "wall_sec": 472.6,
+      "wall_sec": 504.4,
       "k_launch": 20,
       "progress_pct": 15.0,
       "step": 3,
@@ -179,7 +179,7 @@
       "latest_loss": 0.4361962,
       "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 1102.8,
+      "eta_sec": 1176.8,
       "loss_curve": [
         [
           1,
@@ -206,15 +206,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2021,
       "pid": 26994,
-      "wall_sec": 465.0,
+      "wall_sec": 496.8,
       "k_launch": 20,
-      "progress_pct": 10.0,
-      "step": 2,
+      "progress_pct": 15.0,
+      "step": 3,
       "total_steps": 20,
-      "latest_loss": 0.4521829,
-      "throughput": 0.004,
+      "latest_loss": 0.4365616,
+      "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 1860.1,
+      "eta_sec": 1159.1,
       "loss_curve": [
         [
           1,
@@ -225,9 +225,14 @@
           2,
           0.4521829,
           0.6867939
+        ],
+        [
+          3,
+          0.4365616,
+          0.6792665
         ]
       ],
-      "latest_val_loss": 0.6867939
+      "latest_val_loss": 0.6792665
     },
     {
       "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2022",
@@ -236,15 +241,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2022,
       "pid": 27002,
-      "wall_sec": 463.5,
+      "wall_sec": 495.3,
       "k_launch": 20,
-      "progress_pct": 10.0,
-      "step": 2,
+      "progress_pct": 15.0,
+      "step": 3,
       "total_steps": 20,
-      "latest_loss": 0.4521851,
-      "throughput": 0.004,
+      "latest_loss": 0.4365307,
+      "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 1854.1,
+      "eta_sec": 1155.6,
       "loss_curve": [
         [
           1,
@@ -255,9 +260,14 @@
           2,
           0.4521851,
           0.6859752
+        ],
+        [
+          3,
+          0.4365307,
+          0.6826703
         ]
       ],
-      "latest_val_loss": 0.6859752
+      "latest_val_loss": 0.6826703
     },
     {
       "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2023",
@@ -266,15 +276,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2023,
       "pid": 27100,
-      "wall_sec": 445.4,
+      "wall_sec": 477.2,
       "k_launch": 20,
-      "progress_pct": 10.0,
-      "step": 2,
+      "progress_pct": 15.0,
+      "step": 3,
       "total_steps": 20,
-      "latest_loss": 0.4543824,
-      "throughput": 0.004,
+      "latest_loss": 0.4368949,
+      "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 1781.8,
+      "eta_sec": 1113.4,
       "loss_curve": [
         [
           1,
@@ -285,9 +295,14 @@
           2,
           0.4543824,
           0.6790681
+        ],
+        [
+          3,
+          0.4368949,
+          0.6744472
         ]
       ],
-      "latest_val_loss": 0.6790681
+      "latest_val_loss": 0.6744472
     },
     {
       "run_id": "ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2021",
@@ -296,15 +311,15 @@
       "label": "tsallis1d_temp_val",
       "seed": 2021,
       "pid": 27113,
-      "wall_sec": 443.8,
+      "wall_sec": 475.6,
       "k_launch": 20,
       "progress_pct": 15.0,
       "step": 3,
       "total_steps": 20,
       "latest_loss": 0.4385975,
-      "throughput": 0.007,
+      "throughput": 0.006,
       "throughput_unit": "ep/s",
-      "eta_sec": 1035.6,
+      "eta_sec": 1109.6,
       "loss_curve": [
         [
           1,
@@ -331,7 +346,7 @@
       "label": "tsallis1d_temp_val",
       "seed": 2022,
       "pid": 27237,
-      "wall_sec": 419.6,
+      "wall_sec": 451.3,
       "k_launch": 20,
       "progress_pct": 15.0,
       "step": 3,
@@ -339,7 +354,7 @@
       "latest_loss": 0.4380486,
       "throughput": 0.007,
       "throughput_unit": "ep/s",
-      "eta_sec": 979.0,
+      "eta_sec": 1053.0,
       "loss_curve": [
         [
           1,
@@ -366,15 +381,15 @@
       "label": "tsallis1d_temp_val",
       "seed": 2023,
       "pid": 27499,
-      "wall_sec": 362.1,
+      "wall_sec": 393.8,
       "k_launch": 20,
       "progress_pct": 10.0,
       "step": 2,
       "total_steps": 20,
       "latest_loss": 0.4552263,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1448.2,
+      "eta_sec": 1575.2,
       "loss_curve": [
         [
           1,
@@ -396,15 +411,15 @@
       "label": "diffmax",
       "seed": 2022,
       "pid": 27612,
-      "wall_sec": 337.8,
+      "wall_sec": 369.5,
       "k_launch": 20,
       "progress_pct": 10.0,
       "step": 2,
       "total_steps": 20,
       "latest_loss": 0.4936753,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1351.3,
+      "eta_sec": 1478.2,
       "loss_curve": [
         [
           1,
@@ -426,15 +441,15 @@
       "label": "diffmax",
       "seed": 2023,
       "pid": 27961,
-      "wall_sec": 259.2,
+      "wall_sec": 290.9,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5486126,
-      "throughput": 0.004,
+      "throughput": 0.003,
       "throughput_unit": "ep/s",
-      "eta_sec": 2332.4,
+      "eta_sec": 2617.9,
       "loss_curve": [
         [
           1,
@@ -451,15 +466,15 @@
       "label": "sparsemax",
       "seed": 2021,
       "pid": 28345,
-      "wall_sec": 174.4,
+      "wall_sec": 206.1,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5408368,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1569.2,
+      "eta_sec": 1854.8,
       "loss_curve": [
         [
           1,
@@ -476,15 +491,15 @@
       "label": "sparsemax",
       "seed": 2022,
       "pid": 28394,
-      "wall_sec": 163.8,
+      "wall_sec": 195.5,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5440548,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1474.0,
+      "eta_sec": 1759.5,
       "loss_curve": [
         [
           1,
@@ -501,15 +516,15 @@
       "label": "sparsemax",
       "seed": 2023,
       "pid": 28404,
-      "wall_sec": 162.3,
+      "wall_sec": 194.0,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5450202,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1460.4,
+      "eta_sec": 1746.0,
       "loss_curve": [
         [
           1,
@@ -526,15 +541,15 @@
       "label": "entmax15",
       "seed": 2021,
       "pid": 28441,
-      "wall_sec": 154.7,
+      "wall_sec": 186.4,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5404605,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1392.0,
+      "eta_sec": 1677.6,
       "loss_curve": [
         [
           1,
@@ -551,15 +566,15 @@
       "label": "entmax15",
       "seed": 2022,
       "pid": 28442,
-      "wall_sec": 154.4,
+      "wall_sec": 186.1,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.5431926,
-      "throughput": 0.006,
+      "throughput": 0.005,
       "throughput_unit": "ep/s",
-      "eta_sec": 1389.3,
+      "eta_sec": 1674.9,
       "loss_curve": [
         [
           1,
@@ -576,12 +591,12 @@
       "label": "entmax15",
       "seed": 2023,
       "pid": 28853,
-      "wall_sec": 68.1,
+      "wall_sec": 99.8,
       "k_launch": 20,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
-      "latest_loss": 0.5665826,
+      "latest_loss": 0.5303608,
       "throughput": null,
       "throughput_unit": "",
       "eta_sec": null,
@@ -597,6 +612,14 @@
         [
           3,
           0.5665826
+        ],
+        [
+          4,
+          0.4842682
+        ],
+        [
+          5,
+          0.5303608
         ]
       ]
     },
@@ -607,16 +630,21 @@
       "label": "assmax",
       "seed": 2021,
       "pid": 29096,
-      "wall_sec": 13.7,
+      "wall_sec": 45.4,
       "k_launch": 20,
-      "progress_pct": 0.0,
-      "step": 0,
-      "total_steps": 0,
-      "latest_loss": null,
+      "progress_pct": 5.0,
+      "step": 1,
+      "total_steps": 20,
+      "latest_loss": 0.5125138,
       "throughput": null,
       "throughput_unit": "",
       "eta_sec": null,
-      "loss_curve": []
+      "loss_curve": [
+        [
+          1,
+          0.5125138
+        ]
+      ]
     },
     {
       "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2022",
@@ -625,16 +653,21 @@
       "label": "assmax",
       "seed": 2022,
       "pid": 29132,
-      "wall_sec": 7.5,
+      "wall_sec": 39.2,
       "k_launch": 20,
-      "progress_pct": 0.0,
-      "step": 0,
-      "total_steps": 0,
-      "latest_loss": null,
+      "progress_pct": 5.0,
+      "step": 1,
+      "total_steps": 20,
+      "latest_loss": 0.4885418,
       "throughput": null,
       "throughput_unit": "",
       "eta_sec": null,
-      "loss_curve": []
+      "loss_curve": [
+        [
+          1,
+          0.4885418
+        ]
+      ]
     }
   ],
   "recent_completed": [
