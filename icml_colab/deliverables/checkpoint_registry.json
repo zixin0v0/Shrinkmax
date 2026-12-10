@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 241,
+  "total_verified_checkpoints": 275,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -323,12 +323,32 @@
       "exists": true
     },
     {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2021.pt",
       "size_mb": 0.043,
       "exists": true
     },
     {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2023.pt",
       "size_mb": 0.043,
       "exists": true
     },
@@ -363,6 +383,51 @@
       "exists": true
     },
     {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2021.pt",
       "size_mb": 0.041,
       "exists": true
@@ -374,6 +439,21 @@
     },
     {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2023.pt",
       "size_mb": 0.041,
       "exists": true
     },
@@ -390,6 +470,36 @@
     {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2023.pt",
       "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A1_tsallis1d_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A3_fixed_contraction_const_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A3_fixed_contraction_learnable_seed2021.pt",
+      "size_mb": 0.043,
       "exists": true
     },
     {
@@ -783,6 +893,21 @@
       "exists": true
     },
     {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A1_tsallis1d_seed2021.pt",
+      "size_mb": 0.02,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A3_fixed_contraction_const_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A3_fixed_contraction_learnable_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
       "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/asentmax_seed2021.pt",
       "size_mb": 0.021,
       "exists": true
@@ -873,6 +998,21 @@
       "exists": true
     },
     {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
       "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_exp_seed2021.pt",
       "size_mb": 0.019,
       "exists": true
@@ -885,6 +1025,21 @@
     {
       "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_exp_seed2023.pt",
       "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2021.pt",
+      "size_mb": 0.02,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2022.pt",
+      "size_mb": 0.02,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2023.pt",
+      "size_mb": 0.02,
       "exists": true
     },
     {
@@ -1004,6 +1159,21 @@
     },
     {
       "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2023.pt",
       "size_mb": 0.021,
       "exists": true
     },

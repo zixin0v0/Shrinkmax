@@ -272,7 +272,7 @@ with tarfile.open(out_tar, "w:gz") as tf:
             count += 1
         else:
             for f in sorted(p.rglob("*")):
-                if f.is_file() and not f.name.endswith(".tmp"):
+                if f.is_file() and not f.name.endswith(".tmp") and not f.name.startswith("resume_"):
                     tf.add(f, arcname=str(f.relative_to(base)))
                     count += 1
 print("SYNC_PACK_COUNT:" + str(count))

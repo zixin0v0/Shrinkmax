@@ -1,5 +1,5 @@
 {
-  "n_colab_completed": 74,
+  "n_colab_completed": 183,
   "n_reused_local_tsf": 287,
   "n_reused_local_trigger_rows": 360,
   "n_reused_local_counting_d2_rows": 168,
@@ -2014,6 +2014,2112 @@
         "normalizer": "assmax",
         "steps": 12000,
         "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_assmax_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "assmax",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 347.62,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 89.0869,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2023.pt",
+      "config": {
+        "normalizer": "assmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_asentmax_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "asentmax",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 357.87,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.8821,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2023.pt",
+      "config": {
+        "normalizer": "asentmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_asentmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "asentmax",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 360.57,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 93.2434,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2021.pt",
+      "config": {
+        "normalizer": "asentmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_asentmax_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "asentmax",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 359.98,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.4182,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/asentmax_seed2022.pt",
+      "config": {
+        "normalizer": "asentmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_harmonic_owl_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "harmonic_owl",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 369.66,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 74.0234,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2021.pt",
+      "config": {
+        "normalizer": "harmonic_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_harmonic_owl_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "harmonic_owl",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 370.57,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 78.2043,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2022.pt",
+      "config": {
+        "normalizer": "harmonic_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_harmonic_owl_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "harmonic_owl",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 369.97,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 70.6116,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/harmonic_owl_seed2023.pt",
+      "config": {
+        "normalizer": "harmonic_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparse_owl_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparse_owl",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 387.16,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.6501,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2022.pt",
+      "config": {
+        "normalizer": "sparse_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparse_owl_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparse_owl",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 390.76,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 26.4038,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2021.pt",
+      "config": {
+        "normalizer": "sparse_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparse_owl_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparse_owl",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 389.56,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 89.27,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparse_owl_seed2023.pt",
+      "config": {
+        "normalizer": "sparse_owl",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_tsallis1d_temp_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 377.44,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7427,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2021.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_tsallis1d_temp_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "concurrency_k": 12,
+      "wall_sec": 325.29,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 7.2710969e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2022.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_tsallis1d_temp_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "concurrency_k": 12,
+      "wall_sec": 324.99,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.4943641e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2023.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_tsallis1d_temp_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 377.9,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.9014,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2022.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_tsallis1d_temp_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 376.4,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.8516,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/tsallis1d_temp_val_seed2023.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_tsallis1d_temp_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 407.54,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.1594465e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_val_seed2021.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_fixed_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "concurrency_k": 12,
+      "wall_sec": 123.03,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 9.7075459e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2022.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_fixed_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "concurrency_k": 12,
+      "wall_sec": 156.26,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.2802181e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2021.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_fixed_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "concurrency_k": 12,
+      "wall_sec": 157.37,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.2159347e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_fixed_val_seed2023.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_fixed_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 536.43,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.2432,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2021.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_fixed_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 533.38,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.4783,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2023.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_fixed_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 536.39,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.3591,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_fixed_val_seed2022.pt",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_2d_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "concurrency_k": 12,
+      "wall_sec": 170.58,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.9109238e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2022.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_2d_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "concurrency_k": 12,
+      "wall_sec": 199.78,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 1.9040163e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2021.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_2d_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 572.53,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.3337,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2021.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_2d_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 560.5,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.4436,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2023.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_shrinkmax_2d_val_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 566.51,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.0967,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/shrinkmax_2d_val_seed2022.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws2_trigger2L2H_shrinkmax_2d_val_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS2",
+      "kind": "trigger",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "concurrency_k": 12,
+      "wall_sec": 234.05,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 1.3582308e-06,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_2d_val_seed2023.pt",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A1_tsallis1d_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A1_tsallis1d",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 401.14,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7732,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A1_tsallis1d_seed2021.pt",
+      "config": {
+        "normalizer": "tsallis1d",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A1_tsallis1d_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 399.65,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.8892,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A1_tsallis1d_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 404.16,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.5168,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 557.5,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 89.5203,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 563.53,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 84.0454,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 564.99,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 82.7759,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 566.53,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 92.4683,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 563.57,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 86.9446,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 566.61,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 81.6711,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 577.2,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.3887,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 575.64,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.8291,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 575.61,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.6338,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 580.03,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.0845,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 577.03,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.114,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 578.53,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.4446,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 575.52,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 68.1091,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 574.13,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 53.064,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 574.09,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 32.782,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 575.64,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 86.9873,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 533.49,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 45.1843,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 477.73,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 54.1809,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A1_tsallis1d_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A1_tsallis1d",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 531.99,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.4893548e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A1_tsallis1d_seed2021.pt",
+      "config": {
+        "normalizer": "tsallis1d",
+        "h": 1.0,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A1_tsallis1d_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 528.97,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.9124794e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d",
+        "h": 1.0,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A1_tsallis1d_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 461.13,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.6118597e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d",
+        "h": 1.0,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_learnable_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 640.27,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.6333471e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_learnable_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 748.82,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.8732534e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A3_fixed_contraction_learnable_seed2021.pt",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_learnable_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 762.39,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.06355e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_const_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 762.31,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.6380522e-07,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/A3_fixed_contraction_const_seed2021.pt",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 4226.54,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 4234.39,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.5667,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A3_fixed_contraction_learnable_seed2021.pt",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_const_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 4219.03,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7122,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A3_fixed_contraction_const_seed2021.pt",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_const_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 4209.99,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7305,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "concurrency_k": 10,
+      "wall_sec": 286.22,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.4210624e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 152.08,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 7.9897767e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 60.17,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.4210624e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 78.27,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.5659377e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 79.74,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 7.9897767e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_const_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "concurrency_k": 10,
+      "wall_sec": 504.58,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.5642148e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 48.13,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 9.7075459e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 78.26,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.5659377e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 76.76,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.2802181e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 85.79,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.2159347e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_const_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "concurrency_k": 10,
+      "wall_sec": 536.14,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.1909487e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "h": 1.0,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 73.73,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 7.2414583e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 67.7,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.1013312e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 99.33,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.08615e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 100.8,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.9481404e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 52.66,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.9985008e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 81.26,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.4028858e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 54.16,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.0016852e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 54.16,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.520894e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed_uncomp",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 105.33,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.7955496e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 361.14,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.9004,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.05,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 373.17,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.405,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.05,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 371.65,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.583,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.05,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 374.74,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.283,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 374.71,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.5933,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 376.21,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.5078,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.25
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 376.22,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.8801,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 379.26,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.575,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 377.75,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 69.165,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 378.0,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.4121,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 376.5,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 94.3604,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 376.5,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 91.9983,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 376.49,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7732,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 376.46,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.4629,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 382.2,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.6746,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.25,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 379.19,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.2585,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 377.69,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.3196,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 376.19,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 74.9329,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 376.19,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 93.8354,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 374.69,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.1497,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 377.68,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 83.0017,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 379.18,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.407,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 377.68,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.9839,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 377.68,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 76.0376,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2021,
+      "concurrency_k": 6,
+      "wall_sec": 344.58,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.6582,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 337.08,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.6582,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 335.58,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.8577,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_const_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "concurrency_k": 6,
+      "wall_sec": 1186.21,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.3215,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction_const",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "concurrency_k": 6,
+      "wall_sec": 1193.76,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.9299,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "fixed_contraction",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5
       }
     },
     {
