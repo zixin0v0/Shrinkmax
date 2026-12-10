@@ -5,3 +5,51 @@ BEIR protocols: {'scifact': 'full_corpus (N=5183)', 'nfcorpus': 'full_corpus (N=
   [BEIR ft softmax s=2021] step 100/400 | loss=0.6788
   [BEIR ft softmax s=2021] step 200/400 | loss=0.4762
   [BEIR ft softmax s=2021] step 300/400 | loss=0.6331
+  [BEIR ft softmax s=2021] step 400/400 | loss=0.2555
+=== [EXP-N1 BEIR] normalizer=softmax seed=2022 ===
+  [BEIR ft softmax s=2022] step 1/400 | loss=3.6914
+  [BEIR ft softmax s=2022] step 100/400 | loss=0.8158
+  [BEIR ft softmax s=2022] step 200/400 | loss=0.3729
+  [BEIR ft softmax s=2022] step 300/400 | loss=0.2920
+  [BEIR ft softmax s=2022] step 400/400 | loss=0.4523
+=== [EXP-N1 BEIR] normalizer=softmax seed=2023 ===
+  [BEIR ft softmax s=2023] step 1/400 | loss=3.6421
+  [BEIR ft softmax s=2023] step 100/400 | loss=0.8192
+  [BEIR ft softmax s=2023] step 200/400 | loss=0.5258
+  [BEIR ft softmax s=2023] step 300/400 | loss=0.3551
+  [BEIR ft softmax s=2023] step 400/400 | loss=0.4252
+=== [EXP-N1 BEIR] normalizer=entmax15 seed=2021 ===
+  [BEIR ft entmax15 s=2021] step 1/400 | loss=3.8535
+  [BEIR ft entmax15 s=2021] step 100/400 | loss=0.8408
+  [BEIR ft entmax15 s=2021] step 200/400 | loss=0.5025
+  [BEIR ft entmax15 s=2021] step 300/400 | loss=0.8324
+  [BEIR ft entmax15 s=2021] step 400/400 | loss=0.3946
+=== [EXP-N1 BEIR] normalizer=entmax15 seed=2022 ===
+  [BEIR ft entmax15 s=2022] step 1/400 | loss=3.9082
+  [BEIR ft entmax15 s=2022] step 100/400 | loss=1.3946
+  [BEIR ft entmax15 s=2022] step 200/400 | loss=0.5143
+  [BEIR ft entmax15 s=2022] step 300/400 | loss=0.4381
+  [BEIR ft entmax15 s=2022] step 400/400 | loss=0.4859
+=== [EXP-N1 BEIR] normalizer=entmax15 seed=2023 ===
+  [BEIR ft entmax15 s=2023] step 1/400 | loss=3.8345
+  [BEIR ft entmax15 s=2023] step 100/400 | loss=1.3010
+  [BEIR ft entmax15 s=2023] step 200/400 | loss=0.7543
+  [BEIR ft entmax15 s=2023] step 300/400 | loss=0.3859
+  [BEIR ft entmax15 s=2023] step 400/400 | loss=0.5159
+=== [EXP-N1 BEIR] normalizer=diffmax seed=2021 ===
+  [BEIR ft diffmax s=2021] step 1/400 | loss=5.4380
+  [BEIR ft diffmax s=2021] step 100/400 | loss=0.9986
+  [BEIR ft diffmax s=2021] step 200/400 | loss=0.5585
+  [BEIR ft diffmax s=2021] step 300/400 | loss=0.8568
+  [BEIR ft diffmax s=2021] step 400/400 | loss=0.2976
+=== [EXP-N1 BEIR] normalizer=diffmax seed=2022 ===
+  [BEIR ft diffmax s=2022] step 1/400 | loss=4.4316
+  [BEIR ft diffmax s=2022] step 100/400 | loss=1.0174
+  [BEIR ft diffmax s=2022] step 200/400 | loss=0.5829
+  [BEIR ft diffmax s=2022] step 300/400 | loss=0.5574
+  [BEIR ft diffmax s=2022] step 400/400 | loss=0.4955
+=== [EXP-N1 BEIR] normalizer=diffmax seed=2023 ===
+  [BEIR ft diffmax s=2023] step 1/400 | loss=6.5757
+  [BEIR ft diffmax s=2023] step 100/400 | loss=0.9893
+  [BEIR ft diffmax s=2023] step 200/400 | loss=0.7377
+  [BEIR ft diffmax s=2023] step 300/400 | loss=0.3841

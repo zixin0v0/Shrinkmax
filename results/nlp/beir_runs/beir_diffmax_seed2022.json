@@ -1,0 +1,17 @@
+{
+  "normalizer": "diffmax",
+  "param_count_per_head": 0,
+  "seed": 2022,
+  "checkpoint_path": "reproduction/nlp/checkpoints/modernbert_diffmax_seed2021",
+  "msmarco_dev_mrr10": 0.8295984126984132,
+  "beir_scores": {
+    "scifact": 0.3123954649586125,
+    "nfcorpus": 0.13403936187973606,
+    "fiqa": 0.09011571211159185,
+    "trec-covid": 0.420735630102816,
+    "arguana": 0.2631764406780935
+  },
+  "beir_avg_ndcg10": 0.24409252194616998,
+  "examples_per_sec": 36.47,
+  "peak_vram_gib": 13.5399
+}
