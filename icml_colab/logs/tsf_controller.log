@@ -807,3 +807,56 @@ i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=401, ckpts=276)
+[main 7654652] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 65 files changed, 15941 insertions(+), 6434 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (86%)
+ create mode 100644 icml_colab/acquire_shrinkmax-lm-hi.status.json
+ rewrite icml_colab/live_telemetry.json (86%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (86%)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/batch_summary.json
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2023.log
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=69, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=401, ckpts=276)
