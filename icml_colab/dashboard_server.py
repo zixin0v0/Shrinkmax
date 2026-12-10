@@ -26,6 +26,7 @@ LEDGER_FILE = ICML_DIR / "cu_ledger.json"
 PHASE1_FILE = ICML_DIR / "phase1_status.json"
 SCHED_STATE_FILE = ICML_DIR / "scheduler_state.json"
 LM_SCHED_STATE_FILE = ICML_DIR / "lm_scheduler_state.json"
+LM_HI_SCHED_STATE_FILE = ICML_DIR / "lm_hi_scheduler_state.json"
 LIVE_TEL_LOCAL = ICML_DIR / "live_telemetry.json"
 VAL_SEL_FILE = ICML_DIR / "val_selections.json"
 
@@ -62,7 +63,7 @@ def _get_active_session_names() -> list[str]:
             sn = str(s["session_name"])
             if sn not in names:
                 names.append(sn)
-    for st_file in (SCHED_STATE_FILE, LM_SCHED_STATE_FILE):
+    for st_file in (SCHED_STATE_FILE, LM_SCHED_STATE_FILE, LM_HI_SCHED_STATE_FILE):
         st = _read_json_safe(st_file, {}) or {}
         if st.get("active_session") and st.get("status") in ("RUNNING", "STARTING"):
             sn = str(st["active_session"])
@@ -246,6 +247,7 @@ def build_dashboard_state() -> dict[str, Any]:
     phase1 = _read_json_safe(PHASE1_FILE, {}) or {}
     sched = _read_json_safe(SCHED_STATE_FILE, {}) or {}
     lm_sched = _read_json_safe(LM_SCHED_STATE_FILE, {}) or {}
+    lm_hi_sched = _read_json_safe(LM_HI_SCHED_STATE_FILE, {}) or {}
     val_sels = _read_json_safe(VAL_SEL_FILE, {}) or {}
 
     active_names = _get_active_session_names()
@@ -356,6 +358,7 @@ def build_dashboard_state() -> dict[str, Any]:
         "poller": poller,
         "scheduler": sched,
         "lm_scheduler": lm_sched,
+        "lm_hi_scheduler": lm_hi_sched,
         "phase1": phase1,
         "cu": {
             "initial_balance": ledger.get("initial_balance_cu", 1022.94),
@@ -453,7 +456,8 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     </div>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
       <span class="pill"><span class="dot" id="sched-dot"></span>TSF: <b id="sched-status">-</b> (<span id="sched-wave">-</span>)</span>
-      <span class="pill"><span class="dot" id="lm-dot"></span>LM: <b id="lm-status">-</b> (<span id="lm-stage">-</span>)</span>
+      <span class="pill"><span class="dot" id="lm-dot"></span>LM-L4: <b id="lm-status">-</b> (<span id="lm-stage">-</span>)</span>
+      <span class="pill"><span class="dot" id="lmhi-dot"></span>LM-HI: <b id="lmhi-status">-</b> (<span id="lmhi-stage">-</span>)</span>
       <span class="pill">自动刷新: <b>5s</b> · <span id="sync-time" class="mono">--:--:--</span></span>
     </div>
   </div>
@@ -679,6 +683,12 @@ async function refresh() {
     document.getElementById('lm-stage').textContent = (s.lm_scheduler && s.lm_scheduler.current_stage) || '-';
     const lmDot = document.getElementById('lm-dot');
     lmDot.className = 'dot' + (lmSt === 'ERROR' ? ' err' : (lmSt === 'RUNNING' ? '' : ' warn'));
+
+    const lmhiSt = (s.lm_hi_scheduler && s.lm_hi_scheduler.status) || 'IDLE';
+    document.getElementById('lmhi-status').textContent = lmhiSt;
+    document.getElementById('lmhi-stage').textContent = (s.lm_hi_scheduler && s.lm_hi_scheduler.current_stage) || '-';
+    const lmhiDot = document.getElementById('lmhi-dot');
+    lmhiDot.className = 'dot' + (lmhiSt === 'ERROR' ? ' err' : (lmhiSt === 'RUNNING' ? '' : ' warn'));
 
     const cu = s.cu || {};
     const spent = Number(cu.spent || 0);

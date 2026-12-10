@@ -33,10 +33,10 @@ PRIMARY_TRAINING_CU = 450.0
 ELASTIC_BUFFER_CU = 50.0
 
 SINGLE_GPU_DEFAULT_RATES = {
-    "T4": 1.96,
+    "T4": 1.32,
     "L4": 2.73,
     "V100": 5.36,
-    "G4": 7.50,
+    "G4": 12.35,
     "A100": 9.59,
     "H100": 15.00,
 }
@@ -62,27 +62,32 @@ def query_colab_usage(retries: int = 4) -> dict[str, Any]:
     """Query live Colab CU balance, burn rate, and active assignments via ADC with retry."""
     last_err = ""
     for attempt in range(1, retries + 1):
-        proc = subprocess.run(
-            ["colab", "--auth=adc", "usage"],
-            capture_output=True,
-            text=True,
-            timeout=60,
-        )
-        out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-        if proc.returncode == 0:
-            m_bal = BALANCE_RE.search(out)
-            m_rate = RATE_RE.search(out)
-            m_act = ACTIVE_RE.search(out)
-            if m_bal:
-                return {
-                    "timestamp": utc_now(),
-                    "epoch_sec": round(time.time(), 2),
-                    "balance_cu": float(m_bal.group(1)),
-                    "usage_rate_cu_per_hr": float(m_rate.group(1)) if m_rate else 0.0,
-                    "active_assignments": int(m_act.group(1)) if m_act else 0,
-                    "raw": out.strip(),
-                }
-        last_err = f"rc={proc.returncode}: {out}"
+        try:
+            proc = subprocess.run(
+                ["colab", "--auth=adc", "usage"],
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+            if proc.returncode == 0:
+                m_bal = BALANCE_RE.search(out)
+                m_rate = RATE_RE.search(out)
+                m_act = ACTIVE_RE.search(out)
+                if m_bal:
+                    return {
+                        "timestamp": utc_now(),
+                        "epoch_sec": round(time.time(), 2),
+                        "balance_cu": float(m_bal.group(1)),
+                        "usage_rate_cu_per_hr": float(m_rate.group(1)) if m_rate else 0.0,
+                        "active_assignments": int(m_act.group(1)) if m_act else 0,
+                        "raw": out.strip(),
+                    }
+            last_err = f"rc={proc.returncode}: {out}"
+        except subprocess.TimeoutExpired:
+            last_err = "TimeoutExpired(60s)"
+        except Exception as e:
+            last_err = str(e)
         if attempt < retries:
             time.sleep(3 * attempt)
     raise RuntimeError(f"colab --auth=adc usage failed after {retries} attempts: {last_err}")
@@ -182,8 +187,8 @@ def record_snapshot(note: str = "", workstream: str = "") -> dict[str, Any]:
                     rate_s = 2.73
                 elif "A100" in gpu_t and (rate_s <= 0.1 or rate_s > 11.5):
                     rate_s = 9.59
-                elif "G4" in gpu_t and (rate_s <= 0.1 or rate_s > 12.0):
-                    rate_s = 7.50
+                elif "G4" in gpu_t and (rate_s <= 0.1 or rate_s > 16.0):
+                    rate_s = 12.35
                 sm_spent += hrs * rate_s
         sm_spent = round(sm_spent, 4)
         # Use Shrinkmax-only spend when active sessions exist, never exceeding actual account drop if smaller

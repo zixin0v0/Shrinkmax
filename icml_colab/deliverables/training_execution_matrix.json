@@ -1,5 +1,5 @@
 {
-  "n_colab_completed": 354,
+  "n_colab_completed": 359,
   "n_reused_local_tsf": 287,
   "n_reused_local_trigger_rows": 360,
   "n_reused_local_counting_d2_rows": 168,
@@ -620,20 +620,52 @@
     },
     "lm51m:shrinkmax_fixed": {
       "tune_group": "lm51m:shrinkmax_fixed",
-      "n_candidates": 2,
+      "n_candidates": 12,
       "val_metric_name": "val_ppl",
       "higher_is_better": false,
-      "best_val_metric": 164.485,
-      "winner_run_id": "ws3_lm51m_sfix_b0.5_a1.5_h1.0_s2021",
+      "best_val_metric": 150.8526,
+      "winner_run_id": "ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021",
       "selected_params": {
         "normalizer": "shrinkmax_fixed",
         "init_beta": 0.5,
-        "init_alpha": 1.5,
+        "init_alpha": 1.0,
         "init_tau": null,
-        "h": 1.0
+        "h": 0.25
       },
       "zero_test_leakage_verified": true,
       "all_candidates": [
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021",
+          "val_metric": 150.8526,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h0.5_s2021",
+          "val_metric": 154.3685,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h1.0_s2021",
+          "val_metric": 154.4991,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021",
+          "val_metric": 164.161,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.25
+        },
         {
           "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h1.0_s2021",
           "val_metric": 164.485,
@@ -643,12 +675,60 @@
           "h": 1.0
         },
         {
+          "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h0.5_s2021",
+          "val_metric": 170.4733,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
           "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.5_s2021",
           "val_metric": 193.9351,
           "init_beta": 0.75,
           "init_alpha": 2.0,
           "init_tau": null,
           "h": 0.5
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
+          "val_metric": 196.188,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h1.0_s2021",
+          "val_metric": 220.4242,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h0.5_s2021",
+          "val_metric": 223.2218,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h0.25_s2021",
+          "val_metric": 223.8041,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+          "val_metric": 237.8968,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 0.25
         }
       ]
     },
@@ -8849,6 +8929,131 @@
         "h": 1.0,
         "init_beta": 0.5,
         "init_alpha": 1.25,
+        "init_tau": 1.0,
+        "beta": 0.5,
+        "alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2022,
+      "concurrency_k": 14,
+      "wall_sec": 507.66,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.4226289,
+      "checkpoint_path": "",
+      "config": {
+        "tslib_norm": "shrinkmax_learnable",
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336,
+        "h": 0.1,
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "beta": 0.5,
+        "alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2022,
+      "concurrency_k": 14,
+      "wall_sec": 508.86,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.4234652,
+      "checkpoint_path": "",
+      "config": {
+        "tslib_norm": "shrinkmax_learnable",
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "beta": 0.5,
+        "alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2022,
+      "concurrency_k": 14,
+      "wall_sec": 510.12,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.4288078,
+      "checkpoint_path": "",
+      "config": {
+        "tslib_norm": "shrinkmax_learnable",
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "beta": 0.5,
+        "alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2021,
+      "concurrency_k": 14,
+      "wall_sec": 855.51,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.4394352,
+      "checkpoint_path": "",
+      "config": {
+        "tslib_norm": "shrinkmax_learnable",
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "beta": 0.5,
+        "alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2022,
+      "concurrency_k": 14,
+      "wall_sec": 508.12,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.4244017,
+      "checkpoint_path": "",
+      "config": {
+        "tslib_norm": "shrinkmax_learnable",
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "beta": 0.5,
         "alpha": 1.5

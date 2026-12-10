@@ -1,0 +1,94 @@
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm-hi' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm-hi --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm-hi' not found.
+
+STDERR:
+); acquiring GPU ['G4', 'H100', 'A100']...
+[ACQUIRE rnd=1] Requesting Colab GPU=G4 [] as 'shrinkmax-lm-hi'...
+[ACQUIRE] Acquired G4 []: {'gpu_name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'vram_gib': 95.59, 'bf16_supported': True, 'cpu_count': 48, 'ram_gib': 176.88, 'python_version': '3.13.18'}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (113.22 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm-hi: G4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 113.9s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-CTRL] lm51m:shrinkmax_2d still tuning on L4 (<9/9); running all 13 independent WS5/WS7-LM tasks first (zero leakage)!
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) heavy=False -> mb=32, ga=2 (eff=64), K=4..4, chunk=4
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=10, already_done=0, pending=10 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/3 (4 tasks, start_k=4, max_k=4, fixed_k=4)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 1952, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-10T16:48:53Z', 'started_epoch': 1796921333.38}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 fail=0 | K=4 | GPU=99.0% VRAM=91.517/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 fail=0 | K=4 | GPU=98.0% VRAM=91.517/95.593G
+[LM-SUBWAVE RETRY 1/4] wave5b_lm51m_160M error: Command '['colab', '--auth=adc', 'usage']' timed out after 60 seconds
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) heavy=False -> mb=32, ga=2 (eff=64), K=4..4, chunk=4
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=10, already_done=0, pending=10 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/3 (4 tasks, start_k=4, max_k=4, fixed_k=4)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 3008, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-10T16:52:46Z', 'started_epoch': 1796921566.42}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=1 fail=0 | K=1 | GPU=99.0% VRAM=91.517/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=DONE | done=0/4 run=4 fail=0 | K=4 | GPU=99.0% VRAM=91.517/95.593G
+[DETACHED wave5b_lm51m_160M] Chunk finished with state: {'status': 'DONE', 'pid': 3008, 'exitcode': 0, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-10T16:52:46Z', 'finished_utc': '2026-12-10T16:54:05Z', 'wall_sec': 78.7}
+[SYNC] Started async background checkpoint sync for shrinkmax-lm-hi so GPU launches next chunk with zero idle gap.
+[CU LEDGER] Balance=909.68 CU | Spent=99.92 / 500.00 CU | RemPrimary=350.08 CU | Rate=24.67 CU/hr
+[DETACHED wave5b_lm51m_160M] Launching chunk 2/3 (4 tasks, start_k=4, max_k=4, fixed_k=4)...
+[SYNC] Synced 11 new files (0.00 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 3754, 'batch_file': '/content/chunk_wave5b_lm51m_160M_4.json', 'started_utc': '2026-12-10T16:54:56Z', 'started_epoch': 1796921696.09}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 fail=0 | K=4 | GPU=99.0% VRAM=91.517/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5b_lm51m_160M (pid=1952) on shrinkmax-lm-hi...
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5b_lm51m_160M (pid=1952) on shrinkmax-lm-hi...
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G

@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import datetime as dt
 import json
+import os
 import random
+import re
 import subprocess
 import sys
 import tarfile
@@ -22,8 +25,19 @@ sys.path.insert(0, str(ICML_DIR))
 import cu_ledger  # noqa: E402
 
 
-def colab_cmd(args: list[str], timeout: int = 300, check: bool = True, input_text: str | None = None, retries: int = 3) -> subprocess.CompletedProcess:
+def colab_cmd(
+    args: list[str],
+    timeout: int = 300,
+    check: bool = True,
+    input_text: str | None = None,
+    retries: int = 3,
+    env_overrides: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess:
     cmd = ["colab", "--auth=adc", *args]
+    run_env = None
+    if env_overrides:
+        run_env = dict(os.environ)
+        run_env.update(env_overrides)
     proc = None
     for attempt in range(1, retries + 1):
         try:
@@ -33,6 +47,7 @@ def colab_cmd(args: list[str], timeout: int = 300, check: bool = True, input_tex
                 capture_output=True,
                 text=True,
                 timeout=timeout,
+                env=run_env,
             )
         except subprocess.TimeoutExpired as te:
             proc = subprocess.CompletedProcess(
@@ -110,26 +125,59 @@ def build_workspace_bundle(include_tsf_data: bool = True) -> Path:
 
 
 def classify_acquire_error(err_text: str, rc: int) -> str:
+    """Order-safe Colab allocation error classifier (aligned with NIPS27-RL colab_runner.py).
+
+    Checks 503/stockout and concurrency/quota BEFORE auth so HTTP 503 HTML / --logtostderr
+    timestamps or request IDs containing '401'/'403' never misclassify as AUTH_OR_ENTITLEMENT_ERROR.
+    """
     low = err_text.lower()
-    if any(tok in low for tok in ("401", "403", "unauthorized", "forbidden", "invalid credentials", "no valid default credentials")):
-        return "AUTH_OR_ENTITLEMENT_ERROR"
-    if any(tok in low for tok in ("400", "not available for your", "tier", "entitlement", "invalid accelerator")):
-        return "TIER_UNSUPPORTED_OR_400"
-    if any(tok in low for tok in ("too many sessions", "concurrency", "usage limit", "compute units exhausted")):
+    if rc == 124 or any(
+        tok in low
+        for tok in (
+            "http 503", "<b>503.</b>", "unavailable", "stockout", "no backend",
+            "capacity", "cannot assign", "failed to assign", "temporarily",
+            "timeout", "connection", "http 502", "http 500", "http 429",
+        )
+    ):
+        return "CAPACITY_STOCKOUT_OR_503"
+    if any(
+        tok in low
+        for tok in (
+            "too many", "concurrent", "quota", "assignment limit",
+            "maximum number of", "insufficient compute", "compute units",
+            "limit exceeded", "resource_exhausted",
+        )
+    ):
         return "ACCOUNT_CONCURRENCY_OR_CU_LIMIT"
-    if rc == 124 or any(tok in low for tok in ("503", "502", "504", "429", "timeout", "unavailable", "capacity", "cannot assign")):
+    if any(tok in low for tok in ("http 400", "not available for your", "invalid accelerator")):
+        return "TIER_UNSUPPORTED_OR_400"
+    if re.search(r"\b(http\s+40[13]|status[=: ]+40[13])\b", low) or any(
+        tok in low
+        for tok in ("unauthorized", "forbidden", "invalid_grant", "missing scope", "unauthenticated", "no valid default credentials")
+    ):
+        return "AUTH_OR_ENTITLEMENT_ERROR"
+    if "503" in low:
         return "CAPACITY_STOCKOUT_OR_503"
     return "UNKNOWN_ERROR"
+
+
+def _write_acquire_status(session_name: str, payload: dict[str, Any]) -> None:
+    p = ICML_DIR / f"acquire_{session_name}.status.json"
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, indent=2))
+    tmp.replace(p)
 
 
 def acquire_gpu_session(
     session_name: str,
     gpu_preference: list[str],
     high_mem: bool = False,
-    max_rounds: int = 5,
-    backoff_schedule: tuple[int, ...] = (120, 300, 600, 900),
+    max_rounds: int = 12,
+    backoff_schedule: tuple[int, ...] = (60, 120, 180, 300, 300),
 ) -> tuple[str, dict[str, Any]]:
-    """Acquire a Colab GPU runtime with preference cascade, strict error classification, and compliant jittered backoff."""
+    """Acquire a Colab GPU runtime using NIPS27-RL fast-fail query pattern:
+    `COLAB_CLI_ASSIGN_RETRIES=0` + `--logtostderr`, order-safe error classification,
+    atomic `acquire_<session>.status.json`, and compliant jittered exponential backoff."""
     allowed, led = cu_ledger.can_claim_new_work(estimated_cu=1.0, allow_elastic=True)
     if not allowed:
         raise RuntimeError(f"Budget guard refused new session: spent={led['cumulative_spent_cu']} / 500 CU")
@@ -139,36 +187,74 @@ def acquire_gpu_session(
     if f"[{session_name}]" in sess_out:
         print(f"[ACQUIRE] Session '{session_name}' already active on server.", flush=True)
         hw = probe_remote_hw(session_name)
+        _write_acquire_status(session_name, {
+            "status": "ACQUIRED_EXISTING",
+            "session": session_name,
+            "hardware": hw.get("gpu_name", gpu_preference[0]),
+            "timestamp": cu_ledger.utc_now(),
+            "cu_balance": led.get("current_balance_cu"),
+        })
         return hw.get("gpu_name", gpu_preference[0]), hw
 
     last_err = ""
+    last_err_cls = "UNKNOWN_ERROR"
     unsupported_tiers: set[str] = set()
     for rnd in range(1, max_rounds + 1):
+        # Re-check if session appeared in server listing
+        sess_out = colab_cmd(["sessions"], check=False).stdout
+        if f"[{session_name}]" in sess_out:
+            hw = probe_remote_hw(session_name)
+            return hw.get("gpu_name", gpu_preference[0]), hw
+
         for gpu in gpu_preference:
             if gpu in unsupported_tiers:
                 continue
             variants = [["--high-mem"], []] if (high_mem and gpu in ("A100", "T4")) else [[]]
             for extra in variants:
                 pre_rate = float(cu_ledger.query_colab_usage(retries=2).get("usage_rate_cu_per_hr", 0.0))
-                args = ["new", "-s", session_name, "--gpu", gpu, *extra]
-                print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} {extra} as '{session_name}'...", flush=True)
-                proc = colab_cmd(args, timeout=120, check=False, retries=1)
+                args = ["--logtostderr", "new", "-s", session_name, "--gpu", gpu, *extra]
+                print(f"[{cu_ledger.utc_now()}] [acquire] attempt={rnd} session={session_name} tier={gpu} {extra}", flush=True)
+                proc = colab_cmd(
+                    args,
+                    timeout=120,
+                    check=False,
+                    retries=1,
+                    env_overrides={"COLAB_CLI_ASSIGN_RETRIES": "0"},
+                )
                 if proc.returncode == 0:
                     time.sleep(3)
                     hw = probe_remote_hw(session_name)
                     time.sleep(5)
-                    cu_ledger.log_session_start(session_name, gpu, hw, pre_start_rate=pre_rate)
+                    led_after = cu_ledger.log_session_start(session_name, gpu, hw, pre_start_rate=pre_rate)
+                    _write_acquire_status(session_name, {
+                        "status": "ACQUIRED",
+                        "session": session_name,
+                        "hardware": hw.get("gpu_name", gpu),
+                        "tier": gpu,
+                        "attempts": rnd,
+                        "timestamp": cu_ledger.utc_now(),
+                        "cu_balance": led_after.get("current_balance_cu"),
+                        "account_usage_rate_per_hr": led_after.get("current_rate_cu_per_hr"),
+                        "shrinkmax_spent_cu": led_after.get("cumulative_spent_cu"),
+                    })
                     print(f"[ACQUIRE] Acquired {gpu} {extra}: {hw}", flush=True)
                     return gpu, hw
                 last_err = (proc.stdout + "\n" + proc.stderr).strip()
                 err_cls = classify_acquire_error(last_err, proc.returncode)
-                print(f"[ACQUIRE] GPU={gpu} {extra} failed ({err_cls}, rc={proc.returncode}): {last_err[:300]}", flush=True)
+                last_err_cls = err_cls
+                print(f"[{cu_ledger.utc_now()}] [acquire] failed tier={gpu} class={err_cls} (rc={proc.returncode}): {last_err[-500:]}", flush=True)
                 if proc.returncode == 124:
                     colab_cmd(["stop", "-s", session_name], timeout=45, check=False, retries=1)
                 if err_cls == "AUTH_OR_ENTITLEMENT_ERROR":
-                    raise RuntimeError(f"AUTH_OR_ENTITLEMENT_ERROR acquiring {gpu}: {last_err[:500]}")
-                if err_cls == "ACCOUNT_CONCURRENCY_OR_CU_LIMIT":
-                    raise RuntimeError(f"ACCOUNT_CONCURRENCY_OR_CU_LIMIT acquiring {gpu}: {last_err[:500]}")
+                    _write_acquire_status(session_name, {
+                        "status": "AUTH_BLOCKED",
+                        "session": session_name,
+                        "error_class": err_cls,
+                        "error": last_err[-800:],
+                        "attempts": rnd,
+                        "timestamp": cu_ledger.utc_now(),
+                    })
+                    raise RuntimeError(f"AUTH_OR_ENTITLEMENT_ERROR acquiring {gpu}: {last_err[-500:]}")
                 if err_cls == "TIER_UNSUPPORTED_OR_400":
                     unsupported_tiers.add(gpu)
                     break
@@ -176,11 +262,34 @@ def acquire_gpu_session(
             break
         if rnd < max_rounds:
             base_wait = backoff_schedule[min(rnd - 1, len(backoff_schedule) - 1)]
-            wait_s = int(base_wait * random.uniform(0.85, 1.15))
-            print(f"[ACQUIRE] All candidate GPUs stocked out; compliant backoff {wait_s}s before round {rnd+1}...", flush=True)
+            wait_s = max(45, int(round(base_wait * random.uniform(0.85, 1.15))))
+            next_at = dt.datetime.fromtimestamp(time.time() + wait_s, tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            led_w = cu_ledger.record_snapshot(note=f"wait_backoff:{session_name}")
+            _write_acquire_status(session_name, {
+                "status": "WAITING",
+                "session": session_name,
+                "tiers": gpu_preference,
+                "attempts": rnd,
+                "last_error_class": last_err_cls,
+                "last_error": last_err[-600:],
+                "sleep_seconds": wait_s,
+                "next_attempt_utc": next_at,
+                "cu_balance": led_w.get("current_balance_cu"),
+                "account_active_assignments": led_w.get("active_assignments"),
+                "updated_at": cu_ledger.utc_now(),
+            })
+            print(f"[{cu_ledger.utc_now()}] [acquire] backing off {wait_s}s (next={next_at}, class={last_err_cls})", flush=True)
             time.sleep(wait_s)
 
-    raise RuntimeError(f"Failed to acquire any GPU in {gpu_preference} after {max_rounds} rounds. Last error:\n{last_err}")
+    _write_acquire_status(session_name, {
+        "status": "MAX_ATTEMPTS_EXCEEDED",
+        "session": session_name,
+        "error_class": last_err_cls,
+        "error": last_err[-800:],
+        "attempts": max_rounds,
+        "timestamp": cu_ledger.utc_now(),
+    })
+    raise RuntimeError(f"Failed to acquire any GPU in {gpu_preference} after {max_rounds} rounds. Last error:\n{last_err[-800:]}")
 
 
 def probe_remote_hw(session_name: str) -> dict[str, Any]:
@@ -485,12 +594,27 @@ def launch_remote_batch_detached(
     )
 
     launch_code = (
-        "import json, subprocess, sys, time\n"
+        "import json, os, subprocess, sys, time\n"
         "from pathlib import Path\n"
         f"cfg = {json.dumps(cfg_payload)}\n"
         f"sup_body = {json.dumps(sup_body)}\n"
         "out_dir = Path(cfg['out_dir'])\n"
         "out_dir.mkdir(parents=True, exist_ok=True)\n"
+        "pid_file = out_dir / 'runner.pid'\n"
+        "state_path = out_dir / 'runner.state.json'\n"
+        "if pid_file.exists():\n"
+        "    try:\n"
+        "        old_pid = int(pid_file.read_text().strip())\n"
+        "        if old_pid > 1 and os.path.exists(f'/proc/{old_pid}'):\n"
+        "            cmdline = Path(f'/proc/{old_pid}/cmdline').read_text(errors='replace')\n"
+        "            if 'remote_runner.py' in cmdline:\n"
+        "                st_ex = json.loads(state_path.read_text()) if state_path.exists() else {}\n"
+        "                st_ex.update({'status': 'RUNNING', 'pid': old_pid, 'reattached': True})\n"
+        "                state_path.write_text(json.dumps(st_ex, indent=2))\n"
+        "                print('DETACHED_JSON:' + json.dumps(st_ex))\n"
+        "                sys.exit(0)\n"
+        "    except Exception:\n"
+        "        pass\n"
         "for fname in ('STOP', 'TARGET_K', 'runner.exitcode'):\n"
         "    p = out_dir / fname\n"
         "    if p.exists():\n"
@@ -499,7 +623,6 @@ def launch_remote_batch_detached(
         "cfg_path.write_text(json.dumps(cfg, indent=2))\n"
         "sup_path = out_dir / '_launch_sup.py'\n"
         "sup_path.write_text(sup_body)\n"
-        "state_path = out_dir / 'runner.state.json'\n"
         "state_path.write_text(json.dumps({'status': 'STARTING', 'batch_file': cfg['batch_file']}))\n"
         "subprocess.Popen([sys.executable, str(sup_path), str(cfg_path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)\n"
         "time.sleep(2.5)\n"

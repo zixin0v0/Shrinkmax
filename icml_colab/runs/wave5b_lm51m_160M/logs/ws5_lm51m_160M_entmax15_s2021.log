@@ -1,0 +1,28 @@
+[W1210 16:53:53.880778751 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17367040, total: 101974081536).
+[W1210 16:53:53.895533740 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17367040, total: 101974081536).
+Traceback (most recent call last):
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 391, in <module>
+    main()
+    ~~~~^^
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 363, in main
+    report = run_train_or_pilot(args)
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 192, in run_train_or_pilot
+    _, loss = model(x, y)
+              ~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 204, in forward
+    x, st = blk(x, cos, sin, return_stats=return_health)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 148, in forward
+    attn = self.norm_op(scores.float(), is_causal=True)
+                        ~~~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 236.56 MiB is free. Process 1953 has 23.61 GiB memory in use. Process 1959 has 21.30 GiB memory in use. Process 1962 has 23.29 GiB memory in use. Process 1974 has 23.29 GiB memory in use. Including non-PyTorch memory, this process has 3.22 GiB memory in use. Of the allocated memory 2.51 GiB is allocated by PyTorch, and 70.17 MiB is reserved by PyTorch but unallocated.

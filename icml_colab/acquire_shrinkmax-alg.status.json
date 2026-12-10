@@ -1,0 +1,11 @@
+{
+  "status": "ACQUIRED",
+  "session": "shrinkmax-alg",
+  "hardware": "NVIDIA L4",
+  "tier": "L4",
+  "attempts": 3,
+  "timestamp": "2026-12-10T17:12:22Z",
+  "cu_balance": 903.61,
+  "account_usage_rate_per_hr": 24.67,
+  "shrinkmax_spent_cu": 104.972
+}

@@ -51,13 +51,18 @@ def write_state(payload: dict[str, Any]) -> None:
     tmp.replace(STATE_FILE)
 
 
-def ensure_lm_session(session_name: str, gpu_preference: list[str], train_tokens: int = 420_000_000) -> tuple[str, dict[str, Any]]:
+def ensure_lm_session(
+    session_name: str,
+    gpu_preference: list[str],
+    train_tokens: int = 420_000_000,
+    max_rounds: int = 10,
+) -> tuple[str, dict[str, Any]]:
     try:
         hw = colab_ops.probe_remote_hw(session_name)
         gpu_tier = hw.get("gpu_name", gpu_preference[0])
     except Exception as e:
         print(f"[LM-RECOVERY] Probe failed on '{session_name}' ({e}); acquiring GPU {gpu_preference}...", flush=True)
-        gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False)
+        gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False, max_rounds=max_rounds)
         backend = colab_ops.setup_remote_env(session_name, include_tsf_data=False)
         print(f"[LM-SCHED] Provisioned {session_name}: {gpu_tier} | backend={backend}", flush=True)
     lm_scheduler.prepare_remote_lm_data(session_name, train_tokens=train_tokens, val_tokens=5_000_000)
@@ -86,8 +91,8 @@ def choose_lm_packing(tier: str, is_shrinkmax_heavy: bool, vram_gib: float) -> t
                 return 8, 8, 2, 2
         else:
             # Fast non-Shrinkmax 51M LM (softmax, tsallis, entmax15, assmax, asentmax, softpick, fixed_contraction)
-            if vram_gib >= 90.0:      # G4 96GB: mb=32 (~19.4G) x K=4 = 77.6 GiB (81% VRAM!)
-                return 32, 2, 4, 4
+            if vram_gib >= 90.0:      # G4 96GB: mb=32 (~22.8G) x K=3 = 68.5 GiB (72% VRAM) or mb=16 (~12.5G) x K=6 = 75 GiB (78% VRAM, zero OOM headroom!)
+                return 16, 4, 5, 6
             elif vram_gib >= 75.0:    # H100 / A100-80GB: mb=32 (~19.4G) x K=3 = 58.2 GiB (73% VRAM!)
                 return 32, 2, 3, 3
             elif vram_gib >= 38.0:    # A100-40GB: mb=16 (~10.2G) x K=3 = 30.6 GiB (76.5% VRAM!)
@@ -230,7 +235,14 @@ def main() -> None:
     p.add_argument("--lm124m_steps", type=int, default=11900)
     p.add_argument("--stop_when_done", action="store_true", default=False)
     p.add_argument("--handoff_peer", default="4141c619-30d6-4c78-9411-a7894005a4f1")
+    p.add_argument("--state_file", default="")
+    p.add_argument("--max_acquire_rounds", type=int, default=12)
     args = p.parse_args()
+
+    global STATE_FILE, EXITCODE_FILE
+    if args.state_file:
+        STATE_FILE = Path(args.state_file)
+        EXITCODE_FILE = STATE_FILE.with_suffix(".exitcode")
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     if EXITCODE_FILE.exists():
@@ -253,7 +265,7 @@ def main() -> None:
 
     rc = 0
     try:
-        gpu_tier, hw = ensure_lm_session(args.session, args.gpus)
+        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=args.max_acquire_rounds)
         state["gpu_tier"] = gpu_tier
         state["hw_info"] = hw
         state["status"] = "RUNNING"
@@ -302,9 +314,22 @@ def main() -> None:
                 orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 30/30 51M LM validation tuning (zero test leakage)")
 
             elif stg == "lm51m_formal":
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M")
+                sels_now = orchestrator.load_val_selections()
+                s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
                 tasks = lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)
                 done = orchestrator.load_all_completed_runs()
-                rem = [t for t in tasks if t["run_id"] not in done]
+                s2d_dep_labels = {
+                    "shrinkmax_2d_val", "A2_shrinkmax_2d_temp",
+                    "A3_fixed_contraction_learnable", "A3_fixed_contraction_const",
+                    "A4a_comp_b0.5_a1.5", "A4a_uncomp_b0.5_a1.5",
+                    "A4a_comp_b0.5_a2.0", "A4a_uncomp_b0.5_a2.0",
+                }
+                if not s2d_ready:
+                    print("[LM-CTRL] lm51m:shrinkmax_2d still tuning on L4 (<9/9); running all 13 independent WS5/WS7-LM tasks first (zero leakage)!", flush=True)
+                    rem = [t for t in tasks if t["run_id"] not in done and t["label"] not in s2d_dep_labels]
+                else:
+                    rem = [t for t in tasks if t["run_id"] not in done]
                 # Run Fast non-Shrinkmax methods packed at high K first (finishes all baselines + A1/A3 super fast!),
                 # then Shrinkmax core contenders (3-seed closed cells!) + A2/A4a ablations!
                 fast_rem = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
@@ -341,10 +366,36 @@ def main() -> None:
                         state["status"] = "BUDGET_STOP"
                         break
 
+                # Re-check if s2d finished while we ran independent tasks; if so, run s2d-dependent wave5b tasks now!
+                if not s2d_ready and state["status"] == "RUNNING":
+                    sels_after = orchestrator.load_val_selections()
+                    if int(sels_after.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9:
+                        tasks2 = lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)
+                        done2 = orchestrator.load_all_completed_runs()
+                        rem2 = [t for t in tasks2 if t["run_id"] not in done2]
+                        fast2 = [t for t in rem2 if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
+                        heavy2 = [t for t in rem2 if t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
+                        if fast2:
+                            run_lm_subwave(
+                                args.session, args.gpus, "wave5b_lm51m_160M", fast2,
+                                tier="60m", is_shrinkmax_heavy=False, workstream_tag="WS5_WS7_lm51m_fast",
+                                sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0,
+                            )
+                        if heavy2:
+                            run_lm_subwave(
+                                args.session, args.gpus, "wave5b_lm51m_160M", heavy2,
+                                tier="60m", is_shrinkmax_heavy=True, workstream_tag="WS5_WS7_lm51m_shrinkmax",
+                                sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=8.0,
+                            )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token remaining s2d/ablation runs")
+
             elif stg == "lm124m_formal":
+                wait_for_inflight_lm(args.session, "wave6_lm124m_390M")
+                sels_now = orchestrator.load_val_selections()
+                s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
                 tasks = lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)
                 done = orchestrator.load_all_completed_runs()
-                rem = [t for t in tasks if t["run_id"] not in done]
+                rem = [t for t in tasks if t["run_id"] not in done and (s2d_ready or t["label"] != "shrinkmax_2d_val")]
                 # Execute in priority order: core contenders seed 2021 -> remaining seed 2021 -> 3-seed closing
                 # Group consecutive fast vs heavy tasks so VRAM packing stays optimal while preserving priority!
                 fast_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]

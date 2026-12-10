@@ -782,15 +782,18 @@ def execute_wave_detached(
 
             # Live budget check while batch is running -> send graceful STOP if approaching cap!
             if not stop_sent:
-                ok_mid, led_mid = cu_ledger.can_claim_new_work(estimated_cu=min_estimated_cu, allow_elastic=allow_elastic)
-                if not ok_mid:
-                    print(
-                        f"[BUDGET WIND-DOWN] Spent={led_mid['cumulative_spent_cu']:.2f} CU -> sending graceful STOP to {session_name}/{wave_name}!",
-                        flush=True,
-                    )
-                    colab_ops.signal_remote_stop(session_name, remote_wave_dir)
-                    stop_sent = True
-                    budget_stopped = True
+                try:
+                    ok_mid, led_mid = cu_ledger.can_claim_new_work(estimated_cu=min_estimated_cu, allow_elastic=allow_elastic)
+                    if not ok_mid:
+                        print(
+                            f"[BUDGET WIND-DOWN] Spent={led_mid['cumulative_spent_cu']:.2f} CU -> sending graceful STOP to {session_name}/{wave_name}!",
+                            flush=True,
+                        )
+                        colab_ops.signal_remote_stop(session_name, remote_wave_dir)
+                        stop_sent = True
+                        budget_stopped = True
+                except Exception as be:
+                    print(f"[BUDGET-CHECK WARN {session_name}] transient usage query error (continuing poll): {be}", flush=True)
 
             # Periodic incremental sync of completed.jsonl (and LM resume checkpoints)
             now_ts = time.time()

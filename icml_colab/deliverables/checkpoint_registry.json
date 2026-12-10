@@ -95,14 +95,14 @@
     },
     "lm51m:shrinkmax_fixed": {
       "val_metric_name": "val_ppl",
-      "n_candidates": 2,
-      "best_val_metric": 164.485,
+      "n_candidates": 12,
+      "best_val_metric": 150.8526,
       "selected_params": {
         "normalizer": "shrinkmax_fixed",
         "init_beta": 0.5,
-        "init_alpha": 1.5,
+        "init_alpha": 1.0,
         "init_tau": null,
-        "h": 1.0
+        "h": 0.25
       },
       "zero_test_leakage_verified": true
     },

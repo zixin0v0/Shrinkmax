@@ -133,7 +133,7 @@ def build_wave5b_lm51m_formal_and_ablations(
     """WS5 + WS7-LM: 51M Causal LM at unified ~160M-token budget (4,883 steps x 32,768 tok = 160.0M tok)."""
     sels = orchestrator.load_val_selections()
     s_fix = sels["lm51m:shrinkmax_fixed"]["selected_params"]
-    s_2d = sels["lm51m:shrinkmax_2d"]["selected_params"]
+    s_2d = sels.get("lm51m:shrinkmax_2d", {}).get("selected_params", {"h": 0.5, "init_beta": 0.5, "init_alpha": 1.5})
     s_ts = sels["lm51m:tsallis1d_temp"]["selected_params"]
 
     common = {

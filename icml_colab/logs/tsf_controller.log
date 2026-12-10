@@ -520,3 +520,82 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=354, ckpts=276)
+[main 2f19907] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 11 files changed, 283 insertions(+), 82 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=22, pending=47 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (47 tasks, start_k=14, max_k=20, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 1096, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T16:41:53Z', 'started_epoch': 1796920913.92}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 1 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=4/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.341/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=4/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=4/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=5/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.072/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 4 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=5/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=5/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=8/47 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=8/47 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[TSF RETRY 1/4] wave4_tsf_formal failed: VM_RECLAIMED: Colab session 'shrinkmax-alg' disappeared during wave4_tsf_formal chunk 0
+[TSF-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-alg' not found.
+
+STDERR:
+); re-acquiring GPU ['L4']...
+[ACQUIRE rnd=1] Requesting Colab GPU=L4 [] as 'shrinkmax-alg'...
+[ACQUIRE] GPU=L4 [] failed (CAPACITY_STOCKOUT_OR_503, rc=124): [colab] Creating session 'shrinkmax-alg'...
+
+TimeoutExpired after 120s
+[ACQUIRE] All candidate GPUs stocked out; compliant backoff 121s before round 2...
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-alg' not found.
+
+STDERR:
+); re-acquiring GPU ['L4']...
+[2026-12-10T17:07:34Z] [acquire] attempt=1 session=shrinkmax-alg tier=L4 []
+[2026-12-10T17:08:06Z] [acquire] failed tier=L4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T17:08:09Z] [acquire] backing off 63s (next=2026-12-10T17:09:09Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T17:09:17Z] [acquire] attempt=2 session=shrinkmax-alg tier=L4 []
+[2026-12-10T17:09:50Z] [acquire] failed tier=L4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T17:09:53Z] [acquire] backing off 114s (next=2026-12-10T17:11:44Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T17:11:52Z] [acquire] attempt=3 session=shrinkmax-alg tier=L4 []
+[ACQUIRE] Acquired L4 []: {'gpu_name': 'NVIDIA L4', 'vram_gib': 22.49, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 52.96, 'python_version': '3.13.18'}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (145.06 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[TSF RETRY 1/4] wave4_tsf_formal failed: Command failed (1): colab --auth=adc upload -s shrinkmax-alg /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz /content/workspace_bundle.tar.gz
+STDOUT:
+[colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))
+
+STDERR:
+
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)

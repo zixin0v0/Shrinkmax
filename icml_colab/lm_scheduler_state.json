@@ -1,13 +1,13 @@
 {
-  "status": "RUNNING",
+  "status": "CONSOLIDATED_TO_G4",
   "started_at": "2026-12-10T16:10:56Z",
-  "active_session": "shrinkmax-lm",
+  "active_session": null,
   "planned_stages": [
     "lm51m_val",
     "lm51m_formal",
     "lm124m_formal"
   ],
-  "current_stage": "lm51m_val",
+  "current_stage": "merged_into_shrinkmax-lm-hi",
   "completed_stages": [],
   "gpu_preference": [
     "G4",

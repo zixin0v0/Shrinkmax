@@ -1,12 +1,33 @@
 {
   "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
-  "completed": 1,
-  "failed": 0,
+  "completed": 0,
+  "failed": 4,
   "k_star": 1,
-  "best_k": 2,
-  "total_wall_sec": 1807.14,
-  "jobs_per_hr": 1.99,
-  "jobs_per_cu_est": 0.16,
+  "best_k": 4,
+  "total_wall_sec": 78.63,
+  "jobs_per_hr": 0.0,
+  "jobs_per_cu_est": 0.0,
   "ramp_log": [],
-  "failures": []
+  "failures": [
+    {
+      "run_id": "ws5_lm51m_160M_tsallis1d_temp_val_s2021",
+      "rc": 1,
+      "tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/reproduction/lm/model.py\", line 148, in forward\n    attn = self.norm_op(scores.float(), is_causal=True)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 491, in forward\n    s_fin = torch.where(finite_mask, s_c, torch.zeros_like(s_c))\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 238.56 MiB is free. Process 1953 has 23.61 GiB memory in use. Process 1959 has 21.30 GiB memory in use. Process 1962 has 23.29 GiB memory in use. Process 1974 has 23.29 GiB memory in use. Including non-PyTorch memory, this process has 3.22 GiB memory in use. Of the allocated memory 2.48 GiB is allocated by PyTorch, and 102.82 MiB is reserved by PyTorch but unallocated.\n"
+    },
+    {
+      "run_id": "ws5_lm51m_160M_entmax15_s2021",
+      "rc": 1,
+      "tail": "n/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/reproduction/lm/model.py\", line 204, in forward\n    x, st = blk(x, cos, sin, return_stats=return_health)\n            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/reproduction/lm/model.py\", line 148, in forward\n    attn = self.norm_op(scores.float(), is_causal=True)\n                        ~~~~~~~~~~~~^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 236.56 MiB is free. Process 1953 has 23.61 GiB memory in use. Process 1959 has 21.30 GiB memory in use. Process 1962 has 23.29 GiB memory in use. Process 1974 has 23.29 GiB memory in use. Including non-PyTorch memory, this process has 3.22 GiB memory in use. Of the allocated memory 2.51 GiB is allocated by PyTorch, and 70.17 MiB is reserved by PyTorch but unallocated.\n"
+    },
+    {
+      "run_id": "ws5_lm51m_160M_assmax_s2021",
+      "rc": 1,
+      "tail": "in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/reproduction/lm/model.py\", line 154, in forward\n    x = x + self.w_down(F.silu(self.w_gate(h2)) * self.w_up(h2))\n                                                  ~~~~~~~~~^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py\", line 134, in forward\n    return F.linear(input, self.weight, self.bias)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 18.56 MiB is free. Process 1953 has 23.61 GiB memory in use. Process 1959 has 21.30 GiB memory in use. Process 1962 has 23.29 GiB memory in use. Process 1974 has 23.29 GiB memory in use. Including non-PyTorch memory, this process has 3.43 GiB memory in use. Of the allocated memory 2.72 GiB is allocated by PyTorch, and 73.97 MiB is reserved by PyTorch but unallocated.\n"
+    },
+    {
+      "run_id": "ws5_lm51m_160M_asentmax_s2021",
+      "rc": 1,
+      "tail": "in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/reproduction/lm/model.py\", line 154, in forward\n    x = x + self.w_down(F.silu(self.w_gate(h2)) * self.w_up(h2))\n                                                  ~~~~~~~~~^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py\", line 134, in forward\n    return F.linear(input, self.weight, self.bias)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 18.56 MiB is free. Process 1953 has 23.61 GiB memory in use. Process 1959 has 21.30 GiB memory in use. Process 1962 has 23.29 GiB memory in use. Process 1974 has 23.29 GiB memory in use. Including non-PyTorch memory, this process has 3.43 GiB memory in use. Of the allocated memory 2.72 GiB is allocated by PyTorch, and 73.97 MiB is reserved by PyTorch but unallocated.\n"
+    }
+  ]
 }
