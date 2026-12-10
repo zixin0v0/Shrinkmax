@@ -259,13 +259,23 @@ print(verify.stdout.strip(), flush=True)
 
 
 def sync_results_from_remote(session_name: str, remote_rel_paths: list[str], local_extract_root: Path = REPO_ROOT) -> int:
-    """Pack requested remote paths under /content/workplace/a-Diffmax into one tarball, download, and extract locally."""
+    """Incrementally pack only NEW/changed remote paths (skipping already-synced .pt/.pth weights), download, and extract locally."""
+    # Collect already-synced checkpoint paths locally so we never re-download 100-320MB weights!
+    existing_ckpts: list[str] = []
+    for r in remote_rel_paths:
+        lp = local_extract_root / r
+        if lp.is_dir():
+            for f in lp.rglob("*"):
+                if f.is_file() and f.suffix in (".pt", ".pth") and f.stat().st_size > 1024:
+                    existing_ckpts.append(str(f.relative_to(local_extract_root)))
+
     pack_py = f"""
 import json, tarfile
 from pathlib import Path
 
 base = Path("/content/workplace/a-Diffmax")
 rels = {json.dumps(remote_rel_paths)}
+skip_set = set({json.dumps(existing_ckpts)})
 out_tar = Path("/content/sync_bundle.tar.gz")
 count = 0
 with tarfile.open(out_tar, "w:gz") as tf:
@@ -279,7 +289,10 @@ with tarfile.open(out_tar, "w:gz") as tf:
         else:
             for f in sorted(p.rglob("*")):
                 if f.is_file() and not f.name.endswith(".tmp") and not f.name.startswith("resume_"):
-                    tf.add(f, arcname=str(f.relative_to(base)))
+                    rel_s = str(f.relative_to(base))
+                    if rel_s in skip_set:
+                        continue
+                    tf.add(f, arcname=rel_s)
                     count += 1
 print("SYNC_PACK_COUNT:" + str(count))
 """
@@ -289,16 +302,16 @@ print("SYNC_PACK_COUNT:" + str(count))
         if line.startswith("SYNC_PACK_COUNT:"):
             count = int(line.split(":")[1].strip())
     if count == 0:
-        print("[SYNC] No files matched for sync.", flush=True)
+        print("[SYNC] No new files matched for sync.", flush=True)
         return 0
 
-    local_tar = ICML_DIR / "sync_bundle.tar.gz"
-    colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=600)
+    local_tar = ICML_DIR / f"sync_bundle_{session_name}.tar.gz"
+    colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=1800)
     with tarfile.open(local_tar, "r:gz") as tf:
         tf.extractall(local_extract_root)
     size_mb = local_tar.stat().st_size / (1024 * 1024)
     local_tar.unlink(missing_ok=True)
-    print(f"[SYNC] Synced {count} files ({size_mb:.2f} MB) -> {local_extract_root}", flush=True)
+    print(f"[SYNC] Synced {count} new files ({size_mb:.2f} MB) -> {local_extract_root}", flush=True)
     return count
 
 

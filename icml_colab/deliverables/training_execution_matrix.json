@@ -1,5 +1,5 @@
 {
-  "n_colab_completed": 195,
+  "n_colab_completed": 196,
   "n_reused_local_tsf": 287,
   "n_reused_local_trigger_rows": 360,
   "n_reused_local_counting_d2_rows": 168,
@@ -4522,6 +4522,25 @@
         "h": 0.5,
         "init_alpha": 1.5,
         "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws5_lm51m_160M_softmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS5",
+      "kind": "lm",
+      "label": "softmax",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 1807.11,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 48.5326,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_60m_N512_softmax_160M_softmax_seed2021.pt",
+      "config": {
+        "normalizer": "softmax",
+        "tier": "60m",
+        "steps": 4883,
+        "h": 0.5
       }
     },
     {

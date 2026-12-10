@@ -437,7 +437,7 @@ def main() -> None:
                         orchestrator.execute_wave_on_colab(
                             args.session, "wave5b_lm51m_160M", tasks,
                             start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
-                            workstream_tag="WS5_WS7_lm51m", sync_checkpoints=True, chunk_size=max(k_51m, 2),
+                            workstream_tag="WS5_WS7_lm51m", sync_checkpoints=True, chunk_size=1,
                         )
                         orchestrator.git_checkpoint_push("feat(icml-colab): complete WS5/WS7 51M LM 160M-token runs and ablations")
 
