@@ -428,3 +428,9 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
 
 ========== DETACHED WAVE wave5b_lm51m_160M: total=8, already_done=0, pending=8 ==========
+[LM-SUBWAVE RETRY 1/4] wave5b_lm51m_160M error: Command failed (1): colab --auth=adc upload -s shrinkmax-lm-hi /home/caowenbo/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt
+STDOUT:
+[colab] Upload failed: 400 Client Error: Bad Request for url: https://8080-gpu-a100-s-usw4b0-3sgrmg54qqp3p-b.us-west4.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2021.pt?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsImtpZCI6ImRFT1ZDUSJ9.eyJhdWQiOiJncHUtYTEwMC1zLXVzdzRiMC0zc2dybWc1NHFxcDNwIiwiZXhwIjoxNzk2OTM4Mzk1LCJwb3J0Ijo4MDgwfQ.LvrWgOlxl6PV-iTL1jtF8zUiGsK0dlMQiw1z8vZ_8UzVHcW-3jQnRnIfGNUFX96a3AQPxgrNNHEwtSoXBPsv_Q
+
+STDERR:
+

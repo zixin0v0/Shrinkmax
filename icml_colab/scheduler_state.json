@@ -31,6 +31,16 @@
         "skipped": 69,
         "budget_stopped": false
       }
+    },
+    {
+      "wave": "wave4_tsf_formal",
+      "finished_at": "2026-12-10T20:33:58Z",
+      "result": {
+        "wave": "wave4_tsf_formal",
+        "completed_new": 0,
+        "skipped": 141,
+        "budget_stopped": false
+      }
     }
   ],
   "gpu_preference": [
@@ -39,7 +49,7 @@
   "last_error": null,
   "log_file": "icml_colab/logs/tsf_controller.log",
   "tmux_session": "shrinkmax-train",
-  "updated_at": "2026-12-10T20:33:45Z",
-  "updated_epoch": 1796934825.5,
+  "updated_at": "2026-12-10T20:33:58Z",
+  "updated_epoch": 1796934838.75,
   "pid": 2328755
 }

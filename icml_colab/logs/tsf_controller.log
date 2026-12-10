@@ -1273,3 +1273,10 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=69, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=544, ckpts=282)
+[main d45c9b3] feat(icml-colab): sync wave4_ws7_ws8_patchtst (WS7_WS8_PatchTST)
+ 8 files changed, 115 insertions(+), 54 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_ws7_ws8_patchtst (WS7_WS8_PatchTST)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB, 48CPU) -> start_k=20, max_k=24, chunk=80
+
+========== DETACHED WAVE wave4_tsf_formal: total=141, already_done=141, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=544, ckpts=282)
