@@ -1,0 +1,33 @@
+{
+  "phase": "PHASE_I_COMPLETE",
+  "updated_at": "2026-12-10T05:05:21Z",
+  "session_name": "shrinkmax-alg",
+  "gpu_tier": "L4",
+  "hw_info": {
+    "gpu_name": "NVIDIA L4",
+    "vram_gib": 22.03,
+    "bf16_supported": true,
+    "cpu_count": 12,
+    "ram_gib": 52.96,
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "triton_version": "3.8.0",
+    "python_version": "3.13.18"
+  },
+  "backend_info": {
+    "cpu_backend": "pytorch_scan_reference",
+    "cuda_backend": "triton",
+    "cuda_available": true,
+    "triton_available": true
+  },
+  "cu_snapshot": {
+    "initial_balance_cu": 1022.94,
+    "current_balance_cu": 1022.94,
+    "cumulative_spent_cu": 0.0,
+    "current_rate_cu_per_hr": 2.73,
+    "remaining_primary_cu": 450.0,
+    "remaining_authorized_cu": 500.0
+  },
+  "remote_repo_root": "/content/workplace/a-Diffmax",
+  "remote_tslib_root": "/content/workplace/Time-Series-Library-shrinkmax"
+}

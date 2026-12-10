@@ -31,6 +31,7 @@ class CausalLMConfig:
     shrinkmax_h: float = 0.5
     init_beta: float | None = None
     init_alpha: float | None = None
+    init_tau: float | None = None
     grad_checkpoint: bool = False
 
     @classmethod
@@ -42,6 +43,7 @@ class CausalLMConfig:
         grad_checkpoint: bool = False,
         init_beta: float | None = None,
         init_alpha: float | None = None,
+        init_tau: float | None = None,
     ) -> "CausalLMConfig":
         if tier == "124m":
             return cls(
@@ -54,6 +56,7 @@ class CausalLMConfig:
                 shrinkmax_h=h,
                 init_beta=init_beta,
                 init_alpha=init_alpha,
+                init_tau=init_tau,
                 grad_checkpoint=grad_checkpoint,
             )
         if tier == "60m":
@@ -67,6 +70,7 @@ class CausalLMConfig:
                 shrinkmax_h=h,
                 init_beta=init_beta,
                 init_alpha=init_alpha,
+                init_tau=init_tau,
                 grad_checkpoint=grad_checkpoint,
             )
         raise ValueError(f"Unknown LM tier: {tier!r}")
@@ -112,6 +116,7 @@ class CausalBlock(nn.Module):
             h=cfg.shrinkmax_h,
             init_beta=cfg.init_beta,
             init_alpha=cfg.init_alpha,
+            init_tau=cfg.init_tau,
         )
         self.is_softmax = cfg.normalizer == "softmax"
 

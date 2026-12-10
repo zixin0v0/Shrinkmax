@@ -20,6 +20,7 @@ from shrinkmax.baselines import (
     FixedContractionModule,
     HarmonicOWLModule,
     LearnableTsallis1DModule,
+    Shrinkmax2DTempModule,
     SoftpickModule,
     cbas_norm,
     diffmax_norm,
@@ -100,6 +101,7 @@ def build_normalizer(
     h: float = 0.5,
     init_beta: float | None = None,
     init_alpha: float | None = None,
+    init_tau: float | None = None,
 ) -> tuple[nn.Module, int]:
     """Return (normalizer_module, param_count_per_head)."""
     if name == "softmax":
@@ -119,25 +121,45 @@ def build_normalizer(
     if name == "sparse_owl":
         return HarmonicOWLModule(lam=1.0, alpha=2.0), 0
     if name == "tsallis1d_temp":
-        return LearnableTsallis1DModule(num_heads=num_heads, alpha_init=1.25, learnable_temp=True), 2
+        a0 = 1.25 if init_alpha is None else float(init_alpha)
+        t0 = 1.0 if init_tau is None else float(init_tau)
+        return LearnableTsallis1DModule(num_heads=num_heads, alpha_init=a0, learnable_temp=True, tau_init=t0), 2
     if name == "tsallis1d":
-        return LearnableTsallis1DModule(num_heads=num_heads, alpha_init=1.25, learnable_temp=False), 1
+        a0 = 1.25 if init_alpha is None else float(init_alpha)
+        return LearnableTsallis1DModule(num_heads=num_heads, alpha_init=a0, learnable_temp=False), 1
     if name == "shrinkmax_heavy":
         return Shrinkmax(beta=0.75, alpha=0.5, h=h, learnable=False), 0
     if name == "shrinkmax_exp":
         return Shrinkmax(beta=0.5, alpha=1.0, h=h, learnable=False), 0
     if name == "shrinkmax_sparse":
         return Shrinkmax(beta=0.5, alpha=2.0, h=h, learnable=False), 0
+    if name == "shrinkmax_fixed":
+        b0 = 0.5 if init_beta is None else float(init_beta)
+        a0 = 1.5 if init_alpha is None else float(init_alpha)
+        return Shrinkmax(beta=b0, alpha=a0, h=h, learnable=False, compensated=True), 0
+    if name == "shrinkmax_fixed_uncomp":
+        b0 = 0.5 if init_beta is None else float(init_beta)
+        a0 = 1.5 if init_alpha is None else float(init_alpha)
+        return Shrinkmax(beta=b0, alpha=a0, h=h, learnable=False, compensated=False), 0
     if name == "shrinkmax_learnable":
         b0 = 0.5 if init_beta is None else float(init_beta)
         a0 = 1.25 if init_alpha is None else float(init_alpha)
         return Shrinkmax(beta=b0, alpha=a0, h=h, learnable=True, num_heads=num_heads, compensated=True), 2
+    if name == "shrinkmax_2d_temp":
+        b0 = 0.5 if init_beta is None else float(init_beta)
+        a0 = 1.25 if init_alpha is None else float(init_alpha)
+        t0 = 1.0 if init_tau is None else float(init_tau)
+        return Shrinkmax2DTempModule(num_heads=num_heads, beta_init=b0, alpha_init=a0, tau_init=t0, h=h, compensated=True), 3
     if name == "shrinkmax_uncomp":
         b0 = 0.5 if init_beta is None else float(init_beta)
         a0 = 1.25 if init_alpha is None else float(init_alpha)
         return Shrinkmax(beta=b0, alpha=a0, h=h, learnable=True, num_heads=num_heads, compensated=False), 2
     if name == "fixed_contraction":
-        return FixedContractionModule(num_heads=num_heads, alpha_init=1.25, gamma_init=0.5, h=h), 2
+        a0 = 1.25 if init_alpha is None else float(init_alpha)
+        return FixedContractionModule(num_heads=num_heads, alpha_init=a0, gamma_init=0.5, h=h, learnable_gamma=True), 2
+    if name == "fixed_contraction_const":
+        a0 = 1.25 if init_alpha is None else float(init_alpha)
+        return FixedContractionModule(num_heads=num_heads, alpha_init=a0, gamma_init=0.5, h=h, learnable_gamma=False), 1
     if name == "softpick":
         return SoftpickModule(), 0
     if name == "cbas":

@@ -1,0 +1,191 @@
+"""Independent Compute Unit (CU) Ledger and Budget Guard for Shrinkmax ICML Colab Execution."""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ICML_DIR = REPO_ROOT / "icml_colab"
+LEDGER_FILE = ICML_DIR / "cu_ledger.json"
+
+AUTHORIZED_TOTAL_CU = 500.0
+PRIMARY_TRAINING_CU = 450.0
+ELASTIC_BUFFER_CU = 50.0
+
+BALANCE_RE = re.compile(r"Current balance:\s*([0-9.]+)\s*compute units", re.IGNORECASE)
+RATE_RE = re.compile(r"Usage rate:\s*([0-9.]+)/hr", re.IGNORECASE)
+ACTIVE_RE = re.compile(r"Active assignments:\s*(\d+)", re.IGNORECASE)
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def query_colab_usage(retries: int = 4) -> dict[str, Any]:
+    """Query live Colab CU balance, burn rate, and active assignments via ADC with retry."""
+    last_err = ""
+    for attempt in range(1, retries + 1):
+        proc = subprocess.run(
+            ["colab", "--auth=adc", "usage"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        if proc.returncode == 0:
+            m_bal = BALANCE_RE.search(out)
+            m_rate = RATE_RE.search(out)
+            m_act = ACTIVE_RE.search(out)
+            if m_bal:
+                return {
+                    "timestamp": utc_now(),
+                    "epoch_sec": round(time.time(), 2),
+                    "balance_cu": float(m_bal.group(1)),
+                    "usage_rate_cu_per_hr": float(m_rate.group(1)) if m_rate else 0.0,
+                    "active_assignments": int(m_act.group(1)) if m_act else 0,
+                    "raw": out.strip(),
+                }
+        last_err = f"rc={proc.returncode}: {out}"
+        if attempt < retries:
+            time.sleep(3 * attempt)
+    raise RuntimeError(f"colab --auth=adc usage failed after {retries} attempts: {last_err}")
+
+
+def load_ledger() -> dict[str, Any]:
+    if LEDGER_FILE.exists():
+        return json.loads(LEDGER_FILE.read_text())
+    return {}
+
+
+def save_ledger(data: dict[str, Any]) -> None:
+    ICML_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = LEDGER_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2))
+    tmp.replace(LEDGER_FILE)
+
+
+def init_ledger(force_query: bool = True) -> dict[str, Any]:
+    """Initialize independent CU ledger before provisioning any runtime."""
+    ledger = load_ledger()
+    snap = query_colab_usage()
+    if not ledger:
+        init_bal = snap["balance_cu"]
+        ledger = {
+            "created_at": snap["timestamp"],
+            "initial_balance_cu": init_bal,
+            "authorized_total_cu": AUTHORIZED_TOTAL_CU,
+            "primary_training_cu": PRIMARY_TRAINING_CU,
+            "elastic_buffer_cu": ELASTIC_BUFFER_CU,
+            "hard_floor_balance_cu": round(init_bal - AUTHORIZED_TOTAL_CU, 4),
+            "soft_stop_balance_cu": round(init_bal - PRIMARY_TRAINING_CU, 4),
+            "current_balance_cu": init_bal,
+            "cumulative_spent_cu": 0.0,
+            "remaining_authorized_cu": AUTHORIZED_TOTAL_CU,
+            "remaining_primary_cu": PRIMARY_TRAINING_CU,
+            "sessions": [],
+            "workstream_cu": {},
+            "concurrency_benchmarks": [],
+            "snapshots": [snap],
+        }
+        save_ledger(ledger)
+    elif force_query:
+        ledger = record_snapshot(note="init_check")
+    return ledger
+
+
+def record_snapshot(note: str = "", workstream: str = "") -> dict[str, Any]:
+    ledger = load_ledger()
+    if not ledger:
+        return init_ledger(force_query=False)
+    snap = query_colab_usage()
+    snap["note"] = note
+    if workstream:
+        snap["workstream"] = workstream
+
+    prev_bal = float(ledger.get("current_balance_cu", ledger["initial_balance_cu"]))
+    delta_cu = max(0.0, round(prev_bal - snap["balance_cu"], 4))
+    if workstream and delta_cu > 0:
+        ws_map = ledger.setdefault("workstream_cu", {})
+        ws_map[workstream] = round(float(ws_map.get(workstream, 0.0)) + delta_cu, 4)
+
+    init_bal = float(ledger["initial_balance_cu"])
+    spent = round(max(0.0, init_bal - snap["balance_cu"]), 4)
+    ledger["current_balance_cu"] = snap["balance_cu"]
+    ledger["current_rate_cu_per_hr"] = snap["usage_rate_cu_per_hr"]
+    ledger["active_assignments"] = snap["active_assignments"]
+    ledger["cumulative_spent_cu"] = spent
+    ledger["remaining_authorized_cu"] = round(AUTHORIZED_TOTAL_CU - spent, 4)
+    ledger["remaining_primary_cu"] = round(PRIMARY_TRAINING_CU - spent, 4)
+    ledger["last_updated"] = snap["timestamp"]
+    ledger.setdefault("snapshots", []).append(snap)
+    save_ledger(ledger)
+    return ledger
+
+
+def log_session_start(session_name: str, gpu_type: str, hw_info: dict[str, Any]) -> dict[str, Any]:
+    ledger = record_snapshot(note=f"session_start:{session_name}")
+    rec = {
+        "session_name": session_name,
+        "gpu_type": gpu_type,
+        "hw_info": hw_info,
+        "started_at": utc_now(),
+        "start_epoch": round(time.time(), 2),
+        "start_balance_cu": ledger["current_balance_cu"],
+        "observed_rate_cu_per_hr": ledger.get("current_rate_cu_per_hr", 0.0),
+        "stopped_at": None,
+        "end_balance_cu": None,
+        "spent_cu": None,
+        "status": "ACTIVE",
+    }
+    ledger.setdefault("sessions", []).append(rec)
+    save_ledger(ledger)
+    return ledger
+
+
+def log_session_stop(session_name: str) -> dict[str, Any]:
+    ledger = record_snapshot(note=f"session_stop:{session_name}")
+    for s in reversed(ledger.get("sessions", [])):
+        if s["session_name"] == session_name and s["status"] == "ACTIVE":
+            s["stopped_at"] = utc_now()
+            s["end_epoch"] = round(time.time(), 2)
+            s["end_balance_cu"] = ledger["current_balance_cu"]
+            s["spent_cu"] = round(max(0.0, float(s["start_balance_cu"]) - float(s["end_balance_cu"])), 4)
+            hrs = max((s["end_epoch"] - s["start_epoch"]) / 3600.0, 1e-4)
+            s["effective_rate_cu_per_hr"] = round(s["spent_cu"] / hrs, 3)
+            s["status"] = "STOPPED"
+            break
+    save_ledger(ledger)
+    return ledger
+
+
+def record_concurrency_benchmark(entry: dict[str, Any]) -> None:
+    ledger = load_ledger()
+    entry["timestamp"] = utc_now()
+    ledger.setdefault("concurrency_benchmarks", []).append(entry)
+    save_ledger(ledger)
+
+
+def can_claim_new_work(estimated_cu: float = 0.0, allow_elastic: bool = False) -> tuple[bool, dict[str, Any]]:
+    """Return (allowed, ledger_snapshot) enforcing 450 CU primary / 500 CU hard cap."""
+    ledger = record_snapshot(note="budget_check")
+    cap = (AUTHORIZED_TOTAL_CU - 12.0) if allow_elastic else PRIMARY_TRAINING_CU
+    projected = float(ledger["cumulative_spent_cu"]) + float(estimated_cu)
+    allowed = (projected <= cap) and (float(ledger["cumulative_spent_cu"]) < AUTHORIZED_TOTAL_CU - 8.0)
+    return allowed, ledger
+
+
+if __name__ == "__main__":
+    led = init_ledger(force_query=True)
+    print(json.dumps({
+        "initial_balance_cu": led["initial_balance_cu"],
+        "current_balance_cu": led["current_balance_cu"],
+        "cumulative_spent_cu": led["cumulative_spent_cu"],
+        "remaining_primary_cu": led["remaining_primary_cu"],
+        "remaining_authorized_cu": led["remaining_authorized_cu"],
+        "active_assignments": led.get("active_assignments", 0),
+    }, indent=2))

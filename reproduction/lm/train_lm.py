@@ -88,6 +88,7 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
         grad_checkpoint=args.grad_checkpoint,
         init_beta=args.init_beta,
         init_alpha=args.init_alpha,
+        init_tau=args.init_tau,
     )
     raw_model = ShrinkmaxCausalLM(cfg).to(device)
     n_params = sum(p.numel() for p in raw_model.parameters())
@@ -121,8 +122,10 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
     tokens_per_step_per_gpu = args.micro_batch * args.grad_accum * args.seq_len
     total_tokens_per_step = tokens_per_step_per_gpu * world_size
 
+    start_step = 0
     step_1_loss = None
     step_last_loss = None
+    best_val_ppl = float("inf")
     grad_finite = True
     raw_eta_grad_nz = False
     raw_alpha_grad_nz = False
@@ -130,7 +133,47 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
     timed_secs = 0.0
     warmup_measure = min(10, total_steps // 5)
 
-    for step in range(1, total_steps + 1):
+    resume_path = Path(args.resume_state_path) if args.resume_state_path else None
+    if resume_path is not None and resume_path.exists():
+        ckpt_state = torch.load(resume_path, map_location="cpu", weights_only=False)
+        raw_model.load_state_dict(ckpt_state["model_state_dict"], strict=True)
+        optim.load_state_dict(ckpt_state["optim_state_dict"])
+        sched.load_state_dict(ckpt_state["sched_state_dict"])
+        start_step = int(ckpt_state["step"])
+        step_1_loss = ckpt_state.get("step_1_loss")
+        step_last_loss = ckpt_state.get("step_last_loss")
+        best_val_ppl = float(ckpt_state.get("best_val_ppl", float("inf")))
+        raw_eta_grad_nz = bool(ckpt_state.get("raw_eta_grad_nz", False))
+        raw_alpha_grad_nz = bool(ckpt_state.get("raw_alpha_grad_nz", False))
+        if "train_rng_state" in ckpt_state:
+            train_ds.rng.bit_generator.state = ckpt_state["train_rng_state"]
+        if is_main:
+            print(f"[LM RESUME] Loaded {resume_path} at step {start_step}/{total_steps}", flush=True)
+
+    def _save_resume_state(cur_step: int) -> None:
+        if not is_main or resume_path is None:
+            return
+        resume_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_p = resume_path.with_suffix(".tmp")
+        torch.save(
+            {
+                "step": cur_step,
+                "cfg": cfg.__dict__,
+                "model_state_dict": {k: v.detach().cpu() for k, v in raw_model.state_dict().items()},
+                "optim_state_dict": optim.state_dict(),
+                "sched_state_dict": sched.state_dict(),
+                "train_rng_state": train_ds.rng.bit_generator.state,
+                "step_1_loss": step_1_loss,
+                "step_last_loss": step_last_loss,
+                "best_val_ppl": best_val_ppl,
+                "raw_eta_grad_nz": raw_eta_grad_nz,
+                "raw_alpha_grad_nz": raw_alpha_grad_nz,
+            },
+            tmp_p,
+        )
+        tmp_p.replace(resume_path)
+
+    for step in range(start_step + 1, total_steps + 1):
         model.train()
         optim.zero_grad(set_to_none=True)
         if device.type == "cuda":
@@ -170,14 +213,14 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
             torch.cuda.synchronize(device)
         dt = time.perf_counter() - t_step
 
-        if step > warmup_measure:
+        if step > start_step + warmup_measure:
             timed_tokens += tokens_per_step_per_gpu
             timed_secs += dt
         if step == 1:
             step_1_loss = loss_acc
         step_last_loss = loss_acc
 
-        if is_main and (step == 1 or step % max(total_steps // 10, 1) == 0 or step == total_steps):
+        if is_main and (step == start_step + 1 or step % max(total_steps // 20, 1) == 0 or step == total_steps):
             tps = tokens_per_step_per_gpu / max(dt, 1e-6)
             print(
                 f"[LM {args.tier} N={args.seq_len} {args.normalizer}] step {step}/{total_steps} | "
@@ -185,15 +228,38 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
                 flush=True,
             )
 
+        if is_main and args.eval_every > 0 and step % args.eval_every == 0 and step < total_steps:
+            eval_toks_mid = min(args.val_tokens, 512_000)
+            mid_ppl, _ = eval_ppl(raw_model, val_ds, max(1, args.micro_batch // 2), eval_toks_mid, device)
+            if mid_ppl < best_val_ppl:
+                best_val_ppl = mid_ppl
+            print(f"[LM {args.tier} {args.normalizer}] step {step}/{total_steps} | mid_val_ppl={mid_ppl:.3f} (best={best_val_ppl:.3f})", flush=True)
+
+        if is_main and args.save_every_steps > 0 and step % args.save_every_steps == 0 and step < total_steps:
+            _save_resume_state(step)
+            print(f"[LM CKPT] Saved resumable state at step {step}/{total_steps} -> {resume_path}", flush=True)
+
     peak_vram = get_peak_vram_gib(device)
     steady_tps = timed_tokens / max(timed_secs, 1e-6)
 
     val_ppl = None
+    wt_ppl = None
+    extrap_ppls: dict[str, float] = {}
     health: dict[str, float] = {}
     ckpt_path_str = ""
     if is_main:
         eval_toks = args.val_eval_tokens if args.val_eval_tokens > 0 else min(args.val_tokens, 512_000)
         val_ppl, health = eval_ppl(raw_model, val_ds, max(1, args.micro_batch // 2), eval_toks, device)
+        if val_ppl < best_val_ppl:
+            best_val_ppl = val_ppl
+        if args.eval_end:
+            wt_path = prepare_wikitext103_test(Path(args.data_dir))
+            wt_ds = TokenShardDataset(wt_path, args.seq_len, seed=args.seed)
+            wt_ppl, _ = eval_ppl(raw_model, wt_ds, max(1, args.micro_batch // 2), 500_000, device)
+            for L_ex, bs_ex in [(1024, max(1, args.micro_batch // 4)), (2048, max(1, args.micro_batch // 8))]:
+                ex_ds = TokenShardDataset(val_path, L_ex, seed=args.seed)
+                ep, _ = eval_ppl(raw_model, ex_ds, bs_ex, 512_000, device)
+                extrap_ppls[f"N{L_ex}"] = round(float(ep), 4)
         if args.save_ckpt:
             CKPT_DIR.mkdir(parents=True, exist_ok=True)
             tag = f"_{args.ckpt_tag}" if args.ckpt_tag else ""
@@ -204,19 +270,26 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
                     compact_sd[k] = v.detach().float().cpu()
                 else:
                     compact_sd[k] = v.detach().to(torch.bfloat16).cpu()
+            tmp_ckpt = ckpt.with_suffix(".tmp")
             torch.save(
                 {
                     "model_state_dict": compact_sd,
                     "cfg": cfg.__dict__,
                     "val_ppl": val_ppl,
+                    "best_val_ppl": best_val_ppl,
+                    "wikitext103_test_ppl": wt_ppl,
+                    "extrap_ppls": extrap_ppls,
                     "tokens_per_sec": round(steady_tps, 1),
                     "peak_vram_gib": round(peak_vram, 4),
                     "total_tokens": total_steps * total_tokens_per_step,
                     "seed": args.seed,
                 },
-                ckpt,
+                tmp_ckpt,
             )
+            tmp_ckpt.replace(ckpt)
             ckpt_path_str = str(ckpt.relative_to(REPO_ROOT))
+        if resume_path is not None and resume_path.exists():
+            resume_path.unlink()
 
     report = {
         "tier": args.tier,
@@ -227,6 +300,7 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
         "h": args.h,
         "init_beta": args.init_beta,
         "init_alpha": args.init_alpha,
+        "init_tau": args.init_tau,
         "ckpt_tag": args.ckpt_tag,
         "seed": args.seed,
         "steps": total_steps,
@@ -241,6 +315,9 @@ def run_train_or_pilot(args: argparse.Namespace) -> dict[str, object]:
         "step_1_loss": round(float(step_1_loss or 0.0), 4),
         "step_last_loss": round(float(step_last_loss or 0.0), 4),
         "val_ppl": round(float(val_ppl or 0.0), 4),
+        "best_val_ppl": round(float(best_val_ppl if math.isfinite(best_val_ppl) else (val_ppl or 0.0)), 4),
+        "wikitext103_test_ppl": round(float(wt_ppl), 4) if wt_ppl is not None else None,
+        "extrap_ppls": extrap_ppls,
         "grad_norm_finite": grad_finite,
         "raw_eta_grad_nonzero": raw_eta_grad_nz,
         "raw_alpha_grad_nonzero": raw_alpha_grad_nz,
@@ -260,8 +337,13 @@ def main() -> None:
     p.add_argument("--h", type=float, default=0.5)
     p.add_argument("--init_beta", type=float, default=None)
     p.add_argument("--init_alpha", type=float, default=None)
+    p.add_argument("--init_tau", type=float, default=None)
     p.add_argument("--ckpt_tag", type=str, default="")
     p.add_argument("--val_eval_tokens", type=int, default=0)
+    p.add_argument("--eval_every", type=int, default=0)
+    p.add_argument("--save_every_steps", type=int, default=0)
+    p.add_argument("--resume_state_path", type=str, default="")
+    p.add_argument("--eval_end", action="store_true")
     p.add_argument("--save_meta_json", type=str, default="")
     p.add_argument("--micro_batch", type=int, default=8)
     p.add_argument("--grad_accum", type=int, default=4)

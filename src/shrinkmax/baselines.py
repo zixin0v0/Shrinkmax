@@ -518,7 +518,7 @@ def _fixed_contraction_reference(
     out = mu_h + gam * (s_fin - mu_h)
     if valid_mask is not None:
         out = torch.where(vm, out, torch.zeros_like(out))
-    return out.to(dtype=orig_dtype)
+    return out.to(dtype=out_dtype)
 
 
 def _fixed_contraction_scan_fwd(
@@ -726,6 +726,7 @@ class FixedContractionModule(nn.Module):
         h: float = 0.5,
         dim: int = -1,
         alpha_min: float = 1e-3,
+        learnable_gamma: bool = True,
     ) -> None:
         super().__init__()
         if alpha_init <= alpha_min:
@@ -738,14 +739,20 @@ class FixedContractionModule(nn.Module):
         self.h = float(h)
         self.dim = int(dim)
         self.alpha_min = float(alpha_min)
+        self.learnable_gamma = bool(learnable_gamma)
 
         shape = (1, num_heads, 1, 1) if num_heads is not None else ()
         self.raw_alpha = nn.Parameter(torch.full(shape, _inv_softplus_scalar(alpha_init - alpha_min), dtype=torch.float32))
-        self.raw_gamma = nn.Parameter(torch.full(shape, math.log(gamma_init / (1.0 - gamma_init)), dtype=torch.float32))
+        if self.learnable_gamma:
+            self.raw_gamma = nn.Parameter(torch.full(shape, math.log(gamma_init / (1.0 - gamma_init)), dtype=torch.float32))
+            self.register_buffer("_fixed_gamma", None)
+        else:
+            self.register_parameter("raw_gamma", None)
+            self.register_buffer("_fixed_gamma", torch.full(shape, float(gamma_init), dtype=torch.float32))
 
     def current_params(self) -> tuple[Tensor, Tensor]:
         alpha = self.alpha_min + F.softplus(self.raw_alpha)
-        gamma = torch.sigmoid(self.raw_gamma)
+        gamma = torch.sigmoid(self.raw_gamma) if self.raw_gamma is not None else self._fixed_gamma
         return gamma, alpha
 
     def forward(self, scores: Tensor, mask: Tensor | None = None, is_causal: bool = False) -> Tensor:
@@ -785,6 +792,64 @@ class FixedContractionModule(nn.Module):
 
         mask_bool = _prepare_mask_from_arg(scores_moved, mask, real_dim)
         out_moved = tsallis_normalize(s_tilde, alpha=alpha_b, dim=-1, mask=mask_bool, is_causal=is_causal)
+        return out_moved.movedim(-1, real_dim).to(dtype=out_dtype)
+
+    def extra_repr(self) -> str:
+        return f"num_heads={self.num_heads}, h={self.h}, dim={self.dim}, learnable_gamma={self.learnable_gamma}"
+
+
+class Shrinkmax2DTempModule(nn.Module):
+    """
+    Shrinkmax-2D + Per-Head Inverse Temperature (3 params/head ablation for A2):
+        scores -> tau_h * scores -> Shrinkmax(beta_h, alpha_h, h),
+    strictly nesting both Tsallis + Temperature (eta_h=0) and Shrinkmax-2D (tau_h=1).
+    """
+
+    def __init__(
+        self,
+        num_heads: int | None = None,
+        beta_init: float = 0.5,
+        alpha_init: float = 1.25,
+        tau_init: float = 1.0,
+        h: float = 0.5,
+        dim: int = -1,
+        compensated: bool = True,
+    ) -> None:
+        super().__init__()
+        if tau_init <= 0.0:
+            raise ValueError(f"tau_init must be > 0, got {tau_init!r}")
+        from ._module import Shrinkmax
+
+        self.num_heads = num_heads
+        self.dim = int(dim)
+        self.h = float(h)
+        shape = (1, num_heads, 1, 1) if num_heads is not None else ()
+        self.raw_tau = nn.Parameter(torch.full(shape, _inv_softplus_scalar(tau_init), dtype=torch.float32))
+        self.shrinkmax_op = Shrinkmax(
+            beta=beta_init,
+            alpha=alpha_init,
+            h=h,
+            dim=-1,
+            learnable=True,
+            num_heads=num_heads,
+            compensated=compensated,
+        )
+
+    def current_params(self) -> tuple[Tensor | float, Tensor | float, Tensor]:
+        beta, alpha = self.shrinkmax_op.current_params()
+        tau = F.softplus(self.raw_tau)
+        return beta, alpha, tau
+
+    def forward(self, scores: Tensor, mask: Tensor | None = None, is_causal: bool = False) -> Tensor:
+        out_dtype = _autocast_output_dtype(scores)
+        cdtype = compute_dtype(scores.dtype)
+        real_dim = self.dim if self.dim >= 0 else scores.ndim + self.dim
+        scores_moved = scores.movedim(real_dim, -1)
+        tau = F.softplus(self.raw_tau)
+        tau_b = _align_head_param(tau.to(dtype=cdtype), scores_moved)
+        mask_bool = _prepare_mask_from_arg(scores_moved, mask, real_dim)
+        scaled_moved = scores_moved.to(dtype=cdtype) * tau_b
+        out_moved = self.shrinkmax_op(scaled_moved, mask=mask_bool, is_causal=is_causal)
         return out_moved.movedim(-1, real_dim).to(dtype=out_dtype)
 
     def extra_repr(self) -> str:
@@ -990,6 +1055,7 @@ __all__ = [
     "ASEntmaxModule",
     "LearnableTsallis1DModule",
     "FixedContractionModule",
+    "Shrinkmax2DTempModule",
     "softpick_norm",
     "SoftpickModule",
     "uncompensated_shrinkmax",

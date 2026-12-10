@@ -26,3 +26,7 @@ reproduction/lm/checkpoints/
 reproduction/lm/data/
 reproduction/nlp/checkpoints/
 reproduction/nlp/data/
+icml_colab/workspace_bundle.tar.gz
+icml_colab/sync_bundle.tar.gz
+icml_colab/*.tmp
+

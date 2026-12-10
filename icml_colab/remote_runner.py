@@ -1,0 +1,523 @@
+"""Adaptive Single-GPU Multi-Process Concurrency Controller running on the Colab VM.
+
+Implements Phase II Step 2:
+- Stepwise concurrency ramp-up (K = 1 -> 2 -> 3 -> ...) using actual queued formal training runs.
+- Live GPU VRAM, GPU SM utilization, host CPU/RAM telemetry.
+- Stops ramping if projected VRAM > 82% of GPU VRAM, CPU/RAM thrashes, or aggregate
+  throughput scaling V(K+1)/V(K) < 1.10; settles at optimal K*.
+- Runs every job as an isolated OS subprocess with atomic result JSON + checkpoint output.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+REMOTE_REPO = Path("/content/workplace/a-Diffmax")
+REMOTE_TSLIB = Path("/content/workplace/Time-Series-Library-shrinkmax")
+REMOTE_RESULTS_DIR = REMOTE_REPO / "icml_colab" / "remote_runs"
+
+VALI_LOSS_RE = re.compile(r"Vali Loss:\s*([0-9eE.+\-]+)")
+METRIC_RE = re.compile(r"mse:([0-9eE.+\-]+),\s*mae:([0-9eE.+\-]+)")
+SUMMARY_RE = re.compile(r"Train summary \| epochs=(\d+) \| avg_sec_per_epoch=([0-9.]+) \| peak_vram_gib=([0-9.]+)")
+SETTING_RE = re.compile(r"start training : ([^\s>]+)")
+
+
+def query_gpu_telemetry() -> dict[str, float]:
+    """Query live GPU VRAM and SM utilization via nvidia-smi."""
+    try:
+        out = subprocess.check_output(
+            [
+                "nvidia-smi",
+                "--query-gpu=memory.used,memory.total,utilization.gpu,utilization.memory",
+                "--format=csv,noheader,nounits",
+            ],
+            text=True,
+            timeout=10,
+        ).strip().splitlines()[0]
+        parts = [float(x.strip()) for x in out.split(",")]
+        used_gib = parts[0] / 1024.0
+        total_gib = parts[1] / 1024.0
+        return {
+            "vram_used_gib": round(used_gib, 3),
+            "vram_total_gib": round(total_gib, 3),
+            "vram_frac": round(used_gib / max(total_gib, 1e-6), 4),
+            "gpu_util_pct": parts[2],
+            "mem_util_pct": parts[3],
+        }
+    except Exception:
+        return {"vram_used_gib": 0.0, "vram_total_gib": 24.0, "vram_frac": 0.0, "gpu_util_pct": 0.0, "mem_util_pct": 0.0}
+
+
+def query_host_ram_frac() -> float:
+    tot = avail = 1
+    with open("/proc/meminfo") as f:
+        for line in f:
+            if line.startswith("MemTotal:"):
+                tot = int(line.split()[1])
+            elif line.startswith("MemAvailable:"):
+                avail = int(line.split()[1])
+    return round(1.0 - avail / max(tot, 1), 4)
+
+
+def build_task_command(task: dict[str, Any], out_dir: Path) -> tuple[list[str], Path, dict[str, str]]:
+    """Build exact isolated subprocess command for algorithmic, TSF, or LM tasks."""
+    env = os.environ.copy()
+    env["OMP_NUM_THREADS"] = "1"
+    env["MKL_NUM_THREADS"] = "1"
+    env["OPENBLAS_NUM_THREADS"] = "1"
+    env["PYTHONUNBUFFERED"] = "1"
+
+    kind = task["kind"]
+    run_id = task["run_id"]
+    py = sys.executable
+
+    if kind == "counting":
+        cmd = [
+            py, "-u", str(REMOTE_REPO / "reproduction" / "algorithmic" / "run_histogram_counting.py"),
+            "--methods", str(task["normalizer"]),
+            "--seeds", str(task["seed"]),
+            "--steps", str(task.get("steps", 12000)),
+            "--h", str(task.get("h", 0.5)),
+            "--label_override", str(task["label"]),
+            "--ckpt_subdir", str(task.get("ckpt_subdir", "histogram_counting_12k")),
+            "--out_prefix", f"icml_{run_id}",
+        ]
+        if task.get("init_beta") is not None:
+            cmd.extend(["--init_beta", str(task["init_beta"])])
+        if task.get("init_alpha") is not None:
+            cmd.extend(["--init_alpha", str(task["init_alpha"])])
+        if task.get("init_tau") is not None:
+            cmd.extend(["--init_tau", str(task["init_tau"])])
+        if task.get("val_only"):
+            cmd.append("--val_only")
+        if not task.get("save_ckpt", True):
+            cmd.append("--no_save_ckpt")
+        return cmd, REMOTE_REPO / "reproduction" / "algorithmic", env
+
+    if kind == "trigger":
+        cmd = [
+            py, "-u", str(REMOTE_REPO / "reproduction" / "algorithmic" / "run_trigger_averaging.py"),
+            "--methods", str(task["normalizer"]),
+            "--seeds", str(task["seed"]),
+            "--configs", str(task.get("config", "2L2H")),
+            "--max_steps", str(task.get("max_steps", 10000)),
+            "--eval_samples", str(task.get("eval_samples", 256)),
+            "--h", str(task.get("h", 0.5)),
+            "--label_override", str(task["label"]),
+            "--out_prefix", f"icml_{run_id}",
+        ]
+        if task.get("init_beta") is not None:
+            cmd.extend(["--init_beta", str(task["init_beta"])])
+        if task.get("init_alpha") is not None:
+            cmd.extend(["--init_alpha", str(task["init_alpha"])])
+        if task.get("init_tau") is not None:
+            cmd.extend(["--init_tau", str(task["init_tau"])])
+        if task.get("val_only"):
+            cmd.append("--val_only")
+        if not task.get("save_ckpt", True):
+            cmd.append("--no_save_ckpt")
+        return cmd, REMOTE_REPO / "reproduction" / "algorithmic", env
+
+    if kind == "tsf":
+        tslib_norm = str(task["tslib_norm"])
+        ckpt_dir = (
+            REMOTE_REPO / "reproduction" / "forecasting" / "checkpoints"
+            if task.get("keep_ckpt", False)
+            else REMOTE_TSLIB / f"tmp_ckpts_{run_id}"
+        )
+        cmd = [
+            py, "-u", "run.py",
+            "--model", str(task["backbone"]),
+            "--data_path", str(task["data_path"]),
+            "--task_name", "long_term_forecast",
+            "--is_training", "1",
+            "--root_path", str(task["root_path"]),
+            "--model_id", f"{task['backbone']}_{task['dataset']}_96_{task['pred_len']}",
+            "--data", str(task["data"]),
+            "--features", "M",
+            "--seq_len", "96",
+            "--label_len", "48",
+            "--pred_len", str(task["pred_len"]),
+            "--enc_in", str(task["enc_in"]),
+            "--dec_in", str(task["dec_in"]),
+            "--c_out", str(task["c_out"]),
+            "--learning_rate", str(task["lr"]),
+            "--num_workers", "0",
+            "--itr", "1",
+            "--seed", str(task["seed"]),
+            "--des", f"icml_{run_id}",
+            "--train_epochs", "20",
+            "--patience", "3",
+            "--checkpoints", str(ckpt_dir),
+            *[str(x) for x in task.get("base_args", [])],
+            *[str(x) for x in task.get("extra_args", [])],
+            "--normalizer", tslib_norm,
+        ]
+        if tslib_norm == "diffmax":
+            cmd.extend(["--diffmax_alpha", str(task["diffmax_alpha"]), "--diffmax_n_iter", "50"])
+        elif tslib_norm in ("shrinkmax", "shrinkmax_fixed_uncomp"):
+            cmd.extend([
+                "--shrinkmax_beta", str(task["beta"]),
+                "--shrinkmax_alpha", str(task["alpha"]),
+                "--shrinkmax_h", str(task["h"]),
+            ])
+        elif tslib_norm in ("shrinkmax_learnable", "shrinkmax_uncomp", "shrinkmax_2d_temp"):
+            cmd.extend([
+                "--shrinkmax_h", str(task["h"]),
+                "--shrinkmax_init_beta", str(task["init_beta"]),
+                "--shrinkmax_init_alpha", str(task["init_alpha"]),
+                "--shrinkmax_init_tau", str(task.get("init_tau", 1.0)),
+            ])
+        elif tslib_norm in ("tsallis1d_temp", "tsallis1d"):
+            cmd.extend([
+                "--shrinkmax_init_alpha", str(task.get("init_alpha", 1.25)),
+                "--shrinkmax_init_tau", str(task.get("init_tau", 1.0)),
+            ])
+        elif tslib_norm in ("fixed_contraction", "fixed_contraction_const"):
+            cmd.extend([
+                "--shrinkmax_h", str(task["h"]),
+                "--shrinkmax_init_alpha", str(task.get("init_alpha", 1.25)),
+            ])
+        if task.get("keep_ckpt", False):
+            cmd.append("--keep_checkpoints")
+        return cmd, REMOTE_TSLIB, env
+
+    if kind == "lm":
+        meta_json = out_dir / f"meta_{run_id}.json"
+        resume_pt = REMOTE_REPO / "reproduction" / "lm" / "checkpoints" / f"resume_{run_id}.pt"
+        cmd = [
+            py, "-u", str(REMOTE_REPO / "reproduction" / "lm" / "train_lm.py"),
+            "--tier", str(task["tier"]),
+            "--normalizer", str(task["normalizer"]),
+            "--seq_len", str(task.get("seq_len", 512)),
+            "--h", str(task.get("h", 0.5)),
+            "--micro_batch", str(task["micro_batch"]),
+            "--grad_accum", str(task["grad_accum"]),
+            "--lr", str(task["lr"]),
+            "--steps", str(task["steps"]),
+            "--warmup_steps", str(task.get("warmup_steps", 200)),
+            "--seed", str(task["seed"]),
+            "--data_dir", str(task.get("data_dir", "/content/lm_data")),
+            "--val_tokens", str(task.get("val_tokens", 5_000_000)),
+            "--train_tokens", str(task.get("train_tokens", 180_000_000)),
+            "--val_eval_tokens", str(task.get("val_eval_tokens", 1_000_000)),
+            "--eval_every", str(task.get("eval_every", 1000)),
+            "--save_every_steps", str(task.get("save_every_steps", 500)),
+            "--resume_state_path", str(resume_pt),
+            "--save_meta_json", str(meta_json),
+        ]
+        if task.get("init_beta") is not None:
+            cmd.extend(["--init_beta", str(task["init_beta"])])
+        if task.get("init_alpha") is not None:
+            cmd.extend(["--init_alpha", str(task["init_alpha"])])
+        if task.get("init_tau") is not None:
+            cmd.extend(["--init_tau", str(task["init_tau"])])
+        if task.get("ckpt_tag"):
+            cmd.extend(["--ckpt_tag", str(task["ckpt_tag"])])
+        if task.get("save_ckpt", True):
+            cmd.append("--save_ckpt")
+        if task.get("eval_end", False):
+            cmd.append("--eval_end")
+        if task.get("grad_checkpoint", False):
+            cmd.append("--grad_checkpoint")
+        return cmd, REMOTE_REPO, env
+
+    raise ValueError(f"Unknown task kind: {kind!r}")
+
+
+def parse_task_result(task: dict[str, Any], out_dir: Path, log_text: str, wall_sec: float, k_used: int) -> dict[str, Any]:
+    kind = task["kind"]
+    run_id = task["run_id"]
+    rec: dict[str, Any] = {
+        "run_id": run_id,
+        "workstream": task.get("workstream", ""),
+        "kind": kind,
+        "label": task.get("label", task.get("normalizer", "")),
+        "seed": task["seed"],
+        "wall_sec": round(wall_sec, 2),
+        "concurrency_k": k_used,
+        "task_spec": task,
+        "status": "COMPLETED",
+    }
+
+    if kind in ("counting", "trigger"):
+        res_json = REMOTE_REPO / "results" / "algorithmic" / f"icml_{run_id}.json"
+        if not res_json.exists():
+            raise RuntimeError(f"Missing algorithmic result JSON: {res_json}")
+        data = json.loads(res_json.read_text())
+        rec["rows"] = data["runs"]
+        # Extract val metric cleanly
+        for r in data["runs"]:
+            if r["metric_name"] in ("val_count_acc_pct", "val_total_mse"):
+                rec["val_metric_name"] = r["metric_name"]
+                rec["val_metric_value"] = float(r["metric_value"])
+            if r.get("checkpoint_path"):
+                rec["checkpoint_path"] = r["checkpoint_path"]
+        # Copy individual json into out_dir & clean up temporary prefix clutter in results/algorithmic
+        (out_dir / f"alg_{run_id}.json").write_text(res_json.read_text())
+        for suf in (".json", ".csv", "_summary.csv", "_config.json"):
+            p = REMOTE_REPO / "results" / "algorithmic" / f"icml_{run_id}{suf}"
+            if p.exists():
+                p.unlink()
+        return rec
+
+    if kind == "tsf":
+        m_met = METRIC_RE.search(log_text)
+        if not m_met:
+            raise RuntimeError(f"Could not parse TSF mse/mae for {run_id}:\n{log_text[-1500:]}")
+        val_losses = [float(x) for x in VALI_LOSS_RE.findall(log_text)]
+        if not val_losses:
+            raise RuntimeError(f"Could not parse TSF Vali Loss for {run_id}:\n{log_text[-1500:]}")
+        m_sum = SUMMARY_RE.search(log_text)
+        m_set = SETTING_RE.search(log_text)
+        ckpt_rel = ""
+        if task.get("keep_ckpt", False) and m_set:
+            cdir = REMOTE_REPO / "reproduction" / "forecasting" / "checkpoints" / m_set.group(1)
+            if cdir.exists():
+                ckpt_rel = str(cdir.relative_to(REMOTE_REPO))
+        # Clean up tmp checkpoint directory if not keeping
+        tmp_dir = REMOTE_TSLIB / f"tmp_ckpts_{run_id}"
+        if tmp_dir.exists():
+            import shutil
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        rec.update({
+            "backbone": task["backbone"],
+            "dataset": task["dataset"],
+            "pred_len": int(task["pred_len"]),
+            "normalizer": task["tslib_norm"],
+            "normalizer_label": task["label"],
+            "param_count_per_head": int(task.get("param_count_per_head", 2)),
+            "best_vali_loss": round(min(val_losses), 7),
+            "val_metric_name": "best_vali_loss",
+            "val_metric_value": round(min(val_losses), 7),
+            "mse": float(m_met.group(1)),
+            "mae": float(m_met.group(2)),
+            "epochs": int(m_sum.group(1)) if m_sum else len(val_losses),
+            "avg_sec_per_epoch": float(m_sum.group(2)) if m_sum else round(wall_sec / max(len(val_losses), 1), 3),
+            "peak_vram_gib": float(m_sum.group(3)) if m_sum else 0.0,
+            "checkpoint_path": ckpt_rel,
+        })
+        return rec
+
+    if kind == "lm":
+        meta_json = out_dir / f"meta_{run_id}.json"
+        if not meta_json.exists():
+            raise RuntimeError(f"Missing LM meta JSON: {meta_json}")
+        meta = json.loads(meta_json.read_text())
+        rec.update(meta)
+        rec["val_metric_name"] = "val_ppl"
+        rec["val_metric_value"] = float(meta["val_ppl"])
+        return rec
+
+    return rec
+
+
+def run_batch(
+    batch_file: Path,
+    out_dir: Path,
+    max_k: int = 8,
+    fixed_k: int = 0,
+    ramp_probe_sec: float = 25.0,
+    cu_rate_per_hr: float = 4.8,
+) -> dict[str, Any]:
+    """Execute a batch of formal training jobs with adaptive K=1->2->... concurrency ramp."""
+    tasks: list[dict[str, Any]] = json.loads(batch_file.read_text())
+    out_dir.mkdir(parents=True, exist_ok=True)
+    log_dir = out_dir / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    done_jsonl = out_dir / "completed.jsonl"
+
+    done_ids: set[str] = set()
+    if done_jsonl.exists():
+        for line in done_jsonl.read_text().splitlines():
+            if line.strip():
+                try:
+                    done_ids.add(json.loads(line)["run_id"])
+                except Exception:
+                    pass
+
+    queue = [t for t in tasks if t["run_id"] not in done_ids]
+    print(f"[RUNNER] Batch {batch_file.name}: total={len(tasks)}, skipped_done={len(tasks)-len(queue)}, pending={len(queue)}", flush=True)
+    if not queue:
+        return {"completed": 0, "failed": 0, "k_star": fixed_k or 1, "ramp_log": []}
+
+    # Dynamic concurrency ramp state
+    cur_k = fixed_k if fixed_k > 0 else 1
+    ramp_done = (fixed_k > 0) or (max_k <= 1) or (len(queue) <= 1)
+    ramp_log: list[dict[str, Any]] = []
+    single_vram_est: float | None = None
+    last_ramp_ts = time.perf_counter()
+    prev_throughput_score: float | None = None
+    completed_at_k: dict[int, list[float]] = {}
+
+    active: dict[str, dict[str, Any]] = {}
+    completed_cnt = 0
+    failed_cnt = 0
+    failures: list[dict[str, Any]] = []
+    batch_t0 = time.perf_counter()
+
+    def _launch_one(task: dict[str, Any], k_now: int) -> None:
+        cmd, cwd, env = build_task_command(task, out_dir)
+        log_path = log_dir / f"{task['run_id']}.log"
+        lf = log_path.open("w")
+        proc = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdout=lf, stderr=subprocess.STDOUT)
+        active[task["run_id"]] = {
+            "task": task,
+            "proc": proc,
+            "log_fh": lf,
+            "log_path": log_path,
+            "t0": time.perf_counter(),
+            "k_launch": k_now,
+        }
+        print(f"[LAUNCH K={k_now} active={len(active)}] {task['run_id']}", flush=True)
+
+    stop_file = out_dir / "STOP"
+
+    while queue or active:
+        # 1. Reap finished subprocesses
+        finished_ids = []
+        for rid, info in list(active.items()):
+            rc = info["proc"].poll()
+            if rc is not None:
+                finished_ids.append((rid, rc))
+
+        for rid, rc in finished_ids:
+            info = active.pop(rid)
+            info["log_fh"].close()
+            wall = time.perf_counter() - info["t0"]
+            log_text = info["log_path"].read_text(errors="replace")
+            if rc == 0:
+                try:
+                    rec = parse_task_result(info["task"], out_dir, log_text, wall, info["k_launch"])
+                    with done_jsonl.open("a") as f:
+                        f.write(json.dumps(rec) + "\n")
+                    completed_cnt += 1
+                    completed_at_k.setdefault(info["k_launch"], []).append(wall)
+                    print(
+                        f"[DONE {completed_cnt}/{len(tasks)-len(done_ids)}] {rid} | "
+                        f"wall={wall:.1f}s | val={rec.get('val_metric_value')} | K={info['k_launch']}",
+                        flush=True,
+                    )
+                except Exception as e:
+                    failed_cnt += 1
+                    failures.append({"run_id": rid, "error": str(e), "tail": log_text[-1000:]})
+                    print(f"[PARSE_FAIL] {rid}: {e}", flush=True)
+            else:
+                failed_cnt += 1
+                failures.append({"run_id": rid, "rc": rc, "tail": log_text[-1500:]})
+                print(f"[FAIL rc={rc}] {rid} (wall={wall:.1f}s)\n{log_text[-600:]}", flush=True)
+
+        # 2. Check adaptive concurrency ramp-up (Step 2)
+        if not ramp_done and len(active) == cur_k and queue and not stop_file.exists():
+            now = time.perf_counter()
+            if now - last_ramp_ts >= ramp_probe_sec:
+                tel = query_gpu_telemetry()
+                ram_frac = query_host_ram_frac()
+                # Estimate per-process VRAM from K=1 measurement
+                if single_vram_est is None:
+                    single_vram_est = max(tel["vram_used_gib"], 0.25)
+                proj_vram_next = (cur_k + 1) * max(tel["vram_used_gib"] / max(cur_k, 1), single_vram_est)
+                proj_frac_next = proj_vram_next / max(tel["vram_total_gib"], 1.0)
+
+                # Proxy aggregate throughput: either completed rate or GPU SM util * K balance
+                if completed_at_k.get(cur_k):
+                    mean_wall = sum(completed_at_k[cur_k]) / len(completed_at_k[cur_k])
+                    agg_jobs_per_hr = cur_k * 3600.0 / max(mean_wall, 1.0)
+                else:
+                    # Use live GPU utilization proxy before first completion
+                    agg_jobs_per_hr = max(tel["gpu_util_pct"], 1.0)
+
+                entry = {
+                    "k": cur_k,
+                    "telemetry": tel,
+                    "ram_frac": ram_frac,
+                    "proj_vram_frac_next": round(proj_frac_next, 4),
+                    "agg_metric": round(agg_jobs_per_hr, 2),
+                    "jobs_per_cu_est": round(agg_jobs_per_hr / max(cu_rate_per_hr, 0.1), 2) if completed_at_k.get(cur_k) else None,
+                }
+
+                # Check scaling criterion V(K+1)/V(K) >= 1.10 when measured on same metric
+                cpu_cap = max(1, (os.cpu_count() or 4) - 1)
+                can_ramp = (
+                    cur_k < min(max_k, cpu_cap)
+                    and proj_frac_next <= 0.82
+                    and ram_frac <= 0.85
+                    and tel["gpu_util_pct"] < 94.0
+                )
+                if prev_throughput_score is not None and completed_at_k.get(cur_k) and completed_at_k.get(cur_k - 1):
+                    ratio = agg_jobs_per_hr / max(prev_throughput_score, 1e-6)
+                    entry["scaling_ratio"] = round(ratio, 3)
+                    if ratio < 1.10:
+                        can_ramp = False
+                        entry["stop_reason"] = f"scaling_ratio={ratio:.3f} < 1.10"
+
+                ramp_log.append(entry)
+                print(
+                    f"[RAMP K={cur_k}] vram={tel['vram_used_gib']:.2f}/{tel['vram_total_gib']:.1f}GiB "
+                    f"({tel['vram_frac']*100:.1f}%), gpu_util={tel['gpu_util_pct']:.0f}%, ram={ram_frac*100:.1f}%, "
+                    f"proj_next_vram={proj_frac_next*100:.1f}% -> {'RAMP UP' if can_ramp else 'SETTLE'}",
+                    flush=True,
+                )
+                if can_ramp:
+                    if completed_at_k.get(cur_k):
+                        prev_throughput_score = agg_jobs_per_hr
+                    cur_k += 1
+                    last_ramp_ts = now
+                else:
+                    ramp_done = True
+
+        # 3. Fill open worker slots up to cur_k
+        while len(active) < cur_k and queue and not stop_file.exists():
+            _launch_one(queue.pop(0), cur_k)
+
+        if stop_file.exists() and not active:
+            print("[RUNNER] STOP signal detected and all in-flight jobs finished cleanly.", flush=True)
+            break
+
+        time.sleep(2.0)
+
+    total_wall = time.perf_counter() - batch_t0
+    summary = {
+        "batch_file": str(batch_file),
+        "completed": completed_cnt,
+        "failed": failed_cnt,
+        "k_star": cur_k,
+        "total_wall_sec": round(total_wall, 2),
+        "jobs_per_hr": round(completed_cnt * 3600.0 / max(total_wall, 1.0), 2),
+        "jobs_per_cu_est": round((completed_cnt * 3600.0 / max(total_wall, 1.0)) / max(cu_rate_per_hr, 0.1), 2),
+        "ramp_log": ramp_log,
+        "failures": failures,
+    }
+    (out_dir / "batch_summary.json").write_text(json.dumps(summary, indent=2))
+    print(f"[RUNNER] Batch complete: {json.dumps({k: v for k, v in summary.items() if k != 'failures'})}", flush=True)
+    return summary
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--batch_file", type=Path, required=True)
+    p.add_argument("--out_dir", type=Path, required=True)
+    p.add_argument("--max_k", type=int, default=8)
+    p.add_argument("--fixed_k", type=int, default=0)
+    p.add_argument("--ramp_probe_sec", type=float, default=25.0)
+    p.add_argument("--cu_rate_per_hr", type=float, default=4.8)
+    args = p.parse_args()
+    run_batch(
+        args.batch_file,
+        args.out_dir,
+        max_k=args.max_k,
+        fixed_k=args.fixed_k,
+        ramp_probe_sec=args.ramp_probe_sec,
+        cu_rate_per_hr=args.cu_rate_per_hr,
+    )
+
+
+if __name__ == "__main__":
+    main()

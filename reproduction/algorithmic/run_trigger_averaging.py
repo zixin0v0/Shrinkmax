@@ -52,7 +52,16 @@ def sample_trigger_batch(
 class SinkMultiHeadLayer(nn.Module):
     """Exact official MultiHeadAttentionLayer (d_head = d_model) with pluggable normalizer."""
 
-    def __init__(self, d_model: int, num_heads: int, norm_name: str, h: float = 0.5) -> None:
+    def __init__(
+        self,
+        d_model: int,
+        num_heads: int,
+        norm_name: str,
+        h: float = 0.5,
+        init_beta: float | None = None,
+        init_alpha: float | None = None,
+        init_tau: float | None = None,
+    ) -> None:
         super().__init__()
         self.d_model = d_model
         self.num_heads = num_heads
@@ -63,7 +72,14 @@ class SinkMultiHeadLayer(nn.Module):
         self.W_O = nn.Linear(num_heads * d_model, d_model, bias=False)
         for m in (self.W_Q, self.W_K, self.W_V, self.W_O):
             nn.init.normal_(m.weight, mean=0.0, std=0.02)
-        self.norm_op, self.param_count_per_head = build_normalizer(norm_name, num_heads=num_heads, h=h)
+        self.norm_op, self.param_count_per_head = build_normalizer(
+            norm_name,
+            num_heads=num_heads,
+            h=h,
+            init_beta=init_beta,
+            init_alpha=init_alpha,
+            init_tau=init_tau,
+        )
 
     def forward(self, x: Tensor, return_attn: bool = False) -> tuple[Tensor, Tensor | None]:
         B, L, _ = x.shape
@@ -80,11 +96,34 @@ class SinkMultiHeadLayer(nn.Module):
 class TriggerAvgTransformer(nn.Module):
     """Official MultiLayerTransformer with residual connections."""
 
-    def __init__(self, d_model: int, num_heads: int, num_layers: int, norm_name: str, h: float = 0.5) -> None:
+    def __init__(
+        self,
+        d_model: int,
+        num_heads: int,
+        num_layers: int,
+        norm_name: str,
+        h: float = 0.5,
+        init_beta: float | None = None,
+        init_alpha: float | None = None,
+        init_tau: float | None = None,
+    ) -> None:
         super().__init__()
         self.num_layers = num_layers
         self.num_heads = num_heads
-        self.layers = nn.ModuleList([SinkMultiHeadLayer(d_model, num_heads, norm_name, h=h) for _ in range(num_layers)])
+        self.layers = nn.ModuleList(
+            [
+                SinkMultiHeadLayer(
+                    d_model,
+                    num_heads,
+                    norm_name,
+                    h=h,
+                    init_beta=init_beta,
+                    init_alpha=init_alpha,
+                    init_tau=init_tau,
+                )
+                for _ in range(num_layers)
+            ]
+        )
         self.param_count_per_head = self.layers[0].param_count_per_head
 
     def forward(self, x: Tensor, return_attn: bool = False) -> tuple[Tensor, list[Tensor] | None]:
@@ -158,7 +197,16 @@ def run_one(
     device: torch.device,
 ) -> list[dict[str, object]]:
     set_seed(seed)
-    model = TriggerAvgTransformer(args.d_model, num_heads, num_layers, norm_name, h=args.h).to(device)
+    model = TriggerAvgTransformer(
+        args.d_model,
+        num_heads,
+        num_layers,
+        norm_name,
+        h=args.h,
+        init_beta=args.init_beta,
+        init_alpha=args.init_alpha,
+        init_tau=args.init_tau,
+    ).to(device)
     optim = torch.optim.Adam(model.parameters(), lr=args.lr, betas=(0.9, 0.95))
 
     best_val = float("inf")
@@ -199,40 +247,72 @@ def run_one(
         model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
     tag = f"{num_layers}L{num_heads}H"
-    ckpt_rel = save_checkpoint(
-        CKPT_DIR / f"trigger_averaging_{tag}" / f"{norm_name}_seed{seed}.pt",
-        model,
-        {"exp_id": "EXP-A4", "backbone": tag, "normalizer": norm_name, "seed": seed, "steps_run": steps_run},
-    )
+    label_name = args.label_override or norm_name
+    ckpt_rel = ""
+    if not args.no_save_ckpt:
+        ckpt_rel = save_checkpoint(
+            CKPT_DIR / f"trigger_averaging_{tag}" / f"{label_name}_seed{seed}.pt",
+            model,
+            {
+                "exp_id": "EXP-A4",
+                "backbone": tag,
+                "normalizer": label_name,
+                "base_normalizer": norm_name,
+                "h": args.h,
+                "init_beta": args.init_beta,
+                "init_alpha": args.init_alpha,
+                "init_tau": args.init_tau,
+                "seed": seed,
+                "steps_run": steps_run,
+                "best_val_total_mse": best_val,
+            },
+        )
 
-    rows: list[dict[str, object]] = []
+    rows: list[dict[str, object]] = [
+        {
+            "exp_id": "EXP-A4",
+            "task": "trigger_averaging",
+            "subtask": f"val_L={args.train_len}",
+            "backbone": f"Causal-{tag}",
+            "normalizer": label_name,
+            "param_count_per_head": model.param_count_per_head,
+            "seed": seed,
+            "metric_name": "val_total_mse",
+            "metric_value": float(f"{best_val:.8g}"),
+            "train_tokens_or_epochs": f"{steps_run}_steps",
+            "tokens_per_sec": round(tok_per_sec, 2),
+            "peak_vram_gib": round(peak_vram, 4),
+            "checkpoint_path": ckpt_rel,
+        }
+    ]
     parts = []
-    for l_ev, xyj in eval_sets.items():
-        u_mse, t_mse, bos_m = evaluate_split(model, xyj, device)
-        parts.append(f"L={l_ev}:U={u_mse:.2e}/T={t_mse:.2e}/BOS={bos_m:.3f}")
-        for mname, mval in (
-            ("untriggered_zero_mse", u_mse),
-            ("triggered_mean_mse", t_mse),
-            ("bos_sink_mass", bos_m),
-        ):
-            rows.append(
-                {
-                    "exp_id": "EXP-A4",
-                    "task": "trigger_averaging",
-                    "subtask": f"L={l_ev}",
-                    "backbone": f"Causal-{tag}",
-                    "normalizer": norm_name,
-                    "param_count_per_head": model.param_count_per_head,
-                    "seed": seed,
-                    "metric_name": mname,
-                    "metric_value": float(f"{mval:.8g}"),
-                    "train_tokens_or_epochs": f"{steps_run}_steps",
-                    "tokens_per_sec": round(tok_per_sec, 2),
-                    "peak_vram_gib": round(peak_vram, 4),
-                    "checkpoint_path": ckpt_rel,
-                }
-            )
-    print(f"[EXP-A4 {tag}] {norm_name:20s} seed={seed} steps={steps_run} | {' | '.join(parts)} | {elapsed:.1f}s", flush=True)
+    if not args.val_only:
+        for l_ev, xyj in eval_sets.items():
+            u_mse, t_mse, bos_m = evaluate_split(model, xyj, device)
+            parts.append(f"L={l_ev}:U={u_mse:.2e}/T={t_mse:.2e}/BOS={bos_m:.3f}")
+            for mname, mval in (
+                ("untriggered_zero_mse", u_mse),
+                ("triggered_mean_mse", t_mse),
+                ("bos_sink_mass", bos_m),
+            ):
+                rows.append(
+                    {
+                        "exp_id": "EXP-A4",
+                        "task": "trigger_averaging",
+                        "subtask": f"L={l_ev}",
+                        "backbone": f"Causal-{tag}",
+                        "normalizer": label_name,
+                        "param_count_per_head": model.param_count_per_head,
+                        "seed": seed,
+                        "metric_name": mname,
+                        "metric_value": float(f"{mval:.8g}"),
+                        "train_tokens_or_epochs": f"{steps_run}_steps",
+                        "tokens_per_sec": round(tok_per_sec, 2),
+                        "peak_vram_gib": round(peak_vram, 4),
+                        "checkpoint_path": ckpt_rel,
+                    }
+                )
+    print(f"[EXP-A4 {tag}] {label_name:24s} seed={seed} steps={steps_run} val={best_val:.2e} | {' | '.join(parts)} | {elapsed:.1f}s", flush=True)
     return rows
 
 
@@ -243,6 +323,12 @@ def main() -> None:
     p.add_argument("--configs", nargs="+", default=["2L2H", "4L4H"], choices=["2L2H", "4L4H"])
     p.add_argument("--d_model", type=int, default=16)
     p.add_argument("--h", type=float, default=0.5)
+    p.add_argument("--init_beta", type=float, default=None)
+    p.add_argument("--init_alpha", type=float, default=None)
+    p.add_argument("--init_tau", type=float, default=None)
+    p.add_argument("--label_override", type=str, default="")
+    p.add_argument("--no_save_ckpt", action="store_true")
+    p.add_argument("--val_only", action="store_true")
     p.add_argument("--train_len", type=int, default=16)
     p.add_argument("--eval_lens", nargs="+", type=int, default=[16, 32, 64, 128])
     p.add_argument("--max_steps", type=int, default=12000)

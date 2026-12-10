@@ -1,0 +1,70 @@
+{
+  "config": {
+    "methods": [
+      "shrinkmax_fixed"
+    ],
+    "seeds": [
+      2021
+    ],
+    "vocab_a": 64,
+    "d_model": 16,
+    "n_heads": 2,
+    "n_layers": 2,
+    "d_ff": 64,
+    "h": 0.5,
+    "init_beta": 0.75,
+    "init_alpha": 2.0,
+    "init_tau": null,
+    "label_override": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+    "ckpt_subdir": "histogram_counting_12k",
+    "no_save_ckpt": true,
+    "val_only": true,
+    "min_train_len": 16,
+    "train_len": 64,
+    "max_count": 32,
+    "eval_lens": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "pool_batches": 512,
+    "steps": 12000,
+    "batch_size": 128,
+    "lr": 0.003,
+    "eval_every": 2000,
+    "eval_samples": 256,
+    "out_prefix": "icml_ws3_counting_sfix_b0.75_a2.0_h0.5_s2021"
+  },
+  "runs": [
+    {
+      "exp_id": "EXP-A3",
+      "task": "histogram_counting",
+      "subtask": "val_L=64",
+      "backbone": "NoPE-BOS-2L2H-d16-QKNorm",
+      "normalizer": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+      "param_count_per_head": 0,
+      "seed": 2021,
+      "metric_name": "val_count_acc_pct",
+      "metric_value": 63.9709,
+      "train_tokens_or_epochs": "12000_steps",
+      "tokens_per_sec": 346199.91,
+      "peak_vram_gib": 0.0806,
+      "checkpoint_path": ""
+    }
+  ],
+  "summary": [
+    {
+      "exp_id": "EXP-A3",
+      "task": "histogram_counting",
+      "subtask": "val_L=64",
+      "backbone": "NoPE-BOS-2L2H-d16-QKNorm",
+      "normalizer": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+      "param_count_per_head": 0,
+      "metric_name": "val_count_acc_pct",
+      "mean": 63.9709,
+      "std": 0.0,
+      "n_seeds": 1
+    }
+  ]
+}

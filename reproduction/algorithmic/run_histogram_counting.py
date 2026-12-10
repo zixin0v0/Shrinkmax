@@ -107,6 +107,7 @@ class HistogramCountingTransformer(nn.Module):
         h: float = 0.5,
         init_beta: float | None = None,
         init_alpha: float | None = None,
+        init_tau: float | None = None,
     ) -> None:
         super().__init__()
         self.vocab_a = vocab_a
@@ -120,7 +121,7 @@ class HistogramCountingTransformer(nn.Module):
         param_cnt = 0
         for _ in range(n_layers):
             norm_mod, pcnt = build_normalizer(
-                norm_name, num_heads=n_heads, h=h, init_beta=init_beta, init_alpha=init_alpha
+                norm_name, num_heads=n_heads, h=h, init_beta=init_beta, init_alpha=init_alpha, init_tau=init_tau
             )
             param_cnt = pcnt
             self.blocks.append(
@@ -208,6 +209,7 @@ def run_one(
         h=args.h,
         init_beta=args.init_beta,
         init_alpha=args.init_alpha,
+        init_tau=args.init_tau,
     ).to(device)
 
     optim = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.98), weight_decay=0.01)
@@ -252,36 +254,67 @@ def run_one(
     label_name = args.label_override or norm_name
     ckpt_rel = ""
     if not args.no_save_ckpt:
+        ckpt_subdir = args.ckpt_subdir or "histogram_counting"
         ckpt_rel = save_checkpoint(
-            CKPT_DIR / "histogram_counting" / f"{label_name}_seed{seed}.pt",
+            CKPT_DIR / ckpt_subdir / f"{label_name}_seed{seed}.pt",
             model,
-            {"exp_id": "EXP-A3", "normalizer": label_name, "seed": seed, "best_val_acc": best_val},
+            {
+                "exp_id": "EXP-A3",
+                "normalizer": label_name,
+                "base_normalizer": norm_name,
+                "h": args.h,
+                "init_beta": args.init_beta,
+                "init_alpha": args.init_alpha,
+                "init_tau": args.init_tau,
+                "steps": args.steps,
+                "seed": seed,
+                "best_val_acc": best_val,
+            },
         )
 
     rows: list[dict[str, object]] = []
+    # Always record disjoint validation metric explicitly for zero-test-leakage selection
+    rows.append(
+        {
+            "exp_id": "EXP-A3",
+            "task": "histogram_counting",
+            "subtask": f"val_L={args.train_len}",
+            "backbone": f"NoPE-BOS-{args.n_layers}L{args.n_heads}H-d{args.d_model}-QKNorm",
+            "normalizer": label_name,
+            "param_count_per_head": model.param_count_per_head,
+            "seed": seed,
+            "metric_name": "val_count_acc_pct",
+            "metric_value": round(best_val, 4),
+            "train_tokens_or_epochs": f"{args.steps}_steps",
+            "tokens_per_sec": round(tok_per_sec, 2),
+            "peak_vram_gib": round(peak_vram, 4),
+            "checkpoint_path": ckpt_rel,
+        }
+    )
     parts = []
-    for l_ev, (xe, ye) in eval_sets.items():
-        sub_bs = 16 if l_ev >= 512 else 64
-        acc, mae = evaluate_split(model, xe, ye, device, sub_bs=sub_bs)
-        parts.append(f"L={l_ev}:{acc:.2f}%({mae:.2f})")
-        for mname, mval in (("count_acc_pct", acc), ("count_mae", mae)):
-            rows.append(
-                {
-                    "exp_id": "EXP-A3",
-                    "task": "histogram_counting",
-                    "subtask": f"L={l_ev}",
-                    "backbone": f"NoPE-BOS-{args.n_layers}L{args.n_heads}H-d{args.d_model}-QKNorm",
-                    "normalizer": label_name,
-                    "param_count_per_head": model.param_count_per_head,
-                    "seed": seed,
-                    "metric_name": mname,
-                    "metric_value": round(mval, 4),
-                    "train_tokens_or_epochs": f"{args.steps}_steps",
-                    "tokens_per_sec": round(tok_per_sec, 2),
-                    "peak_vram_gib": round(peak_vram, 4),
-                    "checkpoint_path": ckpt_rel,
-                }
-            )
+    if not args.val_only:
+        for l_ev, (xe, ye) in eval_sets.items():
+            sub_bs = 16 if l_ev >= 512 else 64
+            acc, mae = evaluate_split(model, xe, ye, device, sub_bs=sub_bs)
+            parts.append(f"L={l_ev}:{acc:.2f}%({mae:.2f})")
+            for mname, mval in (("count_acc_pct", acc), ("count_mae", mae)):
+                rows.append(
+                    {
+                        "exp_id": "EXP-A3",
+                        "task": "histogram_counting",
+                        "subtask": f"L={l_ev}",
+                        "backbone": f"NoPE-BOS-{args.n_layers}L{args.n_heads}H-d{args.d_model}-QKNorm",
+                        "normalizer": label_name,
+                        "param_count_per_head": model.param_count_per_head,
+                        "seed": seed,
+                        "metric_name": mname,
+                        "metric_value": round(mval, 4),
+                        "train_tokens_or_epochs": f"{args.steps}_steps",
+                        "tokens_per_sec": round(tok_per_sec, 2),
+                        "peak_vram_gib": round(peak_vram, 4),
+                        "checkpoint_path": ckpt_rel,
+                    }
+                )
     print(f"[EXP-A3] {label_name:24s} seed={seed} | val={best_val:.2f}% | {' | '.join(parts)} | {elapsed:.1f}s | {peak_vram:.2f} GiB", flush=True)
     return rows
 
@@ -298,8 +331,11 @@ def main() -> None:
     p.add_argument("--h", type=float, default=0.5)
     p.add_argument("--init_beta", type=float, default=None)
     p.add_argument("--init_alpha", type=float, default=None)
+    p.add_argument("--init_tau", type=float, default=None)
     p.add_argument("--label_override", type=str, default="")
+    p.add_argument("--ckpt_subdir", type=str, default="histogram_counting_12k")
     p.add_argument("--no_save_ckpt", action="store_true")
+    p.add_argument("--val_only", action="store_true")
     p.add_argument("--min_train_len", type=int, default=16)
     p.add_argument("--train_len", type=int, default=64)
     p.add_argument("--max_count", type=int, default=32)

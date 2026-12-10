@@ -1,0 +1,11 @@
+{
+  "batch_file": "/content/chunk_wave1_alg_val_30.json",
+  "completed": 30,
+  "failed": 0,
+  "k_star": 3,
+  "total_wall_sec": 634.1,
+  "jobs_per_hr": 170.32,
+  "jobs_per_cu_est": 62.39,
+  "ramp_log": [],
+  "failures": []
+}

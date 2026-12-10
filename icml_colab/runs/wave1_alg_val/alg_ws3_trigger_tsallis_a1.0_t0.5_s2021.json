@@ -1,0 +1,66 @@
+{
+  "config": {
+    "methods": [
+      "tsallis1d_temp"
+    ],
+    "seeds": [
+      2021
+    ],
+    "configs": [
+      "2L2H"
+    ],
+    "d_model": 16,
+    "h": 0.5,
+    "init_beta": null,
+    "init_alpha": 1.0,
+    "init_tau": 0.5,
+    "label_override": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+    "no_save_ckpt": true,
+    "val_only": true,
+    "train_len": 16,
+    "eval_lens": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "max_steps": 10000,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "eval_every": 1000,
+    "stop_linf": 0.005,
+    "eval_samples": 256,
+    "out_prefix": "icml_ws3_trigger_tsallis_a1.0_t0.5_s2021"
+  },
+  "runs": [
+    {
+      "exp_id": "EXP-A4",
+      "task": "trigger_averaging",
+      "subtask": "val_L=16",
+      "backbone": "Causal-2L2H",
+      "normalizer": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+      "param_count_per_head": 2,
+      "seed": 2021,
+      "metric_name": "val_total_mse",
+      "metric_value": 5.712081e-07,
+      "train_tokens_or_epochs": "7000_steps",
+      "tokens_per_sec": 260226.92,
+      "peak_vram_gib": 0.0205,
+      "checkpoint_path": ""
+    }
+  ],
+  "summary": [
+    {
+      "exp_id": "EXP-A4",
+      "task": "trigger_averaging",
+      "subtask": "val_L=16",
+      "backbone": "Causal-2L2H",
+      "normalizer": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+      "param_count_per_head": 2,
+      "metric_name": "val_total_mse",
+      "mean": 5.712081e-07,
+      "std": 0.0,
+      "n_seeds": 1
+    }
+  ]
+}
