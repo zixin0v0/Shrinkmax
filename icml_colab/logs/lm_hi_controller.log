@@ -92,3 +92,5 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G

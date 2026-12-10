@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import concurrent.futures
 import datetime as dt
+import gzip
 import json
 import os
 import random
@@ -65,7 +67,7 @@ def colab_cmd(
             return proc
         err_blob = (proc.stdout or "") + "\n" + (proc.stderr or "")
         # Retry only on transient ADC / network errors (not on explicit GPU quota 400 or remote python crash)
-        transient = any(tok in err_blob for tok in ("No valid default credentials", "Connection", "EOF", "Timeout", "502", "503", "504", "429"))
+        transient = any(tok in err_blob for tok in ("No valid default credentials", "Connection", "EOF", "Timeout", "500", "502", "503", "504", "429"))
         if transient and attempt < retries and (not args or args[0] != "new"):
             time.sleep(3 * attempt)
             continue
@@ -534,10 +536,10 @@ def launch_remote_batch_detached(
     ramp_probe_sec: float,
     cu_rate_per_hr: float,
 ) -> dict[str, Any]:
-    """Upload batch JSON and spawn remote_runner.py completely detached so the Jupyter kernel stays IDLE."""
-    # Ensure latest remote_runner.py is on VM
-    colab_cmd(["upload", "-s", session_name, str(ICML_DIR / "remote_runner.py"), "/content/workplace/a-Diffmax/icml_colab/remote_runner.py"], timeout=120)
-    colab_cmd(["upload", "-s", session_name, str(local_chunk_file), remote_chunk_json], timeout=180)
+    """Stage remote_runner.py + chunk JSON inline (immune to Jupyter Contents API upload 500s)
+    and spawn remote_runner.py completely detached so the Jupyter kernel stays IDLE."""
+    runner_gz_b64 = base64.b64encode(gzip.compress((ICML_DIR / "remote_runner.py").read_bytes())).decode("ascii")
+    chunk_gz_b64 = base64.b64encode(gzip.compress(local_chunk_file.read_bytes())).decode("ascii")
 
     cfg_payload = {
         "out_dir": remote_wave_dir,
@@ -594,12 +596,20 @@ def launch_remote_batch_detached(
     )
 
     launch_code = (
-        "import json, os, subprocess, sys, time\n"
+        "import base64, gzip, json, os, subprocess, sys, time\n"
         "from pathlib import Path\n"
         f"cfg = {json.dumps(cfg_payload)}\n"
         f"sup_body = {json.dumps(sup_body)}\n"
+        f"runner_gz_b64 = {json.dumps(runner_gz_b64)}\n"
+        f"chunk_gz_b64 = {json.dumps(chunk_gz_b64)}\n"
         "out_dir = Path(cfg['out_dir'])\n"
         "out_dir.mkdir(parents=True, exist_ok=True)\n"
+        "rr_path = Path('/content/workplace/a-Diffmax/icml_colab/remote_runner.py')\n"
+        "rr_path.parent.mkdir(parents=True, exist_ok=True)\n"
+        "rr_path.write_bytes(gzip.decompress(base64.b64decode(runner_gz_b64)))\n"
+        "bf_path = Path(cfg['batch_file'])\n"
+        "bf_path.parent.mkdir(parents=True, exist_ok=True)\n"
+        "bf_path.write_bytes(gzip.decompress(base64.b64decode(chunk_gz_b64)))\n"
         "pid_file = out_dir / 'runner.pid'\n"
         "state_path = out_dir / 'runner.state.json'\n"
         "if pid_file.exists():\n"

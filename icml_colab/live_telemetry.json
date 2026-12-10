@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796922851.71,
-  "updated_utc": "2026-12-10T17:14:11Z",
+  "updated_epoch": 1796923009.68,
+  "updated_utc": "2026-12-10T17:16:49Z",
   "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -8,14 +8,14 @@
     "vram_total_gib": 95.593,
     "vram_frac": 0.9574,
     "gpu_util_pct": 99.0,
-    "mem_util_pct": 67.0,
-    "temperature_c": 57.0,
-    "power_draw_w": 404.24,
+    "mem_util_pct": 62.0,
+    "temperature_c": 58.0,
+    "power_draw_w": 402.14,
     "power_limit_w": 600.0
   },
   "host": {
     "cpu_count": 48,
-    "ram_frac": 0.0614
+    "ram_frac": 0.0615
   },
   "concurrency": {
     "current_k": 4,
@@ -28,7 +28,7 @@
     "failed": 0,
     "running": 4,
     "pending": 0,
-    "elapsed_sec": 1518.3,
+    "elapsed_sec": 1676.2,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
@@ -41,7 +41,7 @@
       "label": "tsallis1d_temp_val",
       "seed": 2021,
       "pid": 1953,
-      "wall_sec": 1518.3,
+      "wall_sec": 1676.2,
       "k_launch": 4,
       "progress_pct": 25.0,
       "step": 1220,
@@ -49,7 +49,7 @@
       "latest_loss": 4.3818,
       "throughput": 25924.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 4558.5,
+      "eta_sec": 5032.8,
       "loss_curve": [
         [
           488,
@@ -76,7 +76,7 @@
       "label": "entmax15",
       "seed": 2021,
       "pid": 1959,
-      "wall_sec": 1517.7,
+      "wall_sec": 1675.6,
       "k_launch": 4,
       "progress_pct": 35.0,
       "step": 1708,
@@ -84,7 +84,7 @@
       "latest_loss": 4.2957,
       "throughput": 37809.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 2821.2,
+      "eta_sec": 3114.8,
       "loss_curve": [
         [
           488,
@@ -119,7 +119,7 @@
       "label": "assmax",
       "seed": 2021,
       "pid": 1962,
-      "wall_sec": 1517.1,
+      "wall_sec": 1675.0,
       "k_launch": 4,
       "progress_pct": 30.0,
       "step": 1464,
@@ -127,7 +127,7 @@
       "latest_loss": 4.4048,
       "throughput": 30701.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 3542.9,
+      "eta_sec": 3911.8,
       "loss_curve": [
         [
           488,
@@ -158,7 +158,7 @@
       "label": "asentmax",
       "seed": 2021,
       "pid": 1974,
-      "wall_sec": 1516.5,
+      "wall_sec": 1674.4,
       "k_launch": 4,
       "progress_pct": 30.0,
       "step": 1464,
@@ -166,7 +166,7 @@
       "latest_loss": 4.4427,
       "throughput": 32076.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 3541.5,
+      "eta_sec": 3910.4,
       "loss_curve": [
         [
           488,

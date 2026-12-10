@@ -599,3 +599,49 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
+[main b4e036d] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 44 files changed, 3791 insertions(+), 2707 deletions(-)
+ create mode 100644 icml_colab/acquire_shrinkmax-alg.status.json
+ rewrite icml_colab/live_telemetry.json (69%)
+ create mode 100644 icml_colab/live_telemetry_shrinkmax-lm-hi.json
+ copy icml_colab/{live_telemetry.json => live_telemetry_shrinkmax-lm.json} (66%)
+ create mode 100644 icml_colab/lm_hi_scheduler_state.json
+ create mode 100644 icml_colab/logs/lm_hi_controller.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/_launch_cfg.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/_launch_sup.py
+ rewrite icml_colab/runs/wave5b_lm51m_160M/batch_summary.json (60%)
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/runner.exitcode
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/runner.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/runner.pid
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/runner.state.json
+ create mode 100644 icml_colab/waves/wave5b_lm51m_160M_chunk4.json
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=27, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=14, max_k=20, fixed_k=0)...
+[TSF RETRY 1/4] wave4_tsf_formal failed: Command failed (1): colab --auth=adc upload -s shrinkmax-alg /home/caowenbo/workplace/a-Diffmax/icml_colab/remote_runner.py /content/workplace/a-Diffmax/icml_colab/remote_runner.py
+STDOUT:
+[colab] Upload failed: 500 Server Error: Internal Server Error for url: https://8080-gpu-l4-s-ass1b0-1u1wuh53ld48y-b.asia-southeast1.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/icml_colab/remote_runner.py?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsICJraWQiOiJieHB3T1EifQ.eyJhdWQiOiJncHUtbDQtcy1hc3MxYjAtMXUxd3VoNTNsZDQ4eSIsICJleHAiOjE3OTY5MjYzNTMsICJwb3J0Ijo4MDgwfQ.Tv4dkMOjJgD-36bhR95InQwrY-MCn5eXx0ONMZIMal0y9X75hDcU7NLt540mdOrUC6C2NaUXXxgxofodRf58Xw
+
+STDERR:
+
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=27, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=14, max_k=20, fixed_k=0)...
+[TSF RETRY 2/4] wave4_tsf_formal failed: Command failed (1): colab --auth=adc upload -s shrinkmax-alg /home/caowenbo/workplace/a-Diffmax/icml_colab/remote_runner.py /content/workplace/a-Diffmax/icml_colab/remote_runner.py
+STDOUT:
+[colab] Upload failed: 500 Server Error: Internal Server Error for url: https://8080-gpu-l4-s-ass1b0-1u1wuh53ld48y-b.asia-southeast1.prod.r.colab.dev/api/contents/content/workplace/a-Diffmax/icml_colab/remote_runner.py?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsICJraWQiOiJieHB3T1EifQ.eyJhdWQiOiJncHUtbDQtcy1hc3MxYjAtMXUxd3VoNTNsZDQ4eSIsICJleHAiOjE3OTY5MjYzNTMsICJwb3J0Ijo4MDgwfQ.Tv4dkMOjJgD-36bhR95InQwrY-MCn5eXx0ONMZIMal0y9X75hDcU7NLt540mdOrUC6C2NaUXXxgxofodRf58Xw
+
+STDERR:
+
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
