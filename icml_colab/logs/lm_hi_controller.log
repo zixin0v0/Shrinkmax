@@ -100,3 +100,44 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
 [ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=91.517/95.593G
+[ATTACH-LM] Session 'shrinkmax-lm-hi' was reclaimed during attached wave5b_lm51m_160M; handing off to recovery loop.
+[LM-CTRL] lm51m:shrinkmax_2d still tuning on L4 (<9/9); running all 13 independent WS5/WS7-LM tasks first (zero leakage)!
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm-hi' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm-hi --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm-hi' not found.
+
+STDERR:
+); acquiring GPU ['G4', 'H100', 'A100']...
+[2026-12-10T17:28:21Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-10T17:28:55Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T17:28:58Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=H100 []
+[2026-12-10T17:29:31Z] [acquire] failed tier=H100 class=CAPACITY_STOCKOUT_OR_503 (rc=1): <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating H100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T17:29:34Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=A100 []
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm-hi' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm-hi --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm-hi' not found.
+
+STDERR:
+); acquiring GPU ['G4', 'H100', 'A100']...
+[2026-12-10T17:30:01Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-10T17:30:34Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T17:30:37Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=H100 []

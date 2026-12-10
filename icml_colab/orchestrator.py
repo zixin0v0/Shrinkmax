@@ -803,7 +803,7 @@ def execute_wave_detached(
                     print(f"[INCR-SYNC {session_name}/{wave_name}] Merged {n_merged} newly completed records locally.", flush=True)
                 last_sync_ts = now_ts
 
-            if sync_lm_resume and (now_ts - last_resume_sync_ts >= 1200):
+            if sync_lm_resume and (now_ts - last_resume_sync_ts >= 900):
                 try:
                     colab_ops.sync_lm_resume_checkpoints(session_name)
                 except Exception as e:

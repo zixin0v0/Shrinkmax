@@ -203,6 +203,8 @@ def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
         return
     print(f"[ATTACH-LM] Re-attaching to in-flight detached {wave_name} (pid={st.get('pid')}) on {session_name}...", flush=True)
     last_sync_ts = time.time()
+    last_resume_ts = time.time()
+    is_formal = ("5b" in wave_name) or ("wave6" in wave_name)
     while True:
         time.sleep(45)
         poll = colab_ops.poll_remote_batch(session_name, remote_dir)
@@ -222,6 +224,12 @@ def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
         if time.time() - last_sync_ts >= 480:
             colab_ops.merge_remote_completed(session_name, wave_name)
             last_sync_ts = time.time()
+        if is_formal and (time.time() - last_resume_ts >= 900):
+            try:
+                colab_ops.sync_lm_resume_checkpoints(session_name)
+            except Exception as re_e:
+                print(f"[ATTACH-RESUME WARN] {re_e}", flush=True)
+            last_resume_ts = time.time()
         if st.get("status") in ("DONE", "FAILED", "CRASHED_OR_EXITED"):
             break
     colab_ops.merge_remote_completed(session_name, wave_name)

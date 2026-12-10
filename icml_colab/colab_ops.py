@@ -648,11 +648,27 @@ def launch_remote_batch_detached(
     return {"status": "RUNNING"}
 
 
+_LAST_KEEPALIVE_TS: dict[str, float] = {}
+
+
 def poll_remote_batch(session_name: str, remote_wave_dir: str) -> dict[str, Any]:
-    """Non-blocking poll of detached remote runner status & live telemetry via colab download."""
+    """Non-blocking poll of detached remote runner status & live telemetry via colab download,
+    plus a lightweight 0.1s Jupyter kernel keep-alive every 10 minutes so Colab never mistakes
+    a detached GPU workload for an idle notebook and reaps the VM after ~30 minutes!"""
     st_tmp = ICML_DIR / f".poll_state_{session_name}.json"
     tel_tmp = ICML_DIR / f".poll_tel_{session_name}.json"
     out: dict[str, Any] = {"vm_alive": True, "state": None, "telemetry": None}
+
+    # Lightweight 10-minute Jupyter kernel keep-alive (prevents Colab ~30-min idle kernel reaper!)
+    now_ka = time.time()
+    if now_ka - _LAST_KEEPALIVE_TS.get(session_name, 0.0) >= 600.0:
+        ka = colab_cmd(
+            ["exec", "-s", session_name, "--timeout", "25"],
+            input_text="print('KEEPALIVE_OK')",
+            timeout=40, check=False, retries=1,
+        )
+        if ka.returncode == 0:
+            _LAST_KEEPALIVE_TS[session_name] = now_ka
 
     p_st = colab_cmd(
         ["download", "-s", session_name, f"{remote_wave_dir}/runner.state.json", str(st_tmp)],

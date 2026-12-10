@@ -1,6 +1,6 @@
 {
-  "status": "RUNNING",
-  "started_at": "2026-12-10T17:06:32Z",
+  "status": "STARTING",
+  "started_at": "2026-12-10T17:29:50Z",
   "active_session": "shrinkmax-lm-hi",
   "planned_stages": [
     "lm51m_formal",
@@ -8,26 +8,18 @@
     "lm51m_formal",
     "lm124m_formal"
   ],
-  "current_stage": "lm51m_formal",
+  "current_stage": null,
   "completed_stages": [],
   "gpu_preference": [
     "G4",
     "H100",
     "A100"
   ],
-  "gpu_tier": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_tier": null,
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T17:06:44Z",
-  "updated_epoch": 1796922404.31,
-  "pid": 2219654,
-  "hw_info": {
-    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-    "vram_gib": 95.59,
-    "bf16_supported": true,
-    "cpu_count": 48,
-    "ram_gib": 176.88,
-    "python_version": "3.13.18"
-  }
+  "updated_at": "2026-12-10T17:29:50Z",
+  "updated_epoch": 1796923790.98,
+  "pid": 2231636
 }

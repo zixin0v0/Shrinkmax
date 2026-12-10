@@ -672,3 +672,63 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
+[main b1e0825] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 19 files changed, 385 insertions(+), 95 deletions(-)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/_launch_cfg.json
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/_launch_sup.py
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/runner.exitcode
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/runner.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/runner.pid
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/runner.state.json
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+
+STDERR:
+b-cli/lib/python3.13/site-pa │
+│ ckages/jupyter_kernel_client/manager.py:45 in fetch                          │
+│                                                                              │
+│    42 │   if "timeout" not in kwargs:                                        │
+│    43 │   │   kwargs["timeout"] = REQUEST_TIMEOUT                            │
+│    44 │   response = f(request, headers=headers, **kwargs)                   │
+│ ❱  45 │   response.raise_for_status()                                        │
+│    46 │   return response                                                    │
+│    47                                                                        │
+│    48                                                                        │
+│                                                                              │
+│ /home/caowenbo/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-pa │
+│ ckages/requests/models.py:1167 in raise_for_status                           │
+│                                                                              │
+│   1164 │   │   │   )                                                         │
+│   1165 │   │                                                                 │
+│   1166 │   │   if http_error_msg:                                            │
+│ ❱ 1167 │   │   │   raise HTTPError(http_error_msg, response=self)            │
+│   1168 │                                                                     │
+│   1169 │   def close(self) -> None:                                          │
+│   1170 │   │   """Releases the connection back to the pool. Once this method │
+│        has been                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+HTTPError: 503 Server Error: Service Unavailable for url: 
+https://8080-gpu-l4-s-ass1b0-1u1wuh53ld48y-b.asia-southeast1.prod.r.colab.dev/ap
+i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
+); re-acquiring GPU ['L4']...
+[ACQUIRE] Session 'shrinkmax-alg' already active on server.
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.97 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[PHASE1] Saved /home/caowenbo/workplace/a-Diffmax/icml_colab/phase1_status.json
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=27, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=14, max_k=20, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 3670, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:24:43Z', 'started_epoch': 1796923483.09}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
