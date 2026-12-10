@@ -317,3 +317,42 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=330, ckpts=276)
+[main afc4154] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 55 files changed, 3187 insertions(+), 1388 deletions(-)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm.json (85%)
+ create mode 100644 icml_colab/logs/lm_controller.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/completed.jsonl
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/_launch_cfg.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/_launch_sup.py
+ delete mode 100644 icml_colab/runs/wave5a_lm51m_val/completed.jsonl.remote
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a0.75_h0.25_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a0.75_h0.5_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a0.75_h1.0_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a1.0_h0.5_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a1.0_h1.0_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.5_a1.5_h0.5_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021.log (100%)
+ rewrite icml_colab/runs/wave5a_lm51m_val/logs/ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021.log (100%)
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a0.75_h0.25_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a0.75_h0.5_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a0.75_h1.0_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.0_h0.5_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.0_h1.0_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.5_h0.5_s2021.json
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/runner.log
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/runner.pid
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/runner.state.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/batch_summary.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_softmax_s2021.log
+ delete mode 100644 icml_colab/sync_bundle_shrinkmax-lm.tar.gz
+ rewrite icml_colab/waves/wave5a_lm51m_val_chunk0.json (67%)
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=330, ckpts=276)

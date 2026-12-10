@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796913855.29,
-  "updated_utc": "2026-12-10T14:44:15Z",
+  "updated_epoch": 1796913897.42,
+  "updated_utc": "2026-12-10T14:44:57Z",
   "batch_name": "chunk_wave5a_lm51m_val_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
@@ -8,14 +8,14 @@
     "vram_total_gib": 40.0,
     "vram_frac": 0.8584,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 25.0,
+    "mem_util_pct": 32.0,
     "temperature_c": 51.0,
-    "power_draw_w": 199.98,
+    "power_draw_w": 194.63,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0643
+    "ram_frac": 0.0646
   },
   "concurrency": {
     "current_k": 2,
@@ -28,7 +28,7 @@
     "failed": 0,
     "running": 2,
     "pending": 2,
-    "elapsed_sec": 1707.1,
+    "elapsed_sec": 1749.2,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
@@ -41,15 +41,15 @@
       "label": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
       "seed": 2021,
       "pid": 87041,
-      "wall_sec": 1707.1,
+      "wall_sec": 1749.2,
       "k_launch": 2,
-      "progress_pct": 63.9,
-      "step": 390,
+      "progress_pct": 68.9,
+      "step": 420,
       "total_steps": 610,
-      "latest_loss": 6.0017,
-      "throughput": 7915.0,
+      "latest_loss": 5.8022,
+      "throughput": 7926.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 963.0,
+      "eta_sec": 791.3,
       "loss_curve": [
         [
           1,
@@ -106,6 +106,10 @@
         [
           390,
           6.0017
+        ],
+        [
+          420,
+          5.8022
         ]
       ]
     },
@@ -116,15 +120,15 @@
       "label": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
       "seed": 2021,
       "pid": 87043,
-      "wall_sec": 1706.5,
+      "wall_sec": 1748.6,
       "k_launch": 2,
-      "progress_pct": 63.9,
-      "step": 390,
+      "progress_pct": 68.9,
+      "step": 420,
       "total_steps": 610,
-      "latest_loss": 5.8067,
-      "throughput": 7915.0,
+      "latest_loss": 5.6243,
+      "throughput": 7926.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 962.6,
+      "eta_sec": 791.0,
       "loss_curve": [
         [
           1,
@@ -181,6 +185,10 @@
         [
           390,
           5.8067
+        ],
+        [
+          420,
+          5.6243
         ]
       ]
     }
