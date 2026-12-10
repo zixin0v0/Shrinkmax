@@ -118,6 +118,123 @@
         "h": 0.5
       },
       "zero_test_leakage_verified": true
+    },
+    "tsf_PatchTST_ETTh2_H336:shrinkmax_2d": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.4119133,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_PatchTST_ETTh2_H336:shrinkmax_fixed": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 12,
+      "best_val_metric": 0.4079885,
+      "selected_params": {
+        "normalizer": "shrinkmax",
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "init_tau": 1.0,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_PatchTST_ETTh2_H336:tsallis1d_temp": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.4075776,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 0.5,
+        "h": 0.25
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_TimeBridge_ETTh1_H96:shrinkmax_2d": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.7025996,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_TimeBridge_ETTh1_H96:shrinkmax_fixed": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 12,
+      "best_val_metric": 0.6989803,
+      "selected_params": {
+        "normalizer": "shrinkmax",
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "init_tau": 1.0,
+        "h": 0.25
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_TimeBridge_ETTh1_H96:tsallis1d_temp": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.6935441,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 0.5,
+        "h": 0.25
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_Transformer_ETTh2_H336:shrinkmax_2d": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.9308895,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_Transformer_ETTh2_H336:shrinkmax_fixed": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 12,
+      "best_val_metric": 0.9101306,
+      "selected_params": {
+        "normalizer": "shrinkmax",
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "init_tau": 1.0,
+        "h": 0.25
+      },
+      "zero_test_leakage_verified": true
+    },
+    "tsf_Transformer_ETTh2_H336:tsallis1d_temp": {
+      "val_metric_name": "best_vali_loss",
+      "n_candidates": 9,
+      "best_val_metric": 0.9018022,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0,
+        "h": 0.25
+      },
+      "zero_test_leakage_verified": true
     }
   },
   "checkpoints": [

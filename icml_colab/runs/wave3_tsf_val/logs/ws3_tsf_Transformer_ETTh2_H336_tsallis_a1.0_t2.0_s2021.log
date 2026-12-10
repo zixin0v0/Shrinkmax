@@ -1,0 +1,136 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Transformer_ETTh2_96_336Model:              Transformer         
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t2.0_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         tsallis1d_temp      Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                icml_7cb6e8d1       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: Transformer ...
+>>>>>>>start training : long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it2.0_lr0.0001_seed2021_icml_7cb6e8d1_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+[W1210 13:06:31.177960666 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9306112, total: 23659151360).
+[W1210 13:06:31.201020427 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11403264, total: 23659151360).
+[W1210 13:06:32.574817641 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9306112, total: 23659151360).
+[W1210 13:06:32.603674265 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.609181600 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.613246367 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.618216911 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.622249137 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.627251593 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.631254015 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.636174904 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.640267120 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.645172986 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.649248431 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.654174830 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.658250636 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.663171251 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.667251970 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.672178023 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.678173579 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.683173573 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.689180316 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.694179523 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.698297585 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.727051313 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.739903860 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:32.770214786 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:33.776198143 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:33.780382745 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+[W1210 13:06:33.784269331 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17694720, total: 23659151360).
+	iters: 100, epoch: 1 | loss: 0.4009002
+	speed: 1.0542s/iter; left time: 5314.3708s
+	iters: 200, epoch: 1 | loss: 0.3025479
+	speed: 1.0373s/iter; left time: 5125.4997s
+Epoch: 1 cost time: 267.501389503479
+Epoch: 1, Steps: 257 | Train Loss: 0.3576608 Vali Loss: 0.9329312 Test Loss: 4.1139733
+Validation loss decreased (inf --> 0.932931).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.1832762
+	speed: 2.3317s/iter; left time: 11154.7011s
+	iters: 200, epoch: 2 | loss: 0.2130585
+	speed: 0.9954s/iter; left time: 4662.3768s
+Epoch: 2 cost time: 258.9132342338562
+Epoch: 2, Steps: 257 | Train Loss: 0.2199520 Vali Loss: 0.9844177 Test Loss: 4.0810987
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0001
+	iters: 100, epoch: 3 | loss: 0.1681514
+	speed: 2.3342s/iter; left time: 10567.0269s
+	iters: 200, epoch: 3 | loss: 0.1980402
+	speed: 1.0360s/iter; left time: 4586.1772s
+Epoch: 3 cost time: 263.34914350509644
+Epoch: 3, Steps: 257 | Train Loss: 0.1821447 Vali Loss: 0.9190426 Test Loss: 3.3253177
+Validation loss decreased (0.932931 --> 0.919043).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 4 | loss: 0.1439076
+	speed: 2.2902s/iter; left time: 9779.3448s
+	iters: 200, epoch: 4 | loss: 0.1566104
+	speed: 1.0280s/iter; left time: 4286.9450s
+Epoch: 4 cost time: 258.37168550491333
+Epoch: 4, Steps: 257 | Train Loss: 0.1620537 Vali Loss: 0.9922144 Test Loss: 3.6977207
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 9e-05
+	iters: 100, epoch: 5 | loss: 0.1423737
+	speed: 2.3415s/iter; left time: 9396.3408s
+	iters: 200, epoch: 5 | loss: 0.1585991
+	speed: 1.0242s/iter; left time: 4007.6075s
+Epoch: 5 cost time: 259.7961173057556
+Epoch: 5, Steps: 257 | Train Loss: 0.1484296 Vali Loss: 1.0184987 Test Loss: 3.8280813
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 8.1e-05
+	iters: 100, epoch: 6 | loss: 0.1585003
+	speed: 2.1274s/iter; left time: 7990.6249s
+	iters: 200, epoch: 6 | loss: 0.1488457
+	speed: 0.8782s/iter; left time: 3210.7231s
+Epoch: 6 cost time: 224.9239318370819
+Epoch: 6, Steps: 257 | Train Loss: 0.1347231 Vali Loss: 0.9803713 Test Loss: 3.5928174
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=6 | avg_sec_per_epoch=255.476 | peak_vram_gib=1.8264
+>>>>>>>testing : long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it2.0_lr0.0001_seed2021_icml_7cb6e8d1_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:3.320223093032837, mae:1.4605516195297241, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t2.0_s2021/long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it2.0_lr0.0001_seed2021_icml_7cb6e8d1_0

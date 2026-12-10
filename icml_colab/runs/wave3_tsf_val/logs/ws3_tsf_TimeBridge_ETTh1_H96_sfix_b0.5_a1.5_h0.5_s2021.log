@@ -1,0 +1,94 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           TimeBridge_ETTh1_96_96Model:              TimeBridge          
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               128                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax           Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         64                  
+  Patience:           3                   Learning Rate:      0.0005              
+  Des:                icml_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: TimeBridge ...
+>>>>>>>start training : long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4043513
+	speed: 0.1714s/iter; left time: 438.9721s
+Epoch: 1 cost time: 22.010273218154907
+Epoch: 1, Steps: 133 | Train Loss: 0.3931603 Vali Loss: 0.7160848 Test Loss: 0.4036823
+Validation loss decreased (inf --> 0.716085).  Saving model ...
+Updating learning rate to 0.0005
+	iters: 100, epoch: 2 | loss: 0.3509136
+	speed: 0.2636s/iter; left time: 640.0424s
+Epoch: 2 cost time: 18.240511178970337
+Epoch: 2, Steps: 133 | Train Loss: 0.3587361 Vali Loss: 0.7204768 Test Loss: 0.4039065
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3713640
+	speed: 0.2402s/iter; left time: 551.3374s
+Epoch: 3 cost time: 16.897945880889893
+Epoch: 3, Steps: 133 | Train Loss: 0.3482435 Vali Loss: 0.7037020 Test Loss: 0.3966883
+Validation loss decreased (0.716085 --> 0.703702).  Saving model ...
+Updating learning rate to 0.0005
+	iters: 100, epoch: 4 | loss: 0.3397771
+	speed: 0.2576s/iter; left time: 557.0246s
+Epoch: 4 cost time: 17.87718105316162
+Epoch: 4, Steps: 133 | Train Loss: 0.3410112 Vali Loss: 0.7108699 Test Loss: 0.4075691
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00045000000000000004
+	iters: 100, epoch: 5 | loss: 0.3065332
+	speed: 0.1938s/iter; left time: 393.2675s
+Epoch: 5 cost time: 13.255469560623169
+Epoch: 5, Steps: 133 | Train Loss: 0.3339852 Vali Loss: 0.7278827 Test Loss: 0.4312606
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00040500000000000003
+	iters: 100, epoch: 6 | loss: 0.3632774
+	speed: 0.2324s/iter; left time: 440.7008s
+Epoch: 6 cost time: 17.398124933242798
+Epoch: 6, Steps: 133 | Train Loss: 0.3420117 Vali Loss: 0.7170620 Test Loss: 0.4073897
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=6 | avg_sec_per_epoch=17.613 | peak_vram_gib=0.3040
+>>>>>>>testing : long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse:0.3958888649940491, mae:0.4108853340148926, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021_0

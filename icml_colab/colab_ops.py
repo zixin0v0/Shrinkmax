@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import subprocess
 import sys
 import tarfile
@@ -107,36 +108,49 @@ def build_workspace_bundle(include_tsf_data: bool = True) -> Path:
     return BUNDLE_PATH
 
 
+def classify_acquire_error(err_text: str, rc: int) -> str:
+    low = err_text.lower()
+    if any(tok in low for tok in ("401", "403", "unauthorized", "forbidden", "invalid credentials", "no valid default credentials")):
+        return "AUTH_OR_ENTITLEMENT_ERROR"
+    if any(tok in low for tok in ("400", "not available for your", "tier", "entitlement", "invalid accelerator")):
+        return "TIER_UNSUPPORTED_OR_400"
+    if any(tok in low for tok in ("too many sessions", "concurrency", "usage limit", "compute units exhausted")):
+        return "ACCOUNT_CONCURRENCY_OR_CU_LIMIT"
+    if rc == 124 or any(tok in low for tok in ("503", "502", "504", "429", "timeout", "unavailable", "capacity", "cannot assign")):
+        return "CAPACITY_STOCKOUT_OR_503"
+    return "UNKNOWN_ERROR"
+
+
 def acquire_gpu_session(
     session_name: str,
     gpu_preference: list[str],
-    high_mem: bool = True,
-    max_rounds: int = 3,
-    backoff_sec: int = 20,
+    high_mem: bool = False,
+    max_rounds: int = 5,
+    backoff_schedule: tuple[int, ...] = (120, 300, 600, 900),
 ) -> tuple[str, dict[str, Any]]:
-    """Acquire a Colab GPU runtime with preference order and backoff on quota/capacity error."""
+    """Acquire a Colab GPU runtime with preference cascade, strict error classification, and compliant jittered backoff."""
     allowed, led = cu_ledger.can_claim_new_work(estimated_cu=1.0, allow_elastic=True)
     if not allowed:
         raise RuntimeError(f"Budget guard refused new session: spent={led['cumulative_spent_cu']} / 500 CU")
 
     # Check if session already exists and is alive
     sess_out = colab_cmd(["sessions"], check=False).stdout
-    if session_name in sess_out:
+    if f"[{session_name}]" in sess_out:
         print(f"[ACQUIRE] Session '{session_name}' already active on server.", flush=True)
         hw = probe_remote_hw(session_name)
-        return hw.get("gpu_tier_guess", gpu_preference[0]), hw
+        return hw.get("gpu_name", gpu_preference[0]), hw
 
     last_err = ""
+    unsupported_tiers: set[str] = set()
     for rnd in range(1, max_rounds + 1):
         for gpu in gpu_preference:
-            # Try standard shape first (allocates much faster), or high-mem if requested explicitly
-            variants = (
-                [[], ["--high-mem"]] if (high_mem and gpu in ("A100", "H100", "G4")) else [[]]
-            )
+            if gpu in unsupported_tiers:
+                continue
+            variants = [["--high-mem"], []] if (high_mem and gpu in ("A100", "T4")) else [[]]
             for extra in variants:
                 args = ["new", "-s", session_name, "--gpu", gpu, *extra]
                 print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} {extra} as '{session_name}'...", flush=True)
-                proc = colab_cmd(args, timeout=90, check=False)
+                proc = colab_cmd(args, timeout=90, check=False, retries=1)
                 if proc.returncode == 0:
                     time.sleep(3)
                     hw = probe_remote_hw(session_name)
@@ -145,13 +159,23 @@ def acquire_gpu_session(
                     print(f"[ACQUIRE] Acquired {gpu} {extra}: {hw}", flush=True)
                     return gpu, hw
                 last_err = (proc.stdout + "\n" + proc.stderr).strip()
-                print(f"[ACQUIRE] GPU={gpu} {extra} failed (rc={proc.returncode}): {last_err[:300]}", flush=True)
-                # Clean up any partial session allocation if timed out
+                err_cls = classify_acquire_error(last_err, proc.returncode)
+                print(f"[ACQUIRE] GPU={gpu} {extra} failed ({err_cls}, rc={proc.returncode}): {last_err[:300]}", flush=True)
                 if proc.returncode == 124:
-                    colab_cmd(["stop", "-s", session_name], timeout=45, check=False)
+                    colab_cmd(["stop", "-s", session_name], timeout=45, check=False, retries=1)
+                if err_cls == "AUTH_OR_ENTITLEMENT_ERROR":
+                    raise RuntimeError(f"AUTH_OR_ENTITLEMENT_ERROR acquiring {gpu}: {last_err[:500]}")
+                if err_cls == "ACCOUNT_CONCURRENCY_OR_CU_LIMIT":
+                    raise RuntimeError(f"ACCOUNT_CONCURRENCY_OR_CU_LIMIT acquiring {gpu}: {last_err[:500]}")
+                if err_cls == "TIER_UNSUPPORTED_OR_400":
+                    unsupported_tiers.add(gpu)
+                    break
+        if all(g in unsupported_tiers for g in gpu_preference):
+            break
         if rnd < max_rounds:
-            wait_s = backoff_sec * rnd
-            print(f"[ACQUIRE] Backing off {wait_s}s before round {rnd+1}...", flush=True)
+            base_wait = backoff_schedule[min(rnd - 1, len(backoff_schedule) - 1)]
+            wait_s = int(base_wait * random.uniform(0.85, 1.15))
+            print(f"[ACQUIRE] All candidate GPUs stocked out; compliant backoff {wait_s}s before round {rnd+1}...", flush=True)
             time.sleep(wait_s)
 
     raise RuntimeError(f"Failed to acquire any GPU in {gpu_preference} after {max_rounds} rounds. Last error:\n{last_err}")
@@ -366,9 +390,280 @@ def stop_gpu_session(session_name: str) -> None:
     colab_cmd(["stop", "-s", session_name], check=False, timeout=120)
     time.sleep(3)
     cu_ledger.log_session_stop(session_name)
-    # Also confirm zero active assignments
+    # Also confirm active assignments
     led = cu_ledger.record_snapshot(note=f"post_stop_verify:{session_name}")
     print(f"[STOP] Balance={led['current_balance_cu']:.2f} CU | Spent={led['cumulative_spent_cu']:.2f} CU | Active={led.get('active_assignments')}", flush=True)
+
+
+def session_is_listed(session_name: str) -> bool:
+    proc = colab_cmd(["sessions"], timeout=60, check=False, retries=2)
+    return proc.returncode == 0 and f"[{session_name}]" in (proc.stdout or "")
+
+
+def launch_remote_batch_detached(
+    session_name: str,
+    local_chunk_file: Path,
+    remote_chunk_json: str,
+    remote_wave_dir: str,
+    start_k: int,
+    max_k: int,
+    fixed_k: int,
+    ramp_probe_sec: float,
+    cu_rate_per_hr: float,
+) -> dict[str, Any]:
+    """Upload batch JSON and spawn remote_runner.py completely detached so the Jupyter kernel stays IDLE."""
+    # Ensure latest remote_runner.py is on VM
+    colab_cmd(["upload", "-s", session_name, str(ICML_DIR / "remote_runner.py"), "/content/workplace/a-Diffmax/icml_colab/remote_runner.py"], timeout=120)
+    colab_cmd(["upload", "-s", session_name, str(local_chunk_file), remote_chunk_json], timeout=180)
+
+    launch_code = f"""
+import json, os, subprocess, sys, time
+from pathlib import Path
+
+out_dir = Path({remote_wave_dir!r})
+out_dir.mkdir(parents=True, exist_ok=True)
+for fname in ("STOP", "TARGET_K", "runner.exitcode"):
+    p = out_dir / fname
+    if p.exists():
+        p.unlink()
+
+state_path = out_dir / "runner.state.json"
+state_path.write_text(json.dumps({{
+    "status": "STARTING",
+    "batch_file": {remote_chunk_json!r},
+    "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    "started_epoch": round(time.time(), 2),
+}}))
+
+supervisor = f'''
+import json, subprocess, sys, time
+from pathlib import Path
+out_dir = Path({remote_wave_dir!r})
+state_path = out_dir / "runner.state.json"
+cmd = [
+    sys.executable, "-u", "/content/workplace/a-Diffmax/icml_colab/remote_runner.py",
+    "--batch_file", {remote_chunk_json!r},
+    "--out_dir", {remote_wave_dir!r},
+    "--start_k", "{start_k}",
+    "--max_k", "{max_k}",
+    "--fixed_k", "{fixed_k}",
+    "--ramp_probe_sec", "{ramp_probe_sec}",
+    "--cu_rate_per_hr", "{cu_rate_per_hr}",
+]
+t0 = time.time()
+with (out_dir / "runner.log").open("a") as lf:
+    p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT)
+    (out_dir / "runner.pid").write_text(str(p.pid))
+    st = {{
+        "status": "RUNNING",
+        "pid": p.pid,
+        "batch_file": {remote_chunk_json!r},
+        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+        "started_epoch": round(t0, 2),
+    }}
+    state_path.with_suffix(".tmp").write_text(json.dumps(st, indent=2))
+    state_path.with_suffix(".tmp").replace(state_path)
+    rc = p.wait()
+t1 = time.time()
+(out_dir / "runner.exitcode").write_text(str(rc))
+st_done = {{
+    "status": "DONE" if rc == 0 else "FAILED",
+    "pid": p.pid,
+    "exitcode": rc,
+    "batch_file": {remote_chunk_json!r},
+    "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+    "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t1)),
+    "wall_sec": round(t1 - t0, 1),
+}}
+state_path.with_suffix(".tmp").write_text(json.dumps(st_done, indent=2))
+state_path.with_suffix(".tmp").replace(state_path)
+'''
+sup_script = out_dir / "_launch_sup.py"
+sup_script.write_text(supervisor)
+proc = subprocess.Popen(
+    [sys.executable, str(sup_script)],
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    start_new_session=True,
+)
+time.sleep(2.0)
+print("DETACHED_JSON:" + state_path.read_text().replace("\\n", " "))
+"""
+    proc = colab_cmd(["exec", "-s", session_name, "--timeout", "120"], input_text=launch_code, timeout=180)
+    for line in proc.stdout.splitlines():
+        if line.startswith("DETACHED_JSON:"):
+            return json.loads(line[len("DETACHED_JSON:"):])
+    return {"status": "RUNNING"}
+
+
+def poll_remote_batch(session_name: str, remote_wave_dir: str) -> dict[str, Any]:
+    """Non-blocking poll of detached remote runner status & live telemetry via colab download."""
+    st_tmp = ICML_DIR / f".poll_state_{session_name}.json"
+    tel_tmp = ICML_DIR / f".poll_tel_{session_name}.json"
+    out: dict[str, Any] = {"vm_alive": True, "state": None, "telemetry": None}
+
+    p_st = colab_cmd(
+        ["download", "-s", session_name, f"{remote_wave_dir}/runner.state.json", str(st_tmp)],
+        timeout=60, check=False, retries=2,
+    )
+    if p_st.returncode == 0 and st_tmp.exists():
+        try:
+            out["state"] = json.loads(st_tmp.read_text())
+        except Exception:
+            pass
+    else:
+        err = (p_st.stdout or "") + "\n" + (p_st.stderr or "")
+        if any(tok in err.lower() for tok in ("session not found", "404", "no active session", "not found on")):
+            if not session_is_listed(session_name):
+                out["vm_alive"] = False
+                return out
+
+    p_tel = colab_cmd(
+        ["download", "-s", session_name, "/content/workplace/a-Diffmax/icml_colab/live_telemetry.json", str(tel_tmp)],
+        timeout=60, check=False, retries=1,
+    )
+    if p_tel.returncode == 0 and tel_tmp.exists():
+        try:
+            out["telemetry"] = json.loads(tel_tmp.read_text())
+            # Also update per-session live telemetry for dashboard visibility
+            dst = ICML_DIR / f"live_telemetry_{session_name}.json"
+            dst.write_text(tel_tmp.read_text())
+        except Exception:
+            pass
+
+    # If state says RUNNING, double-check PID liveness occasionally if telemetry is stale (>120s)
+    st = out.get("state") or {}
+    tel = out.get("telemetry") or {}
+    if st.get("status") == "RUNNING" and tel.get("updated_epoch"):
+        age = time.time() - float(tel["updated_epoch"])
+        if age > 180 and st.get("pid"):
+            chk = colab_cmd(
+                ["exec", "-s", session_name, "--timeout", "45"],
+                input_text=f"import os; print('ALIVE' if os.path.exists('/proc/{int(st['pid'])}') else 'DEAD')",
+                timeout=60, check=False, retries=1,
+            )
+            if chk.returncode == 0 and "DEAD" in chk.stdout:
+                out["state"]["status"] = "CRASHED_OR_EXITED"
+    return out
+
+
+def signal_remote_stop(session_name: str, remote_wave_dir: str) -> None:
+    tmp = ICML_DIR / f".stop_flag_{session_name}"
+    tmp.write_text("graceful_stop\n")
+    colab_cmd(["upload", "-s", session_name, str(tmp), f"{remote_wave_dir}/STOP"], timeout=60, check=False, retries=2)
+    tmp.unlink(missing_ok=True)
+
+
+def merge_remote_completed(session_name: str, wave_name: str) -> int:
+    """Download remote completed.jsonl non-blockingly and merge new records into local completed.jsonl."""
+    local_dir = ICML_DIR / "runs" / wave_name
+    local_dir.mkdir(parents=True, exist_ok=True)
+    local_jsonl = local_dir / "completed.jsonl"
+    remote_tmp = local_dir / f".remote_completed_{session_name}.jsonl"
+    p = colab_cmd(
+        ["download", "-s", session_name, f"/content/workplace/a-Diffmax/icml_colab/runs/{wave_name}/completed.jsonl", str(remote_tmp)],
+        timeout=90, check=False, retries=2,
+    )
+    if p.returncode != 0 or not remote_tmp.exists():
+        return 0
+    merged: dict[str, dict[str, Any]] = {}
+    if local_jsonl.exists():
+        for line in local_jsonl.read_text().splitlines():
+            if line.strip():
+                try:
+                    rec = json.loads(line)
+                    merged[rec["run_id"]] = rec
+                except Exception:
+                    pass
+    before = len(merged)
+    for line in remote_tmp.read_text().splitlines():
+        if line.strip():
+            try:
+                rec = json.loads(line)
+                merged[rec["run_id"]] = rec
+            except Exception:
+                pass
+    remote_tmp.unlink(missing_ok=True)
+    if len(merged) > before:
+        tmp_out = local_jsonl.with_suffix(".tmp")
+        tmp_out.write_text("\n".join(json.dumps(r) for r in merged.values()) + "\n")
+        tmp_out.replace(local_jsonl)
+    return len(merged) - before
+
+
+def sync_lm_resume_checkpoints(session_name: str) -> int:
+    """Sync any in-progress LM resume_*.pt checkpoints off ephemeral VM disk (chunked <=35MB)."""
+    pack_py = r"""
+import glob, json, os, tarfile
+from pathlib import Path
+base = Path("/content/workplace/a-Diffmax")
+ckpt_dir = base / "reproduction/lm/checkpoints"
+out_tar = Path("/content/resume_sync.tar.gz")
+for old_p in glob.glob("/content/resume_part_*"):
+    try: os.remove(old_p)
+    except OSError: pass
+count = 0
+if ckpt_dir.exists():
+    with tarfile.open(out_tar, "w:gz") as tf:
+        for f in sorted(ckpt_dir.glob("resume_*.pt")):
+            if f.is_file() and f.stat().st_size > 1024:
+                tf.add(f, arcname=str(f.relative_to(base)))
+                count += 1
+size_bytes = out_tar.stat().st_size if (count > 0 and out_tar.exists()) else 0
+chunk_size = 35 * 1024 * 1024
+parts = []
+if count > 0 and size_bytes > chunk_size:
+    with out_tar.open("rb") as rf:
+        idx = 0
+        while True:
+            buf = rf.read(chunk_size)
+            if not buf: break
+            pname = f"/content/resume_part_{idx:03d}"
+            Path(pname).write_bytes(buf)
+            parts.append(pname)
+            idx += 1
+print("RESUME_META:" + json.dumps({"count": count, "size_bytes": size_bytes, "parts": parts}))
+"""
+    proc = colab_cmd(["exec", "-s", session_name, "--timeout", "180"], input_text=pack_py, timeout=240, check=False)
+    if proc.returncode != 0:
+        return 0
+    meta = {"count": 0, "size_bytes": 0, "parts": []}
+    for line in proc.stdout.splitlines():
+        if line.startswith("RESUME_META:"):
+            meta = json.loads(line[len("RESUME_META:"):])
+    if int(meta["count"]) == 0:
+        return 0
+    local_tar = ICML_DIR / f"resume_sync_{session_name}.tar.gz"
+    parts = meta.get("parts") or []
+    if parts:
+        with local_tar.open("wb") as wf:
+            for idx, rpart in enumerate(parts):
+                lpart = ICML_DIR / f"resume_part_{session_name}_{idx:03d}"
+                colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=300, retries=3)
+                wf.write(lpart.read_bytes())
+                lpart.unlink(missing_ok=True)
+    else:
+        colab_cmd(["download", "-s", session_name, "/content/resume_sync.tar.gz", str(local_tar)], timeout=300, retries=3)
+    with tarfile.open(local_tar, "r:gz") as tf:
+        tf.extractall(REPO_ROOT)
+    local_tar.unlink(missing_ok=True)
+    print(f"[RESUME-SYNC] Synced {meta['count']} in-progress LM resume checkpoint(s) from {session_name}", flush=True)
+    return int(meta["count"])
+
+
+def upload_lm_resume_checkpoints(session_name: str, tasks: list[dict[str, Any]]) -> int:
+    """Re-upload any locally saved resume_*.pt checkpoints for pending LM tasks onto a newly acquired VM."""
+    ckpt_dir = REPO_ROOT / "reproduction" / "lm" / "checkpoints"
+    uploaded = 0
+    for t in tasks:
+        rp = ckpt_dir / f"resume_{t['run_id']}.pt"
+        if rp.exists() and rp.stat().st_size > 1024:
+            remote_p = f"/content/workplace/a-Diffmax/reproduction/lm/checkpoints/{rp.name}"
+            colab_cmd(["upload", "-s", session_name, str(rp), remote_p], timeout=600, retries=3)
+            uploaded += 1
+            print(f"[RESUME-UPLOAD] Uploaded {rp.name} to {session_name}", flush=True)
+    return uploaded
 
 
 def save_phase1_status(session_name: str, gpu_tier: str, hw_info: dict[str, Any], backend_info: dict[str, Any]) -> None:

@@ -244,3 +244,34 @@
 
 ========== WAVE wave3_tsf_val: total=90, already_done=0, pending=90 ==========
 [WAVE wave3_tsf_val] Running chunk 1/1 (90 tasks, start_k=10, max_k=14)...
+[WAVE RETRY 1/3] wave3_tsf_val hit error: Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 1800
+STDOUT:
+
+STDERR:
+n3.13/site-pa │
+│ ckages/colab_cli/runtime.py:329 in _execute_streaming                        │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /home/caowenbo/.local/share/uv/tools/google-colab-cli/lib/python3.13/site-pa │
+│ ckages/colab_cli/runtime.py:310 in next_message                              │
+│                                                                              │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+│   309 │   │   │   │   │   if left <= 0:                                      │
+│ ❱ 310 │   │   │   │   │   │   raise TimeoutError(                            │
+│   311 │   │   │   │   │   │   │   f"Timeout waiting for {waiting_for}: no    │
+│       message from "                                                         │
+│   312 │   │   │   │   │   │   │   f"the kernel for {timeout:g}s. Use         │
+│       --timeout to allow "                                                   │
+│   313 │   │   │   │   │   │   │   "longer silences."                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: Timeout waiting for output: no message from the kernel for 1800s. 
+Use --timeout to allow longer silences.
+

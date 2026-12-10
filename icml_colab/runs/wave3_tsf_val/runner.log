@@ -1,0 +1,8 @@
+[RUNNER] Batch chunk_wave3_tsf_val_rem3.json: total=3, skipped_done=0, pending=3
+[LAUNCH K=3 active=1 pending=2] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t0.5_s2021
+[LAUNCH K=3 active=2 pending=1] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t1.0_s2021
+[LAUNCH K=3 active=3 pending=0] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021
+[DONE 1/3] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021 | wall=695.4s | val=0.989944 | K=3
+[DONE 2/3] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t0.5_s2021 | wall=782.4s | val=1.0242832 | K=3
+[DONE 3/3] ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t1.0_s2021 | wall=783.3s | val=0.9603927 | K=3
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave3_tsf_val_rem3.json", "completed": 3, "failed": 0, "k_star": 3, "best_k": 3, "total_wall_sec": 785.48, "jobs_per_hr": 13.75, "jobs_per_cu_est": 5.04, "ramp_log": []}

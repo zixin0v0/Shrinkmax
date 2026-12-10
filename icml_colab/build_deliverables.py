@@ -343,15 +343,28 @@ def build_all_deliverables() -> dict[str, Any]:
 
     # 4. CU Consumption Report + Training Summary MD
     by_ws_cnt = defaultdict(int)
+    by_ws_gpu_hr = defaultdict(float)
+    by_ws_cu_est = defaultdict(float)
     for r in colab_runs:
-        by_ws_cnt[r.get("workstream", "OTHER")] += 1
+        ws = r.get("workstream", "OTHER")
+        by_ws_cnt[ws] += 1
+        wall_hr = float(r.get("wall_sec", 0.0) or 0.0) / 3600.0
+        k_eff = max(float(r.get("concurrency_k", 1) or 1.0), 1.0)
+        eff_hr = wall_hr / k_eff
+        by_ws_gpu_hr[ws] += eff_hr
+        rate_est = 12.32 if r.get("kind") == "lm" else 2.73
+        by_ws_cu_est[ws] += eff_hr * rate_est
 
+    r2_ledger = _load_json(ICML_DIR / "round2_cu_ledger.json", {})
     cu_lines = [
         "# Shrinkmax ICML Colab 算力单元 (CU) 消耗报告",
         "",
-        f"- 初始账户余额：`{ledger.get('initial_balance_cu', 0):.2f} CU`",
-        f"- 当前账户余额：`{ledger.get('current_balance_cu', 0):.2f} CU`",
-        f"- 本轮累计消耗：**`{ledger.get('cumulative_spent_cu', 0):.2f} / {ledger.get('authorized_total_cu', 500):.2f} CU`**",
+        "## 账本汇总（双口径严格防超支）",
+        f"- 项目累计初始余额（`cu_ledger.json`）：`{ledger.get('initial_balance_cu', 0):.2f} CU`",
+        f"- 本轮接管启动余额（`round2_cu_ledger.json`）：`{r2_ledger.get('round_start_balance_cu', ledger.get('initial_balance_cu', 0)):.2f} CU`",
+        f"- 当前实时余额：`{ledger.get('current_balance_cu', 0):.2f} CU`",
+        f"- 本轮接管后消耗：**`{r2_ledger.get('round_spent_cu', 0):.2f} CU`**",
+        f"- 项目累计总消耗（严格执行 500 CU 硬顶）：**`{ledger.get('cumulative_spent_cu', 0):.2f} / {ledger.get('authorized_total_cu', 500):.2f} CU`**",
         f"- 主训练剩余额度（450 CU 基准）：`{ledger.get('remaining_primary_cu', 0):.2f} CU`（弹性缓冲 `50.00 CU`）",
         f"- 当前活跃 Runtime 数量：`{ledger.get('active_assignments', 0)}`",
         "",
@@ -366,13 +379,12 @@ def build_all_deliverables() -> dict[str, Any]:
         )
     cu_lines.extend([
         "",
-        "## 按工作流消耗统计 (工作流估算 & 完成数)",
-        "| 工作流 | Colab 已完成任务数 | 累计记录 CU |",
-        "| --- | --- | --- |",
+        "## 按工作流消耗统计（基于实测任务时长 / 并发度 K 与费率估算）",
+        "| 工作流 | Colab 已完成任务数 | 有效 GPU 时长 (hr) | 估算 CU 消耗 |",
+        "| --- | --- | --- | --- |",
     ])
-    ws_cu = ledger.get("workstream_cu", {})
-    for ws in sorted(set(list(by_ws_cnt.keys()) + list(ws_cu.keys()))):
-        cu_lines.append(f"| {ws} | {by_ws_cnt.get(ws, 0)} | {ws_cu.get(ws, 0):.2f} |")
+    for ws in sorted(by_ws_cnt.keys()):
+        cu_lines.append(f"| {ws} | {by_ws_cnt.get(ws, 0)} | {by_ws_gpu_hr.get(ws, 0):.2f} | {by_ws_cu_est.get(ws, 0):.2f} |")
     (DELIV_DIR / "cu_consumption_report.md").write_text("\n".join(cu_lines) + "\n")
 
     sum_lines = [

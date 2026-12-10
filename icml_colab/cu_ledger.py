@@ -14,6 +14,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ICML_DIR = REPO_ROOT / "icml_colab"
 LEDGER_FILE = ICML_DIR / "cu_ledger.json"
+ROUND2_LEDGER_FILE = ICML_DIR / "round2_cu_ledger.json"
 LEDGER_LOCK = ICML_DIR / "cu_ledger.lock"
 
 
@@ -156,7 +157,31 @@ def record_snapshot(note: str = "", workstream: str = "") -> dict[str, Any]:
         ledger["last_updated"] = snap["timestamp"]
         ledger.setdefault("snapshots", []).append(snap)
         save_ledger(ledger)
+        _sync_round2_ledger(ledger)
         return ledger
+
+
+def _sync_round2_ledger(ledger: dict[str, Any]) -> None:
+    """Keep round2_cu_ledger.json synchronized with live CU snapshots."""
+    if not ROUND2_LEDGER_FILE.exists():
+        return
+    try:
+        r2 = json.loads(ROUND2_LEDGER_FILE.read_text())
+        cur = float(ledger["current_balance_cu"])
+        r2_start = float(r2.get("round_start_balance_cu", cur))
+        r2["current_balance_cu"] = cur
+        r2["round_spent_cu"] = round(max(0.0, r2_start - cur), 4)
+        r2["cumulative_project_spent_cu"] = float(ledger["cumulative_spent_cu"])
+        r2["remaining_primary_cu"] = float(ledger["remaining_primary_cu"])
+        r2["remaining_authorized_cu"] = float(ledger["remaining_authorized_cu"])
+        r2["current_rate_cu_per_hr"] = float(ledger.get("current_rate_cu_per_hr", 0.0))
+        r2["active_assignments"] = int(ledger.get("active_assignments", 0))
+        r2["last_updated"] = ledger.get("last_updated", utc_now())
+        tmp = ROUND2_LEDGER_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(r2, indent=2))
+        tmp.replace(ROUND2_LEDGER_FILE)
+    except Exception:
+        pass
 
 
 def log_session_start(session_name: str, gpu_type: str, hw_info: dict[str, Any]) -> dict[str, Any]:

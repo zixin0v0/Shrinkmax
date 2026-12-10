@@ -1,0 +1,19 @@
+{
+  "round_id": "shrinkmax_icml_goal_round2_20261210",
+  "round_started_at": "2026-12-10T13:37:00Z",
+  "round_start_balance_cu": 946.71,
+  "project_initial_balance_cu": 1022.94,
+  "prior_project_spent_cu": 76.23,
+  "authorized_total_cu": 500.0,
+  "primary_training_cu": 450.0,
+  "elastic_buffer_cu": 50.0,
+  "enforced_cap_mode": "strict_cumulative_500cu_from_1022.94",
+  "hard_floor_balance_cu": 522.94,
+  "soft_stop_balance_cu": 572.94,
+  "current_balance_cu": 945.48,
+  "round_spent_cu": 1.23,
+  "cumulative_project_spent_cu": 77.46,
+  "remaining_primary_cu": 372.54,
+  "remaining_authorized_cu": 422.54,
+  "notes": "Independent Round-2 ledger anchored at takeover balance 946.71 CU while strictly enforcing the tighter 500 CU cumulative Shrinkmax budget cap (hard floor 522.94 CU, primary soft stop 572.94 CU) so neither cumulative nor round spend can exceed 500 CU."
+}

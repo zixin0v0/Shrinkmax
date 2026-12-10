@@ -1,0 +1,12 @@
+{
+  "batch_file": "/content/chunk_wave3_tsf_val_rem3.json",
+  "completed": 3,
+  "failed": 0,
+  "k_star": 3,
+  "best_k": 3,
+  "total_wall_sec": 785.48,
+  "jobs_per_hr": 13.75,
+  "jobs_per_cu_est": 5.04,
+  "ramp_log": [],
+  "failures": []
+}

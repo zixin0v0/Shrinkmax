@@ -512,16 +512,17 @@ def build_wave4_tsf_formal_and_ablations() -> list[dict[str, Any]]:
 
     # 1. Core 3-seed baselines + Val-tuned contenders on ETTh2 (Transformer & PatchTST, all 4 horizons)
     #    and ETTh1 (TimeBridge val-tuned across 4 horizons + PatchTST core horizons + Transformer H96/H336)
-    base_7 = ["softmax", "diffmax", "sparsemax", "entmax15", "assmax", "asentmax", "tsallis1d_temp"]
+    #    Note: untuned tsallis1d_temp is superseded by iso-budget val-tuned tsallis1d_temp_val below.
+    base_6 = ["softmax", "diffmax", "sparsemax", "entmax15", "assmax", "asentmax"]
 
     def _add_tsf_cell(bb: str, ds: str, horizons: list[int], sel_fix, sel_2d, sel_ts, include_baselines: bool = True):
         for pl in horizons:
             if include_baselines:
-                for m in base_7:
+                for m in base_6:
                     for seed in SEEDS_3:
                         if (bb, ds, pl, m, seed) in local_keys:
                             continue
-                        keep = (ds == "ETTh2" and pl == 336 and m in ("softmax", "tsallis1d_temp") and seed == 2021)
+                        keep = (ds == "ETTh2" and pl == 336 and m == "softmax" and seed == 2021)
                         tasks.append(_make_tsf_task(
                             f"ws4_{bb}_{ds}_H{pl}_{m}_s{seed}", "WS4", bb, ds, pl, m, m, seed, keep_ckpt=keep
                         ))
@@ -608,6 +609,233 @@ def build_wave4_tsf_formal_and_ablations() -> list[dict[str, Any]]:
                     "shrinkmax_learnable", f"ws8_init_{b0}_{a0}", seed, h=h_s, init_beta=b0, init_alpha=a0,
                 ))
     return tasks
+
+
+def build_wave4_grouped_specs() -> list[dict[str, Any]]:
+    """Split Wave 4 TSF into homogeneous VRAM/backbone groups in ICML scientific priority order.
+
+    Prevents mixing 3.0 GiB Transformer jobs with 0.15 GiB PatchTST / 0.31 GiB TimeBridge jobs so
+    each group packs at its exact OOM-free K* on L4 (22 GiB) or higher GPUs.
+    """
+    all_w4 = build_wave4_tsf_formal_and_ablations()
+    groups = [
+        {
+            "group_name": "wave4_timebridge_etth1",
+            "workstream_tag": "WS4_TimeBridge_ETTh1",
+            "tasks": [t for t in all_w4 if t["backbone"] == "TimeBridge"],
+            "l4_start_k": 12,
+            "l4_max_k": 16,
+            "sync_checkpoints": True,
+            "chunk_size": 40,
+        },
+        {
+            "group_name": "wave4_ws7_ws8_patchtst",
+            "workstream_tag": "WS7_WS8_PatchTST",
+            "tasks": [t for t in all_w4 if t["backbone"] == "PatchTST" and t["workstream"] in ("WS7", "WS8")],
+            "l4_start_k": 12,
+            "l4_max_k": 16,
+            "sync_checkpoints": True,
+            "chunk_size": 80,
+        },
+        {
+            "group_name": "wave4_ws4_patchtst",
+            "workstream_tag": "WS4_PatchTST",
+            "tasks": [t for t in all_w4 if t["backbone"] == "PatchTST" and t["workstream"] == "WS4"],
+            "l4_start_k": 12,
+            "l4_max_k": 16,
+            "sync_checkpoints": True,
+            "chunk_size": 80,
+        },
+        {
+            "group_name": "wave4_ws7_ws8_transformer",
+            "workstream_tag": "WS7_WS8_Transformer",
+            "tasks": [t for t in all_w4 if t["backbone"] == "Transformer" and t["workstream"] in ("WS7", "WS8")],
+            "l4_start_k": 5,
+            "l4_max_k": 6,
+            "sync_checkpoints": True,
+            "chunk_size": 40,
+        },
+        {
+            "group_name": "wave4_ws4_transformer",
+            "workstream_tag": "WS4_Transformer",
+            "tasks": [t for t in all_w4 if t["backbone"] == "Transformer" and t["workstream"] == "WS4"],
+            "l4_start_k": 5,
+            "l4_max_k": 6,
+            "sync_checkpoints": True,
+            "chunk_size": 45,
+        },
+    ]
+    return [g for g in groups if g["tasks"]]
+
+
+def execute_wave_detached(
+    session_name: str,
+    wave_name: str,
+    tasks: list[dict[str, Any]],
+    start_k: int = 10,
+    max_k: int = 16,
+    fixed_k: int = 0,
+    ramp_probe_sec: float = 45.0,
+    workstream_tag: str = "WS",
+    sync_checkpoints: bool = True,
+    chunk_size: int = 80,
+    poll_interval_sec: int = 45,
+    incremental_sync_sec: int = 600,
+    sync_lm_resume: bool = False,
+    allow_elastic: bool = False,
+    min_estimated_cu: float = 1.0,
+) -> dict[str, Any]:
+    """Execute a wave using DETACHED remote_runner.py so the Jupyter kernel stays IDLE & disconnect-safe."""
+    done = load_all_completed_runs()
+    pending = [t for t in tasks if t["run_id"] not in done]
+    print(f"\n========== DETACHED WAVE {wave_name}: total={len(tasks)}, already_done={len(tasks)-len(pending)}, pending={len(pending)} ==========", flush=True)
+    if not pending:
+        return {"wave": wave_name, "completed_new": 0, "skipped": len(tasks), "budget_stopped": False}
+
+    WAVES_DIR.mkdir(parents=True, exist_ok=True)
+    wave_out_local = RUNS_DIR / wave_name
+    wave_out_local.mkdir(parents=True, exist_ok=True)
+    remote_wave_dir = f"/content/workplace/a-Diffmax/icml_colab/runs/{wave_name}"
+
+    total_new = 0
+    k_used = start_k
+    budget_stopped = False
+
+    for c_idx in range(0, len(pending), chunk_size):
+        # Re-check local completed runs in case another chunk/pass finished some
+        done_now = load_all_completed_runs()
+        chunk = [t for t in pending[c_idx : c_idx + chunk_size] if t["run_id"] not in done_now]
+        if not chunk:
+            continue
+
+        allowed, led = cu_ledger.can_claim_new_work(estimated_cu=min_estimated_cu, allow_elastic=allow_elastic)
+        if not allowed:
+            print(f"[BUDGET STOP] Stopping detached wave {wave_name} before chunk {c_idx}: spent={led['cumulative_spent_cu']} CU", flush=True)
+            budget_stopped = True
+            break
+
+        rate = max(float(led.get("current_rate_cu_per_hr", 2.73)), 1.0)
+        chunk_file = WAVES_DIR / f"{wave_name}_chunk{c_idx}.json"
+        chunk_file.write_text(json.dumps(chunk, indent=2))
+        remote_chunk_json = f"/content/chunk_{wave_name}_{c_idx}.json"
+
+        # Upload any local LM resume checkpoints for tasks in this chunk
+        if sync_lm_resume:
+            colab_ops.upload_lm_resume_checkpoints(session_name, chunk)
+
+        print(
+            f"[DETACHED {wave_name}] Launching chunk {c_idx // chunk_size + 1}/"
+            f"{(len(pending) + chunk_size - 1) // chunk_size} ({len(chunk)} tasks, start_k={k_used}, max_k={max_k}, fixed_k={fixed_k})...",
+            flush=True,
+        )
+        launch_st = colab_ops.launch_remote_batch_detached(
+            session_name=session_name,
+            local_chunk_file=chunk_file,
+            remote_chunk_json=remote_chunk_json,
+            remote_wave_dir=remote_wave_dir,
+            start_k=k_used,
+            max_k=max_k,
+            fixed_k=fixed_k,
+            ramp_probe_sec=ramp_probe_sec,
+            cu_rate_per_hr=rate,
+        )
+        print(f"[DETACHED {wave_name}] Launched: {launch_st}", flush=True)
+
+        last_sync_ts = time.time()
+        last_resume_sync_ts = time.time()
+        stop_sent = False
+
+        while True:
+            time.sleep(poll_interval_sec)
+            poll = colab_ops.poll_remote_batch(session_name, remote_wave_dir)
+            if not poll["vm_alive"]:
+                raise RuntimeError(f"VM_RECLAIMED: Colab session '{session_name}' disappeared during {wave_name} chunk {c_idx}")
+
+            st = poll.get("state") or {}
+            tel = poll.get("telemetry") or {}
+            bp = tel.get("batch_progress") or {}
+            gpu = tel.get("gpu") or {}
+            status = st.get("status", "UNKNOWN")
+            print(
+                f"[POLL {session_name}/{wave_name}] st={status} | "
+                f"done={bp.get('completed','?')}/{bp.get('total','?')} run={bp.get('running','?')} "
+                f"fail={bp.get('failed','?')} | K={tel.get('concurrency',{}).get('current_k','?')} | "
+                f"GPU={gpu.get('gpu_util_pct','?')}% VRAM={gpu.get('vram_used_gib','?')}/{gpu.get('vram_total_gib','?')}G",
+                flush=True,
+            )
+
+            # Live budget check while batch is running -> send graceful STOP if approaching cap!
+            if not stop_sent:
+                ok_mid, led_mid = cu_ledger.can_claim_new_work(estimated_cu=min_estimated_cu, allow_elastic=allow_elastic)
+                if not ok_mid:
+                    print(
+                        f"[BUDGET WIND-DOWN] Spent={led_mid['cumulative_spent_cu']:.2f} CU -> sending graceful STOP to {session_name}/{wave_name}!",
+                        flush=True,
+                    )
+                    colab_ops.signal_remote_stop(session_name, remote_wave_dir)
+                    stop_sent = True
+                    budget_stopped = True
+
+            # Periodic incremental sync of completed.jsonl (and LM resume checkpoints)
+            now_ts = time.time()
+            if now_ts - last_sync_ts >= incremental_sync_sec:
+                n_merged = colab_ops.merge_remote_completed(session_name, wave_name)
+                if n_merged > 0:
+                    print(f"[INCR-SYNC {session_name}/{wave_name}] Merged {n_merged} newly completed records locally.", flush=True)
+                last_sync_ts = now_ts
+
+            if sync_lm_resume and (now_ts - last_resume_sync_ts >= 1200):
+                try:
+                    colab_ops.sync_lm_resume_checkpoints(session_name)
+                except Exception as e:
+                    print(f"[RESUME-SYNC WARN] {e}", flush=True)
+                last_resume_sync_ts = now_ts
+
+            if status in ("DONE", "FAILED", "CRASHED_OR_EXITED"):
+                print(f"[DETACHED {wave_name}] Chunk finished with state: {st}", flush=True)
+                break
+
+        # Final sync for this chunk (results + logs + checkpoints!)
+        colab_ops.merge_remote_completed(session_name, wave_name)
+        sync_paths = [f"icml_colab/runs/{wave_name}"]
+        if sync_checkpoints:
+            sync_paths.extend([
+                "reproduction/algorithmic/checkpoints",
+                "reproduction/forecasting/checkpoints",
+                "reproduction/lm/checkpoints",
+            ])
+        colab_ops.sync_results_from_remote(session_name, sync_paths, REPO_ROOT)
+
+        led_after = cu_ledger.record_snapshot(note=f"detached_wave:{wave_name}:chunk{c_idx}", workstream=workstream_tag)
+        bs_path = wave_out_local / "batch_summary.json"
+        if bs_path.exists():
+            try:
+                bs = json.loads(bs_path.read_text())
+                total_new += int(bs.get("completed", 0))
+                if bs.get("k_star", 0) > 0 and fixed_k <= 0:
+                    k_used = int(bs["k_star"])
+                if bs.get("ramp_log"):
+                    cu_ledger.record_concurrency_benchmark({
+                        "wave": wave_name,
+                        "chunk": c_idx,
+                        "k_star": k_used,
+                        "jobs_per_hr": bs.get("jobs_per_hr"),
+                        "jobs_per_cu_est": bs.get("jobs_per_cu_est"),
+                        "ramp_log": bs["ramp_log"],
+                    })
+            except Exception:
+                pass
+        print(
+            f"[CU LEDGER] Balance={led_after['current_balance_cu']:.2f} CU | "
+            f"Spent={led_after['cumulative_spent_cu']:.2f} / 500.00 CU | "
+            f"RemPrimary={led_after['remaining_primary_cu']:.2f} CU | "
+            f"Rate={led_after.get('current_rate_cu_per_hr', 0):.2f} CU/hr",
+            flush=True,
+        )
+        if budget_stopped:
+            break
+
+    return {"wave": wave_name, "completed_new": total_new, "k_star": k_used, "budget_stopped": budget_stopped}
 
 
 def execute_wave_on_colab(

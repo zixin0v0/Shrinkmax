@@ -234,13 +234,13 @@
     "save_every_steps": 300,
     "save_ckpt": false,
     "eval_end": false,
-    "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h1.0_s2021",
+    "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
     "tune_group": "lm51m:shrinkmax_fixed",
     "normalizer": "shrinkmax_fixed",
-    "label": "ws3_lm51m_sfix_b0.5_a1.5_h1.0_s2021",
-    "init_beta": 0.5,
-    "init_alpha": 1.5,
-    "h": 1.0
+    "label": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+    "init_beta": 0.75,
+    "init_alpha": 2.0,
+    "h": 0.25
   },
   {
     "workstream": "WS3",
@@ -261,12 +261,12 @@
     "save_every_steps": 300,
     "save_ckpt": false,
     "eval_end": false,
-    "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+    "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
     "tune_group": "lm51m:shrinkmax_fixed",
     "normalizer": "shrinkmax_fixed",
-    "label": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+    "label": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
     "init_beta": 0.75,
     "init_alpha": 2.0,
-    "h": 0.25
+    "h": 1.0
   }
 ]

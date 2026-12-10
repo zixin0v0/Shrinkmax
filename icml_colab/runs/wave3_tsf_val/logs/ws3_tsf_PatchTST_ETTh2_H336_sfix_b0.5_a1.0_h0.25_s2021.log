@@ -1,0 +1,156 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh2_96_336Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax           Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.0002              
+  Des:                icml_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.0_h0.25_lr0.0002_seed2021_icml_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.5387031
+	speed: 0.0927s/iter; left time: 943.6669s
+	iters: 200, epoch: 1 | loss: 0.8094239
+	speed: 0.0783s/iter; left time: 789.6396s
+	iters: 300, epoch: 1 | loss: 0.9174395
+	speed: 0.1135s/iter; left time: 1132.5946s
+	iters: 400, epoch: 1 | loss: 0.5876811
+	speed: 0.1136s/iter; left time: 1122.8455s
+	iters: 500, epoch: 1 | loss: 0.7838462
+	speed: 0.1206s/iter; left time: 1179.1876s
+Epoch: 1 cost time: 53.65436387062073
+Epoch: 1, Steps: 514 | Train Loss: 0.6623923 Vali Loss: 0.5018913 Test Loss: 0.8286273
+Validation loss decreased (inf --> 0.501891).  Saving model ...
+Updating learning rate to 0.0002
+	iters: 100, epoch: 2 | loss: 0.2788940
+	speed: 0.4065s/iter; left time: 3929.3277s
+	iters: 200, epoch: 2 | loss: 0.5980915
+	speed: 0.0963s/iter; left time: 921.0612s
+	iters: 300, epoch: 2 | loss: 0.9067881
+	speed: 0.1230s/iter; left time: 1164.1311s
+	iters: 400, epoch: 2 | loss: 0.3845459
+	speed: 0.1199s/iter; left time: 1122.7405s
+	iters: 500, epoch: 2 | loss: 0.9355155
+	speed: 0.1189s/iter; left time: 1101.7091s
+Epoch: 2 cost time: 56.66952872276306
+Epoch: 2, Steps: 514 | Train Loss: 0.6029676 Vali Loss: 0.5261858 Test Loss: 0.7135585
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0002
+	iters: 100, epoch: 3 | loss: 1.0201974
+	speed: 0.4008s/iter; left time: 3668.5472s
+	iters: 200, epoch: 3 | loss: 0.7190150
+	speed: 0.0911s/iter; left time: 824.6476s
+	iters: 300, epoch: 3 | loss: 0.9471363
+	speed: 0.1159s/iter; left time: 1037.4687s
+	iters: 400, epoch: 3 | loss: 0.3832307
+	speed: 0.1160s/iter; left time: 1027.3536s
+	iters: 500, epoch: 3 | loss: 0.5676669
+	speed: 0.1132s/iter; left time: 990.9696s
+Epoch: 3 cost time: 54.091906785964966
+Epoch: 3, Steps: 514 | Train Loss: 0.5772296 Vali Loss: 0.5103196 Test Loss: 0.7458613
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.0002
+	iters: 100, epoch: 4 | loss: 0.4506868
+	speed: 0.3876s/iter; left time: 3348.3963s
+	iters: 200, epoch: 4 | loss: 0.6504715
+	speed: 0.0928s/iter; left time: 792.4706s
+	iters: 300, epoch: 4 | loss: 0.3966181
+	speed: 0.1141s/iter; left time: 962.9616s
+	iters: 400, epoch: 4 | loss: 0.5213511
+	speed: 0.1256s/iter; left time: 1047.4655s
+	iters: 500, epoch: 4 | loss: 0.5330642
+	speed: 0.1233s/iter; left time: 1015.4692s
+Epoch: 4 cost time: 56.40417671203613
+Epoch: 4, Steps: 514 | Train Loss: 0.5546919 Vali Loss: 0.4493541 Test Loss: 0.6068277
+Validation loss decreased (0.501891 --> 0.449354).  Saving model ...
+Updating learning rate to 0.00018
+	iters: 100, epoch: 5 | loss: 0.6098262
+	speed: 0.4061s/iter; left time: 3299.2596s
+	iters: 200, epoch: 5 | loss: 0.7810561
+	speed: 0.0918s/iter; left time: 736.5990s
+	iters: 300, epoch: 5 | loss: 0.7001340
+	speed: 0.1084s/iter; left time: 858.8100s
+	iters: 400, epoch: 5 | loss: 0.3714764
+	speed: 0.1215s/iter; left time: 950.6424s
+	iters: 500, epoch: 5 | loss: 0.9961607
+	speed: 0.1212s/iter; left time: 936.1252s
+Epoch: 5 cost time: 55.29497289657593
+Epoch: 5, Steps: 514 | Train Loss: 0.5389933 Vali Loss: 0.4499219 Test Loss: 0.6282102
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000162
+	iters: 100, epoch: 6 | loss: 0.4135340
+	speed: 0.3815s/iter; left time: 2903.4947s
+	iters: 200, epoch: 6 | loss: 0.3790125
+	speed: 0.0847s/iter; left time: 636.2662s
+	iters: 300, epoch: 6 | loss: 0.4019046
+	speed: 0.1041s/iter; left time: 771.8118s
+	iters: 400, epoch: 6 | loss: 0.7441270
+	speed: 0.1239s/iter; left time: 906.0057s
+	iters: 500, epoch: 6 | loss: 0.3306854
+	speed: 0.1258s/iter; left time: 907.4114s
+Epoch: 6 cost time: 54.39663910865784
+Epoch: 6, Steps: 514 | Train Loss: 0.5247906 Vali Loss: 0.4681865 Test Loss: 0.7017231
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00014580000000000002
+	iters: 100, epoch: 7 | loss: 0.2700683
+	speed: 0.4206s/iter; left time: 2985.0564s
+	iters: 200, epoch: 7 | loss: 0.4000437
+	speed: 0.0905s/iter; left time: 633.1690s
+	iters: 300, epoch: 7 | loss: 0.8330260
+	speed: 0.1031s/iter; left time: 711.2996s
+	iters: 400, epoch: 7 | loss: 0.6305888
+	speed: 0.1223s/iter; left time: 831.4482s
+	iters: 500, epoch: 7 | loss: 0.4595755
+	speed: 0.1255s/iter; left time: 840.4017s
+Epoch: 7 cost time: 55.73529076576233
+Epoch: 7, Steps: 514 | Train Loss: 0.5115527 Vali Loss: 0.4758283 Test Loss: 0.6730637
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=7 | avg_sec_per_epoch=55.178 | peak_vram_gib=0.1440
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.0_h0.25_lr0.0002_seed2021_icml_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.6030659675598145, mae:0.5468685030937195, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.0_h0.25_lr0.0002_seed2021_icml_ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021_0

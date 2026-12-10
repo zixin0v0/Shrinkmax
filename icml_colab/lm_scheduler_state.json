@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T08:39:40Z",
+  "started_at": "2026-12-10T11:24:04Z",
   "active_session": "shrinkmax-lm",
   "planned_stages": [
     "lm51m_val",
@@ -10,12 +10,12 @@
   ],
   "current_stage": "lm51m_val",
   "completed_stages": [],
-  "gpu_tier": "A100",
-  "last_error": null,
+  "gpu_tier": "NVIDIA A100-SXM4-40GB",
+  "last_error": "Command timed out (300s): colab --auth=adc exec -s shrinkmax-lm --timeout 120",
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_scheduler.log",
-  "updated_at": "2026-12-10T08:46:43Z",
-  "pid": 1779661,
+  "updated_at": "2026-12-10T13:24:11Z",
+  "pid": 1953104,
   "hw_info": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
     "vram_gib": 39.49,

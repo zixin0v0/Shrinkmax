@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-10T13:53:12Z",
+  "completed_colab_synced": 283,
+  "reused_local_tsf_keys": 287,
+  "workstreams": {
+    "WS1_counting_12k": {
+      "status": "COMPLETED",
+      "done": 33,
+      "total": 33
+    },
+    "WS2_trigger_2L2H": {
+      "status": "COMPLETED",
+      "done": 9,
+      "total": 9,
+      "reused_local_baselines": 30
+    },
+    "WS3_alg_val": {
+      "status": "COMPLETED",
+      "done": 60,
+      "total": 60
+    },
+    "WS3_tsf_val": {
+      "status": "IN_PROGRESS",
+      "done": 87,
+      "total": 90
+    },
+    "WS3_lm51m_val": {
+      "status": "IN_PROGRESS",
+      "done": 12,
+      "total": 30
+    },
+    "WS4_WS7_WS8_tsf": {
+      "status": "READY_AFTER_WS3_TSF",
+      "pending_estimate": 477,
+      "pems04_pending": 51
+    },
+    "WS5_WS7_lm51m_160M": {
+      "status": "IN_PROGRESS",
+      "done": 1,
+      "total": 24
+    },
+    "WS6_lm124m_390M": {
+      "status": "QUEUED_AFTER_WS5",
+      "done": 0,
+      "total": 19
+    },
+    "WS7_alg_ablations": {
+      "status": "COMPLETED",
+      "done": 54,
+      "total": 54
+    },
+    "WS8_alg_stability": {
+      "status": "COMPLETED",
+      "done": 27,
+      "total": 27
+    }
+  },
+  "gpu_cascade": {
+    "tsf": [
+      "L4",
+      "G4",
+      "A100",
+      "H100",
+      "T4"
+    ],
+    "lm": [
+      "G4",
+      "H100",
+      "A100",
+      "L4"
+    ]
+  }
+}

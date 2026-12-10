@@ -1,0 +1,72 @@
+{
+  "updated_epoch": 1796911294.33,
+  "updated_utc": "2026-12-10T14:01:34Z",
+  "batch_name": "chunk_wave3_tsf_val_rem3.json",
+  "gpu": {
+    "gpu_name": "NVIDIA L4",
+    "vram_used_gib": 0.003,
+    "vram_total_gib": 22.494,
+    "vram_frac": 0.0001,
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "temperature_c": 70.0,
+    "power_draw_w": 23.77,
+    "power_limit_w": 72.0
+  },
+  "host": {
+    "cpu_count": 12,
+    "ram_frac": 0.0393
+  },
+  "concurrency": {
+    "current_k": 3,
+    "max_k": 3,
+    "active_workers": 0
+  },
+  "batch_progress": {
+    "total": 3,
+    "completed": 3,
+    "failed": 0,
+    "running": 0,
+    "pending": 0,
+    "elapsed_sec": 785.5,
+    "jobs_per_hr": 13.75,
+    "jobs_per_cu_est": 5.04,
+    "eta_sec": 0.0
+  },
+  "active_processes": [],
+  "recent_completed": [
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021",
+      "seed": 2021,
+      "wall_sec": 695.4,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.989944,
+      "k": 3
+    },
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t0.5_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t0.5_s2021",
+      "seed": 2021,
+      "wall_sec": 782.4,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0242832,
+      "k": 3
+    },
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t1.0_s2021",
+      "seed": 2021,
+      "wall_sec": 783.3,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.9603927,
+      "k": 3
+    }
+  ]
+}

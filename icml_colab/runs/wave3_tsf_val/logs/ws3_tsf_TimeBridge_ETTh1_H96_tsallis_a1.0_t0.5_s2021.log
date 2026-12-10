@@ -1,0 +1,130 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           TimeBridge_ETTh1_96_96Model:              TimeBridge          
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               128                 
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         tsallis1d_temp      Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         64                  
+  Patience:           3                   Learning Rate:      0.0005              
+  Des:                icml_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: TimeBridge ...
+>>>>>>>start training : long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4124404
+	speed: 0.2158s/iter; left time: 552.7274s
+Epoch: 1 cost time: 27.124095916748047
+Epoch: 1, Steps: 133 | Train Loss: 0.3955850 Vali Loss: 0.7194342 Test Loss: 0.4024073
+Validation loss decreased (inf --> 0.719434).  Saving model ...
+Updating learning rate to 0.0005
+	iters: 100, epoch: 2 | loss: 0.3539444
+	speed: 0.3389s/iter; left time: 822.9010s
+Epoch: 2 cost time: 23.18338656425476
+Epoch: 2, Steps: 133 | Train Loss: 0.3615977 Vali Loss: 0.7254382 Test Loss: 0.4004426
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.3746178
+	speed: 0.3305s/iter; left time: 758.5852s
+Epoch: 3 cost time: 22.880948781967163
+Epoch: 3, Steps: 133 | Train Loss: 0.3509039 Vali Loss: 0.7085053 Test Loss: 0.3984654
+Validation loss decreased (0.719434 --> 0.708505).  Saving model ...
+Updating learning rate to 0.0005
+	iters: 100, epoch: 4 | loss: 0.3423709
+	speed: 0.3311s/iter; left time: 715.8130s
+Epoch: 4 cost time: 23.66689133644104
+Epoch: 4, Steps: 133 | Train Loss: 0.3436978 Vali Loss: 0.7069420 Test Loss: 0.4041193
+Validation loss decreased (0.708505 --> 0.706942).  Saving model ...
+Updating learning rate to 0.00045000000000000004
+	iters: 100, epoch: 5 | loss: 0.3096328
+	speed: 0.2923s/iter; left time: 592.9947s
+Epoch: 5 cost time: 21.33388876914978
+Epoch: 5, Steps: 133 | Train Loss: 0.3377695 Vali Loss: 0.7211279 Test Loss: 0.4187066
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00040500000000000003
+	iters: 100, epoch: 6 | loss: 0.3677792
+	speed: 0.3161s/iter; left time: 599.3959s
+Epoch: 6 cost time: 21.80008292198181
+Epoch: 6, Steps: 133 | Train Loss: 0.3453871 Vali Loss: 0.7107440 Test Loss: 0.4050812
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.0003645000000000001
+	iters: 100, epoch: 7 | loss: 0.3353924
+	speed: 0.2718s/iter; left time: 479.1533s
+Epoch: 7 cost time: 18.58930015563965
+Epoch: 7, Steps: 133 | Train Loss: 0.3322941 Vali Loss: 0.6971668 Test Loss: 0.3846238
+Validation loss decreased (0.706942 --> 0.697167).  Saving model ...
+Updating learning rate to 0.00032805000000000003
+	iters: 100, epoch: 8 | loss: 0.3158703
+	speed: 0.4387s/iter; left time: 715.0572s
+Epoch: 8 cost time: 32.977163791656494
+Epoch: 8, Steps: 133 | Train Loss: 0.3305346 Vali Loss: 0.6984151 Test Loss: 0.3901070
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.000295245
+	iters: 100, epoch: 9 | loss: 0.2777309
+	speed: 0.4726s/iter; left time: 707.4345s
+Epoch: 9 cost time: 32.93550515174866
+Epoch: 9, Steps: 133 | Train Loss: 0.3202815 Vali Loss: 0.6935441 Test Loss: 0.3843667
+Validation loss decreased (0.697167 --> 0.693544).  Saving model ...
+Updating learning rate to 0.0002657205
+	iters: 100, epoch: 10 | loss: 0.3192558
+	speed: 0.4557s/iter; left time: 621.6294s
+Epoch: 10 cost time: 30.593003273010254
+Epoch: 10, Steps: 133 | Train Loss: 0.3145755 Vali Loss: 0.7029412 Test Loss: 0.3812596
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00023914845000000005
+	iters: 100, epoch: 11 | loss: 0.3218295
+	speed: 0.4285s/iter; left time: 527.4520s
+Epoch: 11 cost time: 28.558009147644043
+Epoch: 11, Steps: 133 | Train Loss: 0.3215576 Vali Loss: 0.6950473 Test Loss: 0.3880430
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00021523360500000005
+	iters: 100, epoch: 12 | loss: 0.2933180
+	speed: 0.3750s/iter; left time: 411.8044s
+Epoch: 12 cost time: 25.403786659240723
+Epoch: 12, Steps: 133 | Train Loss: 0.3096577 Vali Loss: 0.6978015 Test Loss: 0.3852048
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=12 | avg_sec_per_epoch=25.754 | peak_vram_gib=0.2825
+>>>>>>>testing : long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse:0.38352319598197937, mae:0.40345168113708496, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it0.5_lr0.0005_seed2021_icml_ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021_0
