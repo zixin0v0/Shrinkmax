@@ -10,6 +10,7 @@ Implements Phase II Step 2:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -333,7 +334,7 @@ def build_task_command(task: dict[str, Any], out_dir: Path) -> tuple[list[str], 
             "--num_workers", "0",
             "--itr", "1",
             "--seed", str(task["seed"]),
-            "--des", f"icml_{run_id}",
+            "--des", f"icml_{hashlib.md5(run_id.encode()).hexdigest()[:8]}",
             "--train_epochs", "20",
             "--patience", "3",
             "--checkpoints", str(ckpt_dir),
