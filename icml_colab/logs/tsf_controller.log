@@ -732,3 +732,78 @@ i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=359, ckpts=276)
+[main 4f3b65d] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 16 files changed, 1796 insertions(+), 2195 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (66%)
+ rewrite icml_colab/live_telemetry.json (77%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (66%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=27, pending=42 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (42 tasks, start_k=14, max_k=20, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 3670, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:24:43Z', 'started_epoch': 1796923483.09, 'reattached': True}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=1/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 3 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=6/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=6/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=14/42 run=14 fail=0 | K=14 | GPU=99.0% VRAM=2.344/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 12 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=17/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=17/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=17/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=20/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=5.488/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 5 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=21/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=21/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=21/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=21/42 run=16 fail=0 | K=16 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=22/42 run=16 fail=0 | K=14 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=22/42 run=16 fail=0 | K=14 | GPU=100.0% VRAM=6.242/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=27/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.068/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=27/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=27/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 7 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=28/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=28/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=28/42 run=14 fail=0 | K=14 | GPU=100.0% VRAM=5.462/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=29/42 run=13 fail=0 | K=14 | GPU=100.0% VRAM=5.072/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=30/42 run=12 fail=0 | K=14 | GPU=100.0% VRAM=4.683/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=30/42 run=12 fail=0 | K=14 | GPU=100.0% VRAM=4.683/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=37/42 run=5 fail=0 | K=14 | GPU=100.0% VRAM=1.954/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=37/42 run=5 fail=0 | K=14 | GPU=100.0% VRAM=1.954/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=39/42 run=3 fail=0 | K=14 | GPU=100.0% VRAM=1.175/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 13 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=40/42 run=2 fail=0 | K=14 | GPU=96.0% VRAM=0.785/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=DONE | done=42/42 run=0 fail=0 | K=14 | GPU=0.0% VRAM=0.0/22.494G
+[DETACHED wave4_tsf_formal] Chunk finished with state: {'status': 'DONE', 'pid': 3670, 'exitcode': 0, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T17:24:43Z', 'finished_utc': '2026-12-10T18:14:56Z', 'wall_sec': 3013.4}
+[SYNC] Synced 50 new files (0.05 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=886.40 CU | Spent=111.10 / 500.00 CU | RemPrimary=338.90 CU | Rate=12.32 CU/hr
+[TSF-GROUP wave4_tsf_formal] 27 tasks still pending (prior transient failure); retrying at safer K=13...
+
+========== DETACHED WAVE wave4_tsf_formal: total=27, already_done=0, pending=27 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (27 tasks, start_k=13, max_k=14, fixed_k=0)...
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=401, ckpts=276)

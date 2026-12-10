@@ -31,3 +31,158 @@ Traceback (most recent call last):
   File "/usr/lib/python3.13/subprocess.py", line 1992, in _execute_child
     raise child_exception_type(errno_num, err_msg, err_filename)
 FileNotFoundError: [Errno 2] No such file or directory: '/content/workplace/Time-Series-Library-shrinkmax'
+[RUNNER] Batch chunk_wave4_tsf_formal_0.json: total=42, skipped_done=0, pending=42
+Traceback (most recent call last):
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 793, in <module>
+    main()
+    ~~~~^^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 781, in main
+    run_batch(
+    ~~~~~~~~~^
+        args.batch_file,
+        ^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        cu_rate_per_hr=args.cu_rate_per_hr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 590, in run_batch
+    _launch_one(queue.pop(0), cur_k)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/content/workplace/a-Diffmax/icml_colab/remote_runner.py", line 577, in _launch_one
+    proc = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdout=lf, stderr=subprocess.STDOUT)
+  File "/usr/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/content/workplace/Time-Series-Library-shrinkmax'
+[RUNNER] Batch chunk_wave4_tsf_formal_0.json: total=42, skipped_done=0, pending=42
+[LAUNCH K=14 active=1 pending=41] ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2023
+[LAUNCH K=14 active=2 pending=40] ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2021
+[LAUNCH K=14 active=3 pending=39] ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2023
+[LAUNCH K=14 active=4 pending=38] ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2021
+[LAUNCH K=14 active=5 pending=37] ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2023
+[LAUNCH K=14 active=6 pending=36] ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2021
+[LAUNCH K=14 active=7 pending=35] ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2023
+[LAUNCH K=14 active=8 pending=34] ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2021
+[LAUNCH K=14 active=9 pending=33] ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2023
+[LAUNCH K=14 active=10 pending=32] ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2023
+[LAUNCH K=14 active=11 pending=31] ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2021
+[LAUNCH K=14 active=12 pending=30] ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2023
+[LAUNCH K=14 active=13 pending=29] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2021
+[LAUNCH K=14 active=14 pending=28] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2022
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.02W, ram=38.0%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.39W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.28W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.66W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.7W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.4W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.33W, ram=38.3%, win_jph=0.0 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.84W, ram=38.3%, win_jph=0.0 -> HOLD
+[DONE 1/42] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2022 | wall=511.0s | val=0.4160146 | K=14
+[LAUNCH K=14 active=14 pending=27] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2023
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=70.92W, ram=38.3%, win_jph=6.61 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.61W, ram=38.3%, win_jph=5.95 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=70.93W, ram=38.3%, win_jph=5.41 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.56W, ram=38.3%, win_jph=4.96 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.14W, ram=38.3%, win_jph=4.58 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.33W, ram=38.4%, win_jph=4.25 -> HOLD
+[DONE 2/42] ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2021 | wall=856.0s | val=0.4119133 | K=14
+[LAUNCH K=14 active=14 pending=26] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2021
+[DONE 3/42] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2021 | wall=856.3s | val=0.4022514 | K=14
+[LAUNCH K=14 active=14 pending=25] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2022
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.13W, ram=38.3%, win_jph=11.9 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.24W, ram=38.3%, win_jph=11.16 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=72.14W, ram=38.3%, win_jph=10.5 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=70.23W, ram=38.3%, win_jph=9.92 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=70.98W, ram=38.3%, win_jph=9.4 -> HOLD
+[DONE 4/42] ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2023 | wall=1182.9s | val=0.4138925 | K=14
+[LAUNCH K=14 active=14 pending=24] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2023
+[DONE 5/42] ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2023 | wall=1187.2s | val=0.3981301 | K=14
+[DONE 6/42] ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2021 | wall=1186.6s | val=0.4137789 | K=14
+[LAUNCH K=14 active=13 pending=23] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2021
+[LAUNCH K=14 active=14 pending=22] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2022
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=69.88W, ram=38.4%, win_jph=17.85 -> HOLD
+[ADAPT K=14] vram=5.46/22.5GiB (24.3%), util=100%, pwr=71.15W, ram=38.3%, win_jph=17.0 -> HOLD
+[DONE 7/42] ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2021 | wall=1311.2s | val=0.4210865 | K=14
+[DONE 8/42] ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2023 | wall=1310.6s | val=0.4146519 | K=14
+[LAUNCH K=14 active=13 pending=21] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2023
+[LAUNCH K=14 active=14 pending=20] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2021
+[DONE 9/42] ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2021 | wall=1311.8s | val=0.4203868 | K=14
+[DONE 10/42] ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2023 | wall=1311.2s | val=0.4105702 | K=14
+[DONE 11/42] ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2021 | wall=1310.6s | val=0.4150188 | K=14
+[DONE 12/42] ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2023 | wall=1310.0s | val=0.4118733 | K=14
+[DONE 13/42] ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2023 | wall=1309.4s | val=0.4192555 | K=14
+[LAUNCH K=14 active=10 pending=19] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2022
+[LAUNCH K=14 active=11 pending=18] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2023
+[LAUNCH K=14 active=12 pending=17] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2021
+[LAUNCH K=14 active=13 pending=16] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2022
+[LAUNCH K=14 active=14 pending=15] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2023
+[DONE 14/42] ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2023 | wall=1310.9s | val=0.4022102 | K=14
+[LAUNCH K=14 active=14 pending=14] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2021
+[ADAPT K=16] vram=5.26/22.5GiB (23.4%), util=100%, pwr=71.76W, ram=36.7%, win_jph=37.86 -> WIDEN->16
+[LAUNCH K=16 active=15 pending=13] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2022
+[LAUNCH K=16 active=16 pending=12] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2023
+[DONE 15/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2022 | wall=469.5s | val=0.4153693 | K=14
+[LAUNCH K=16 active=16 pending=11] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2021
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=67.66W, ram=43.1%, win_jph=59.18 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=72.39W, ram=43.3%, win_jph=29.66 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=71.3W, ram=43.4%, win_jph=19.79 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=72.28W, ram=43.4%, win_jph=14.86 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=71.75W, ram=43.4%, win_jph=11.89 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=72.03W, ram=43.4%, win_jph=9.91 -> HOLD
+[DONE 16/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2022 | wall=544.9s | val=0.4152556 | K=14
+[LAUNCH K=16 active=16 pending=10] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2022
+[DONE 17/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2021 | wall=884.0s | val=0.4393794 | K=14
+[LAUNCH K=16 active=16 pending=9] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2023
+[ADAPT K=16] vram=5.85/22.5GiB (26.0%), util=100%, pwr=71.5W, ram=41.7%, win_jph=25.48 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=73.77W, ram=43.3%, win_jph=22.29 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=71.03W, ram=43.4%, win_jph=19.82 -> HOLD
+[DONE 18/42] ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2023 | wall=1366.4s | val=0.4127075 | K=14
+[LAUNCH K=16 active=16 pending=8] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2021
+[DONE 19/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2022 | wall=587.6s | val=0.4154616 | K=14
+[LAUNCH K=16 active=16 pending=7] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2022
+[DONE 20/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2022 | wall=590.1s | val=0.4251686 | K=14
+[LAUNCH K=16 active=16 pending=6] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2023
+[DONE 21/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2022 | wall=594.9s | val=0.416337 | K=16
+[LAUNCH K=16 active=16 pending=5] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2021
+[ADAPT K=16] vram=6.09/22.5GiB (27.1%), util=100%, pwr=72.12W, ram=41.9%, win_jph=41.61 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=72.72W, ram=43.3%, win_jph=37.83 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=75.56W, ram=43.4%, win_jph=34.68 -> HOLD
+[ADAPT K=16] vram=6.24/22.5GiB (27.8%), util=100%, pwr=72.4W, ram=43.3%, win_jph=32.02 -> HOLD
+[DONE 22/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2021 | wall=953.8s | val=0.4311026 | K=14
+[LAUNCH K=16 active=16 pending=4] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2022
+[ADAPT K=14] vram=6.24/22.5GiB (27.8%), util=100%, pwr=69.24W, ram=43.4%, win_jph=33.98 -> SETTLE_BEST->14
+[DONE 23/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2021 | wall=1000.0s | val=0.4070032 | K=14
+[DONE 24/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2021 | wall=997.9s | val=0.4280967 | K=14
+[DONE 25/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2021 | wall=1000.3s | val=0.424937 | K=14
+[LAUNCH K=14 active=14 pending=3] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2023
+[DONE 26/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2022 | wall=590.0s | val=0.4244017 | K=16
+[LAUNCH K=14 active=14 pending=2] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2021
+[DONE 27/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2021 | wall=998.4s | val=0.4119133 | K=16
+[LAUNCH K=14 active=14 pending=1] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2022
+[DONE 28/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2022 | wall=564.0s | val=0.415613 | K=16
+[LAUNCH K=14 active=14 pending=0] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2023
+[DONE 29/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2023 | wall=1444.9s | val=0.3989848 | K=14
+[DONE 30/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2022 | wall=534.9s | val=0.418445 | K=16
+[DONE 31/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2023 | wall=1458.0s | val=0.4005609 | K=14
+[DONE 32/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2023 | wall=1455.0s | val=0.4014116 | K=14
+[DONE 33/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2023 | wall=1457.5s | val=0.4023106 | K=14
+[DONE 34/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2023 | wall=1448.6s | val=0.3998631 | K=16
+[DONE 35/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2021 | wall=896.3s | val=0.4233627 | K=16
+[DONE 36/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2021 | wall=869.0s | val=0.4181822 | K=16
+[DONE 37/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2022 | wall=466.7s | val=0.4231736 | K=14
+[DONE 38/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2023 | wall=1166.5s | val=0.4022102 | K=16
+[DONE 39/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2021 | wall=597.7s | val=0.4114248 | K=14
+[DONE 40/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2023 | wall=1037.7s | val=0.4018268 | K=16
+[DONE 41/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2023 | wall=678.9s | val=0.3999541 | K=14
+[DONE 42/42] ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2023 | wall=544.4s | val=0.4042215 | K=14
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave4_tsf_formal_0.json", "completed": 42, "failed": 0, "k_star": 14, "best_k": 14, "total_wall_sec": 3013.32, "jobs_per_hr": 50.18, "jobs_per_cu_est": 2.03, "ramp_log": [{"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 62.0, "power_draw_w": 71.02, "power_limit_w": 72.0}, "ram_frac": 0.3805, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 17.0, "temperature_c": 73.0, "power_draw_w": 72.39, "power_limit_w": 72.0}, "ram_frac": 0.3826, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 25.0, "temperature_c": 76.0, "power_draw_w": 72.28, "power_limit_w": 72.0}, "ram_frac": 0.3831, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 18.0, "temperature_c": 77.0, "power_draw_w": 71.66, "power_limit_w": 72.0}, "ram_frac": 0.3833, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 77.0, "power_draw_w": 72.7, "power_limit_w": 72.0}, "ram_frac": 0.3834, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 17.0, "temperature_c": 76.0, "power_draw_w": 72.4, "power_limit_w": 72.0}, "ram_frac": 0.3833, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 78.0, "power_draw_w": 71.33, "power_limit_w": 72.0}, "ram_frac": 0.3829, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 18.0, "temperature_c": 76.0, "power_draw_w": 71.84, "power_limit_w": 72.0}, "ram_frac": 0.3831, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 76.0, "power_draw_w": 70.92, "power_limit_w": 72.0}, "ram_frac": 0.3827, "window_jph": 6.61, "jobs_per_cu_est": 0.27, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 76.0, "power_draw_w": 71.61, "power_limit_w": 72.0}, "ram_frac": 0.3828, "window_jph": 5.95, "jobs_per_cu_est": 0.24, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 25.0, "temperature_c": 77.0, "power_draw_w": 70.93, "power_limit_w": 72.0}, "ram_frac": 0.3832, "window_jph": 5.41, "jobs_per_cu_est": 0.22, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 76.0, "power_draw_w": 72.56, "power_limit_w": 72.0}, "ram_frac": 0.383, "window_jph": 4.96, "jobs_per_cu_est": 0.2, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 77.0, "power_draw_w": 71.14, "power_limit_w": 72.0}, "ram_frac": 0.3831, "window_jph": 4.58, "jobs_per_cu_est": 0.19, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 21.0, "temperature_c": 76.0, "power_draw_w": 71.33, "power_limit_w": 72.0}, "ram_frac": 0.3838, "window_jph": 4.25, "jobs_per_cu_est": 0.17, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 25.0, "temperature_c": 78.0, "power_draw_w": 71.13, "power_limit_w": 72.0}, "ram_frac": 0.3828, "window_jph": 11.9, "jobs_per_cu_est": 0.48, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 76.0, "power_draw_w": 72.24, "power_limit_w": 72.0}, "ram_frac": 0.383, "window_jph": 11.16, "jobs_per_cu_est": 0.45, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 77.0, "power_draw_w": 72.14, "power_limit_w": 72.0}, "ram_frac": 0.3834, "window_jph": 10.5, "jobs_per_cu_est": 0.43, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 21.0, "temperature_c": 76.0, "power_draw_w": 70.23, "power_limit_w": 72.0}, "ram_frac": 0.3831, "window_jph": 9.92, "jobs_per_cu_est": 0.4, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 22.0, "temperature_c": 77.0, "power_draw_w": 70.98, "power_limit_w": 72.0}, "ram_frac": 0.3831, "window_jph": 9.4, "jobs_per_cu_est": 0.38, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 22.0, "temperature_c": 76.0, "power_draw_w": 69.88, "power_limit_w": 72.0}, "ram_frac": 0.3836, "window_jph": 17.85, "jobs_per_cu_est": 0.72, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.462, "vram_total_gib": 22.494, "vram_frac": 0.2428, "gpu_util_pct": 100.0, "mem_util_pct": 21.0, "temperature_c": 77.0, "power_draw_w": 71.15, "power_limit_w": 72.0}, "ram_frac": 0.3834, "window_jph": 17.0, "jobs_per_cu_est": 0.69, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.257, "vram_total_gib": 22.494, "vram_frac": 0.2337, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 75.0, "power_draw_w": 71.76, "power_limit_w": 72.0}, "ram_frac": 0.367, "window_jph": 37.86, "jobs_per_cu_est": 1.53, "action": "WIDEN->16"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 21.0, "temperature_c": 79.0, "power_draw_w": 67.66, "power_limit_w": 72.0}, "ram_frac": 0.4315, "window_jph": 59.18, "jobs_per_cu_est": 2.4, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 19.0, "temperature_c": 75.0, "power_draw_w": 72.39, "power_limit_w": 72.0}, "ram_frac": 0.433, "window_jph": 29.66, "jobs_per_cu_est": 1.2, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 76.0, "power_draw_w": 71.3, "power_limit_w": 72.0}, "ram_frac": 0.4335, "window_jph": 19.79, "jobs_per_cu_est": 0.8, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 20.0, "temperature_c": 78.0, "power_draw_w": 72.28, "power_limit_w": 72.0}, "ram_frac": 0.4336, "window_jph": 14.86, "jobs_per_cu_est": 0.6, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 76.0, "power_draw_w": 71.75, "power_limit_w": 72.0}, "ram_frac": 0.4337, "window_jph": 11.89, "jobs_per_cu_est": 0.48, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 22.0, "temperature_c": 76.0, "power_draw_w": 72.03, "power_limit_w": 72.0}, "ram_frac": 0.4336, "window_jph": 9.91, "jobs_per_cu_est": 0.4, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 5.852, "vram_total_gib": 22.494, "vram_frac": 0.2601, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 77.0, "power_draw_w": 71.5, "power_limit_w": 72.0}, "ram_frac": 0.4173, "window_jph": 25.48, "jobs_per_cu_est": 1.03, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 77.0, "power_draw_w": 73.77, "power_limit_w": 72.0}, "ram_frac": 0.4332, "window_jph": 22.29, "jobs_per_cu_est": 0.9, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 16.0, "temperature_c": 77.0, "power_draw_w": 71.03, "power_limit_w": 72.0}, "ram_frac": 0.434, "window_jph": 19.82, "jobs_per_cu_est": 0.8, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.09, "vram_total_gib": 22.494, "vram_frac": 0.2707, "gpu_util_pct": 100.0, "mem_util_pct": 24.0, "temperature_c": 76.0, "power_draw_w": 72.12, "power_limit_w": 72.0}, "ram_frac": 0.4191, "window_jph": 41.61, "jobs_per_cu_est": 1.69, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 20.0, "temperature_c": 77.0, "power_draw_w": 72.72, "power_limit_w": 72.0}, "ram_frac": 0.4328, "window_jph": 37.83, "jobs_per_cu_est": 1.53, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 23.0, "temperature_c": 77.0, "power_draw_w": 75.56, "power_limit_w": 72.0}, "ram_frac": 0.4335, "window_jph": 34.68, "jobs_per_cu_est": 1.41, "action": "HOLD"}, {"k": 16, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 21.0, "temperature_c": 76.0, "power_draw_w": 72.4, "power_limit_w": 72.0}, "ram_frac": 0.4334, "window_jph": 32.02, "jobs_per_cu_est": 1.3, "action": "HOLD"}, {"k": 14, "telemetry": {"gpu_name": "NVIDIA L4", "vram_used_gib": 6.242, "vram_total_gib": 22.494, "vram_frac": 0.2775, "gpu_util_pct": 100.0, "mem_util_pct": 25.0, "temperature_c": 77.0, "power_draw_w": 69.24, "power_limit_w": 72.0}, "ram_frac": 0.4335, "window_jph": 33.98, "jobs_per_cu_est": 1.38, "action": "SETTLE_BEST->14"}]}

@@ -1,0 +1,17 @@
+{
+  "status": "WAITING",
+  "session": "shrinkmax-lm-hi",
+  "tiers": [
+    "G4",
+    "H100",
+    "A100"
+  ],
+  "attempts": 8,
+  "last_error_class": "CAPACITY_STOCKOUT_OR_503",
+  "last_error": "-webkit-background-size:100% 100%}}#logo{display:inline-block;height:54px;width:150px}\n  </style>\n  <a href=//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n[colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.",
+  "sleep_seconds": 342,
+  "next_attempt_utc": "2026-12-10T18:16:34Z",
+  "cu_balance": 887.41,
+  "account_active_assignments": 2,
+  "updated_at": "2026-12-10T18:10:55Z"
+}

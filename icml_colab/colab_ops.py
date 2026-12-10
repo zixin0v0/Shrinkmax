@@ -436,7 +436,7 @@ with tarfile.open(out_tar, "w:gz") as tf:
             count += 1
         else:
             for f in sorted(p.rglob("*")):
-                if f.is_file() and not f.name.endswith(".tmp") and not f.name.startswith("resume_"):
+                if f.is_file() and not f.name.endswith(".tmp") and not f.name.startswith("resume_") and f.name != "completed.jsonl":
                     rel_s = str(f.relative_to(base))
                     if rel_s in skip_set:
                         continue
