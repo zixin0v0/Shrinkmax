@@ -1,34 +1,34 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T20:52:56Z",
-  "active_session": "shrinkmax-lm-hi",
+  "started_at": "2026-12-10T22:56:22Z",
+  "active_session": "shrinkmax-lm",
   "planned_stages": [
-    "tsf_remaining",
+    "tsf_l4_ws4",
+    "lm51m_formal_fast_no_a3",
     "stop_and_upgrade_to_g4",
-    "lm51m_formal_fast",
-    "lm124m_formal_fast"
+    "lm51m_formal_heavy_a4a",
+    "lm124m_formal_heavy_s2023"
   ],
-  "current_stage": "tsf_remaining",
+  "current_stage": "tsf_l4_ws4",
   "completed_stages": [],
   "gpu_preference": [
-    "A100"
+    "L4"
   ],
-  "gpu_tier": "NVIDIA A100-SXM4-40GB",
+  "gpu_tier": "NVIDIA L4",
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T20:53:16Z",
-  "updated_epoch": 1796935996.73,
-  "pid": 2341067,
+  "updated_at": "2026-12-10T22:56:38Z",
+  "updated_epoch": 1796943398.45,
+  "pid": 2410710,
   "hw_info": {
-    "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_gib": 40.0,
+    "gpu_name": "NVIDIA L4",
+    "vram_gib": 22.49,
     "bf16_supported": true,
     "cpu_count": 12,
-    "ram_gib": 83.47,
+    "ram_gib": 52.96,
     "python_version": "3.13.18",
     "workspace_ready": true,
     "tslib_ready": true
-  },
-  "current_wave": "wave4_tsf_formal"
+  }
 }

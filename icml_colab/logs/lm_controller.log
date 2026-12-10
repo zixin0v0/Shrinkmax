@@ -275,3 +275,122 @@ TimeoutExpired after 90s
 [SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
 [LM-SCHED] Provisioned shrinkmax-lm: L4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
 [LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm'...
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm' not found.
+
+STDERR:
+); acquiring GPU ['G4']...
+[2026-12-10T21:46:00Z] [acquire] attempt=1 session=shrinkmax-lm tier=G4 []
+[2026-12-10T21:46:33Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T21:46:36Z] [acquire] backing off 69s (next=2026-12-10T21:47:42Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T21:47:50Z] [acquire] attempt=2 session=shrinkmax-lm tier=G4 []
+[2026-12-10T21:48:23Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T21:48:25Z] [acquire] backing off 135s (next=2026-12-10T21:50:38Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T21:50:46Z] [acquire] attempt=3 session=shrinkmax-lm tier=G4 []
+[2026-12-10T21:51:19Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T21:51:21Z] [acquire] backing off 165s (next=2026-12-10T21:54:04Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T21:54:11Z] [acquire] attempt=4 session=shrinkmax-lm tier=G4 []
+[2026-12-10T21:54:44Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T21:54:47Z] [acquire] backing off 330s (next=2026-12-10T22:00:14Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T22:00:23Z] [acquire] attempt=5 session=shrinkmax-lm tier=G4 []
+[2026-12-10T22:00:56Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T22:00:59Z] [acquire] backing off 278s (next=2026-12-10T22:05:34Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T22:05:42Z] [acquire] attempt=6 session=shrinkmax-lm tier=G4 []
+[2026-12-10T22:06:15Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T22:06:18Z] [acquire] backing off 342s (next=2026-12-10T22:11:57Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T22:12:05Z] [acquire] attempt=7 session=shrinkmax-lm tier=G4 []
+[2026-12-10T22:12:38Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T22:12:41Z] [acquire] backing off 319s (next=2026-12-10T22:17:57Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T22:18:05Z] [acquire] attempt=8 session=shrinkmax-lm tier=G4 []
+[2026-12-10T22:18:39Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T22:18:42Z] [acquire] backing off 309s (next=2026-12-10T22:23:48Z, class=CAPACITY_STOCKOUT_OR_503)
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm' not found.
+
+STDERR:
+); acquiring GPU ['L4']...
+[2026-12-10T22:23:07Z] [acquire] attempt=1 session=shrinkmax-lm tier=L4 []
+[ACQUIRE] Acquired L4 []: {'gpu_name': 'NVIDIA L4', 'vram_gib': 22.49, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 52.96, 'python_version': '3.13.18', 'workspace_ready': False, 'tslib_ready': False}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.97 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm: L4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=5, max_k=6, chunk=45
+
+========== DETACHED WAVE wave4_tsf_formal: total=150, already_done=0, pending=150 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/4 (45 tasks, start_k=5, max_k=6, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 1938, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T22:27:46Z', 'started_epoch': 1796941666.47}
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.604/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.63/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.63/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.63/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.63/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.63/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=3/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.62/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=3/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.634/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=3/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.634/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=3/45 run=5 fail=0 | K=5 | GPU=100.0% VRAM=5.634/22.494G
+[INCR-SYNC shrinkmax-lm/wave4_tsf_formal] Merged 4 newly completed records locally.
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=6.852/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=6.855/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=5.939/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.146/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=8/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.254/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=8/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.254/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=8/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.258/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=9/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.354/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=10/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.158/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=10/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.488/22.494G
+[INCR-SYNC shrinkmax-lm/wave4_tsf_formal] Merged 6 newly completed records locally.
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=13/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=7.553/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 fail=0 | K=6 | GPU=0.0% VRAM=7.818/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 fail=0 | K=6 | GPU=0.0% VRAM=8.148/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 fail=0 | K=6 | GPU=96.0% VRAM=8.305/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 fail=0 | K=6 | GPU=0.0% VRAM=8.383/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 fail=0 | K=6 | GPU=100.0% VRAM=8.619/22.494G
+[ATTACH-LM] Re-attaching to in-flight detached wave4_tsf_formal (pid=1938) on shrinkmax-lm...
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.623/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.627/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.629/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.629/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.629/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=15/45 run=6 | VRAM=8.629/22.494G
+[ATTACH-LM] Re-attaching to in-flight detached wave4_tsf_formal (pid=1938) on shrinkmax-lm...
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=16/45 run=6 | VRAM=7.594/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=18/45 run=6 | VRAM=7.92/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=18/45 run=6 | VRAM=7.924/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=18/45 run=6 | VRAM=7.932/22.494G

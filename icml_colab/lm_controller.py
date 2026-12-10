@@ -56,20 +56,23 @@ def ensure_lm_session(
     gpu_preference: list[str],
     train_tokens: int = 420_000_000,
     max_rounds: int = 10,
+    include_tsf_data: bool = False,
+    prepare_lm_data: bool = True,
 ) -> tuple[str, dict[str, Any]]:
     try:
         hw = colab_ops.probe_remote_hw(session_name)
         gpu_tier = hw.get("gpu_name", gpu_preference[0])
-        if not hw.get("workspace_ready"):
-            print(f"[LM-SETUP] Session '{session_name}' alive but workspace missing; running setup_remote_env...", flush=True)
-            backend = colab_ops.setup_remote_env(session_name, include_tsf_data=False)
+        if (not hw.get("workspace_ready")) or (include_tsf_data and not hw.get("tslib_ready")):
+            print(f"[LM-SETUP] Session '{session_name}' alive but workspace/TSLib missing; running setup_remote_env...", flush=True)
+            backend = colab_ops.setup_remote_env(session_name, include_tsf_data=include_tsf_data)
             print(f"[LM-SCHED] Setup complete on {session_name}: backend={backend}", flush=True)
     except Exception as e:
         print(f"[LM-RECOVERY] Probe failed on '{session_name}' ({e}); acquiring GPU {gpu_preference}...", flush=True)
         gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False, max_rounds=max_rounds)
-        backend = colab_ops.setup_remote_env(session_name, include_tsf_data=False)
+        backend = colab_ops.setup_remote_env(session_name, include_tsf_data=include_tsf_data)
         print(f"[LM-SCHED] Provisioned {session_name}: {gpu_tier} | backend={backend}", flush=True)
-    lm_scheduler.prepare_remote_lm_data(session_name, train_tokens=train_tokens, val_tokens=5_000_000)
+    if prepare_lm_data:
+        lm_scheduler.prepare_remote_lm_data(session_name, train_tokens=train_tokens, val_tokens=5_000_000)
     return gpu_tier, hw
 
 
@@ -192,8 +195,8 @@ def run_lm_subwave(
     return {"wave": wave_name, "completed_new": 0}
 
 
-def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
-    """Attach cleanly to an already-running detached LM batch on the VM without interrupting it."""
+def wait_for_inflight_lm(session_name: str, wave_name: str, sync_checkpoints: bool = False) -> None:
+    """Attach cleanly to an already-running detached batch on the VM without interrupting it."""
     remote_dir = f"/content/workplace/a-Diffmax/icml_colab/runs/{wave_name}"
     poll = colab_ops.poll_remote_batch(session_name, remote_dir)
     if not poll["vm_alive"]:
@@ -233,8 +236,14 @@ def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
         if st.get("status") in ("DONE", "FAILED", "CRASHED_OR_EXITED"):
             break
     colab_ops.merge_remote_completed(session_name, wave_name)
-    colab_ops.sync_results_from_remote(session_name, [f"icml_colab/runs/{wave_name}"], REPO_ROOT)
-    print(f"[ATTACH-LM] Attached {wave_name} batch completed and synced.", flush=True)
+    sync_paths = [f"icml_colab/runs/{wave_name}"]
+    if sync_checkpoints:
+        if "tsf" in wave_name or "pems" in wave_name:
+            sync_paths.append("reproduction/forecasting/checkpoints")
+        elif "lm" in wave_name:
+            sync_paths.append("reproduction/lm/checkpoints")
+    colab_ops.sync_results_from_remote(session_name, sync_paths, REPO_ROOT)
+    print(f"[ATTACH-LM] Attached {wave_name} batch completed and synced ({sync_paths}).", flush=True)
 
 
 def main() -> None:
@@ -277,15 +286,22 @@ def main() -> None:
 
     rc = 0
     try:
-        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=args.max_acquire_rounds)
+        needs_tsf = any(s.startswith("tsf_") for s in args.stages)
+        first_is_tsf = bool(args.stages and args.stages[0].startswith("tsf_"))
+        gpu_tier, hw = ensure_lm_session(
+            args.session, args.gpus,
+            max_rounds=args.max_acquire_rounds,
+            include_tsf_data=needs_tsf,
+            prepare_lm_data=(not first_is_tsf),
+        )
         state["gpu_tier"] = gpu_tier
         state["hw_info"] = hw
         state["status"] = "RUNNING"
         write_state(state)
 
         for stg in args.stages:
-            allowed, led = cu_ledger.can_claim_new_work(estimated_cu=4.0, allow_elastic=False)
-            if not allowed:
+            allowed, led = cu_ledger.can_claim_new_work(estimated_cu=2.0 if stg.startswith("tsf_") else 4.0, allow_elastic=False)
+            if not allowed and not stg.startswith("wait_inflight"):
                 print(f"[LM-CTRL] Primary budget cap reached ({led['cumulative_spent_cu']} CU). Winding down cleanly.", flush=True)
                 state["status"] = "BUDGET_STOP"
                 write_state(state)
@@ -294,7 +310,11 @@ def main() -> None:
             state["current_stage"] = stg
             write_state(state)
 
-            if stg == "lm51m_val":
+            if stg == "wait_inflight_lm51m":
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
+                orchestrator.git_checkpoint_push("feat(icml-colab): sync in-flight WS5 51M LM 160M-token Shrinkmax chunk before 124M priority")
+
+            elif stg == "lm51m_val":
                 wait_for_inflight_lm(args.session, "wave5a_lm51m_val")
                 tasks = lm_scheduler.build_wave5a_lm51m_val_tuning(args.val_steps)
                 # Ensure all 30/30 complete cleanly
@@ -325,8 +345,8 @@ def main() -> None:
                 print("[WS3-LM51M] Locked 30/30 val winners:", json.dumps({k: v["selected_params"] for k, v in lm_sel.items()}, indent=2), flush=True)
                 orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 30/30 51M LM validation tuning (zero test leakage)")
 
-            elif stg in ("lm51m_formal", "lm51m_formal_fast", "lm51m_formal_heavy"):
-                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M")
+            elif stg in ("lm51m_formal", "lm51m_formal_fast", "lm51m_formal_fast_no_a3", "lm51m_formal_a3_fp64", "lm51m_formal_heavy", "lm51m_formal_heavy_core", "lm51m_formal_heavy_a4a"):
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
                 sels_now = orchestrator.load_val_selections()
                 s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
                 tasks = lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)
@@ -342,69 +362,105 @@ def main() -> None:
                     rem = [t for t in tasks if t["run_id"] not in done and t["label"] not in s2d_dep_labels]
                 else:
                     rem = [t for t in tasks if t["run_id"] not in done]
-                fast_rem = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm51m_formal_heavy" else []
-                heavy_rem = [t for t in rem if t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm51m_formal_fast" else []
-                if fast_rem:
-                    r1 = run_lm_subwave(
-                        args.session, args.gpus, "wave5b_lm51m_160M", fast_rem,
-                        tier="60m", is_shrinkmax_heavy=False, workstream_tag="WS5_WS7_lm51m_fast",
-                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0,
-                    )
-                    orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token fast baselines & A1/A3 ablations")
-                    if r1.get("budget_stopped"):
-                        state["status"] = "BUDGET_STOP"
-                        break
-                if heavy_rem:
-                    def _prio(t: dict[str, Any]) -> tuple[int, int, str]:
-                        lbl = t["label"]
-                        if lbl == "shrinkmax_2d_val":
-                            return (0, int(t["seed"]), lbl)
-                        if lbl == "shrinkmax_fixed_val":
-                            return (1, int(t["seed"]), lbl)
-                        if lbl == "A2_shrinkmax_2d_temp":
-                            return (2, int(t["seed"]), lbl)
-                        return (3, int(t["seed"]), lbl)
-                    heavy_rem.sort(key=_prio)
-                    r2 = run_lm_subwave(
-                        args.session, args.gpus, "wave5b_lm51m_160M", heavy_rem,
-                        tier="60m", is_shrinkmax_heavy=True, workstream_tag="WS5_WS7_lm51m_shrinkmax",
-                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=8.0,
-                    )
-                    orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token Shrinkmax & A2/A4a ablations")
-                    if r2.get("budget_stopped"):
-                        state["status"] = "BUDGET_STOP"
-                        break
 
-                if stg == "lm51m_formal" and not s2d_ready and state["status"] == "RUNNING":
-                    sels_after = orchestrator.load_val_selections()
-                    if int(sels_after.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9:
-                        tasks2 = lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)
-                        done2 = orchestrator.load_all_completed_runs()
-                        rem2 = [t for t in tasks2 if t["run_id"] not in done2]
-                        fast2 = [t for t in rem2 if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
-                        heavy2 = [t for t in rem2 if t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
-                        if fast2:
-                            run_lm_subwave(
-                                args.session, args.gpus, "wave5b_lm51m_160M", fast2,
-                                tier="60m", is_shrinkmax_heavy=False, workstream_tag="WS5_WS7_lm51m_fast",
-                                sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0,
-                            )
-                        if heavy2:
-                            run_lm_subwave(
-                                args.session, args.gpus, "wave5b_lm51m_160M", heavy2,
-                                tier="60m", is_shrinkmax_heavy=True, workstream_tag="WS5_WS7_lm51m_shrinkmax",
-                                sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=8.0,
-                            )
-                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token remaining s2d/ablation runs")
+                if stg == "lm51m_formal_a3_fp64":
+                    a3_rem = [t for t in rem if "fixed_contraction" in str(t.get("normalizer", ""))]
+                    if a3_rem:
+                        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=args.max_acquire_rounds, include_tsf_data=False, prepare_lm_data=True)
+                        adj_a3 = apply_batch_params(a3_rem, 16, 4)
+                        print(f"[LM-A3-FP64] Running {len(adj_a3)} FP64 A3_fixed_contraction 51M LM runs on {gpu_tier} (mb=16, ga=4, start_k=1, max_k=2)", flush=True)
+                        r_a3 = orchestrator.execute_wave_detached(
+                            session_name=args.session,
+                            wave_name="wave5b_lm51m_160M",
+                            tasks=adj_a3,
+                            start_k=1,
+                            max_k=2,
+                            fixed_k=0,
+                            ramp_probe_sec=60.0,
+                            workstream_tag="WS7_lm51m_A3_fp64",
+                            sync_checkpoints=True,
+                            chunk_size=2,
+                            poll_interval_sec=45,
+                            incremental_sync_sec=480,
+                            sync_lm_resume=True,
+                            allow_elastic=False,
+                            min_estimated_cu=4.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS7 51M LM FP64 A3_fixed_contraction on A100")
+                        if r_a3.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
+                else:
+                    fast_rem = [
+                        t for t in rem
+                        if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS
+                        and (stg != "lm51m_formal_fast_no_a3" or "fixed_contraction" not in str(t.get("normalizer", "")))
+                    ] if stg not in ("lm51m_formal_heavy", "lm51m_formal_heavy_core", "lm51m_formal_heavy_a4a") else []
+                    heavy_rem = [
+                        t for t in rem
+                        if t["normalizer"] in SHRINKMAX_HEAVY_NORMS
+                        and (stg != "lm51m_formal_heavy_core" or not str(t.get("label", "")).startswith("A4a_"))
+                        and (stg != "lm51m_formal_heavy_a4a" or str(t.get("label", "")).startswith("A4a_"))
+                    ] if stg not in ("lm51m_formal_fast", "lm51m_formal_fast_no_a3") else []
+                    if fast_rem:
+                        # Group pure fast BF16/FP32 baselines cleanly; put A3 FP64 last if included
+                        fast_rem.sort(key=lambda t: (
+                            1 if "fixed_contraction" in str(t.get("normalizer", "")) else 0,
+                            0 if t.get("normalizer") == "softmax" else 1,
+                            int(t.get("seed", 0)),
+                            str(t.get("run_id", "")),
+                        ))
+                        r1 = run_lm_subwave(
+                            args.session, args.gpus, "wave5b_lm51m_160M", fast_rem,
+                            tier="60m", is_shrinkmax_heavy=False, workstream_tag="WS5_WS7_lm51m_fast",
+                            sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token fast baselines")
+                        if r1.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
+                    if heavy_rem:
+                        def _prio(t: dict[str, Any]) -> tuple[int, int, str]:
+                            lbl = t["label"]
+                            if lbl == "shrinkmax_2d_val":
+                                return (0, int(t["seed"]), lbl)
+                            if lbl == "shrinkmax_fixed_val":
+                                return (1, int(t["seed"]), lbl)
+                            if lbl == "A2_shrinkmax_2d_temp":
+                                return (2, int(t["seed"]), lbl)
+                            return (3, int(t["seed"]), lbl)
+                        heavy_rem.sort(key=_prio)
+                        r2 = run_lm_subwave(
+                            args.session, args.gpus, "wave5b_lm51m_160M", heavy_rem,
+                            tier="60m", is_shrinkmax_heavy=True, workstream_tag="WS5_WS7_lm51m_shrinkmax",
+                            sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=8.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS5/WS7 51M LM 160M-token Shrinkmax & A2/A4a ablations")
+                        if r2.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
 
-            elif stg == "tsf_remaining":
-                # Run remaining small/medium-VRAM Wave 4 TSF (Transformer + FP64 A3) cleanly on A100!
+            elif stg in ("tsf_remaining", "tsf_a100_finish", "tsf_l4_ws4"):
                 import tsf_controller
+                tsf_controller.STATE_FILE = STATE_FILE
+                if stg in ("tsf_a100_finish", "tsf_l4_ws4"):
+                    wait_for_inflight_lm(args.session, "wave4_tsf_formal", sync_checkpoints=True)
+                    orchestrator.git_checkpoint_push(f"feat(icml-colab): sync in-flight wave4_tsf_formal chunk on {args.session}")
                 hw_now = colab_ops.probe_remote_hw(args.session)
                 if not hw_now.get("tslib_ready"):
-                    print(f"[LM->TSF] Staging TSLib datasets on {args.session} before remaining Wave 4 TSF...", flush=True)
+                    print(f"[LM->TSF] Staging TSLib datasets on {args.session} before {stg}...", flush=True)
                     colab_ops.setup_remote_env(args.session, include_tsf_data=True)
+                allowed_groups: set[str] | None = None
+                if stg == "tsf_a100_finish":
+                    # A100 skips unstarted low-VRAM ws7_ws8_transformer chunk 2 (offloaded to cheap L4) and runs ONLY 1:2 FP64 A3 TSF (~3 min) -> >22GB LM!
+                    allowed_groups = {"wave4_ws7_a3_fp64_tsf"}
+                elif stg == "tsf_l4_ws4":
+                    # Cheap L4 (2.73 CU/hr, 2.67x cheaper/CU than A100 on Transformer) handles ALL remaining low/med-VRAM Transformer TSF!
+                    allowed_groups = {"wave4_ws4_transformer", "wave4_ws7_ws8_transformer"}
                 for g in orchestrator.build_wave4_grouped_specs():
+                    gname = g["group_name"]
+                    if allowed_groups is not None and gname not in allowed_groups:
+                        continue
                     done_t = orchestrator.load_all_completed_runs()
                     rem_t = [t for t in g["tasks"] if t["run_id"] not in done_t]
                     if not rem_t:
@@ -413,7 +469,6 @@ def main() -> None:
                     if not allowed_t:
                         state["status"] = "BUDGET_STOP"
                         break
-                    gname = g["group_name"]
                     is_heavy_t = ("transformer" in gname) or ("a3_fp64" in gname)
                     tsf_controller.run_detached_group_with_recovery(
                         state, args.session, args.gpus, "wave4_tsf_formal", rem_t,
@@ -422,7 +477,7 @@ def main() -> None:
                         sync_checkpoints=g["sync_checkpoints"], chunk_size=g["chunk_size"],
                         max_acquire_rounds=args.max_acquire_rounds,
                     )
-                    orchestrator.git_checkpoint_push(f"feat(icml-colab): sync {gname} on A100 ({g['workstream_tag']})")
+                    orchestrator.git_checkpoint_push(f"feat(icml-colab): sync {gname} on {args.session} ({g['workstream_tag']})")
 
             elif stg == "stop_and_upgrade_to_g4":
                 print(f"[A100->G4] All TSF work complete on {args.session}; releasing A100 cleanly to free slot 3 and upgrading strictly to G4 96GB for LM!", flush=True)
@@ -435,24 +490,44 @@ def main() -> None:
                 state["gpu_tier"] = "WAITING_G4"
                 write_state(state)
 
-            elif stg in ("lm124m_formal", "lm124m_formal_heavy", "lm124m_formal_fast"):
-                wait_for_inflight_lm(args.session, "wave6_lm124m_390M")
+            elif stg in ("lm124m_formal", "lm124m_formal_heavy", "lm124m_formal_heavy_s2022", "lm124m_formal_heavy_s2023", "lm124m_formal_fast", "lm124m_s2021_heavy", "lm124m_s2021_fast_top6", "lm124m_formal_rest"):
+                wait_for_inflight_lm(args.session, "wave6_lm124m_390M", sync_checkpoints=True)
                 sels_now = orchestrator.load_val_selections()
                 s2d_ready = int(sels_now.get("lm51m:shrinkmax_2d", {}).get("n_candidates", 0)) >= 9
                 tasks = lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)
                 done = orchestrator.load_all_completed_runs()
                 rem = [t for t in tasks if t["run_id"] not in done and (s2d_ready or t["label"] != "shrinkmax_2d_val")]
-                fast_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_heavy" else []
-                heavy_s2021 = [t for t in rem if t["seed"] == 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_fast" else []
-                fast_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] not in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_heavy" else []
-                heavy_s2223 = [t for t in rem if t["seed"] != 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS] if stg != "lm124m_formal_fast" else []
+                sub_batches: list[tuple[str, list[dict[str, Any]], bool]] = []
+                if stg == "lm124m_s2021_heavy":
+                    sub_batches.append(("s2021_heavy", [t for t in rem if t["seed"] == 2021 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS], True))
+                elif stg == "lm124m_formal_heavy_s2022":
+                    sub_batches.append(("s2022_heavy", [t for t in rem if t["seed"] == 2022 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS], True))
+                elif stg == "lm124m_formal_heavy_s2023":
+                    sub_batches.append(("s2023_heavy", [t for t in rem if t["seed"] == 2023 and t["normalizer"] in SHRINKMAX_HEAVY_NORMS], True))
+                elif stg == "lm124m_s2021_fast_top6":
+                    top6_order = ["softmax", "tsallis1d_temp_val", "assmax", "entmax15", "asentmax", "softpick"]
+                    fast_s2021 = [t for t in rem if t["seed"] == 2021 and t["label"] in top6_order]
+                    fast_s2021.sort(key=lambda t: top6_order.index(t["label"]))
+                    sub_batches.append(("s2021_fast_top6", fast_s2021, False))
+                elif stg == "lm124m_formal_heavy":
+                    h_all = [t for t in rem if t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
+                    h_all.sort(key=lambda t: (int(t["seed"]), str(t["label"])))
+                    sub_batches.append(("heavy_all", h_all, True))
+                elif stg == "lm124m_formal_fast":
+                    # Merge s2021 + s2223 into one continuous K=3 stream so zero K=1 straggler!
+                    f_all = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
+                    f_all.sort(key=lambda t: (0 if t["seed"] == 2021 else 1, int(t["seed"]), str(t["label"])))
+                    sub_batches.append(("fast_continuous", f_all, False))
+                else:
+                    # lm124m_formal or lm124m_formal_rest: Heavy (s2021 first, then s2223) + Fast continuous (s2021 first, then s2223)
+                    h_all = [t for t in rem if t["normalizer"] in SHRINKMAX_HEAVY_NORMS]
+                    h_all.sort(key=lambda t: (int(t["seed"]), str(t["label"])))
+                    f_all = [t for t in rem if t["normalizer"] not in SHRINKMAX_HEAVY_NORMS]
+                    f_all.sort(key=lambda t: (0 if t["seed"] == 2021 else 1, int(t["seed"]), str(t["label"])))
+                    sub_batches.append(("heavy_all", h_all, True))
+                    sub_batches.append(("fast_continuous", f_all, False))
 
-                for tag_sub, sub_tasks, is_h in [
-                    ("s2021_heavy", heavy_s2021, True),
-                    ("s2021_fast", fast_s2021, False),
-                    ("s2223_heavy", heavy_s2223, True),
-                    ("s2223_fast", fast_s2223, False),
-                ]:
+                for tag_sub, sub_tasks, is_h in sub_batches:
                     if not sub_tasks:
                         continue
                     r = run_lm_subwave(
@@ -491,7 +566,7 @@ def main() -> None:
                 "note": "Session kept alive per user instruction for handoff to peer conversation.",
             }, indent=2))
             print(f"[LM-HANDOFF] Session '{args.session}' KEPT ALIVE for peer {args.handoff_peer} -> {handoff_file}", flush=True)
-        elif args.stop_when_done:
+        elif args.stop_when_done and rc == 0 and state.get("status") in ("ALL_LM_COMPLETE", "BUDGET_STOP"):
             try:
                 colab_ops.stop_gpu_session(args.session)
                 state["active_session"] = None

@@ -1,0 +1,106 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Transformer_ETTh2_96_336Model:              Transformer         
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.5_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax           Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                icml_a789f271       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: Transformer ...
+>>>>>>>start training : long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0001_seed2021_icml_a789f271_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.3722057
+	speed: 1.0852s/iter; left time: 5470.3419s
+	iters: 200, epoch: 1 | loss: 0.2900892
+	speed: 0.9560s/iter; left time: 4723.3969s
+Epoch: 1 cost time: 257.3381667137146
+Epoch: 1, Steps: 257 | Train Loss: 0.3416050 Vali Loss: 1.0957057 Test Loss: 5.7541114
+Validation loss decreased (inf --> 1.095706).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.1731350
+	speed: 2.2212s/iter; left time: 10626.3890s
+	iters: 200, epoch: 2 | loss: 0.1928566
+	speed: 0.9983s/iter; left time: 4676.0164s
+Epoch: 2 cost time: 256.9987618923187
+Epoch: 2, Steps: 257 | Train Loss: 0.2088309 Vali Loss: 0.9725430 Test Loss: 4.4013922
+Validation loss decreased (1.095706 --> 0.972543).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 3 | loss: 0.1646206
+	speed: 2.2342s/iter; left time: 10114.1489s
+	iters: 200, epoch: 3 | loss: 0.1941599
+	speed: 1.0029s/iter; left time: 4439.9427s
+Epoch: 3 cost time: 257.76888823509216
+Epoch: 3, Steps: 257 | Train Loss: 0.1750539 Vali Loss: 0.9308103 Test Loss: 3.7481223
+Validation loss decreased (0.972543 --> 0.930810).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 4 | loss: 0.1394749
+	speed: 2.2559s/iter; left time: 9632.7275s
+	iters: 200, epoch: 4 | loss: 0.1516750
+	speed: 1.0022s/iter; left time: 4179.1943s
+Epoch: 4 cost time: 257.4789216518402
+Epoch: 4, Steps: 257 | Train Loss: 0.1552042 Vali Loss: 1.0267247 Test Loss: 4.2687826
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 9e-05
+	iters: 100, epoch: 5 | loss: 0.1305020
+	speed: 2.2328s/iter; left time: 8960.3892s
+	iters: 200, epoch: 5 | loss: 0.1570700
+	speed: 0.9936s/iter; left time: 3887.8451s
+Epoch: 5 cost time: 249.7489972114563
+Epoch: 5, Steps: 257 | Train Loss: 0.1427853 Vali Loss: 1.0221578 Test Loss: 4.5162614
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 8.1e-05
+	iters: 100, epoch: 6 | loss: 0.1541676
+	speed: 2.1840s/iter; left time: 8203.1421s
+	iters: 200, epoch: 6 | loss: 0.1418542
+	speed: 1.0152s/iter; left time: 3711.4651s
+Epoch: 6 cost time: 255.1889820098877
+Epoch: 6, Steps: 257 | Train Loss: 0.1295661 Vali Loss: 1.0218181 Test Loss: 4.3651844
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=6 | avg_sec_per_epoch=255.754 | peak_vram_gib=2.9123
+>>>>>>>testing : long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0001_seed2021_icml_a789f271_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:3.741513967514038, mae:1.5600531101226807, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.5_s2021/long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.5_a1.5_h0.5_lr0.0001_seed2021_icml_a789f271_0

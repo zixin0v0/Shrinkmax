@@ -1,14 +1,15 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T20:52:56Z",
+  "started_at": "2026-12-10T22:50:37Z",
   "active_session": "shrinkmax-lm-hi",
   "planned_stages": [
-    "tsf_remaining",
+    "tsf_a100_finish",
+    "lm51m_formal_a3_fp64",
     "stop_and_upgrade_to_g4",
-    "lm51m_formal_fast",
+    "lm124m_s2021_fast_top6",
     "lm124m_formal_fast"
   ],
-  "current_stage": "tsf_remaining",
+  "current_stage": "tsf_a100_finish",
   "completed_stages": [],
   "gpu_preference": [
     "A100"
@@ -17,9 +18,9 @@
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T20:53:09Z",
-  "updated_epoch": 1796935990.0,
-  "pid": 2341067,
+  "updated_at": "2026-12-10T22:50:45Z",
+  "updated_epoch": 1796943045.42,
+  "pid": 2407440,
   "hw_info": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
     "vram_gib": 40.0,

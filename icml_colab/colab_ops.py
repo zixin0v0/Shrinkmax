@@ -5,6 +5,7 @@ import argparse
 import base64
 import concurrent.futures
 import datetime as dt
+import fcntl
 import gzip
 import json
 import os
@@ -737,28 +738,32 @@ def merge_remote_completed(session_name: str, wave_name: str) -> int:
     )
     if p.returncode != 0 or not remote_tmp.exists():
         return 0
-    merged: dict[str, dict[str, Any]] = {}
-    if local_jsonl.exists():
-        for line in local_jsonl.read_text().splitlines():
+    lock_path = local_dir / ".merge.lock"
+    with lock_path.open("w") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        merged: dict[str, dict[str, Any]] = {}
+        if local_jsonl.exists():
+            for line in local_jsonl.read_text().splitlines():
+                if line.strip():
+                    try:
+                        rec = json.loads(line)
+                        merged[rec["run_id"]] = rec
+                    except Exception:
+                        pass
+        before = len(merged)
+        for line in remote_tmp.read_text().splitlines():
             if line.strip():
                 try:
                     rec = json.loads(line)
                     merged[rec["run_id"]] = rec
                 except Exception:
                     pass
-    before = len(merged)
-    for line in remote_tmp.read_text().splitlines():
-        if line.strip():
-            try:
-                rec = json.loads(line)
-                merged[rec["run_id"]] = rec
-            except Exception:
-                pass
-    remote_tmp.unlink(missing_ok=True)
-    if len(merged) > before:
-        tmp_out = local_jsonl.with_suffix(".tmp")
-        tmp_out.write_text("\n".join(json.dumps(r) for r in merged.values()) + "\n")
-        tmp_out.replace(local_jsonl)
+        remote_tmp.unlink(missing_ok=True)
+        if len(merged) > before:
+            tmp_out = local_dir / f".completed_{session_name}.tmp"
+            tmp_out.write_text("\n".join(json.dumps(r) for r in merged.values()) + "\n")
+            tmp_out.replace(local_jsonl)
+        fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
     return len(merged) - before
 
 

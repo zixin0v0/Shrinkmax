@@ -671,10 +671,18 @@ def run_batch(
             proj_next_frac = ((cur_k + 2) * max(per_proc_vram, 0.25)) / max(tel["vram_total_gib"], 1.0)
 
             action = "HOLD"
-            if tel["vram_frac"] > 0.85 or ram_frac > 0.88 or window_oom_or_fail > 0:
+            if tel["vram_frac"] > 0.86 or ram_frac > 0.88 or window_oom_or_fail > 0:
                 if cur_k > 2:
-                    cur_k = max(2, cur_k - 2)
+                    cur_k = max(2, cur_k - 1)
                     action = f"BACKOFF->{cur_k}"
+                # Always reset window_oom_or_fail after handling backoff so it never cascades down to K=2!
+                window_oom_or_fail = 0
+                window_start_ts = now
+                window_done = 0
+            elif cur_k < max_k and tel["vram_frac"] < 0.62 and proj_next_frac <= 0.80 and ram_frac <= 0.80 and len(active) >= cur_k:
+                # Immediately widen when VRAM headroom is abundant (no need to wait for 4 slow jobs to finish)
+                cur_k = min(max_k, cur_k + 2)
+                action = f"WIDEN_VRAM->{cur_k}"
             elif window_done >= max(4, cur_k // 2):
                 if win_jph > best_jph:
                     best_jph = win_jph

@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 282,
+  "total_verified_checkpoints": 283,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1586,6 +1586,11 @@
     {
       "path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.25_h0.25_lr0.0005_seed2021_shrinkmax_bench_0/checkpoint.pth",
       "size_mb": 2.115,
+      "exists": true
+    },
+    {
+      "path": "reproduction/forecasting/checkpoints/long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_2d_temp_shrinkmax_2d_temp_ib0.5_ia1.5_it2.0_h0.5_lr0.0001_seed2021_icml_9caede1d_0/checkpoint.pth",
+      "size_mb": 59.77,
       "exists": true
     },
     {

@@ -1,127 +1,243 @@
 {
-  "updated_epoch": 1796938634.94,
-  "updated_utc": "2026-12-10T21:37:14Z",
-  "batch_name": "chunk_wave5a_lm51m_val_0.json",
+  "updated_epoch": 1796943592.87,
+  "updated_utc": "2026-12-10T22:59:52Z",
+  "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-    "vram_used_gib": 0.0,
+    "vram_used_gib": 69.304,
     "vram_total_gib": 95.593,
-    "vram_frac": 0.0,
-    "gpu_util_pct": 0.0,
-    "mem_util_pct": 0.0,
-    "temperature_c": 54.0,
-    "power_draw_w": 90.66,
+    "vram_frac": 0.725,
+    "gpu_util_pct": 99.0,
+    "mem_util_pct": 49.0,
+    "temperature_c": 65.0,
+    "power_draw_w": 450.23,
     "power_limit_w": 600.0
   },
   "host": {
     "cpu_count": 48,
-    "ram_frac": 0.0279
+    "ram_frac": 0.0636
   },
   "concurrency": {
     "current_k": 4,
     "max_k": 4,
-    "active_workers": 0
+    "active_workers": 4
   },
   "batch_progress": {
-    "total": 8,
-    "completed": 8,
+    "total": 4,
+    "completed": 0,
     "failed": 0,
-    "running": 0,
+    "running": 4,
     "pending": 0,
-    "elapsed_sec": 3590.6,
-    "jobs_per_hr": 8.02,
-    "jobs_per_cu_est": 0.25,
-    "eta_sec": 0.0
+    "elapsed_sec": 4875.2,
+    "jobs_per_hr": 0.0,
+    "jobs_per_cu_est": 0.0,
+    "eta_sec": null
   },
-  "active_processes": [],
-  "recent_completed": [
+  "active_processes": [
     {
-      "run_id": "ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021",
-      "workstream": "WS3",
+      "run_id": "ws5_lm51m_160M_shrinkmax_2d_val_s2021",
+      "workstream": "WS5",
       "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a1.0_h0.5_s2021",
+      "label": "shrinkmax_2d_val",
       "seed": 2021,
-      "wall_sec": 1775.0,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 148.403,
-      "k": 1
+      "pid": 24019,
+      "wall_sec": 4875.2,
+      "k_launch": 4,
+      "progress_pct": 35.0,
+      "step": 1708,
+      "total_steps": 4883,
+      "latest_loss": 4.2853,
+      "throughput": 11797.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 9062.4,
+      "loss_curve": [
+        [
+          1,
+          10.9318
+        ],
+        [
+          244,
+          5.9917
+        ],
+        [
+          488,
+          5.1415
+        ],
+        [
+          732,
+          4.8398
+        ],
+        [
+          976,
+          4.524
+        ],
+        [
+          1220,
+          4.3862
+        ],
+        [
+          1464,
+          4.409
+        ],
+        [
+          1708,
+          4.2853
+        ]
+      ]
     },
     {
-      "run_id": "ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021",
-      "workstream": "WS3",
+      "run_id": "ws5_lm51m_160M_shrinkmax_2d_val_s2022",
+      "workstream": "WS5",
       "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a1.5_h0.25_s2021",
-      "seed": 2021,
-      "wall_sec": 1786.7,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 160.1745,
-      "k": 4
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "pid": 24025,
+      "wall_sec": 4874.6,
+      "k_launch": 4,
+      "progress_pct": 35.0,
+      "step": 1708,
+      "total_steps": 4883,
+      "latest_loss": 4.3059,
+      "throughput": 11796.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 9061.3,
+      "loss_curve": [
+        [
+          1,
+          10.9332
+        ],
+        [
+          244,
+          5.9284
+        ],
+        [
+          488,
+          5.1341
+        ],
+        [
+          732,
+          4.7604
+        ],
+        [
+          976,
+          4.5667
+        ],
+        [
+          1220,
+          4.3818
+        ],
+        [
+          1464,
+          4.3868
+        ],
+        [
+          1708,
+          4.3059
+        ]
+      ]
     },
     {
-      "run_id": "ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021",
-      "workstream": "WS3",
+      "run_id": "ws5_lm51m_160M_shrinkmax_2d_val_s2023",
+      "workstream": "WS5",
       "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a1.5_h0.5_s2021",
-      "seed": 2021,
-      "wall_sec": 1786.4,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 167.8619,
-      "k": 4
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "pid": 24028,
+      "wall_sec": 4874.0,
+      "k_launch": 4,
+      "progress_pct": 35.0,
+      "step": 1708,
+      "total_steps": 4883,
+      "latest_loss": 4.2709,
+      "throughput": 11794.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 9060.2,
+      "loss_curve": [
+        [
+          1,
+          10.9108
+        ],
+        [
+          244,
+          6.0144
+        ],
+        [
+          488,
+          5.2257
+        ],
+        [
+          732,
+          4.7623
+        ],
+        [
+          976,
+          4.5858
+        ],
+        [
+          1220,
+          4.3718
+        ],
+        [
+          1464,
+          4.3914
+        ],
+        [
+          1708,
+          4.2709
+        ]
+      ]
     },
     {
-      "run_id": "ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021",
-      "workstream": "WS3",
+      "run_id": "ws5_lm51m_160M_shrinkmax_fixed_val_s2021",
+      "workstream": "WS5",
       "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a1.0_h1.0_s2021",
+      "label": "shrinkmax_fixed_val",
       "seed": 2021,
-      "wall_sec": 1790.3,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 148.7455,
-      "k": 4
-    },
-    {
-      "run_id": "ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a1.0_h0.25_s2021",
-      "seed": 2021,
-      "wall_sec": 1681.4,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 147.8542,
-      "k": 4
-    },
-    {
-      "run_id": "ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021",
-      "seed": 2021,
-      "wall_sec": 1675.4,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 208.8547,
-      "k": 4
-    },
-    {
-      "run_id": "ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a0.75_h1.0_s2021",
-      "seed": 2021,
-      "wall_sec": 1676.6,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 217.9502,
-      "k": 4
-    },
-    {
-      "run_id": "ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021",
-      "seed": 2021,
-      "wall_sec": 1673.6,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 203.2007,
-      "k": 4
+      "pid": 24037,
+      "wall_sec": 4873.3,
+      "k_launch": 4,
+      "progress_pct": 35.0,
+      "step": 1708,
+      "total_steps": 4883,
+      "latest_loss": 4.2914,
+      "throughput": 13202.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 9059.1,
+      "loss_curve": [
+        [
+          1,
+          10.9318
+        ],
+        [
+          244,
+          5.9961
+        ],
+        [
+          488,
+          5.1564
+        ],
+        [
+          732,
+          4.8434
+        ],
+        [
+          976,
+          4.5273
+        ],
+        [
+          1220,
+          4.3936
+        ],
+        [
+          1464,
+          4.4172
+        ],
+        [
+          1708,
+          4.2914
+        ]
+      ]
     }
-  ]
+  ],
+  "recent_completed": []
 }
