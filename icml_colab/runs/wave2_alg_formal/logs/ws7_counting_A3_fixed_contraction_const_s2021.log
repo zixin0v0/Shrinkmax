@@ -1,0 +1,15 @@
+[STEP] fixed_contraction_const seed=2021 step=1/12000 loss=3.62808 sps=0.3 tps=1027
+[STEP] fixed_contraction_const seed=2021 step=1000/12000 loss=1.29269 sps=2.9 tps=14926
+[STEP] fixed_contraction_const seed=2021 step=2000/12000 loss=0.90599 sps=2.8 tps=14467
+[STEP] fixed_contraction_const seed=2021 step=3000/12000 loss=0.79633 sps=2.7 tps=14299
+[STEP] fixed_contraction_const seed=2021 step=4000/12000 loss=0.18063 sps=2.7 tps=14211
+[STEP] fixed_contraction_const seed=2021 step=5000/12000 loss=0.36983 sps=2.7 tps=14114
+[STEP] fixed_contraction_const seed=2021 step=6000/12000 loss=0.26929 sps=2.7 tps=14131
+[STEP] fixed_contraction_const seed=2021 step=7000/12000 loss=0.22607 sps=2.7 tps=14084
+[STEP] fixed_contraction_const seed=2021 step=8000/12000 loss=0.00964 sps=2.7 tps=14342
+[STEP] fixed_contraction_const seed=2021 step=9000/12000 loss=0.15362 sps=2.8 tps=14692
+[STEP] fixed_contraction_const seed=2021 step=10000/12000 loss=0.12641 sps=2.9 tps=14874
+[STEP] fixed_contraction_const seed=2021 step=11000/12000 loss=0.09424 sps=2.9 tps=14948
+[STEP] fixed_contraction_const seed=2021 step=12000/12000 loss=0.06646 sps=2.9 tps=15094
+[EXP-A3] A3_fixed_contraction_const seed=2021 | val=98.71% | L=64:99.22%(0.01) | L=128:99.26%(0.01) | L=256:98.95%(0.01) | L=512:88.86%(0.11) | 4137.5s | 0.70 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_const_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_const_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_const_s2021.json

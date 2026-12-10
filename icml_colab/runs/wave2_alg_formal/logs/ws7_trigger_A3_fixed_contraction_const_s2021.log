@@ -1,0 +1,9 @@
+[STEP] fixed_contraction_const seed=2021 step=1/10000 loss=5.569502e-03 sps=0.3 tps=534
+[STEP] fixed_contraction_const seed=2021 step=1000/10000 loss=1.950382e-03 sps=7.8 tps=15914
+[STEP] fixed_contraction_const seed=2021 step=2000/10000 loss=8.433516e-07 sps=7.9 tps=16081
+[STEP] fixed_contraction_const seed=2021 step=3000/10000 loss=3.258425e-07 sps=7.9 tps=16139
+[STEP] fixed_contraction_const seed=2021 step=4000/10000 loss=1.501052e-07 sps=7.9 tps=16216
+[STEP] fixed_contraction_const seed=2021 step=5000/10000 loss=5.424093e-08 sps=8.0 tps=16306
+[STEP] fixed_contraction_const seed=2021 step=6000/10000 loss=3.493439e-08 sps=8.0 tps=16454
+[EXP-A4 2L2H] A3_fixed_contraction_const seed=2021 steps=6000 val=4.64e-07 | L=16:U=4.79e-09/T=4.86e-07/BOS=1.000 | L=32:U=5.13e-09/T=4.11e-07/BOS=1.000 | L=64:U=6.00e-09/T=5.04e-07/BOS=1.000 | L=128:U=8.58e-09/T=1.10e-06/BOS=1.000 | 747.9s
+Saved 13 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A3_fixed_contraction_const_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A3_fixed_contraction_const_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A3_fixed_contraction_const_s2021.json

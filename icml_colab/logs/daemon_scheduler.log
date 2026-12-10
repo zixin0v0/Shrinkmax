@@ -1,0 +1,13 @@
+
+========== WAVE wave2_alg_formal: total=123, already_done=0, pending=123 ==========
+[WAVE wave2_alg_formal] Running chunk 1/5 (30 tasks, fixed_k=0, max_k=6)...
+
+[SYNC] Synced 45 files (0.46 MB) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=1019.79 CU | Spent=3.15 / 500.00 CU | Rate=2.73 CU/hr
+[WAVE wave2_alg_formal] Running chunk 2/5 (30 tasks, fixed_k=2, max_k=6)...
+
+========== WAVE wave2_alg_formal: total=123, already_done=14, pending=109 ==========
+[WAVE wave2_alg_formal] Running chunk 1/1 (109 tasks, start_k=10, max_k=16)...
+
+[SYNC] Synced 296 files (1.41 MB) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=1013.65 CU | Spent=9.29 / 500.00 CU | Rate=2.73 CU/hr

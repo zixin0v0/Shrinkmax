@@ -37,8 +37,9 @@ _POLLER_META: dict[str, Any] = {
     "last_download_ok": False,
     "last_download_err": "",
     "last_usage_utc": None,
-    "active_session_polled": None,
+    "active_sessions_polled": [],
 }
+_LIVE_BY_SESSION: dict[str, dict[str, Any]] = {}
 _GPU_HISTORY: list[dict[str, Any]] = []
 _LOSS_HISTORY: dict[str, list[list[float]]] = {}
 
@@ -52,25 +53,33 @@ def _read_json_safe(p: Path, default: Any = None) -> Any:
         return default
 
 
-def _get_active_session_name() -> str | None:
-    st = _read_json_safe(SCHED_STATE_FILE, {})
-    if st and st.get("active_session") and st.get("status") in ("RUNNING", "STARTING"):
-        return str(st["active_session"])
-    p1 = _read_json_safe(PHASE1_FILE, {})
-    led = _read_json_safe(LEDGER_FILE, {})
-    if led and int(led.get("active_assignments", 0)) > 0 and p1 and p1.get("session_name"):
-        return str(p1["session_name"])
-    return None
+def _get_active_session_names() -> list[str]:
+    names: list[str] = []
+    led = _read_json_safe(LEDGER_FILE, {}) or {}
+    for s in led.get("sessions", []):
+        if s.get("status") == "ACTIVE" and s.get("session_name"):
+            sn = str(s["session_name"])
+            if sn not in names:
+                names.append(sn)
+    st = _read_json_safe(SCHED_STATE_FILE, {}) or {}
+    if st.get("active_session") and st.get("status") in ("RUNNING", "STARTING"):
+        sn = str(st["active_session"])
+        if sn not in names:
+            names.append(sn)
+    return names
 
 
 def _background_poller(tel_interval: int = 20, usage_interval: int = 90) -> None:
-    """Non-blocking background poller using `colab download` (HTTP Files API, never touches Jupyter kernel)."""
+    """Non-blocking background poller across ALL active Colab sessions via `colab download`."""
     last_usage_t = 0.0
     while True:
         now = time.time()
-        sess = _get_active_session_name()
-        if sess:
-            tmp_path = LIVE_TEL_LOCAL.with_suffix(".dl.tmp")
+        sessions = _get_active_session_names()
+        polled_ok = []
+        last_err = ""
+        for sess in sessions:
+            local_sess_file = ICML_DIR / f"live_telemetry_{sess}.json"
+            tmp_path = local_sess_file.with_suffix(".dl.tmp")
             try:
                 proc = subprocess.run(
                     [
@@ -85,43 +94,51 @@ def _background_poller(tel_interval: int = 20, usage_interval: int = 90) -> None
                 )
                 if proc.returncode == 0 and tmp_path.exists() and tmp_path.stat().st_size > 10:
                     data = json.loads(tmp_path.read_text())
-                    tmp_path.replace(LIVE_TEL_LOCAL)
+                    data["session_name"] = sess
+                    tmp_path.replace(local_sess_file)
+                    if sess == sessions[0]:
+                        LIVE_TEL_LOCAL.write_text(json.dumps(data, indent=2))
                     with _POLLER_LOCK:
-                        _POLLER_META["last_download_utc"] = cu_ledger.utc_now()
-                        _POLLER_META["last_download_ok"] = True
-                        _POLLER_META["last_download_err"] = ""
-                        _POLLER_META["active_session_polled"] = sess
-                        gpu = data.get("gpu", {})
-                        _GPU_HISTORY.append({
-                            "t": data.get("updated_utc", ""),
-                            "util": gpu.get("gpu_util_pct", 0),
-                            "vram": gpu.get("vram_used_gib", 0),
-                            "temp": gpu.get("temperature_c"),
-                            "power": gpu.get("power_draw_w"),
-                        })
-                        if len(_GPU_HISTORY) > 120:
-                            del _GPU_HISTORY[:-120]
+                        _LIVE_BY_SESSION[sess] = data
+                        polled_ok.append(sess)
                         for proc_info in data.get("active_processes", []):
                             rid = proc_info.get("run_id")
                             curve = proc_info.get("loss_curve") or []
                             if rid and curve:
                                 _LOSS_HISTORY[rid] = curve
-                        if len(_LOSS_HISTORY) > 24:
-                            # Keep most recent 24 curves
-                            keys = list(_LOSS_HISTORY.keys())[-24:]
+                        if len(_LOSS_HISTORY) > 32:
+                            keys = list(_LOSS_HISTORY.keys())[-32:]
                             for old_k in list(_LOSS_HISTORY.keys()):
                                 if old_k not in keys:
                                     _LOSS_HISTORY.pop(old_k, None)
                 else:
-                    with _POLLER_LOCK:
-                        _POLLER_META["last_download_ok"] = False
-                        _POLLER_META["last_download_err"] = (proc.stderr or proc.stdout or "not ready")[:200]
+                    last_err = (proc.stderr or proc.stdout or "not ready")[:200]
             except Exception as e:
-                with _POLLER_LOCK:
-                    _POLLER_META["last_download_ok"] = False
-                    _POLLER_META["last_download_err"] = str(e)[:200]
+                last_err = str(e)[:200]
             finally:
                 tmp_path.unlink(missing_ok=True)
+
+        with _POLLER_LOCK:
+            if polled_ok:
+                _POLLER_META["last_download_utc"] = cu_ledger.utc_now()
+                _POLLER_META["last_download_ok"] = True
+                _POLLER_META["last_download_err"] = ""
+                _POLLER_META["active_sessions_polled"] = polled_ok
+                utils = [
+                    float(_LIVE_BY_SESSION[s].get("gpu", {}).get("gpu_util_pct", 0.0))
+                    for s in polled_ok
+                    if s in _LIVE_BY_SESSION
+                ]
+                if utils:
+                    _GPU_HISTORY.append({
+                        "t": cu_ledger.utc_now(),
+                        "util": round(sum(utils) / len(utils), 1),
+                    })
+                    if len(_GPU_HISTORY) > 120:
+                        del _GPU_HISTORY[:-120]
+            elif sessions:
+                _POLLER_META["last_download_ok"] = False
+                _POLLER_META["last_download_err"] = last_err
 
         # Refresh CU usage periodically (read-only API call, no GPU allocation)
         if now - last_usage_t >= usage_interval:
@@ -225,11 +242,52 @@ def build_dashboard_state() -> dict[str, Any]:
         poller = dict(_POLLER_META)
         gpu_hist = list(_GPU_HISTORY)
         loss_curves = dict(_LOSS_HISTORY)
+        live_map = dict(_LIVE_BY_SESSION)
 
-    # Also merge curves directly from live active_processes if present
-    for p in live.get("active_processes", []):
-        if p.get("run_id") and p.get("loss_curve"):
-            loss_curves[p["run_id"]] = p["loss_curve"]
+    # Merge active processes & batch progress across ALL active sessions
+    merged_procs: list[dict[str, Any]] = []
+    tot_done = tot_total = tot_fail = tot_run = tot_pend = 0
+    tot_k = tot_w = 0
+    sum_jph = sum_jpcu = 0.0
+    max_eta = None
+    for sn, lv in live_map.items():
+        for p in lv.get("active_processes", []):
+            pc = dict(p)
+            pc["session_name"] = sn
+            merged_procs.append(pc)
+            if p.get("run_id") and p.get("loss_curve"):
+                loss_curves[p["run_id"]] = p["loss_curve"]
+        bp = lv.get("batch_progress") or {}
+        tot_done += int(bp.get("completed", 0))
+        tot_total += int(bp.get("total", 0))
+        tot_fail += int(bp.get("failed", 0))
+        tot_run += int(bp.get("running", 0))
+        tot_pend += int(bp.get("pending", 0))
+        sum_jph += float(bp.get("jobs_per_hr", 0.0))
+        sum_jpcu += float(bp.get("jobs_per_cu_est", 0.0))
+        if bp.get("eta_sec") is not None:
+            max_eta = max(max_eta or 0.0, float(bp["eta_sec"]))
+        cc = lv.get("concurrency") or {}
+        tot_k += int(cc.get("current_k", 0))
+        tot_w += int(cc.get("active_workers", 0))
+
+    if merged_procs or live_map:
+        live = {
+            "updated_utc": cu_ledger.utc_now(),
+            "batch_name": ", ".join(f"{sn}:{lv.get('batch_name','')}" for sn, lv in live_map.items()),
+            "concurrency": {"current_k": tot_k, "active_workers": tot_w},
+            "batch_progress": {
+                "total": tot_total, "completed": tot_done, "failed": tot_fail,
+                "running": tot_run, "pending": tot_pend,
+                "jobs_per_hr": round(sum_jph, 2), "jobs_per_cu_est": round(sum_jpcu, 2),
+                "eta_sec": max_eta,
+            },
+            "active_processes": merged_procs,
+        }
+    else:
+        for p in live.get("active_processes", []):
+            if p.get("run_id") and p.get("loss_curve"):
+                loss_curves[p["run_id"]] = p["loss_curve"]
 
     # CU spend timeline from ledger snapshots (downsampled to <= 60 pts)
     snaps = ledger.get("snapshots", [])
@@ -249,22 +307,24 @@ def build_dashboard_state() -> dict[str, Any]:
             "rate": float(snaps[-1].get("usage_rate_cu_per_hr", 0.0)),
         })
 
-    # Runtime cards (combine sessions from ledger + live telemetry)
+    # Runtime cards (combine sessions from ledger + per-session live telemetry)
     runtimes = []
     for s in ledger.get("sessions", []):
+        sn = s.get("session_name")
         is_active = s.get("status") == "ACTIVE"
+        lv_s = live_map.get(sn) if is_active else None
         card = {
-            "session_name": s.get("session_name"),
+            "session_name": sn,
             "gpu_tier": s.get("gpu_type"),
             "status": s.get("status"),
             "started_at": s.get("started_at"),
             "stopped_at": s.get("stopped_at"),
-            "rate_cu_hr": ledger.get("current_rate_cu_per_hr") if is_active else s.get("effective_rate_cu_per_hr", s.get("observed_rate_cu_per_hr")),
-            "spent_cu": round(max(0.0, float(s.get("start_balance_cu", init_bal)) - float(ledger.get("current_balance_cu", init_bal))), 3) if is_active else s.get("spent_cu", 0.0),
+            "rate_cu_hr": s.get("observed_rate_cu_per_hr") if is_active else s.get("effective_rate_cu_per_hr", s.get("observed_rate_cu_per_hr")),
+            "spent_cu": round(max(0.0, float(s.get("start_balance_cu", init_bal)) - float(ledger.get("current_balance_cu", init_bal))), 3) if (is_active and len(live_map) <= 1) else s.get("spent_cu", 0.0),
             "hw_info": s.get("hw_info", {}),
-            "live_gpu": live.get("gpu") if (is_active and live) else None,
-            "live_concurrency": live.get("concurrency") if (is_active and live) else None,
-            "live_host": live.get("host") if (is_active and live) else None,
+            "live_gpu": lv_s.get("gpu") if lv_s else (live.get("gpu") if (is_active and not live_map) else None),
+            "live_concurrency": lv_s.get("concurrency") if lv_s else None,
+            "live_host": lv_s.get("host") if lv_s else None,
         }
         runtimes.append(card)
 

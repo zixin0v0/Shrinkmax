@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import json
 import math
 import subprocess
@@ -714,18 +715,30 @@ if rc != 0:
 
 
 def git_checkpoint_push(commit_msg: str) -> None:
-    """Safely add results/icml_colab metadata & push to shrinkmax/main (never large .pt weights)."""
-    subprocess.run(["git", "add", "icml_colab", "results", "src", "reproduction", ".gitignore"], cwd=str(REPO_ROOT), check=False)
-    st = subprocess.run(["git", "status", "--porcelain"], cwd=str(REPO_ROOT), capture_output=True, text=True).stdout.strip()
-    if not st:
-        print("[GIT] Nothing new to commit.", flush=True)
-        return
-    subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(REPO_ROOT), check=False)
-    p = subprocess.run(["git", "push", "shrinkmax", "main"], cwd=str(REPO_ROOT), capture_output=True, text=True)
-    if p.returncode == 0:
-        print(f"[GIT] Pushed cleanly to shrinkmax/main: {commit_msg}", flush=True)
-    else:
-        print(f"[GIT WARN] Push failed: {p.stderr[-500:]}", flush=True)
+    """Safely rebuild deliverables, stage results/icml_colab metadata, and push to shrinkmax/main under a cross-process lock."""
+    lock_path = ICML_DIR / "git_sync.lock"
+    ICML_DIR.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a+") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        try:
+            try:
+                import build_deliverables
+                build_deliverables.build_all_deliverables()
+            except Exception as e:
+                print(f"[DELIV WARN] {e}", flush=True)
+            subprocess.run(["git", "add", "icml_colab", "results", "src", "reproduction", ".gitignore"], cwd=str(REPO_ROOT), check=False)
+            st = subprocess.run(["git", "status", "--porcelain"], cwd=str(REPO_ROOT), capture_output=True, text=True).stdout.strip()
+            if not st:
+                print("[GIT] Nothing new to commit.", flush=True)
+                return
+            subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(REPO_ROOT), check=False)
+            p = subprocess.run(["git", "push", "shrinkmax", "main"], cwd=str(REPO_ROOT), capture_output=True, text=True)
+            if p.returncode == 0:
+                print(f"[GIT] Pushed cleanly to shrinkmax/main: {commit_msg}", flush=True)
+            else:
+                print(f"[GIT WARN] Push failed: {p.stderr[-500:]}", flush=True)
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
 
 def main() -> None:

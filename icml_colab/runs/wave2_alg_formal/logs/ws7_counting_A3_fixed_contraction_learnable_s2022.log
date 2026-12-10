@@ -1,0 +1,15 @@
+[STEP] fixed_contraction seed=2022 step=1/12000 loss=3.66151 sps=0.3 tps=2132
+[STEP] fixed_contraction seed=2022 step=1000/12000 loss=2.20142 sps=3.3 tps=16948
+[STEP] fixed_contraction seed=2022 step=2000/12000 loss=0.89178 sps=3.0 tps=15523
+[STEP] fixed_contraction seed=2022 step=3000/12000 loss=1.00830 sps=3.0 tps=15130
+[STEP] fixed_contraction seed=2022 step=4000/12000 loss=0.56381 sps=2.9 tps=14785
+[STEP] fixed_contraction seed=2022 step=5000/12000 loss=0.25368 sps=2.8 tps=14598
+[STEP] fixed_contraction seed=2022 step=6000/12000 loss=0.22474 sps=2.8 tps=14512
+[STEP] fixed_contraction seed=2022 step=7000/12000 loss=0.16256 sps=2.8 tps=14389
+[STEP] fixed_contraction seed=2022 step=8000/12000 loss=0.00534 sps=2.8 tps=14467
+[STEP] fixed_contraction seed=2022 step=9000/12000 loss=0.11892 sps=2.9 tps=14765
+[STEP] fixed_contraction seed=2022 step=10000/12000 loss=0.23447 sps=2.9 tps=14943
+[STEP] fixed_contraction seed=2022 step=11000/12000 loss=0.07051 sps=2.9 tps=15041
+[STEP] fixed_contraction seed=2022 step=12000/12000 loss=0.00336 sps=2.9 tps=15107
+[EXP-A3] A3_fixed_contraction_learnable seed=2022 | val=98.70% | L=64:99.63%(0.00) | L=128:99.11%(0.01) | L=256:98.86%(0.01) | L=512:86.64%(0.15) | 4107.6s | 0.71 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_learnable_s2022.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_learnable_s2022_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A3_fixed_contraction_learnable_s2022.json

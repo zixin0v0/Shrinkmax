@@ -1,0 +1,15 @@
+[STEP] tsallis1d seed=2023 step=1/12000 loss=3.66927 sps=0.4 tps=2849
+[STEP] tsallis1d seed=2023 step=1000/12000 loss=1.69951 sps=42.2 tps=216521
+[STEP] tsallis1d seed=2023 step=2000/12000 loss=0.72190 sps=42.4 tps=216587
+[STEP] tsallis1d seed=2023 step=3000/12000 loss=0.97214 sps=38.4 tps=196599
+[STEP] tsallis1d seed=2023 step=4000/12000 loss=0.59335 sps=36.1 tps=185536
+[STEP] tsallis1d seed=2023 step=5000/12000 loss=0.54203 sps=34.6 tps=178222
+[STEP] tsallis1d seed=2023 step=6000/12000 loss=0.44384 sps=33.4 tps=172191
+[STEP] tsallis1d seed=2023 step=7000/12000 loss=0.47969 sps=32.4 tps=167938
+[STEP] tsallis1d seed=2023 step=8000/12000 loss=0.24929 sps=31.9 tps=165415
+[STEP] tsallis1d seed=2023 step=9000/12000 loss=0.25470 sps=31.4 tps=163265
+[STEP] tsallis1d seed=2023 step=10000/12000 loss=0.30962 sps=31.1 tps=161400
+[STEP] tsallis1d seed=2023 step=11000/12000 loss=0.16119 sps=30.8 tps=159519
+[STEP] tsallis1d seed=2023 step=12000/12000 loss=0.11681 sps=30.7 tps=159291
+[EXP-A3] A1_tsallis1d             seed=2023 | val=98.52% | L=64:99.05%(0.01) | L=128:97.63%(0.02) | L=256:91.63%(0.08) | L=512:68.00%(0.36) | 390.8s | 0.05 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A1_tsallis1d_s2023.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A1_tsallis1d_s2023_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A1_tsallis1d_s2023.json

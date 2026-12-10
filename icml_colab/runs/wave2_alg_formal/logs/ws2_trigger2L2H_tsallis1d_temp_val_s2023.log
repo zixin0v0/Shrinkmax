@@ -1,0 +1,8 @@
+[STEP] tsallis1d_temp seed=2023 step=1/10000 loss=6.044098e-03 sps=0.3 tps=593
+[STEP] tsallis1d_temp seed=2023 step=1000/10000 loss=1.674372e-03 sps=15.5 tps=31842
+[STEP] tsallis1d_temp seed=2023 step=2000/10000 loss=2.106483e-06 sps=15.8 tps=32359
+[STEP] tsallis1d_temp seed=2023 step=3000/10000 loss=2.140578e-07 sps=15.9 tps=32574
+[STEP] tsallis1d_temp seed=2023 step=4000/10000 loss=6.193149e-08 sps=16.0 tps=32667
+[STEP] tsallis1d_temp seed=2023 step=5000/10000 loss=2.170458e-08 sps=16.0 tps=32793
+[EXP-A4 2L2H] tsallis1d_temp_val       seed=2023 steps=5000 val=3.49e-07 | L=16:U=8.42e-09/T=3.30e-07/BOS=1.000 | L=32:U=8.68e-09/T=2.98e-07/BOS=1.000 | L=64:U=9.33e-09/T=2.97e-07/BOS=0.999 | L=128:U=1.16e-08/T=3.30e-07/BOS=0.998 | 313.1s
+Saved 13 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_tsallis1d_temp_val_s2023.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_tsallis1d_temp_val_s2023_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_tsallis1d_temp_val_s2023.json

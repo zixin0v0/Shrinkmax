@@ -1,0 +1,15 @@
+[STEP] shrinkmax_fixed seed=2023 step=1/12000 loss=3.67150 sps=0.3 tps=2172
+[STEP] shrinkmax_fixed seed=2023 step=1000/12000 loss=1.59692 sps=21.2 tps=108910
+[STEP] shrinkmax_fixed seed=2023 step=2000/12000 loss=1.10360 sps=21.8 tps=111467
+[STEP] shrinkmax_fixed seed=2023 step=3000/12000 loss=1.32532 sps=21.9 tps=112071
+[STEP] shrinkmax_fixed seed=2023 step=4000/12000 loss=0.99634 sps=22.0 tps=112788
+[STEP] shrinkmax_fixed seed=2023 step=5000/12000 loss=0.63809 sps=22.0 tps=113087
+[STEP] shrinkmax_fixed seed=2023 step=6000/12000 loss=0.89807 sps=22.0 tps=113338
+[STEP] shrinkmax_fixed seed=2023 step=7000/12000 loss=0.86155 sps=22.0 tps=114024
+[STEP] shrinkmax_fixed seed=2023 step=8000/12000 loss=0.75806 sps=22.0 tps=114209
+[STEP] shrinkmax_fixed seed=2023 step=9000/12000 loss=0.71491 sps=22.0 tps=114147
+[STEP] shrinkmax_fixed seed=2023 step=10000/12000 loss=0.47614 sps=22.0 tps=114148
+[STEP] shrinkmax_fixed seed=2023 step=11000/12000 loss=0.35703 sps=22.0 tps=114099
+[STEP] shrinkmax_fixed seed=2023 step=12000/12000 loss=0.31392 sps=22.0 tps=114104
+[EXP-A3] A4a_comp_b0.5_a1.0       seed=2023 | val=82.78% | L=64:81.01%(0.20) | L=128:43.70%(0.66) | L=256:14.12%(2.69) | L=512:3.61%(9.52) | 545.5s | 0.08 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A4a_comp_b0.5_a1.0_s2023.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A4a_comp_b0.5_a1.0_s2023_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_counting_A4a_comp_b0.5_a1.0_s2023.json

@@ -1,0 +1,10 @@
+[STEP] shrinkmax_fixed seed=2022 step=1/10000 loss=5.952979e-03 sps=0.3 tps=657
+[STEP] shrinkmax_fixed seed=2022 step=1000/10000 loss=2.423677e-03 sps=16.9 tps=34617
+[STEP] shrinkmax_fixed seed=2022 step=2000/10000 loss=4.307655e-06 sps=22.0 tps=45012
+[STEP] shrinkmax_fixed seed=2022 step=3000/10000 loss=7.153285e-07 sps=29.2 tps=59791
+[STEP] shrinkmax_fixed seed=2022 step=4000/10000 loss=3.293186e-07 sps=35.3 tps=72295
+[STEP] shrinkmax_fixed seed=2022 step=5000/10000 loss=2.196164e-07 sps=40.4 tps=82691
+[STEP] shrinkmax_fixed seed=2022 step=6000/10000 loss=9.871053e-08 sps=44.6 tps=91351
+[STEP] shrinkmax_fixed seed=2022 step=7000/10000 loss=5.042553e-08 sps=48.4 tps=99105
+[EXP-A4 2L2H] A4a_comp_b0.5_a1.0       seed=2022 steps=7000 val=7.99e-07 | L=16:U=1.33e-08/T=7.66e-07/BOS=0.583 | L=32:U=4.82e-08/T=7.28e-07/BOS=0.550 | L=64:U=5.83e-07/T=1.11e-06/BOS=0.529 | L=128:U=4.25e-06/T=2.01e-06/BOS=0.515 | 144.7s
+Saved 13 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A4a_comp_b0.5_a1.0_s2022.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A4a_comp_b0.5_a1.0_s2022_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws7_trigger_A4a_comp_b0.5_a1.0_s2022.json

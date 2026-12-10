@@ -1,0 +1,13 @@
+[STEP] shrinkmax_learnable seed=2021 step=1/10000 loss=5.569526e-03 sps=0.3 tps=531
+[STEP] shrinkmax_learnable seed=2021 step=1000/10000 loss=1.240989e-03 sps=20.9 tps=42818
+[STEP] shrinkmax_learnable seed=2021 step=2000/10000 loss=2.150741e-06 sps=27.8 tps=56992
+[STEP] shrinkmax_learnable seed=2021 step=3000/10000 loss=1.893125e-06 sps=32.3 tps=66107
+[STEP] shrinkmax_learnable seed=2021 step=4000/10000 loss=1.625981e-06 sps=36.2 tps=74188
+[STEP] shrinkmax_learnable seed=2021 step=5000/10000 loss=7.711737e-07 sps=40.5 tps=83016
+[STEP] shrinkmax_learnable seed=2021 step=6000/10000 loss=4.322371e-07 sps=44.1 tps=90250
+[STEP] shrinkmax_learnable seed=2021 step=7000/10000 loss=1.614415e-07 sps=47.4 tps=97025
+[STEP] shrinkmax_learnable seed=2021 step=8000/10000 loss=6.009843e-08 sps=50.3 tps=103000
+[STEP] shrinkmax_learnable seed=2021 step=9000/10000 loss=3.025298e-08 sps=52.4 tps=107393
+[STEP] shrinkmax_learnable seed=2021 step=10000/10000 loss=1.570679e-08 sps=52.3 tps=107013
+[EXP-A4 2L2H] shrinkmax_2d_val         seed=2021 steps=10000 val=1.90e-07 | L=16:U=1.02e-09/T=2.36e-07/BOS=1.000 | L=32:U=1.07e-09/T=1.82e-07/BOS=1.000 | L=64:U=1.21e-09/T=1.96e-07/BOS=1.000 | L=128:U=1.42e-09/T=2.98e-07/BOS=1.000 | 191.8s
+Saved 13 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_shrinkmax_2d_val_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_shrinkmax_2d_val_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws2_trigger2L2H_shrinkmax_2d_val_s2021.json

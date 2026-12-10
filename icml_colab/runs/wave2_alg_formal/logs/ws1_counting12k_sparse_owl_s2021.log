@@ -1,0 +1,15 @@
+[STEP] sparse_owl seed=2021 step=1/12000 loss=3.63745 sps=0.3 tps=1019
+[STEP] sparse_owl seed=2021 step=1000/12000 loss=2.54832 sps=27.7 tps=143137
+[STEP] sparse_owl seed=2021 step=2000/12000 loss=2.41726 sps=30.1 tps=156648
+[STEP] sparse_owl seed=2021 step=3000/12000 loss=2.46530 sps=30.8 tps=161223
+[STEP] sparse_owl seed=2021 step=4000/12000 loss=1.61395 sps=31.3 tps=163948
+[STEP] sparse_owl seed=2021 step=5000/12000 loss=2.16512 sps=31.5 tps=165204
+[STEP] sparse_owl seed=2021 step=6000/12000 loss=1.36941 sps=31.8 tps=166436
+[STEP] sparse_owl seed=2021 step=7000/12000 loss=1.63961 sps=31.9 tps=166692
+[STEP] sparse_owl seed=2021 step=8000/12000 loss=1.21616 sps=32.0 tps=167310
+[STEP] sparse_owl seed=2021 step=9000/12000 loss=1.59542 sps=32.1 tps=167600
+[STEP] sparse_owl seed=2021 step=10000/12000 loss=1.56939 sps=32.2 tps=167670
+[STEP] sparse_owl seed=2021 step=11000/12000 loss=1.35825 sps=32.4 tps=168483
+[STEP] sparse_owl seed=2021 step=12000/12000 loss=1.92456 sps=32.9 tps=170958
+[EXP-A3] sparse_owl               seed=2021 | val=26.40% | L=64:26.77%(1.43) | L=128:5.41%(4.74) | L=256:3.20%(6.72) | L=512:2.00%(11.48) | 365.3s | 0.12 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_sparse_owl_s2021.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_sparse_owl_s2021_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_sparse_owl_s2021.json

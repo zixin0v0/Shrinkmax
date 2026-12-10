@@ -20,7 +20,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ICML_DIR = REPO_ROOT / "icml_colab"
 LOGS_DIR = ICML_DIR / "logs"
-STATE_FILE = ICML_DIR / "scheduler_state.json"
+STATE_FILE = ICML_DIR / "lm_scheduler_state.json"
+EXITCODE_FILE = ICML_DIR / "lm_scheduler.exitcode"
 
 sys.path.insert(0, str(ICML_DIR))
 import colab_ops  # noqa: E402
@@ -328,6 +329,26 @@ def build_pems04_tasks() -> list[dict[str, Any]]:
     return tasks
 
 
+def _write_lm_state(state: dict[str, Any]) -> None:
+    state["updated_at"] = cu_ledger.utc_now()
+    state["pid"] = os.getpid()
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2))
+    tmp.replace(STATE_FILE)
+
+
+def _ensure_lm_session(session_name: str, gpus: list[str], train_tokens: int = 420_000_000) -> tuple[str, dict[str, Any]]:
+    try:
+        hw = colab_ops.probe_remote_hw(session_name)
+        gpu_tier = hw.get("gpu_name", gpus[0])
+    except Exception:
+        gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpus, high_mem=True)
+        backend = colab_ops.setup_remote_env(session_name, include_tsf_data=True)
+        print(f"[LM-SCHED] Provisioned {session_name}: {gpu_tier} | backend={backend}", flush=True)
+    prepare_remote_lm_data(session_name, train_tokens=train_tokens, val_tokens=5_000_000)
+    return gpu_tier, hw
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--session", default="shrinkmax-lm")
@@ -342,85 +363,135 @@ def main() -> None:
     p.add_argument("--stop_when_done", action="store_true")
     args = p.parse_args()
 
-    # Ensure GPU session acquired and staged
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    if EXITCODE_FILE.exists():
+        EXITCODE_FILE.unlink()
+
+    state: dict[str, Any] = {
+        "status": "STARTING",
+        "started_at": cu_ledger.utc_now(),
+        "active_session": args.session,
+        "planned_stages": args.stages,
+        "current_stage": None,
+        "completed_stages": [],
+        "gpu_tier": None,
+        "last_error": None,
+        "tmux_session": "shrinkmax-lm",
+        "log_file": "icml_colab/logs/lm_scheduler.log",
+    }
+    _write_lm_state(state)
+
+    rc = 0
     try:
-        hw = colab_ops.probe_remote_hw(args.session)
-        gpu_tier = hw.get("gpu_name", args.gpus[0])
-    except Exception:
-        gpu_tier, hw = colab_ops.acquire_gpu_session(args.session, args.gpus, high_mem=True)
-        backend = colab_ops.setup_remote_env(args.session, include_tsf_data=True)
-        colab_ops.save_phase1_status(args.session, gpu_tier, hw, backend)
+        gpu_tier, hw = _ensure_lm_session(args.session, args.gpus)
+        state["gpu_tier"] = gpu_tier
+        state["hw_info"] = hw
+        state["status"] = "RUNNING"
+        _write_lm_state(state)
 
-    vram = float(hw.get("vram_gib", 24.0))
-    # Auto-tune micro_batch preserving exact effective batch = 64 seqs = 32,768 tok/step
-    mb_51m = 32 if vram >= 38.0 else 16
-    ga_51m = 64 // mb_51m
-    mb_124m = 16 if vram >= 38.0 else 8
-    ga_124m = 64 // mb_124m
-    k_51m = args.lm51m_k if vram >= 38.0 else 1
+        for stg in args.stages:
+            allowed, led = cu_ledger.can_claim_new_work(estimated_cu=6.0, allow_elastic=False)
+            if not allowed:
+                print(f"[LM-SCHED] Budget cap reached ({led['cumulative_spent_cu']} CU). Winding down cleanly.", flush=True)
+                state["status"] = "BUDGET_STOP"
+                _write_lm_state(state)
+                break
 
-    prepare_remote_lm_data(args.session, train_tokens=420_000_000, val_tokens=5_000_000)
+            state["current_stage"] = stg
+            _write_lm_state(state)
 
-    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
-    state["active_session"] = args.session
-    state["status"] = "RUNNING"
-    state["gpu_tier"] = gpu_tier
+            for attempt in range(1, 4):
+                try:
+                    gpu_tier, hw = _ensure_lm_session(args.session, args.gpus)
+                    vram = float(hw.get("vram_gib", 24.0))
+                    # Preserve exact effective batch = 64 seqs = 32,768 tok/step
+                    mb_51m = 32 if vram >= 38.0 else 16
+                    ga_51m = 64 // mb_51m
+                    mb_124m = 16 if vram >= 38.0 else 8
+                    ga_124m = 64 // mb_124m
+                    # On 80GB A100/H100, run K=3 for 51M LM (each ~15 GiB); on 40GB A100, K=2; on L4, K=1
+                    if vram >= 75.0:
+                        k_51m = max(args.lm51m_k, 3)
+                    elif vram >= 38.0:
+                        k_51m = args.lm51m_k
+                    else:
+                        k_51m = 1
 
-    for stg in args.stages:
-        allowed, led = cu_ledger.can_claim_new_work(estimated_cu=4.0, allow_elastic=False)
-        if not allowed:
-            print(f"[LM-SCHED] Budget cap reached ({led['cumulative_spent_cu']} CU). Winding down cleanly.", flush=True)
-            state["status"] = "BUDGET_STOP"
-            break
+                    if stg == "lm51m_val":
+                        tasks = build_wave5a_lm51m_val_tuning(args.val_steps, mb_51m, ga_51m)
+                        orchestrator.execute_wave_on_colab(
+                            args.session, "wave5a_lm51m_val", tasks,
+                            start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
+                            workstream_tag="WS3_lm51m", sync_checkpoints=False, chunk_size=10,
+                        )
+                        lm_sel = orchestrator.select_val_winners("lm51m:", higher_is_better=False)
+                        print("[WS3-LM51M] Locked val winners:", json.dumps({k: v["selected_params"] for k, v in lm_sel.items()}, indent=2), flush=True)
+                        orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 51M LM iso-budget validation tuning")
 
-        state["current_wave"] = stg
-        STATE_FILE.write_text(json.dumps(state, indent=2))
+                    elif stg == "lm51m_formal":
+                        tasks = build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps, mb_51m, ga_51m)
+                        orchestrator.execute_wave_on_colab(
+                            args.session, "wave5b_lm51m_160M", tasks,
+                            start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
+                            workstream_tag="WS5_WS7_lm51m", sync_checkpoints=True, chunk_size=max(k_51m, 2),
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): complete WS5/WS7 51M LM 160M-token runs and ablations")
 
-        if stg == "lm51m_val":
-            tasks = build_wave5a_lm51m_val_tuning(args.val_steps, mb_51m, ga_51m)
-            orchestrator.execute_wave_on_colab(
-                args.session, "wave5a_lm51m_val", tasks,
-                start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
-                workstream_tag="WS3_lm51m", sync_checkpoints=False, chunk_size=10,
-            )
-            lm_sel = orchestrator.select_val_winners("lm51m:", higher_is_better=False)
-            print("[WS3-LM51M] Locked val winners:", json.dumps({k: v["selected_params"] for k, v in lm_sel.items()}, indent=2), flush=True)
-            orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 51M LM iso-budget validation tuning")
+                    elif stg == "pems04":
+                        tasks = build_pems04_tasks()
+                        k_p = 6 if vram >= 75.0 else (args.pems_k if vram >= 38.0 else 2)
+                        orchestrator.execute_wave_on_colab(
+                            args.session, "wave4b_pems04", tasks,
+                            start_k=k_p, max_k=max(k_p, 8), fixed_k=0,
+                            workstream_tag="WS4_pems04", sync_checkpoints=True, chunk_size=12,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): complete WS4 TimeBridge PEMS04 core horizons")
 
-        elif stg == "lm51m_formal":
-            tasks = build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps, mb_51m, ga_51m)
-            orchestrator.execute_wave_on_colab(
-                args.session, "wave5b_lm51m_160M", tasks,
-                start_k=k_51m, max_k=k_51m, fixed_k=k_51m,
-                workstream_tag="WS5_WS7_lm51m", sync_checkpoints=True, chunk_size=4,
-            )
-            orchestrator.git_checkpoint_push("feat(icml-colab): complete WS5/WS7 51M LM 160M-token runs and ablations")
+                    elif stg == "lm124m_formal":
+                        tasks = build_wave6_lm124m_formal(args.lm124m_steps, mb_124m, ga_124m)
+                        k_124 = 2 if vram >= 75.0 else args.lm124m_k
+                        # Sync checkpoint + push GitHub after every 1-2 completed 124M LM runs!
+                        orchestrator.execute_wave_on_colab(
+                            args.session, "wave6_lm124m_390M", tasks,
+                            start_k=k_124, max_k=k_124, fixed_k=k_124,
+                            workstream_tag="WS6_lm124m", sync_checkpoints=True, chunk_size=k_124,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): sync WS6 124M LM 390M-token formal training runs")
 
-        elif stg == "pems04":
-            tasks = build_pems04_tasks()
-            k_p = args.pems_k if vram >= 38.0 else 2
-            orchestrator.execute_wave_on_colab(
-                args.session, "wave4b_pems04", tasks,
-                start_k=k_p, max_k=max(k_p, 6), fixed_k=0,
-                workstream_tag="WS4_pems04", sync_checkpoints=True, chunk_size=12,
-            )
-            orchestrator.git_checkpoint_push("feat(icml-colab): complete WS4 TimeBridge PEMS04 core horizons")
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now()})
+                    _write_lm_state(state)
+                    break
+                except Exception as e:
+                    state["last_error"] = str(e)
+                    _write_lm_state(state)
+                    print(f"[LM-SCHED RETRY {attempt}/3] {stg} failed: {e}", flush=True)
+                    if attempt == 3:
+                        raise
+                    time.sleep(20 * attempt)
 
-        elif stg == "lm124m_formal":
-            tasks = build_wave6_lm124m_formal(args.lm124m_steps, mb_124m, ga_124m)
-            # Run 1-2 jobs per chunk so checkpoints & results sync back after every single 124M run!
-            orchestrator.execute_wave_on_colab(
-                args.session, "wave6_lm124m_390M", tasks,
-                start_k=args.lm124m_k, max_k=args.lm124m_k, fixed_k=args.lm124m_k,
-                workstream_tag="WS6_lm124m", sync_checkpoints=True, chunk_size=1,
-            )
-            orchestrator.git_checkpoint_push("feat(icml-colab): complete WS6 124M LM 390M-token formal training runs")
-
-    if args.stop_when_done:
-        colab_ops.stop_gpu_session(args.session)
-        state["active_session"] = None
-    state["status"] = "ALL_COMPLETE" if state.get("status") != "BUDGET_STOP" else "BUDGET_STOP"
-    STATE_FILE.write_text(json.dumps(state, indent=2))
+        if args.stop_when_done:
+            colab_ops.stop_gpu_session(args.session)
+            state["active_session"] = None
+        if state["status"] == "RUNNING":
+            state["status"] = "ALL_COMPLETE"
+        _write_lm_state(state)
+    except Exception as e:
+        rc = 1
+        state["status"] = "ERROR"
+        state["last_error"] = f"{e}\n{traceback.format_exc()[-1500:]}"
+        _write_lm_state(state)
+        print(f"[LM-SCHED FATAL] {state['last_error']}", flush=True)
+        # Always release VM on fatal error so idle A100/H100 never leaks CUs!
+        try:
+            colab_ops.stop_gpu_session(args.session)
+            state["active_session"] = None
+            _write_lm_state(state)
+        except Exception:
+            pass
+    finally:
+        EXITCODE_FILE.write_text(f"{rc}\n")
+        print(f"[LM-SCHED EXIT] rc={rc}", flush=True)
+    sys.exit(rc)
 
 
 if __name__ == "__main__":

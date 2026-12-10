@@ -1,0 +1,15 @@
+[STEP] harmonic_owl seed=2023 step=1/12000 loss=3.67506 sps=0.3 tps=2212
+[STEP] harmonic_owl seed=2023 step=1000/12000 loss=2.25898 sps=31.4 tps=161471
+[STEP] harmonic_owl seed=2023 step=2000/12000 loss=2.38901 sps=32.6 tps=166574
+[STEP] harmonic_owl seed=2023 step=3000/12000 loss=1.36443 sps=33.1 tps=169150
+[STEP] harmonic_owl seed=2023 step=4000/12000 loss=1.08947 sps=33.3 tps=170890
+[STEP] harmonic_owl seed=2023 step=5000/12000 loss=0.83369 sps=33.4 tps=171806
+[STEP] harmonic_owl seed=2023 step=6000/12000 loss=1.13003 sps=33.4 tps=172433
+[STEP] harmonic_owl seed=2023 step=7000/12000 loss=1.02411 sps=33.5 tps=173195
+[STEP] harmonic_owl seed=2023 step=8000/12000 loss=0.91973 sps=33.5 tps=173763
+[STEP] harmonic_owl seed=2023 step=9000/12000 loss=0.79567 sps=33.5 tps=173925
+[STEP] harmonic_owl seed=2023 step=10000/12000 loss=0.56769 sps=33.5 tps=174109
+[STEP] harmonic_owl seed=2023 step=11000/12000 loss=0.48912 sps=33.6 tps=173975
+[STEP] harmonic_owl seed=2023 step=12000/12000 loss=0.55280 sps=34.0 tps=176040
+[EXP-A3] harmonic_owl             seed=2023 | val=70.61% | L=64:72.02%(0.30) | L=128:6.85%(3.00) | L=256:2.75%(6.89) | L=512:1.95%(11.55) | 353.5s | 0.12 GiB
+Saved 9 rows -> /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_harmonic_owl_s2023.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_harmonic_owl_s2023_summary.csv, /content/workplace/a-Diffmax/results/algorithmic/icml_ws1_counting12k_harmonic_owl_s2023.json
