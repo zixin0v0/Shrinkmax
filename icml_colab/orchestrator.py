@@ -186,6 +186,9 @@ def select_val_winners(group_prefix: str, higher_is_better: bool) -> dict[str, A
         # Verify zero test leakage: confirm val_only or val_metric_name is purely validation
         val_mname = best.get("val_metric_name", "")
         assert val_mname in ("val_count_acc_pct", "val_total_mse", "best_vali_loss", "val_ppl"), f"Unexpected val metric: {val_mname}"
+        is_tsf_fixed = sp.get("tslib_norm") in ("shrinkmax", "shrinkmax_fixed_uncomp")
+        sel_beta = sp.get("beta") if is_tsf_fixed else sp.get("init_beta", sp.get("beta"))
+        sel_alpha = sp.get("alpha") if is_tsf_fixed else sp.get("init_alpha", sp.get("alpha"))
         sel = {
             "tune_group": tg,
             "n_candidates": len(items),
@@ -195,8 +198,8 @@ def select_val_winners(group_prefix: str, higher_is_better: bool) -> dict[str, A
             "winner_run_id": best["run_id"],
             "selected_params": {
                 "normalizer": sp.get("normalizer", sp.get("tslib_norm")),
-                "init_beta": sp.get("init_beta", sp.get("beta")),
-                "init_alpha": sp.get("init_alpha", sp.get("alpha")),
+                "init_beta": sel_beta,
+                "init_alpha": sel_alpha,
                 "init_tau": sp.get("init_tau"),
                 "h": sp.get("h"),
             },
@@ -205,8 +208,8 @@ def select_val_winners(group_prefix: str, higher_is_better: bool) -> dict[str, A
                 {
                     "run_id": r["run_id"],
                     "val_metric": float(r["val_metric_value"]),
-                    "init_beta": r["task_spec"].get("init_beta", r["task_spec"].get("beta")),
-                    "init_alpha": r["task_spec"].get("init_alpha", r["task_spec"].get("alpha")),
+                    "init_beta": (r["task_spec"].get("beta") if r["task_spec"].get("tslib_norm") in ("shrinkmax", "shrinkmax_fixed_uncomp") else r["task_spec"].get("init_beta", r["task_spec"].get("beta"))),
+                    "init_alpha": (r["task_spec"].get("alpha") if r["task_spec"].get("tslib_norm") in ("shrinkmax", "shrinkmax_fixed_uncomp") else r["task_spec"].get("init_alpha", r["task_spec"].get("alpha"))),
                     "init_tau": r["task_spec"].get("init_tau"),
                     "h": r["task_spec"].get("h"),
                 }

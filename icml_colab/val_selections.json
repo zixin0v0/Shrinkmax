@@ -836,8 +836,8 @@
     "winner_run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021",
     "selected_params": {
       "normalizer": "shrinkmax",
-      "init_beta": 0.5,
-      "init_alpha": 1.25,
+      "init_beta": 0.75,
+      "init_alpha": 2.0,
       "init_tau": 1.0,
       "h": 1.0
     },
@@ -846,8 +846,8 @@
       {
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021",
         "val_metric": 0.4079885,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -855,7 +855,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021",
         "val_metric": 0.4095452,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -863,15 +863,15 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021",
         "val_metric": 0.4099789,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.25
       },
       {
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h0.25_s2021",
         "val_metric": 0.4156179,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -879,7 +879,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021",
         "val_metric": 0.4240008,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -887,7 +887,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h1.0_s2021",
         "val_metric": 0.4292527,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -895,7 +895,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021",
         "val_metric": 0.4356217,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -903,7 +903,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.5_s2021",
         "val_metric": 0.4366791,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -911,15 +911,15 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021",
         "val_metric": 0.4371487,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.25
       },
       {
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021",
         "val_metric": 0.4388996,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -927,7 +927,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.5_s2021",
         "val_metric": 0.4413433,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -935,7 +935,7 @@
         "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021",
         "val_metric": 0.4493541,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.25
       }
@@ -1130,8 +1130,8 @@
     "winner_run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h0.25_s2021",
     "selected_params": {
       "normalizer": "shrinkmax",
-      "init_beta": 0.5,
-      "init_alpha": 1.25,
+      "init_beta": 0.75,
+      "init_alpha": 2.0,
       "init_tau": 1.0,
       "h": 0.25
     },
@@ -1140,8 +1140,8 @@
       {
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h0.25_s2021",
         "val_metric": 0.6989803,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -1149,23 +1149,23 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.25_s2021",
         "val_metric": 0.6998083,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.25
       },
       {
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h1.0_s2021",
         "val_metric": 0.7016489,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 1.0
       },
       {
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h0.5_s2021",
         "val_metric": 0.7024237,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1173,7 +1173,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021",
         "val_metric": 0.703702,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1181,7 +1181,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h1.0_s2021",
         "val_metric": 0.7037573,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1189,7 +1189,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h0.5_s2021",
         "val_metric": 0.7067264,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1197,7 +1197,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h1.0_s2021",
         "val_metric": 0.7071232,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1205,7 +1205,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h1.0_s2021",
         "val_metric": 0.7072671,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1213,7 +1213,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h0.5_s2021",
         "val_metric": 0.7078141,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1221,7 +1221,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h0.25_s2021",
         "val_metric": 0.7079988,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -1229,7 +1229,7 @@
         "run_id": "ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h0.25_s2021",
         "val_metric": 0.7080957,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.25
       }
@@ -1425,7 +1425,7 @@
     "selected_params": {
       "normalizer": "shrinkmax",
       "init_beta": 0.5,
-      "init_alpha": 1.25,
+      "init_alpha": 1.0,
       "init_tau": 1.0,
       "h": 0.25
     },
@@ -1435,7 +1435,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021",
         "val_metric": 0.9101306,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -1443,7 +1443,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021",
         "val_metric": 0.9373755,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1451,7 +1451,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021",
         "val_metric": 0.9504606,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1459,7 +1459,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h0.5_s2021",
         "val_metric": 0.9833678,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1467,7 +1467,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.5_s2021",
         "val_metric": 0.9979068,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.5
       },
@@ -1475,7 +1475,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h1.0_s2021",
         "val_metric": 0.9981143,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1483,7 +1483,7 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021",
         "val_metric": 1.008023,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 0.75,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -1491,23 +1491,23 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021",
         "val_metric": 1.0104577,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.5
       },
       {
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.25_s2021",
         "val_metric": 1.0118535,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.25
       },
       {
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021",
         "val_metric": 1.0567067,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -1515,15 +1515,15 @@
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021",
         "val_metric": 1.0583791,
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.5,
         "init_tau": 1.0,
         "h": 0.25
       },
       {
         "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021",
         "val_metric": 1.0899292,
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.5
       }

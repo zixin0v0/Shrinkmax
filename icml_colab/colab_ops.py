@@ -416,80 +416,81 @@ def launch_remote_batch_detached(
     colab_cmd(["upload", "-s", session_name, str(ICML_DIR / "remote_runner.py"), "/content/workplace/a-Diffmax/icml_colab/remote_runner.py"], timeout=120)
     colab_cmd(["upload", "-s", session_name, str(local_chunk_file), remote_chunk_json], timeout=180)
 
-    launch_code = f"""
-import json, os, subprocess, sys, time
-from pathlib import Path
+    cfg_payload = {
+        "out_dir": remote_wave_dir,
+        "batch_file": remote_chunk_json,
+        "start_k": str(start_k),
+        "max_k": str(max_k),
+        "fixed_k": str(fixed_k),
+        "ramp_probe_sec": str(ramp_probe_sec),
+        "cu_rate_per_hr": str(cu_rate_per_hr),
+    }
+    sup_body = (
+        "import json, subprocess, sys, time\n"
+        "from pathlib import Path\n"
+        "cfg = json.loads(Path(sys.argv[1]).read_text())\n"
+        "out_dir = Path(cfg['out_dir'])\n"
+        "state_path = out_dir / 'runner.state.json'\n"
+        "cmd = [\n"
+        "    sys.executable, '-u', '/content/workplace/a-Diffmax/icml_colab/remote_runner.py',\n"
+        "    '--batch_file', cfg['batch_file'],\n"
+        "    '--out_dir', cfg['out_dir'],\n"
+        "    '--start_k', cfg['start_k'],\n"
+        "    '--max_k', cfg['max_k'],\n"
+        "    '--fixed_k', cfg['fixed_k'],\n"
+        "    '--ramp_probe_sec', cfg['ramp_probe_sec'],\n"
+        "    '--cu_rate_per_hr', cfg['cu_rate_per_hr'],\n"
+        "]\n"
+        "t0 = time.time()\n"
+        "with (out_dir / 'runner.log').open('a') as lf:\n"
+        "    p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT)\n"
+        "    (out_dir / 'runner.pid').write_text(str(p.pid))\n"
+        "    st = {\n"
+        "        'status': 'RUNNING',\n"
+        "        'pid': p.pid,\n"
+        "        'batch_file': cfg['batch_file'],\n"
+        "        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t0)),\n"
+        "        'started_epoch': round(t0, 2),\n"
+        "    }\n"
+        "    state_path.with_suffix('.tmp').write_text(json.dumps(st, indent=2))\n"
+        "    state_path.with_suffix('.tmp').replace(state_path)\n"
+        "    rc = p.wait()\n"
+        "t1 = time.time()\n"
+        "(out_dir / 'runner.exitcode').write_text(str(rc))\n"
+        "st_done = {\n"
+        "    'status': 'DONE' if rc == 0 else 'FAILED',\n"
+        "    'pid': p.pid,\n"
+        "    'exitcode': rc,\n"
+        "    'batch_file': cfg['batch_file'],\n"
+        "    'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t0)),\n"
+        "    'finished_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t1)),\n"
+        "    'wall_sec': round(t1 - t0, 1),\n"
+        "}\n"
+        "state_path.with_suffix('.tmp').write_text(json.dumps(st_done, indent=2))\n"
+        "state_path.with_suffix('.tmp').replace(state_path)\n"
+    )
 
-out_dir = Path({remote_wave_dir!r})
-out_dir.mkdir(parents=True, exist_ok=True)
-for fname in ("STOP", "TARGET_K", "runner.exitcode"):
-    p = out_dir / fname
-    if p.exists():
-        p.unlink()
-
-state_path = out_dir / "runner.state.json"
-state_path.write_text(json.dumps({{
-    "status": "STARTING",
-    "batch_file": {remote_chunk_json!r},
-    "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    "started_epoch": round(time.time(), 2),
-}}))
-
-supervisor = f'''
-import json, subprocess, sys, time
-from pathlib import Path
-out_dir = Path({remote_wave_dir!r})
-state_path = out_dir / "runner.state.json"
-cmd = [
-    sys.executable, "-u", "/content/workplace/a-Diffmax/icml_colab/remote_runner.py",
-    "--batch_file", {remote_chunk_json!r},
-    "--out_dir", {remote_wave_dir!r},
-    "--start_k", "{start_k}",
-    "--max_k", "{max_k}",
-    "--fixed_k", "{fixed_k}",
-    "--ramp_probe_sec", "{ramp_probe_sec}",
-    "--cu_rate_per_hr", "{cu_rate_per_hr}",
-]
-t0 = time.time()
-with (out_dir / "runner.log").open("a") as lf:
-    p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT)
-    (out_dir / "runner.pid").write_text(str(p.pid))
-    st = {{
-        "status": "RUNNING",
-        "pid": p.pid,
-        "batch_file": {remote_chunk_json!r},
-        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
-        "started_epoch": round(t0, 2),
-    }}
-    state_path.with_suffix(".tmp").write_text(json.dumps(st, indent=2))
-    state_path.with_suffix(".tmp").replace(state_path)
-    rc = p.wait()
-t1 = time.time()
-(out_dir / "runner.exitcode").write_text(str(rc))
-st_done = {{
-    "status": "DONE" if rc == 0 else "FAILED",
-    "pid": p.pid,
-    "exitcode": rc,
-    "batch_file": {remote_chunk_json!r},
-    "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
-    "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t1)),
-    "wall_sec": round(t1 - t0, 1),
-}}
-state_path.with_suffix(".tmp").write_text(json.dumps(st_done, indent=2))
-state_path.with_suffix(".tmp").replace(state_path)
-'''
-sup_script = out_dir / "_launch_sup.py"
-sup_script.write_text(supervisor)
-proc = subprocess.Popen(
-    [sys.executable, str(sup_script)],
-    stdin=subprocess.DEVNULL,
-    stdout=subprocess.DEVNULL,
-    stderr=subprocess.DEVNULL,
-    start_new_session=True,
-)
-time.sleep(2.0)
-print("DETACHED_JSON:" + state_path.read_text().replace("\\n", " "))
-"""
+    launch_code = (
+        "import json, subprocess, sys, time\n"
+        "from pathlib import Path\n"
+        f"cfg = {json.dumps(cfg_payload)}\n"
+        f"sup_body = {json.dumps(sup_body)}\n"
+        "out_dir = Path(cfg['out_dir'])\n"
+        "out_dir.mkdir(parents=True, exist_ok=True)\n"
+        "for fname in ('STOP', 'TARGET_K', 'runner.exitcode'):\n"
+        "    p = out_dir / fname\n"
+        "    if p.exists():\n"
+        "        p.unlink()\n"
+        "cfg_path = out_dir / '_launch_cfg.json'\n"
+        "cfg_path.write_text(json.dumps(cfg, indent=2))\n"
+        "sup_path = out_dir / '_launch_sup.py'\n"
+        "sup_path.write_text(sup_body)\n"
+        "state_path = out_dir / 'runner.state.json'\n"
+        "state_path.write_text(json.dumps({'status': 'STARTING', 'batch_file': cfg['batch_file']}))\n"
+        "subprocess.Popen([sys.executable, str(sup_path), str(cfg_path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)\n"
+        "time.sleep(2.5)\n"
+        "print('DETACHED_JSON:' + state_path.read_text().replace('\\n', ' '))\n"
+    )
     proc = colab_cmd(["exec", "-s", session_name, "--timeout", "120"], input_text=launch_code, timeout=180)
     for line in proc.stdout.splitlines():
         if line.startswith("DETACHED_JSON:"):

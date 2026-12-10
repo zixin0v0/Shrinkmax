@@ -10,10 +10,13 @@
   "enforced_cap_mode": "strict_cumulative_500cu_from_1022.94",
   "hard_floor_balance_cu": 522.94,
   "soft_stop_balance_cu": 572.94,
-  "current_balance_cu": 945.48,
-  "round_spent_cu": 1.23,
-  "cumulative_project_spent_cu": 77.46,
-  "remaining_primary_cu": 372.54,
-  "remaining_authorized_cu": 422.54,
-  "notes": "Independent Round-2 ledger anchored at takeover balance 946.71 CU while strictly enforcing the tighter 500 CU cumulative Shrinkmax budget cap (hard floor 522.94 CU, primary soft stop 572.94 CU) so neither cumulative nor round spend can exceed 500 CU."
+  "current_balance_cu": 939.21,
+  "round_spent_cu": 7.5,
+  "cumulative_project_spent_cu": 83.73,
+  "remaining_primary_cu": 366.27,
+  "remaining_authorized_cu": 416.27,
+  "notes": "Independent Round-2 ledger anchored at takeover balance 946.71 CU while strictly enforcing the tighter 500 CU cumulative Shrinkmax budget cap (hard floor 522.94 CU, primary soft stop 572.94 CU) so neither cumulative nor round spend can exceed 500 CU.",
+  "current_rate_cu_per_hr": 15.05,
+  "active_assignments": 3,
+  "last_updated": "2026-12-10T14:07:01Z"
 }

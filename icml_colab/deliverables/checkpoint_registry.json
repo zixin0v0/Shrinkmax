@@ -138,8 +138,8 @@
       "best_val_metric": 0.4079885,
       "selected_params": {
         "normalizer": "shrinkmax",
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 1.0
       },
@@ -177,8 +177,8 @@
       "best_val_metric": 0.6989803,
       "selected_params": {
         "normalizer": "shrinkmax",
-        "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0,
         "init_tau": 1.0,
         "h": 0.25
       },
@@ -217,7 +217,7 @@
       "selected_params": {
         "normalizer": "shrinkmax",
         "init_beta": 0.5,
-        "init_alpha": 1.25,
+        "init_alpha": 1.0,
         "init_tau": 1.0,
         "h": 0.25
       },

@@ -77,3 +77,210 @@
   }
 }
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=286, ckpts=275)
+[main f5f4727] feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)
+ 124 files changed, 20307 insertions(+), 2902 deletions(-)
+ create mode 100644 icml_colab/.poll_tel_shrinkmax-alg.json
+ rewrite icml_colab/live_telemetry.json (87%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (88%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm.json (73%)
+ create mode 100644 icml_colab/lm_controller.py
+ create mode 100644 icml_colab/logs/dl_softmax_51m.log
+ create mode 100644 icml_colab/logs/tsf_controller.log
+ create mode 100644 icml_colab/phase1_summary.md
+ create mode 100644 icml_colab/pre_staged_queue.json
+ create mode 100644 icml_colab/round2_cu_ledger.json
+ create mode 100644 icml_colab/runs/wave3_tsf_val/batch_summary.json
+ create mode 100644 icml_colab/runs/wave3_tsf_val/completed.jsonl
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_s2d_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a0.75_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a0.75_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a0.75_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.0_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.0_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.0_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.5_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.5_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_PatchTST_ETTh2_H336_tsallis_a1.5_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_s2d_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_sfix_b0.75_a2.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a0.75_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a0.75_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a0.75_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.0_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.5_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.5_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_TimeBridge_ETTh1_H96_tsallis_a1.5_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_s2d_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a0.75_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.25_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a0.75_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a0.75_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a0.75_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t0.5_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/logs/ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t2.0_s2021.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/runner.exitcode
+ create mode 100644 icml_colab/runs/wave3_tsf_val/runner.log
+ create mode 100644 icml_colab/runs/wave3_tsf_val/runner.pid
+ create mode 100644 icml_colab/runs/wave5a_lm51m_val/completed.jsonl.remote
+ rewrite icml_colab/scheduler_state.json (69%)
+ create mode 100644 icml_colab/tsf_controller.py
+ create mode 100644 icml_colab/waves/wave3_tsf_val_rem3.json
+ create mode 100644 icml_colab/waves/wave5b_lm51m_160M_chunk0.json
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.0GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=0, pending=36 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (36 tasks, start_k=13, max_k=19, fixed_k=0)...
+[TSF RETRY 1/4] wave4_tsf_formal failed: Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 120
+STDOUT:
+
+STDERR:
+[0;31m---------------------------------------------------------------------------[0m[0;31mValueError[0m                                Traceback (most recent call last)[0;32m/tmp/ipykernel_529/208016630.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m     36[0m     [0mp[0m [0;34m=[0m [0msubprocess[0m[0;34m.[0m[0mPopen[0m[0;34m([0m[0mcmd[0m[0;34m,[0m [0mstdout[0m[0;34m=[0m[0mlf[0m[0;34m,[0m [0mstderr[0m[0;34m=[0m[0msubprocess[0m[0;34m.[0m[0mSTDOUT[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     37[0m     [0;34m([0m[0mout_dir[0m [0;34m/[0m [0;34m"runner.pid"[0m[0;34m)[0m[0;34m.[0m[0mwrite_text[0m[0;34m([0m[0mstr[0m[0;34m([0m[0mp[0m[0;34m.[0m[0mpid[0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 38[0;31m     st = {
+[0m[1;32m     39[0m         [0;34m"status"[0m[0;34m:[0m [0;34m"RUNNING"[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     40[0m         [0;34m"pid"[0m[0;34m:[0m [0mp[0m[0;34m.[0m[0mpid[0m[0;34m,[0m[0;34m[0m[0;34m[0m[0m
+[0;31mValueError[0m: Invalid format specifier ' "RUNNING",
+        "pid": p.pid,
+        "batch_file": '/content/chunk_wave4_tsf_formal_0.json',
+        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+        "started_epoch": round(t0, 2),
+    ' for object of type 'str'
+
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.0GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=0, pending=36 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (36 tasks, start_k=13, max_k=19, fixed_k=0)...
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[SYNC] Synced 95 new files (0.07 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[WS3-TSF] Locked all val winners (zero test leakage): {
+  "tsf_PatchTST_ETTh2_H336:shrinkmax_2d": {
+    "normalizer": "shrinkmax_learnable",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": 1.0,
+    "h": 1.0
+  },
+  "tsf_PatchTST_ETTh2_H336:shrinkmax_fixed": {
+    "normalizer": "shrinkmax",
+    "init_beta": 0.75,
+    "init_alpha": 2.0,
+    "init_tau": 1.0,
+    "h": 1.0
+  },
+  "tsf_PatchTST_ETTh2_H336:tsallis1d_temp": {
+    "normalizer": "tsallis1d_temp",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": 0.5,
+    "h": 0.25
+  },
+  "tsf_TimeBridge_ETTh1_H96:shrinkmax_2d": {
+    "normalizer": "shrinkmax_learnable",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": 1.0,
+    "h": 1.0
+  },
+  "tsf_TimeBridge_ETTh1_H96:shrinkmax_fixed": {
+    "normalizer": "shrinkmax",
+    "init_beta": 0.75,
+    "init_alpha": 2.0,
+    "init_tau": 1.0,
+    "h": 0.25
+  },
+  "tsf_TimeBridge_ETTh1_H96:tsallis1d_temp": {
+    "normalizer": "tsallis1d_temp",
+    "init_beta": 0.5,
+    "init_alpha": 1.0,
+    "init_tau": 0.5,
+    "h": 0.25
+  },
+  "tsf_Transformer_ETTh2_H336:shrinkmax_2d": {
+    "normalizer": "shrinkmax_learnable",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": 1.0,
+    "h": 0.5
+  },
+  "tsf_Transformer_ETTh2_H336:shrinkmax_fixed": {
+    "normalizer": "shrinkmax",
+    "init_beta": 0.5,
+    "init_alpha": 1.0,
+    "init_tau": 1.0,
+    "h": 0.25
+  },
+  "tsf_Transformer_ETTh2_H336:tsallis1d_temp": {
+    "normalizer": "tsallis1d_temp",
+    "init_beta": 0.5,
+    "init_alpha": 0.75,
+    "init_tau": 2.0,
+    "h": 0.25
+  }
+}
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=294, ckpts=275)
