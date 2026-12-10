@@ -304,3 +304,72 @@ STDERR:
   <p>  <ins>That’s all we know.</ins>
 
 [colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:18:28Z] [acquire] backing off 282s (next=2026-12-10T18:23:08Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T18:23:16Z] [acquire] attempt=10 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-10T18:23:49Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:23:51Z] [acquire] attempt=10 session=shrinkmax-lm-hi tier=H100 []
+[2026-12-10T18:24:24Z] [acquire] failed tier=H100 class=CAPACITY_STOCKOUT_OR_503 (rc=1): <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating H100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:24:27Z] [acquire] attempt=10 session=shrinkmax-lm-hi tier=A100 []
+[2026-12-10T18:25:00Z] [acquire] failed tier=A100 class=CAPACITY_STOCKOUT_OR_503 (rc=1): <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:25:04Z] [acquire] backing off 341s (next=2026-12-10T18:30:41Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-10T18:30:50Z] [acquire] attempt=11 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-10T18:31:23Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:31:26Z] [acquire] attempt=11 session=shrinkmax-lm-hi tier=H100 []
+[2026-12-10T18:31:59Z] [acquire] failed tier=H100 class=CAPACITY_STOCKOUT_OR_503 (rc=1): <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating H100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-10T18:32:02Z] [acquire] attempt=11 session=shrinkmax-lm-hi tier=A100 []
+[ACQUIRE] Acquired A100 []: {'gpu_name': 'NVIDIA A100-SXM4-40GB', 'vram_gib': 40.0, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 83.47, 'python_version': '3.13.18', 'workspace_ready': False, 'tslib_ready': False}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.23 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm-hi: A100 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-CTRL] lm51m:shrinkmax_2d still tuning on L4 (<9/9); running all 13 independent WS5/WS7-LM tasks first (zero leakage)!
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=10, already_done=0, pending=10 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/4 (3 tasks, start_k=3, max_k=3, fixed_k=3)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 1984, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-10T18:37:51Z', 'started_epoch': 1796927871.73}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G

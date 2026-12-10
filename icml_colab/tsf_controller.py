@@ -38,7 +38,7 @@ def write_state(payload: dict[str, Any]) -> None:
     tmp.replace(STATE_FILE)
 
 
-def ensure_tsf_session(session_name: str, gpu_preference: list[str]) -> tuple[str, dict[str, Any]]:
+def ensure_tsf_session(session_name: str, gpu_preference: list[str], max_rounds: int = 12) -> tuple[str, dict[str, Any]]:
     try:
         hw = colab_ops.probe_remote_hw(session_name)
         if not hw.get("workspace_ready") or not hw.get("tslib_ready"):
@@ -48,7 +48,7 @@ def ensure_tsf_session(session_name: str, gpu_preference: list[str]) -> tuple[st
         return hw.get("gpu_name", gpu_preference[0]), hw
     except Exception as e:
         print(f"[TSF-RECOVERY] Probe failed on '{session_name}' ({e}); re-acquiring GPU {gpu_preference}...", flush=True)
-        gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False)
+        gpu_tier, hw = colab_ops.acquire_gpu_session(session_name, gpu_preference, high_mem=False, max_rounds=max_rounds)
         backend = colab_ops.setup_remote_env(session_name, include_tsf_data=True)
         colab_ops.save_phase1_status(session_name, gpu_tier, hw, backend)
         return gpu_tier, hw
@@ -83,6 +83,8 @@ def run_detached_group_with_recovery(
     chunk_size: int,
     fixed_k: int = 0,
     max_retries: int = 4,
+    max_acquire_rounds: int = 12,
+    stop_after_first_chunk: bool = False,
 ) -> dict[str, Any]:
     state["current_wave"] = wave_name
     state["active_session"] = session_name
@@ -98,13 +100,14 @@ def run_detached_group_with_recovery(
             write_state(state)
             return {"wave": wave_name, "stopped_for_budget": True}
         try:
-            gpu_name, hw = ensure_tsf_session(session_name, gpu_preference)
+            gpu_name, hw = ensure_tsf_session(session_name, gpu_preference, max_rounds=max_acquire_rounds)
             vram = float(hw.get("vram_gib", 22.0))
             cpus = int(hw.get("cpu_count", 12) or 12)
             start_k, max_k = scale_k_for_gpu(base_l4_start_k, base_l4_max_k, vram, cpus, is_heavy_vram)
             if fixed_k > 0:
                 start_k = max_k = fixed_k
-            print(f"[TSF-GROUP {wave_name}] GPU={gpu_name} ({vram:.1f}GiB, {cpus}CPU) -> start_k={start_k}, max_k={max_k}", flush=True)
+            eff_chunk = max(chunk_size, max_k * 3) if vram >= 75.0 else chunk_size
+            print(f"[TSF-GROUP {wave_name}] GPU={gpu_name} ({vram:.1f}GiB, {cpus}CPU) -> start_k={start_k}, max_k={max_k}, chunk={eff_chunk}", flush=True)
             res = orchestrator.execute_wave_detached(
                 session_name=session_name,
                 wave_name=wave_name,
@@ -115,13 +118,16 @@ def run_detached_group_with_recovery(
                 ramp_probe_sec=60.0,
                 workstream_tag=workstream_tag,
                 sync_checkpoints=sync_checkpoints,
-                chunk_size=chunk_size,
+                chunk_size=eff_chunk,
                 poll_interval_sec=45,
                 incremental_sync_sec=480,
                 sync_lm_resume=False,
                 allow_elastic=False,
                 min_estimated_cu=1.0,
+                stop_after_first_chunk=stop_after_first_chunk,
             )
+            if res.get("upgrade_handoff"):
+                return res
             # Check if any failed tasks remain in this group and do 1 clean retry pass if needed
             done_now = orchestrator.load_all_completed_runs()
             rem = [t for t in tasks if t["run_id"] not in done_now]
@@ -189,6 +195,7 @@ def main() -> None:
     p.add_argument("--gpus", nargs="+", default=["L4"])
     p.add_argument("--include_pems04", action="store_true", default=False)
     p.add_argument("--stop_when_done", action="store_true", default=True)
+    p.add_argument("--upgrade_to_g4_after_patchtst", action="store_true", default=False)
     args = p.parse_args()
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -229,6 +236,8 @@ def main() -> None:
 
         # 2. Run all backbone-grouped Wave 4 TSF groups (WS4 + WS7-TSF + WS8-TSF)
         groups = orchestrator.build_wave4_grouped_specs()
+        active_gpus = list(args.gpus)
+        acq_rounds = 12
         for g in groups:
             allowed, led = cu_ledger.can_claim_new_work(estimated_cu=1.0, allow_elastic=False)
             if not allowed:
@@ -237,13 +246,44 @@ def main() -> None:
                 break
             gname = g["group_name"]
             is_heavy = ("transformer" in gname) or ("a3_fp64" in gname)
-            run_detached_group_with_recovery(
-                state, args.session, args.gpus, "wave4_tsf_formal", g["tasks"],
+            want_chunk1_upgrade = False
+            if args.upgrade_to_g4_after_patchtst and gname == "wave4_ws4_patchtst":
+                try:
+                    hw_pre = colab_ops.probe_remote_hw(args.session)
+                    want_chunk1_upgrade = float(hw_pre.get("vram_gib", 0.0)) < 75.0
+                except Exception:
+                    want_chunk1_upgrade = False
+
+            res_g = run_detached_group_with_recovery(
+                state, args.session, active_gpus, "wave4_tsf_formal", g["tasks"],
                 base_l4_start_k=g["l4_start_k"], base_l4_max_k=g["l4_max_k"],
                 is_heavy_vram=is_heavy, workstream_tag=g["workstream_tag"],
                 sync_checkpoints=g["sync_checkpoints"], chunk_size=g["chunk_size"],
+                max_acquire_rounds=acq_rounds,
+                stop_after_first_chunk=want_chunk1_upgrade,
             )
             orchestrator.git_checkpoint_push(f"feat(icml-colab): sync {gname} ({g['workstream_tag']})")
+
+            # Per user directive: right after PatchTST chunk 1 (80/80) finishes on L4, release L4 FIRST
+            # (preserving the 3-GPU account cap & peer A100), upgrade strictly to G4 96GB, and finish the
+            # remaining 61 PatchTST tasks + all 219 Transformer TSF tasks on G4!
+            if want_chunk1_upgrade and res_g.get("upgrade_handoff"):
+                print("[TSF-UPGRADE] PatchTST Chunk 1 (80/80) synced on L4; releasing L4 cleanly to free slot 3 and acquiring G4 96GB!", flush=True)
+                colab_ops.stop_gpu_session(args.session)
+                active_gpus = ["G4"]
+                acq_rounds = 120
+                state["gpu_preference"] = active_gpus
+                write_state(state)
+                # Finish remaining PatchTST tasks on newly acquired G4 before proceeding to Transformer TSF
+                run_detached_group_with_recovery(
+                    state, args.session, active_gpus, "wave4_tsf_formal", g["tasks"],
+                    base_l4_start_k=g["l4_start_k"], base_l4_max_k=g["l4_max_k"],
+                    is_heavy_vram=False, workstream_tag=g["workstream_tag"],
+                    sync_checkpoints=g["sync_checkpoints"], chunk_size=g["chunk_size"],
+                    max_acquire_rounds=acq_rounds,
+                    stop_after_first_chunk=False,
+                )
+                orchestrator.git_checkpoint_push(f"feat(icml-colab): complete {gname} on G4 ({g['workstream_tag']})")
 
         # 3. Run WS4 TimeBridge PEMS04 (H12 & H48)
         if args.include_pems04 and state["status"] == "RUNNING":

@@ -700,6 +700,7 @@ def execute_wave_detached(
     sync_lm_resume: bool = False,
     allow_elastic: bool = False,
     min_estimated_cu: float = 1.0,
+    stop_after_first_chunk: bool = False,
 ) -> dict[str, Any]:
     """Execute a wave using DETACHED remote_runner.py so the Jupyter kernel stays IDLE & disconnect-safe."""
     done = load_all_completed_runs()
@@ -824,7 +825,7 @@ def execute_wave_detached(
                 sync_paths.append("reproduction/lm/checkpoints")
             else:
                 sync_paths.append("reproduction/algorithmic/checkpoints")
-        if sync_checkpoints and not budget_stopped and (c_idx + chunk_size < len(pending)):
+        if sync_checkpoints and not budget_stopped and not stop_after_first_chunk and (c_idx + chunk_size < len(pending)):
             def _bg_sync(sess=session_name, spaths=list(sync_paths)):
                 try:
                     colab_ops.sync_results_from_remote(sess, spaths, REPO_ROOT)
@@ -863,6 +864,9 @@ def execute_wave_detached(
         )
         if budget_stopped:
             break
+        if stop_after_first_chunk:
+            print(f"[UPGRADE HANDOFF] First chunk of {wave_name} completed & synced; returning cleanly for L4 -> G4 upgrade!", flush=True)
+            return {"wave": wave_name, "completed_new": total_new, "k_star": k_used, "budget_stopped": False, "upgrade_handoff": True}
 
     return {"wave": wave_name, "completed_new": total_new, "k_star": k_used, "budget_stopped": budget_stopped}
 
