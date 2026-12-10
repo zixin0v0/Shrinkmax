@@ -1,2 +1,36 @@
 === [EXP-D2 Histogram] Running h0.1 (h=0.1, init=(0.5,1.25)) ===
 [EXP-A3] shrinkmax_learnable_h0.1 seed=2021 | val=97.91% | L=64:97.71%(0.02) | L=128:98.09%(0.02) | L=256:95.76%(0.04) | L=512:83.16%(0.19) | 165.8s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h0.1 seed=2022 | val=98.02% | L=64:99.05%(0.01) | L=128:95.73%(0.04) | L=256:88.10%(0.14) | L=512:54.24%(0.85) | 173.4s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h0.1 seed=2023 | val=98.22% | L=64:98.16%(0.02) | L=128:96.29%(0.04) | L=256:88.08%(0.12) | L=512:60.08%(0.51) | 186.8s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.1.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.1_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.1.json
+=== [EXP-D2 Histogram] Running h0.25 (h=0.25, init=(0.5,1.25)) ===
+[EXP-A3] shrinkmax_learnable_h0.25 seed=2021 | val=98.58% | L=64:98.42%(0.02) | L=128:98.27%(0.02) | L=256:96.08%(0.04) | L=512:85.99%(0.15) | 184.8s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h0.25 seed=2022 | val=97.18% | L=64:98.10%(0.02) | L=128:94.44%(0.06) | L=256:83.49%(0.17) | L=512:51.93%(0.74) | 173.5s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h0.25 seed=2023 | val=98.71% | L=64:98.93%(0.01) | L=128:95.86%(0.04) | L=256:83.43%(0.17) | L=512:46.40%(0.71) | 170.8s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.25.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.25_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h0.25.json
+=== [EXP-D2 Histogram] Running h1.0 (h=1.0, init=(0.5,1.25)) ===
+[EXP-A3] shrinkmax_learnable_h1.0 seed=2021 | val=98.36% | L=64:99.65%(0.00) | L=128:99.08%(0.01) | L=256:98.23%(0.03) | L=512:90.29%(0.14) | 171.5s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h1.0 seed=2022 | val=99.68% | L=64:99.80%(0.01) | L=128:99.23%(0.02) | L=256:98.86%(0.01) | L=512:93.82%(0.10) | 171.7s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h1.0 seed=2023 | val=98.73% | L=64:99.67%(0.00) | L=128:99.00%(0.01) | L=256:97.76%(0.02) | L=512:79.58%(0.26) | 174.2s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h1.0.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h1.0_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h1.0.json
+=== [EXP-D2 Histogram] Running h2.0 (h=2.0, init=(0.5,1.25)) ===
+[EXP-A3] shrinkmax_learnable_h2.0 seed=2021 | val=86.06% | L=64:85.10%(0.15) | L=128:61.11%(0.42) | L=256:15.89%(1.50) | L=512:5.81%(3.56) | 179.9s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h2.0 seed=2022 | val=81.27% | L=64:81.60%(0.19) | L=128:52.28%(0.79) | L=256:7.06%(7.72) | L=512:0.95%(13.57) | 178.3s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_h2.0 seed=2023 | val=81.81% | L=64:85.11%(0.15) | L=128:51.83%(0.51) | L=256:16.95%(1.42) | L=512:8.72%(5.27) | 173.8s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h2.0.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h2.0_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_h2.0.json
+=== [EXP-D2 Histogram] Running init_0.05_1.0 (h=0.5, init=(0.05,1.0)) ===
+[EXP-A3] shrinkmax_learnable_init_0.05_1.0 seed=2021 | val=97.32% | L=64:96.95%(0.03) | L=128:91.15%(0.09) | L=256:68.95%(0.33) | L=512:34.45%(1.11) | 177.3s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.05_1.0 seed=2022 | val=96.78% | L=64:96.58%(0.03) | L=128:90.47%(0.12) | L=256:73.49%(0.46) | L=512:34.47%(2.47) | 177.3s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.05_1.0 seed=2023 | val=97.00% | L=64:96.03%(0.04) | L=128:90.44%(0.10) | L=256:75.56%(0.28) | L=512:44.76%(1.31) | 180.0s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.05_1.0.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.05_1.0_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.05_1.0.json
+=== [EXP-D2 Histogram] Running init_0.5_1.0 (h=0.5, init=(0.5,1.0)) ===
+[EXP-A3] shrinkmax_learnable_init_0.5_1.0 seed=2021 | val=94.45% | L=64:94.83%(0.05) | L=128:83.99%(0.16) | L=256:60.25%(0.42) | L=512:32.64%(1.14) | 181.7s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.5_1.0 seed=2022 | val=95.69% | L=64:96.68%(0.03) | L=128:92.88%(0.08) | L=256:79.93%(0.24) | L=512:48.17%(0.89) | 177.2s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.5_1.0 seed=2023 | val=86.40% | L=64:88.19%(0.12) | L=128:71.72%(0.39) | L=256:46.74%(1.74) | L=512:19.10%(5.48) | 179.9s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.0.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.0_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.0.json
+=== [EXP-D2 Histogram] Running init_0.5_1.5 (h=0.5, init=(0.5,1.5)) ===
+[EXP-A3] shrinkmax_learnable_init_0.5_1.5 seed=2021 | val=98.94% | L=64:99.67%(0.00) | L=128:99.73%(0.00) | L=256:99.77%(0.00) | L=512:92.84%(0.07) | 179.4s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.5_1.5 seed=2022 | val=99.57% | L=64:99.83%(0.00) | L=128:99.79%(0.00) | L=256:98.21%(0.02) | L=512:76.06%(0.26) | 180.0s | 0.08 GiB
+[EXP-A3] shrinkmax_learnable_init_0.5_1.5 seed=2023 | val=99.26% | L=64:99.44%(0.01) | L=128:99.64%(0.00) | L=256:98.74%(0.01) | L=512:81.56%(0.21) | 186.2s | 0.08 GiB
+Saved 24 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.5.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.5_summary.csv, /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_init_0.5_1.5.json
+Merged 168 rows -> /home/caowenbo/workplace/a-Diffmax/results/algorithmic/histogram_d2_sweeps.csv

@@ -1,0 +1,17 @@
+{
+  "normalizer": "entmax15",
+  "param_count_per_head": 0,
+  "seed": 2021,
+  "checkpoint_path": "reproduction/nlp/checkpoints/modernbert_entmax15_seed2021",
+  "msmarco_dev_mrr10": 0.856453174603175,
+  "beir_scores": {
+    "scifact": 0.3582717638770759,
+    "nfcorpus": 0.1517222790943747,
+    "fiqa": 0.1077502212046146,
+    "trec-covid": 0.4368577024072554,
+    "arguana": 0.2551830027290847
+  },
+  "beir_avg_ndcg10": 0.26195699386248106,
+  "examples_per_sec": 32.17,
+  "peak_vram_gib": 13.5113
+}

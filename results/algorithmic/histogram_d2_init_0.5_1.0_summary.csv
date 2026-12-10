@@ -1,0 +1,9 @@
+exp_id,task,subtask,backbone,normalizer,param_count_per_head,metric_name,mean,std,n_seeds
+EXP-A3,histogram_counting,L=64,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_acc_pct,93.23323333333333,4.464637886025394,3
+EXP-A3,histogram_counting,L=64,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_mae,0.0686,0.04452426304836499,3
+EXP-A3,histogram_counting,L=128,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_acc_pct,82.86333333333333,10.627117357182676,3
+EXP-A3,histogram_counting,L=128,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_mae,0.20963333333333334,0.16073370316561902,3
+EXP-A3,histogram_counting,L=256,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_acc_pct,62.306733333333334,16.68610624871283,3
+EXP-A3,histogram_counting,L=256,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_mae,0.8009333333333334,0.81680219351648,3
+EXP-A3,histogram_counting,L=512,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_acc_pct,33.303066666666666,14.544512714193397,3
+EXP-A3,histogram_counting,L=512,NoPE-BOS-2L2H-d16-QKNorm,shrinkmax_learnable_init_0.5_1.0,2,count_mae,2.5025,2.578343718358745,3

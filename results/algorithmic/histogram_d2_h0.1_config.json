@@ -1,0 +1,36 @@
+{
+  "methods": [
+    "shrinkmax_learnable"
+  ],
+  "seeds": [
+    2021,
+    2022,
+    2023
+  ],
+  "vocab_a": 64,
+  "d_model": 16,
+  "n_heads": 2,
+  "n_layers": 2,
+  "d_ff": 64,
+  "h": 0.1,
+  "init_beta": 0.5,
+  "init_alpha": 1.25,
+  "label_override": "shrinkmax_learnable_h0.1",
+  "no_save_ckpt": true,
+  "min_train_len": 16,
+  "train_len": 64,
+  "max_count": 32,
+  "eval_lens": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "pool_batches": 512,
+  "steps": 12000,
+  "batch_size": 128,
+  "lr": 0.003,
+  "eval_every": 2000,
+  "eval_samples": 256,
+  "out_prefix": "histogram_d2_h0.1"
+}
