@@ -232,7 +232,7 @@ def main() -> None:
                 state["status"] = "BUDGET_REACHED"
                 break
             gname = g["group_name"]
-            is_heavy = ("transformer" in gname)
+            is_heavy = ("transformer" in gname) or ("a3_fp64" in gname)
             run_detached_group_with_recovery(
                 state, args.session, args.gpus, "wave4_tsf_formal", g["tasks"],
                 base_l4_start_k=g["l4_start_k"], base_l4_max_k=g["l4_max_k"],

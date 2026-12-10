@@ -198,7 +198,8 @@ def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
         time.sleep(45)
         poll = colab_ops.poll_remote_batch(session_name, remote_dir)
         if not poll["vm_alive"]:
-            raise RuntimeError(f"VM_RECLAIMED during attached {wave_name}")
+            print(f"[ATTACH-LM] Session '{session_name}' was reclaimed during attached {wave_name}; handing off to recovery loop.", flush=True)
+            return
         st = poll.get("state") or {}
         tel = poll.get("telemetry") or {}
         bp = tel.get("batch_progress") or {}

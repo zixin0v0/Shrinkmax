@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T14:38:44Z",
+  "started_at": "2026-12-10T16:10:56Z",
   "active_session": "shrinkmax-lm",
   "planned_stages": [
     "lm51m_val",
@@ -15,22 +15,19 @@
     "A100",
     "L4"
   ],
-  "gpu_tier": "NVIDIA A100-SXM4-40GB",
+  "gpu_tier": "L4",
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T14:39:01Z",
-  "updated_epoch": 1796913541.21,
-  "pid": 2150825,
+  "updated_at": "2026-12-10T16:22:13Z",
+  "updated_epoch": 1796919733.03,
+  "pid": 2193381,
   "hw_info": {
-    "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_gib": 39.49,
+    "gpu_name": "NVIDIA L4",
+    "vram_gib": 22.49,
     "bf16_supported": true,
     "cpu_count": 12,
-    "ram_gib": 83.47,
-    "torch_version": "2.14.1+cu130",
-    "cuda_version": "13.0",
-    "triton_version": "3.8.0",
+    "ram_gib": 52.96,
     "python_version": "3.13.18"
   }
 }

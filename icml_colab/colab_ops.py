@@ -149,6 +149,7 @@ def acquire_gpu_session(
                 continue
             variants = [["--high-mem"], []] if (high_mem and gpu in ("A100", "T4")) else [[]]
             for extra in variants:
+                pre_rate = float(cu_ledger.query_colab_usage(retries=2).get("usage_rate_cu_per_hr", 0.0))
                 args = ["new", "-s", session_name, "--gpu", gpu, *extra]
                 print(f"[ACQUIRE rnd={rnd}] Requesting Colab GPU={gpu} {extra} as '{session_name}'...", flush=True)
                 proc = colab_cmd(args, timeout=90, check=False, retries=1)
@@ -156,7 +157,7 @@ def acquire_gpu_session(
                     time.sleep(3)
                     hw = probe_remote_hw(session_name)
                     time.sleep(5)
-                    cu_ledger.log_session_start(session_name, gpu, hw)
+                    cu_ledger.log_session_start(session_name, gpu, hw, pre_start_rate=pre_rate)
                     print(f"[ACQUIRE] Acquired {gpu} {extra}: {hw}", flush=True)
                     return gpu, hw
                 last_err = (proc.stdout + "\n" + proc.stderr).strip()
@@ -527,11 +528,14 @@ def poll_remote_batch(session_name: str, remote_wave_dir: str) -> dict[str, Any]
         except Exception:
             pass
     else:
-        err = (p_st.stdout or "") + "\n" + (p_st.stderr or "")
-        if any(tok in err.lower() for tok in ("session not found", "404", "no active session", "not found on")):
-            if not session_is_listed(session_name):
-                out["vm_alive"] = False
-                return out
+        # On ANY download failure for runner.state.json, verify whether the Colab session still exists!
+        if not session_is_listed(session_name):
+            try:
+                cu_ledger.log_session_stop(session_name, status="RECLAIMED")
+            except Exception:
+                pass
+            out["vm_alive"] = False
+            return out
 
     p_tel = colab_cmd(
         ["download", "-s", session_name, "/content/workplace/a-Diffmax/icml_colab/live_telemetry.json", str(tel_tmp)],

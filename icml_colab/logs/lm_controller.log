@@ -49,3 +49,183 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
 [ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
 [ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 | VRAM=34.335/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=2/4 run=2 | VRAM=34.339/40.0G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-lm/wave5a_lm51m_val] st=None | done=?/? run=? | VRAM=?/?G
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm' not found.
+
+STDERR:
+); acquiring GPU ['G4', 'H100', 'A100', 'L4']...
+[ACQUIRE rnd=1] Requesting Colab GPU=G4 [] as 'shrinkmax-lm'...
+[ACQUIRE] GPU=G4 [] failed (CAPACITY_STOCKOUT_OR_503, rc=124): [colab] Creating session 'shrinkmax-lm'...
+
+TimeoutExpired after 90s
+[ACQUIRE rnd=1] Requesting Colab GPU=H100 [] as 'shrinkmax-lm'...
+[ACQUIRE] GPU=H100 [] failed (CAPACITY_STOCKOUT_OR_503, rc=124): [colab] Creating session 'shrinkmax-lm'...
+
+TimeoutExpired after 90s
+[ACQUIRE rnd=1] Requesting Colab GPU=A100 [] as 'shrinkmax-lm'...
+[ACQUIRE] GPU=A100 [] failed (CAPACITY_STOCKOUT_OR_503, rc=124): [colab] Creating session 'shrinkmax-lm'...
+
+TimeoutExpired after 90s
+[ACQUIRE rnd=1] Requesting Colab GPU=L4 [] as 'shrinkmax-lm'...
+[ACQUIRE] Acquired L4 []: {'gpu_name': 'NVIDIA L4', 'vram_gib': 22.49, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 52.96, 'python_version': '3.13.18'}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (113.22 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm: L4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 262.1s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5a_lm51m_val] GPU=NVIDIA L4 (22.5GiB) heavy=True -> mb=8, ga=8 (eff=64), K=2..2, chunk=4
+
+========== DETACHED WAVE wave5a_lm51m_val: total=8, already_done=0, pending=8 ==========
+[DETACHED wave5a_lm51m_val] Launching chunk 1/2 (4 tasks, start_k=2, max_k=2, fixed_k=2)...
+[DETACHED wave5a_lm51m_val] Launched: {'status': 'RUNNING', 'pid': 2246, 'batch_file': '/content/chunk_wave5a_lm51m_val_0.json', 'started_utc': '2026-12-10T16:22:42Z', 'started_epoch': 1796919762.46}
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=0.0% VRAM=15.479/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=0.0% VRAM=15.479/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=0.0% VRAM=15.479/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=0.0% VRAM=15.479/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=98.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G
+[POLL shrinkmax-lm/wave5a_lm51m_val] st=RUNNING | done=0/4 run=2 fail=0 | K=2 | GPU=100.0% VRAM=18.279/22.494G

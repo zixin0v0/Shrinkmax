@@ -25,8 +25,9 @@ RUNS_DIR = ICML_DIR / "runs"
 LEDGER_FILE = ICML_DIR / "cu_ledger.json"
 PHASE1_FILE = ICML_DIR / "phase1_status.json"
 SCHED_STATE_FILE = ICML_DIR / "scheduler_state.json"
-VAL_SEL_FILE = ICML_DIR / "val_selections.json"
+LM_SCHED_STATE_FILE = ICML_DIR / "lm_scheduler_state.json"
 LIVE_TEL_LOCAL = ICML_DIR / "live_telemetry.json"
+VAL_SEL_FILE = ICML_DIR / "val_selections.json"
 
 sys.path.insert(0, str(ICML_DIR))
 import cu_ledger  # noqa: E402
@@ -61,11 +62,15 @@ def _get_active_session_names() -> list[str]:
             sn = str(s["session_name"])
             if sn not in names:
                 names.append(sn)
-    st = _read_json_safe(SCHED_STATE_FILE, {}) or {}
-    if st.get("active_session") and st.get("status") in ("RUNNING", "STARTING"):
-        sn = str(st["active_session"])
-        if sn not in names:
-            names.append(sn)
+    for st_file in (SCHED_STATE_FILE, LM_SCHED_STATE_FILE):
+        st = _read_json_safe(st_file, {}) or {}
+        if st.get("active_session") and st.get("status") in ("RUNNING", "STARTING"):
+            sn = str(st["active_session"])
+            if sn not in names and any(
+                s.get("session_name") == sn and s.get("status") == "ACTIVE"
+                for s in led.get("sessions", [])
+            ):
+                names.append(sn)
     return names
 
 
@@ -119,6 +124,10 @@ def _background_poller(tel_interval: int = 20, usage_interval: int = 90) -> None
                 tmp_path.unlink(missing_ok=True)
 
         with _POLLER_LOCK:
+            # Prune telemetry from reclaimed / stopped sessions so stale processes never linger!
+            for old_s in list(_LIVE_BY_SESSION.keys()):
+                if old_s not in sessions:
+                    _LIVE_BY_SESSION.pop(old_s, None)
             if polled_ok:
                 _POLLER_META["last_download_utc"] = cu_ledger.utc_now()
                 _POLLER_META["last_download_ok"] = True
@@ -139,6 +148,8 @@ def _background_poller(tel_interval: int = 20, usage_interval: int = 90) -> None
             elif sessions:
                 _POLLER_META["last_download_ok"] = False
                 _POLLER_META["last_download_err"] = last_err
+            else:
+                _POLLER_META["active_sessions_polled"] = []
 
         # Refresh CU usage periodically (read-only API call, no GPU allocation)
         if now - last_usage_t >= usage_interval:
@@ -153,9 +164,9 @@ def _background_poller(tel_interval: int = 20, usage_interval: int = 90) -> None
         time.sleep(tel_interval)
 
 
-def _summarize_workstream_matrix() -> list[dict[str, Any]]:
+def _summarize_workstream_matrix(active_procs: list[dict[str, Any]] | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Compute live progress matrix across WS1-WS8 combining reused local assets + Colab completed runs."""
-    # Count completed Colab runs by workstream
+    seen_ids: set[str] = set()
     colab_by_ws: dict[str, int] = defaultdict(int)
     colab_recent: list[dict[str, Any]] = []
     if RUNS_DIR.exists():
@@ -165,10 +176,14 @@ def _summarize_workstream_matrix() -> list[dict[str, Any]]:
                     continue
                 try:
                     rec = json.loads(line)
+                    rid = rec.get("run_id")
+                    if not rid or rid in seen_ids:
+                        continue
+                    seen_ids.add(rid)
                     ws = rec.get("workstream") or "OTHER"
                     colab_by_ws[ws] += 1
                     colab_recent.append({
-                        "run_id": rec.get("run_id"),
+                        "run_id": rid,
                         "workstream": ws,
                         "kind": rec.get("kind"),
                         "label": rec.get("label"),
@@ -181,7 +196,6 @@ def _summarize_workstream_matrix() -> list[dict[str, Any]]:
                 except Exception:
                     pass
 
-    # Count reused local TSF runs (excluding Weather)
     reused_tsf = 0
     tsf_lp = REPO_ROOT / "reproduction" / "forecasting" / "results" / "tsf_runs.jsonl"
     if tsf_lp.exists():
@@ -194,21 +208,18 @@ def _summarize_workstream_matrix() -> list[dict[str, Any]]:
                 except Exception:
                     pass
 
-    # Active process counts by workstream
-    live = _read_json_safe(LIVE_TEL_LOCAL, {}) or {}
     running_by_ws: dict[str, int] = defaultdict(int)
-    for p in live.get("active_processes", []):
+    for p in (active_procs or []):
         running_by_ws[p.get("workstream", "")] += 1
 
-    # Planned targets (local reused + Colab planned)
     specs = [
         ("WS1", "Histogram Counting 12k 公平对齐 (11方法 × 3 seeds)", 0, 33),
         ("WS2", "Trigger-Conditional Averaging 2L2H (10基线复用 + 3调参方法 × 3 seeds)", 30, 9),
-        ("WS3", "零测试泄露验证集超参调优 (算法60 + 时序90 + 51M LM)", 0, 165),
-        ("WS4", "核心多元时序预测 (ETTh1/ETTh2/PEMS04, 3 seeds, 跳过Weather)", reused_tsf, 260),
-        ("WS5", "51M Causal LM (~160M tokens 调参与主表)", 0, 18),
-        ("WS6", "124M Causal LM (380M–400M tokens 长训练)", 0, 12),
-        ("WS7", "A1–A4 正交机制消融 (Counting/Trigger/ETTh2 H336/51M LM)", 0, 114),
+        ("WS3", "零测试泄露验证集超参调优 (算法60 + 时序90 + 51M LM 30)", 0, 180),
+        ("WS4", "核心多元时序预测 (ETTh1/ETTh2, 3 seeds, 跳过Weather & PEMS04)", reused_tsf, 327),
+        ("WS5", "51M Causal LM (~160M tokens 调参与主表)", 0, 16),
+        ("WS6", "124M Causal LM (380M–400M tokens 长训练)", 0, 19),
+        ("WS7", "A1–A4 正交机制消融 (Counting/Trigger/ETTh2 H336/51M LM)", 0, 122),
         ("WS8", "带宽 h & 初始化 (β₀,α₀) 稳定性网格 (Counting 12k & ETTh2 H336)", 21, 117),
     ]
     rows = []
@@ -234,17 +245,22 @@ def build_dashboard_state() -> dict[str, Any]:
     ledger = _read_json_safe(LEDGER_FILE, {}) or {}
     phase1 = _read_json_safe(PHASE1_FILE, {}) or {}
     sched = _read_json_safe(SCHED_STATE_FILE, {}) or {}
-    live = _read_json_safe(LIVE_TEL_LOCAL, {}) or {}
+    lm_sched = _read_json_safe(LM_SCHED_STATE_FILE, {}) or {}
     val_sels = _read_json_safe(VAL_SEL_FILE, {}) or {}
-    ws_matrix, recent_synced = _summarize_workstream_matrix()
 
+    active_names = _get_active_session_names()
     with _POLLER_LOCK:
         poller = dict(_POLLER_META)
         gpu_hist = list(_GPU_HISTORY)
         loss_curves = dict(_LOSS_HISTORY)
-        live_map = dict(_LIVE_BY_SESSION)
+        live_map = {k: v for k, v in _LIVE_BY_SESSION.items() if k in active_names}
 
-    # Merge active processes & batch progress across ALL active sessions
+    for sn in active_names:
+        if sn not in live_map:
+            disk_tel = _read_json_safe(ICML_DIR / f"live_telemetry_{sn}.json")
+            if disk_tel and (time.time() - float(disk_tel.get("updated_epoch", 0.0))) < 300:
+                live_map[sn] = disk_tel
+
     merged_procs: list[dict[str, Any]] = []
     tot_done = tot_total = tot_fail = tot_run = tot_pend = 0
     tot_k = tot_w = 0
@@ -271,25 +287,21 @@ def build_dashboard_state() -> dict[str, Any]:
         tot_k += int(cc.get("current_k", 0))
         tot_w += int(cc.get("active_workers", 0))
 
-    if merged_procs or live_map:
-        live = {
-            "updated_utc": cu_ledger.utc_now(),
-            "batch_name": ", ".join(f"{sn}:{lv.get('batch_name','')}" for sn, lv in live_map.items()),
-            "concurrency": {"current_k": tot_k, "active_workers": tot_w},
-            "batch_progress": {
-                "total": tot_total, "completed": tot_done, "failed": tot_fail,
-                "running": tot_run, "pending": tot_pend,
-                "jobs_per_hr": round(sum_jph, 2), "jobs_per_cu_est": round(sum_jpcu, 2),
-                "eta_sec": max_eta,
-            },
-            "active_processes": merged_procs,
-        }
-    else:
-        for p in live.get("active_processes", []):
-            if p.get("run_id") and p.get("loss_curve"):
-                loss_curves[p["run_id"]] = p["loss_curve"]
+    ws_matrix, recent_synced = _summarize_workstream_matrix(merged_procs)
 
-    # CU spend timeline from ledger snapshots (downsampled to <= 60 pts)
+    live: dict[str, Any] = {
+        "updated_utc": cu_ledger.utc_now(),
+        "batch_name": ", ".join(f"{sn}:{lv.get('batch_name','')}" for sn, lv in live_map.items()) if live_map else "",
+        "concurrency": {"current_k": tot_k, "active_workers": tot_w},
+        "batch_progress": {
+            "total": tot_total, "completed": tot_done, "failed": tot_fail,
+            "running": tot_run, "pending": tot_pend,
+            "jobs_per_hr": round(sum_jph, 2), "jobs_per_cu_est": round(sum_jpcu, 2),
+            "eta_sec": max_eta,
+        },
+        "active_processes": merged_procs,
+    }
+
     snaps = ledger.get("snapshots", [])
     init_bal = float(ledger.get("initial_balance_cu", 1022.94))
     cu_series = []
@@ -307,31 +319,43 @@ def build_dashboard_state() -> dict[str, Any]:
             "rate": float(snaps[-1].get("usage_rate_cu_per_hr", 0.0)),
         })
 
-    # Runtime cards (combine sessions from ledger + per-session live telemetry)
+    now_ep = time.time()
     runtimes = []
+    sm_active_rate = 0.0
+    sm_active_count = 0
     for s in ledger.get("sessions", []):
         sn = s.get("session_name")
         is_active = s.get("status") == "ACTIVE"
         lv_s = live_map.get(sn) if is_active else None
+        rate_s = float(s.get("observed_rate_cu_per_hr") or cu_ledger.default_rate_for_gpu(s.get("gpu_type", "")))
+        if is_active:
+            sm_active_count += 1
+            sm_active_rate += rate_s
+            hrs_s = max(0.0, (now_ep - float(s.get("start_epoch", now_ep))) / 3600.0)
+            spent_s = round(hrs_s * rate_s, 3)
+        else:
+            spent_s = round(float(s.get("spent_cu") or 0.0), 3)
         card = {
             "session_name": sn,
             "gpu_tier": s.get("gpu_type"),
             "status": s.get("status"),
             "started_at": s.get("started_at"),
             "stopped_at": s.get("stopped_at"),
-            "rate_cu_hr": s.get("observed_rate_cu_per_hr") if is_active else s.get("effective_rate_cu_per_hr", s.get("observed_rate_cu_per_hr")),
-            "spent_cu": round(max(0.0, float(s.get("start_balance_cu", init_bal)) - float(ledger.get("current_balance_cu", init_bal))), 3) if (is_active and len(live_map) <= 1) else s.get("spent_cu", 0.0),
+            "rate_cu_hr": round(rate_s, 2),
+            "spent_cu": spent_s,
             "hw_info": s.get("hw_info", {}),
-            "live_gpu": lv_s.get("gpu") if lv_s else (live.get("gpu") if (is_active and not live_map) else None),
+            "live_gpu": lv_s.get("gpu") if lv_s else None,
             "live_concurrency": lv_s.get("concurrency") if lv_s else None,
             "live_host": lv_s.get("host") if lv_s else None,
         }
         runtimes.append(card)
+    runtimes = [r for r in runtimes if r["status"] == "ACTIVE"] + [r for r in reversed(runtimes) if r["status"] != "ACTIVE"]
 
     return {
         "server_time_utc": cu_ledger.utc_now(),
         "poller": poller,
         "scheduler": sched,
+        "lm_scheduler": lm_sched,
         "phase1": phase1,
         "cu": {
             "initial_balance": ledger.get("initial_balance_cu", 1022.94),
@@ -342,8 +366,10 @@ def build_dashboard_state() -> dict[str, Any]:
             "elastic_buffer": ledger.get("elastic_buffer_cu", 50.0),
             "remaining_primary": ledger.get("remaining_primary_cu", 450.0),
             "remaining_total": ledger.get("remaining_authorized_cu", 500.0),
-            "rate_cu_hr": ledger.get("current_rate_cu_per_hr", 0.0),
-            "active_assignments": ledger.get("active_assignments", 0),
+            "rate_cu_hr": round(sm_active_rate, 2),
+            "account_rate_cu_hr": ledger.get("current_rate_cu_per_hr", 0.0),
+            "active_assignments": sm_active_count,
+            "account_active_assignments": ledger.get("active_assignments", 0),
             "workstream_cu": ledger.get("workstream_cu", {}),
             "series": cu_series,
         },
@@ -426,8 +452,8 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <div class="sub" id="subtitle">加载中...</div>
     </div>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <span class="pill"><span class="dot" id="sched-dot"></span>调度器: <b id="sched-status">-</b></span>
-      <span class="pill">当前 Wave: <b id="sched-wave">-</b></span>
+      <span class="pill"><span class="dot" id="sched-dot"></span>TSF: <b id="sched-status">-</b> (<span id="sched-wave">-</span>)</span>
+      <span class="pill"><span class="dot" id="lm-dot"></span>LM: <b id="lm-status">-</b> (<span id="lm-stage">-</span>)</span>
       <span class="pill">自动刷新: <b>5s</b> · <span id="sync-time" class="mono">--:--:--</span></span>
     </div>
   </div>
@@ -474,7 +500,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <table>
         <thead>
           <tr>
-            <th>Run ID</th><th>工作流</th><th>类型</th><th>进度</th><th>Step / Epoch</th><th>最新 Loss</th><th>吞吐</th><th>已运行</th><th>ETA</th>
+            <th>Session</th><th>Run ID</th><th>工作流</th><th>类型</th><th>进度</th><th>Step / Epoch</th><th>最新 Loss</th><th>吞吐</th><th>已运行</th><th>ETA</th>
           </tr>
         </thead>
         <tbody id="proc-tbody"></tbody>
@@ -648,6 +674,12 @@ async function refresh() {
     const dot = document.getElementById('sched-dot');
     dot.className = 'dot' + (st === 'ERROR' ? ' err' : (st === 'RUNNING' ? '' : ' warn'));
 
+    const lmSt = (s.lm_scheduler && s.lm_scheduler.status) || 'IDLE';
+    document.getElementById('lm-status').textContent = lmSt;
+    document.getElementById('lm-stage').textContent = (s.lm_scheduler && s.lm_scheduler.current_stage) || '-';
+    const lmDot = document.getElementById('lm-dot');
+    lmDot.className = 'dot' + (lmSt === 'ERROR' ? ' err' : (lmSt === 'RUNNING' ? '' : ' warn'));
+
     const cu = s.cu || {};
     const spent = Number(cu.spent || 0);
     const pct = Math.min(100, spent / 500.0 * 100);
@@ -708,6 +740,7 @@ async function refresh() {
     const procs = (s.live && s.live.active_processes) || [];
     document.getElementById('proc-tbody').innerHTML = procs.length ? procs.map(p => `
       <tr>
+        <td><span class="tag tag-ok">${p.session_name||'-'}</span></td>
         <td class="mono">${p.run_id}</td>
         <td><span class="tag tag-ws">${p.workstream||'-'}</span></td>
         <td>${p.kind}</td>
@@ -723,7 +756,7 @@ async function refresh() {
         <td class="mono">${fmtSec(p.wall_sec)}</td>
         <td class="mono">${fmtSec(p.eta_sec)}</td>
       </tr>
-    `).join('') : `<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:14px;">当前无活跃子进程（或正在批次同步/切换中）</td></tr>`;
+    `).join('') : `<tr><td colspan="10" style="color:var(--muted);text-align:center;padding:14px;">当前无活跃子进程（或正在批次同步/切换中）</td></tr>`;
 
     // Charts
     renderLossSVG(s.loss_curves);

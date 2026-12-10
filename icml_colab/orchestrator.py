@@ -622,6 +622,9 @@ def build_wave4_grouped_specs() -> list[dict[str, Any]]:
     each group packs at its exact OOM-free K* on L4 (22 GiB) or higher GPUs.
     """
     all_w4 = build_wave4_tsf_formal_and_ablations()
+    # Separate A3_fixed_contraction (FP64 PyTorch scan, 1:64 on L4) into its own dedicated group
+    # so it never throttles the 400+ fast PatchTST/Transformer FP32/Triton runs!
+    is_a3 = lambda t: "A3_fixed_contraction" in t.get("label", "")
     groups = [
         {
             "group_name": "wave4_timebridge_etth1",
@@ -635,9 +638,9 @@ def build_wave4_grouped_specs() -> list[dict[str, Any]]:
         {
             "group_name": "wave4_ws7_ws8_patchtst",
             "workstream_tag": "WS7_WS8_PatchTST",
-            "tasks": [t for t in all_w4 if t["backbone"] == "PatchTST" and t["workstream"] in ("WS7", "WS8")],
-            "l4_start_k": 12,
-            "l4_max_k": 16,
+            "tasks": [t for t in all_w4 if t["backbone"] == "PatchTST" and t["workstream"] in ("WS7", "WS8") and not is_a3(t)],
+            "l4_start_k": 14,
+            "l4_max_k": 20,
             "sync_checkpoints": True,
             "chunk_size": 80,
         },
@@ -645,15 +648,15 @@ def build_wave4_grouped_specs() -> list[dict[str, Any]]:
             "group_name": "wave4_ws4_patchtst",
             "workstream_tag": "WS4_PatchTST",
             "tasks": [t for t in all_w4 if t["backbone"] == "PatchTST" and t["workstream"] == "WS4"],
-            "l4_start_k": 12,
-            "l4_max_k": 16,
+            "l4_start_k": 14,
+            "l4_max_k": 20,
             "sync_checkpoints": True,
             "chunk_size": 80,
         },
         {
             "group_name": "wave4_ws7_ws8_transformer",
             "workstream_tag": "WS7_WS8_Transformer",
-            "tasks": [t for t in all_w4 if t["backbone"] == "Transformer" and t["workstream"] in ("WS7", "WS8")],
+            "tasks": [t for t in all_w4 if t["backbone"] == "Transformer" and t["workstream"] in ("WS7", "WS8") and not is_a3(t)],
             "l4_start_k": 5,
             "l4_max_k": 6,
             "sync_checkpoints": True,
@@ -667,6 +670,15 @@ def build_wave4_grouped_specs() -> list[dict[str, Any]]:
             "l4_max_k": 6,
             "sync_checkpoints": True,
             "chunk_size": 45,
+        },
+        {
+            "group_name": "wave4_ws7_a3_fp64_tsf",
+            "workstream_tag": "WS7_A3_FixedContraction_TSF",
+            "tasks": [t for t in all_w4 if is_a3(t)],
+            "l4_start_k": 3,
+            "l4_max_k": 4,
+            "sync_checkpoints": True,
+            "chunk_size": 12,
         },
     ]
     return [g for g in groups if g["tasks"]]

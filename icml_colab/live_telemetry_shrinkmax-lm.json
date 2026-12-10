@@ -1,21 +1,21 @@
 {
-  "updated_epoch": 1796913897.42,
-  "updated_utc": "2026-12-10T14:44:57Z",
+  "updated_epoch": 1796920626.85,
+  "updated_utc": "2026-12-10T16:37:06Z",
   "batch_name": "chunk_wave5a_lm51m_val_0.json",
   "gpu": {
-    "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 34.335,
-    "vram_total_gib": 40.0,
-    "vram_frac": 0.8584,
+    "gpu_name": "NVIDIA L4",
+    "vram_used_gib": 18.279,
+    "vram_total_gib": 22.494,
+    "vram_frac": 0.8126,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 32.0,
-    "temperature_c": 51.0,
-    "power_draw_w": 194.63,
-    "power_limit_w": 400.0
+    "mem_util_pct": 82.0,
+    "temperature_c": 76.0,
+    "power_draw_w": 70.51,
+    "power_limit_w": 72.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0646
+    "ram_frac": 0.1525
   },
   "concurrency": {
     "current_k": 2,
@@ -28,167 +28,71 @@
     "failed": 0,
     "running": 2,
     "pending": 2,
-    "elapsed_sec": 1749.2,
+    "elapsed_sec": 864.3,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
   },
   "active_processes": [
     {
-      "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+      "run_id": "ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021",
       "workstream": "WS3",
       "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
+      "label": "ws3_lm51m_s2d_b0.5_a0.75_h0.25_s2021",
       "seed": 2021,
-      "pid": 87041,
-      "wall_sec": 1749.2,
+      "pid": 2247,
+      "wall_sec": 864.3,
       "k_launch": 2,
-      "progress_pct": 68.9,
-      "step": 420,
+      "progress_pct": 9.8,
+      "step": 60,
       "total_steps": 610,
-      "latest_loss": 5.8022,
-      "throughput": 7926.0,
+      "latest_loss": 7.622,
+      "throughput": 4019.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 791.3,
+      "eta_sec": 7922.7,
       "loss_curve": [
         [
           1,
-          10.9297
+          10.9302
         ],
         [
           30,
-          8.4994
+          7.7551
         ],
         [
           60,
-          7.6781
-        ],
-        [
-          90,
-          7.48
-        ],
-        [
-          120,
-          7.2451
-        ],
-        [
-          150,
-          6.875
-        ],
-        [
-          180,
-          6.631
-        ],
-        [
-          210,
-          6.5824
-        ],
-        [
-          240,
-          6.3536
-        ],
-        [
-          270,
-          6.3193
-        ],
-        [
-          300,
-          6.1962
-        ],
-        [
-          330,
-          6.1855
-        ],
-        [
-          360,
-          6.0461
-        ],
-        [
-          390,
-          6.0017
-        ],
-        [
-          420,
-          5.8022
+          7.622
         ]
       ]
     },
     {
-      "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
+      "run_id": "ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021",
       "workstream": "WS3",
       "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
+      "label": "ws3_lm51m_s2d_b0.5_a0.75_h0.5_s2021",
       "seed": 2021,
-      "pid": 87043,
-      "wall_sec": 1748.6,
+      "pid": 2252,
+      "wall_sec": 863.7,
       "k_launch": 2,
-      "progress_pct": 68.9,
-      "step": 420,
+      "progress_pct": 9.8,
+      "step": 60,
       "total_steps": 610,
-      "latest_loss": 5.6243,
-      "throughput": 7926.0,
+      "latest_loss": 7.6329,
+      "throughput": 4017.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 791.0,
+      "eta_sec": 7917.2,
       "loss_curve": [
         [
           1,
-          10.9324
+          10.9302
         ],
         [
           30,
-          8.1709
+          7.755
         ],
         [
           60,
-          7.4664
-        ],
-        [
-          90,
-          7.1352
-        ],
-        [
-          120,
-          6.831
-        ],
-        [
-          150,
-          6.5653
-        ],
-        [
-          180,
-          6.389
-        ],
-        [
-          210,
-          6.3851
-        ],
-        [
-          240,
-          6.1803
-        ],
-        [
-          270,
-          6.1348
-        ],
-        [
-          300,
-          6.0176
-        ],
-        [
-          330,
-          6.0002
-        ],
-        [
-          360,
-          5.8488
-        ],
-        [
-          390,
-          5.8067
-        ],
-        [
-          420,
-          5.6243
+          7.6329
         ]
       ]
     }

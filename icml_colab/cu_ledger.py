@@ -32,6 +32,23 @@ AUTHORIZED_TOTAL_CU = 500.0
 PRIMARY_TRAINING_CU = 450.0
 ELASTIC_BUFFER_CU = 50.0
 
+SINGLE_GPU_DEFAULT_RATES = {
+    "T4": 1.96,
+    "L4": 2.73,
+    "V100": 5.36,
+    "G4": 7.50,
+    "A100": 9.59,
+    "H100": 15.00,
+}
+
+
+def default_rate_for_gpu(gpu_type: str) -> float:
+    gt = str(gpu_type or "").upper()
+    for key, rate in SINGLE_GPU_DEFAULT_RATES.items():
+        if key in gt:
+            return rate
+    return 8.0
+
 BALANCE_RE = re.compile(r"Current balance:\s*([0-9.]+)\s*compute units", re.IGNORECASE)
 RATE_RE = re.compile(r"Usage rate:\s*([0-9.]+)/hr", re.IGNORECASE)
 ACTIVE_RE = re.compile(r"Active assignments:\s*(\d+)", re.IGNORECASE)
@@ -153,18 +170,20 @@ def record_snapshot(note: str = "", workstream: str = "") -> dict[str, Any]:
         now_ep = float(snap["epoch_sec"])
         sm_spent = 0.0
         for s in ledger.get("sessions", []):
-            if s.get("status") == "STOPPED" and s.get("spent_cu") is not None:
+            if s.get("status") in ("STOPPED", "RECLAIMED") and s.get("spent_cu") is not None:
                 sm_spent += float(s["spent_cu"])
-            elif s.get("start_epoch") is not None:
+            elif s.get("status") == "ACTIVE" and s.get("start_epoch") is not None:
                 hrs = max(0.0, (now_ep - float(s["start_epoch"])) / 3600.0)
                 gpu_t = str(s.get("gpu_type", "")).upper()
-                default_r = 2.73 if "L4" in gpu_t else (12.32 if "A100" in gpu_t else (8.5 if "G4" in gpu_t else 15.0))
+                default_r = default_rate_for_gpu(gpu_t)
                 rate_s = float(s.get("observed_rate_cu_per_hr") or default_r)
-                # Sanity clamp if rate_s included multiple sessions at start time
-                if "L4" in gpu_t and rate_s > 4.0:
+                # Guard against stale multi-session account sum rates
+                if "L4" in gpu_t and (rate_s <= 0.1 or rate_s > 4.0):
                     rate_s = 2.73
-                elif "A100" in gpu_t and rate_s > 16.0:
-                    rate_s = 12.32
+                elif "A100" in gpu_t and (rate_s <= 0.1 or rate_s > 11.5):
+                    rate_s = 9.59
+                elif "G4" in gpu_t and (rate_s <= 0.1 or rate_s > 12.0):
+                    rate_s = 7.50
                 sm_spent += hrs * rate_s
         sm_spent = round(sm_spent, 4)
         # Use Shrinkmax-only spend when active sessions exist, never exceeding actual account drop if smaller
@@ -208,18 +227,45 @@ def _sync_round2_ledger(ledger: dict[str, Any]) -> None:
         pass
 
 
-def log_session_start(session_name: str, gpu_type: str, hw_info: dict[str, Any]) -> dict[str, Any]:
+def log_session_start(
+    session_name: str,
+    gpu_type: str,
+    hw_info: dict[str, Any],
+    pre_start_rate: float | None = None,
+) -> dict[str, Any]:
     ledger = record_snapshot(note=f"session_start:{session_name}")
     with _ledger_lock():
         ledger = load_ledger()
+        now_ep = round(time.time(), 2)
+        now_iso = utc_now()
+        # Close any stale ACTIVE record with the same session_name as RECLAIMED before opening the new one
+        for old_s in ledger.get("sessions", []):
+            if old_s.get("session_name") == session_name and old_s.get("status") == "ACTIVE":
+                old_rate = float(old_s.get("observed_rate_cu_per_hr") or default_rate_for_gpu(old_s.get("gpu_type", "")))
+                old_hrs = max(0.0, (now_ep - float(old_s["start_epoch"])) / 3600.0)
+                old_s["stopped_at"] = now_iso
+                old_s["end_epoch"] = now_ep
+                old_s["end_balance_cu"] = ledger["current_balance_cu"]
+                old_s["spent_cu"] = round(old_hrs * old_rate, 4)
+                old_s["effective_rate_cu_per_hr"] = round(old_rate, 3)
+                old_s["status"] = "RECLAIMED"
+
+        cur_rate = float(ledger.get("current_rate_cu_per_hr", 0.0))
+        if pre_start_rate is not None and (cur_rate - pre_start_rate) > 0.5:
+            sess_rate = round(cur_rate - pre_start_rate, 3)
+        elif int(ledger.get("active_assignments", 0)) == 1 and cur_rate > 0.5:
+            sess_rate = round(cur_rate, 3)
+        else:
+            sess_rate = default_rate_for_gpu(gpu_type)
+
         rec = {
             "session_name": session_name,
             "gpu_type": gpu_type,
             "hw_info": hw_info,
-            "started_at": utc_now(),
-            "start_epoch": round(time.time(), 2),
+            "started_at": now_iso,
+            "start_epoch": now_ep,
             "start_balance_cu": ledger["current_balance_cu"],
-            "observed_rate_cu_per_hr": ledger.get("current_rate_cu_per_hr", 0.0),
+            "observed_rate_cu_per_hr": sess_rate,
             "stopped_at": None,
             "end_balance_cu": None,
             "spent_cu": None,
@@ -230,19 +276,22 @@ def log_session_start(session_name: str, gpu_type: str, hw_info: dict[str, Any])
         return ledger
 
 
-def log_session_stop(session_name: str) -> dict[str, Any]:
-    ledger = record_snapshot(note=f"session_stop:{session_name}")
+def log_session_stop(session_name: str, status: str = "STOPPED") -> dict[str, Any]:
+    ledger = record_snapshot(note=f"session_{status.lower()}:{session_name}")
     with _ledger_lock():
         ledger = load_ledger()
         for s in reversed(ledger.get("sessions", [])):
             if s["session_name"] == session_name and s["status"] == "ACTIVE":
+                now_ep = round(time.time(), 2)
                 s["stopped_at"] = utc_now()
-                s["end_epoch"] = round(time.time(), 2)
+                s["end_epoch"] = now_ep
                 s["end_balance_cu"] = ledger["current_balance_cu"]
-                s["spent_cu"] = round(max(0.0, float(s["start_balance_cu"]) - float(s["end_balance_cu"])), 4)
-                hrs = max((s["end_epoch"] - s["start_epoch"]) / 3600.0, 1e-4)
-                s["effective_rate_cu_per_hr"] = round(s["spent_cu"] / hrs, 3)
-                s["status"] = "STOPPED"
+                hrs = max((now_ep - float(s["start_epoch"])) / 3600.0, 1e-4)
+                rate_s = float(s.get("observed_rate_cu_per_hr") or default_rate_for_gpu(s.get("gpu_type", "")))
+                # Attribute by single-session wall-time * rate so concurrent peer projects don't distort spend
+                s["spent_cu"] = round(hrs * rate_s, 4)
+                s["effective_rate_cu_per_hr"] = round(rate_s, 3)
+                s["status"] = status
                 break
         save_ledger(ledger)
         return ledger
