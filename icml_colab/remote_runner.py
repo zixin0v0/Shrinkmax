@@ -534,7 +534,8 @@ def run_batch(
                     pass
 
     queue = [t for t in tasks if t["run_id"] not in done_ids]
-    print(f"[RUNNER] Batch {batch_file.name}: total={len(tasks)}, skipped_done={len(tasks)-len(queue)}, pending={len(queue)}", flush=True)
+    initial_pending = len(queue)
+    print(f"[RUNNER] Batch {batch_file.name}: total={len(tasks)}, skipped_done={len(tasks)-initial_pending}, pending={initial_pending}", flush=True)
     if not queue:
         return {"completed": 0, "failed": 0, "k_star": fixed_k or start_k, "ramp_log": []}
 
@@ -622,7 +623,7 @@ def run_batch(
                         "k": info["k_launch"],
                     })
                     print(
-                        f"[DONE {completed_cnt}/{len(tasks)-len(done_ids)}] {rid} | "
+                        f"[DONE {completed_cnt}/{initial_pending}] {rid} | "
                         f"wall={wall:.1f}s | val={rec.get('val_metric_value')} | K={info['k_launch']}",
                         flush=True,
                     )
@@ -716,7 +717,7 @@ def run_batch(
                     batch_file.name,
                     cur_k,
                     max_k,
-                    len(tasks) - len(done_ids),
+                    initial_pending,
                     completed_cnt,
                     failed_cnt,
                     len(queue),
@@ -733,7 +734,7 @@ def run_batch(
 
     try:
         write_live_telemetry(
-            batch_file.name, cur_k, max_k, len(tasks) - len(done_ids),
+            batch_file.name, cur_k, max_k, initial_pending,
             completed_cnt, failed_cnt, len(queue), active, recent_done, batch_t0, cu_rate_per_hr,
         )
     except Exception:

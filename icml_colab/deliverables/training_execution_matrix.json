@@ -1,0 +1,6038 @@
+{
+  "n_colab_completed": 74,
+  "n_reused_local_tsf": 287,
+  "n_reused_local_trigger_rows": 360,
+  "n_reused_local_counting_d2_rows": 168,
+  "val_selections": {
+    "counting:shrinkmax_2d": {
+      "tune_group": "counting:shrinkmax_2d",
+      "n_candidates": 9,
+      "val_metric_name": "val_count_acc_pct",
+      "higher_is_better": true,
+      "best_val_metric": 99.8169,
+      "winner_run_id": "ws3_counting_s2d_b0.5_a1.5_h0.5_s2021",
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.5_h0.5_s2021",
+          "val_metric": 99.8169,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.5_h1.0_s2021",
+          "val_metric": 99.1638,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.5_h0.25_s2021",
+          "val_metric": 97.7356,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.0_h0.25_s2021",
+          "val_metric": 97.3083,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a0.75_h0.25_s2021",
+          "val_metric": 96.4111,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.0_h0.5_s2021",
+          "val_metric": 96.1121,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a0.75_h0.5_s2021",
+          "val_metric": 95.0806,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a1.0_h1.0_s2021",
+          "val_metric": 93.573,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_s2d_b0.5_a0.75_h1.0_s2021",
+          "val_metric": 93.4204,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 1.0
+        }
+      ]
+    },
+    "counting:shrinkmax_fixed": {
+      "tune_group": "counting:shrinkmax_fixed",
+      "n_candidates": 12,
+      "val_metric_name": "val_count_acc_pct",
+      "higher_is_better": true,
+      "best_val_metric": 99.3896,
+      "winner_run_id": "ws3_counting_sfix_b0.5_a1.5_h1.0_s2021",
+      "selected_params": {
+        "normalizer": "shrinkmax_fixed",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.5_h1.0_s2021",
+          "val_metric": 99.3896,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.5_h0.5_s2021",
+          "val_metric": 99.3042,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.5_h0.25_s2021",
+          "val_metric": 95.9351,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.0_h0.25_s2021",
+          "val_metric": 90.625,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.0_h0.5_s2021",
+          "val_metric": 89.5752,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.75_a2.0_h0.25_s2021",
+          "val_metric": 88.0432,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.75_a2.0_h1.0_s2021",
+          "val_metric": 87.7808,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a1.0_h1.0_s2021",
+          "val_metric": 86.9202,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a0.75_h0.5_s2021",
+          "val_metric": 70.8191,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a0.75_h1.0_s2021",
+          "val_metric": 67.8223,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.5_a0.75_h0.25_s2021",
+          "val_metric": 67.6941,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+          "val_metric": 63.9709,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 0.5
+        }
+      ]
+    },
+    "counting:tsallis1d_temp": {
+      "tune_group": "counting:tsallis1d_temp",
+      "n_candidates": 9,
+      "val_metric_name": "val_count_acc_pct",
+      "higher_is_better": true,
+      "best_val_metric": 98.7183,
+      "winner_run_id": "ws3_counting_tsallis_a1.5_t1.0_s2021",
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": null,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_counting_tsallis_a1.5_t1.0_s2021",
+          "val_metric": 98.7183,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a1.5_t0.5_s2021",
+          "val_metric": 98.1873,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 0.5,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a1.0_t0.5_s2021",
+          "val_metric": 97.2107,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 0.5,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a1.0_t1.0_s2021",
+          "val_metric": 97.2046,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a0.75_t2.0_s2021",
+          "val_metric": 96.6248,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 2.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a1.5_t2.0_s2021",
+          "val_metric": 96.1914,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 2.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a1.0_t2.0_s2021",
+          "val_metric": 96.1853,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 2.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a0.75_t1.0_s2021",
+          "val_metric": 96.0754,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_counting_tsallis_a0.75_t0.5_s2021",
+          "val_metric": 90.2771,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 0.5,
+          "h": 0.5
+        }
+      ]
+    },
+    "trigger:shrinkmax_2d": {
+      "tune_group": "trigger:shrinkmax_2d",
+      "n_candidates": 9,
+      "val_metric_name": "val_total_mse",
+      "higher_is_better": false,
+      "best_val_metric": 1.9040163e-07,
+      "winner_run_id": "ws3_trigger_s2d_b0.5_a1.5_h1.0_s2021",
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.5_h1.0_s2021",
+          "val_metric": 1.9040163e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.5_h0.5_s2021",
+          "val_metric": 2.6441444e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.5_h0.25_s2021",
+          "val_metric": 3.5750192e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.0_h0.25_s2021",
+          "val_metric": 3.9101482e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a0.75_h0.5_s2021",
+          "val_metric": 4.0032176e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a0.75_h0.25_s2021",
+          "val_metric": 4.2300169e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.0_h0.5_s2021",
+          "val_metric": 4.9367898e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a1.0_h1.0_s2021",
+          "val_metric": 5.5281328e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_s2d_b0.5_a0.75_h1.0_s2021",
+          "val_metric": 6.288664e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 1.0
+        }
+      ]
+    },
+    "trigger:shrinkmax_fixed": {
+      "tune_group": "trigger:shrinkmax_fixed",
+      "n_candidates": 12,
+      "val_metric_name": "val_total_mse",
+      "higher_is_better": false,
+      "best_val_metric": 2.2802181e-07,
+      "winner_run_id": "ws3_trigger_sfix_b0.5_a1.5_h1.0_s2021",
+      "selected_params": {
+        "normalizer": "shrinkmax_fixed",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.5_h1.0_s2021",
+          "val_metric": 2.2802181e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.75_a2.0_h0.25_s2021",
+          "val_metric": 3.1839848e-07,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.5_h0.25_s2021",
+          "val_metric": 3.3098029e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.75_a2.0_h0.5_s2021",
+          "val_metric": 3.4744522e-07,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.5_h0.5_s2021",
+          "val_metric": 3.8910564e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.5,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.75_a2.0_h1.0_s2021",
+          "val_metric": 3.9554688e-07,
+          "init_beta": 0.75,
+          "init_alpha": 2.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.0_h1.0_s2021",
+          "val_metric": 5.4210624e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.0_h0.5_s2021",
+          "val_metric": 6.7820874e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a1.0_h0.25_s2021",
+          "val_metric": 7.2741605e-07,
+          "init_beta": 0.5,
+          "init_alpha": 1.0,
+          "init_tau": null,
+          "h": 0.25
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a0.75_h1.0_s2021",
+          "val_metric": 8.5974662e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 1.0
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a0.75_h0.5_s2021",
+          "val_metric": 9.2936803e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_sfix_b0.5_a0.75_h0.25_s2021",
+          "val_metric": 9.3521849e-07,
+          "init_beta": 0.5,
+          "init_alpha": 0.75,
+          "init_tau": null,
+          "h": 0.25
+        }
+      ]
+    },
+    "trigger:tsallis1d_temp": {
+      "tune_group": "trigger:tsallis1d_temp",
+      "n_candidates": 9,
+      "val_metric_name": "val_total_mse",
+      "higher_is_better": false,
+      "best_val_metric": 3.1594465e-07,
+      "winner_run_id": "ws3_trigger_tsallis_a0.75_t2.0_s2021",
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": null,
+        "init_alpha": 0.75,
+        "init_tau": 2.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true,
+      "all_candidates": [
+        {
+          "run_id": "ws3_trigger_tsallis_a0.75_t2.0_s2021",
+          "val_metric": 3.1594465e-07,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 2.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a0.75_t0.5_s2021",
+          "val_metric": 3.2684432e-07,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 0.5,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a0.75_t1.0_s2021",
+          "val_metric": 3.5250722e-07,
+          "init_beta": null,
+          "init_alpha": 0.75,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.0_t1.0_s2021",
+          "val_metric": 3.747412e-07,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.5_t1.0_s2021",
+          "val_metric": 4.1619544e-07,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 1.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.5_t0.5_s2021",
+          "val_metric": 5.2541422e-07,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 0.5,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.0_t2.0_s2021",
+          "val_metric": 5.5034251e-07,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 2.0,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+          "val_metric": 5.712081e-07,
+          "init_beta": null,
+          "init_alpha": 1.0,
+          "init_tau": 0.5,
+          "h": 0.5
+        },
+        {
+          "run_id": "ws3_trigger_tsallis_a1.5_t2.0_s2021",
+          "val_metric": 6.7016169e-07,
+          "init_beta": null,
+          "init_alpha": 1.5,
+          "init_tau": 2.0,
+          "h": 0.5
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a0.75_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a0.75_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 1,
+      "wall_sec": 204.09,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 67.6941,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a0.75_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a0.75_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 196.07,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 70.8191,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a0.75_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a0.75_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 196.05,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 67.8223,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 184.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 90.625,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 176.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 89.5752,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 172.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 86.9202,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.5_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.5_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 188.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.9351,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.5_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.5_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 188.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.3042,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.5_a1.5_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.5_a1.5_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 176.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.3896,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.75_a2.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.75_a2.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 188.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 88.0432,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.75_a2.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 190.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 63.9709,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_sfix_b0.75_a2.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_sfix_b0.75_a2.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 192.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 87.7808,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a0.75_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a0.75_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 212.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 93.4204,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a0.75_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a0.75_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 220.03,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.4111,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a0.75_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a0.75_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 218.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.0806,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 210.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.3083,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 208.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.1121,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 208.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 93.573,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.5_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.5_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 206.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.7356,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.5_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.5_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 210.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.8169,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_s2d_b0.5_a1.5_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_s2d_b0.5_a1.5_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 210.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 99.1638,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "steps": 12000,
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a0.75_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a0.75_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 176.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 90.2771,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a0.75_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a0.75_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 172.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.0754,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a0.75_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a0.75_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 174.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.6248,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.0_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.0_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 174.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.2107,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.0_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.0_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 174.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.2046,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.0_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.0_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 180.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.1853,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.5_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.5_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 170.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.1873,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.5_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.5_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 168.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.7183,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_counting_tsallis_a1.5_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "counting",
+      "label": "ws3_counting_tsallis_a1.5_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 170.02,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.1914,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "steps": 12000,
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a0.75_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a0.75_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 78.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 9.3521849e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a0.75_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a0.75_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 78.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 9.2936803e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a0.75_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a0.75_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 78.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 8.5974662e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 42.0,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.4210624e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 56.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 7.2741605e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 58.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 6.7820874e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.5_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.5_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 42.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.8910564e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.5_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.5_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 72.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.3098029e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.5_a1.5_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.5_a1.5_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 56.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.2802181e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.75_a2.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.75_a2.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 48.0,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.9554688e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 1.0,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.75_a2.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.75_a2.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 70.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.1839848e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.25,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_sfix_b0.75_a2.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_sfix_b0.75_a2.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 76.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.4744522e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_fixed",
+        "h": 0.5,
+        "init_beta": 0.75,
+        "init_alpha": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a0.75_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a0.75_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 74.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.2300169e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a0.75_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a0.75_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 72.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.0032176e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a0.75_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a0.75_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 64.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 6.288664e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 0.75
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.0_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.0_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 48.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.9367898e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.0_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.0_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 56.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.9101482e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.0_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.0_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 64.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.5281328e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.5_h0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.5_h0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 40.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 2.6441444e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.5,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.5_h0.25_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.5_h0.25_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 72.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.5750192e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 0.25,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_s2d_b0.5_a1.5_h1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_s2d_b0.5_a1.5_h1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 90.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 1.9040163e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "shrinkmax_learnable",
+        "h": 1.0,
+        "init_beta": 0.5,
+        "init_alpha": 1.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a0.75_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a0.75_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 76.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.2684432e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a0.75_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a0.75_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 68.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.5250722e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.0_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 60.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.712081e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a0.75_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a0.75_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 62.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.1594465e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 0.75,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.0_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.0_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 60.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 3.747412e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.0_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.0_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 44.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.5034251e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.5_t0.5_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.5_t0.5_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 60.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 5.2541422e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 0.5
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.5_t1.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.5_t1.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 60.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 4.1619544e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 1.0
+      }
+    },
+    {
+      "run_id": "ws3_trigger_tsallis_a1.5_t2.0_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS3",
+      "kind": "trigger",
+      "label": "ws3_trigger_tsallis_a1.5_t2.0_s2021",
+      "seed": 2021,
+      "concurrency_k": 3,
+      "wall_sec": 42.01,
+      "val_metric_name": "val_total_mse",
+      "val_metric_value": 6.7016169e-07,
+      "checkpoint_path": "",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "h": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": 2.0
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_softmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "softmax",
+      "seed": 2021,
+      "concurrency_k": 1,
+      "wall_sec": 158.49,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 91.333,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2021.pt",
+      "config": {
+        "normalizer": "softmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_softmax_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "softmax",
+      "seed": 2022,
+      "concurrency_k": 2,
+      "wall_sec": 156.47,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 83.4534,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2022.pt",
+      "config": {
+        "normalizer": "softmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_softmax_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "softmax",
+      "seed": 2023,
+      "concurrency_k": 2,
+      "wall_sec": 158.45,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 83.8501,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2023.pt",
+      "config": {
+        "normalizer": "softmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_entmax15_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "entmax15",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 168.44,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 97.7173,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2021.pt",
+      "config": {
+        "normalizer": "entmax15",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_entmax15_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "entmax15",
+      "seed": 2022,
+      "concurrency_k": 2,
+      "wall_sec": 162.44,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 96.8567,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2022.pt",
+      "config": {
+        "normalizer": "entmax15",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_entmax15_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "entmax15",
+      "seed": 2023,
+      "concurrency_k": 2,
+      "wall_sec": 160.45,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 98.5962,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2023.pt",
+      "config": {
+        "normalizer": "entmax15",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparsemax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparsemax",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 174.5,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 93.1091,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2021.pt",
+      "config": {
+        "normalizer": "sparsemax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparsemax_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparsemax",
+      "seed": 2022,
+      "concurrency_k": 2,
+      "wall_sec": 160.44,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 83.905,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2022.pt",
+      "config": {
+        "normalizer": "sparsemax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_sparsemax_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "sparsemax",
+      "seed": 2023,
+      "concurrency_k": 2,
+      "wall_sec": 156.41,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 90.7471,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2023.pt",
+      "config": {
+        "normalizer": "sparsemax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_diffmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "diffmax",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 158.44,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 53.7048,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2021.pt",
+      "config": {
+        "normalizer": "diffmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_diffmax_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "diffmax",
+      "seed": 2022,
+      "concurrency_k": 2,
+      "wall_sec": 160.45,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 54.9744,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2022.pt",
+      "config": {
+        "normalizer": "diffmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_diffmax_s2023",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "diffmax",
+      "seed": 2023,
+      "concurrency_k": 2,
+      "wall_sec": 158.45,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 49.9023,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2023.pt",
+      "config": {
+        "normalizer": "diffmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_assmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "assmax",
+      "seed": 2021,
+      "concurrency_k": 2,
+      "wall_sec": 192.53,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 95.6421,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2021.pt",
+      "config": {
+        "normalizer": "assmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws1_counting12k_assmax_s2022",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS1",
+      "kind": "counting",
+      "label": "assmax",
+      "seed": 2022,
+      "concurrency_k": 2,
+      "wall_sec": 184.51,
+      "val_metric_name": "val_count_acc_pct",
+      "val_metric_value": 89.6851,
+      "checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2022.pt",
+      "config": {
+        "normalizer": "assmax",
+        "steps": 12000,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H96_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H192_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H336_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_Transformer_ETTh2_H720_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "Transformer",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H720_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_PEMS04_H12_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "PEMS04",
+        "pred_len": 12
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_PEMS04_H12_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "PEMS04",
+        "pred_len": 12
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_PEMS04_H12_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "PEMS04",
+        "pred_len": 12
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_PEMS04_H12_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "PEMS04",
+        "pred_len": 12
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_PEMS04_H12_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "PEMS04",
+        "pred_len": 12
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.00012_seed2022_shrinkmax_bench_0",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.25_h0.25_lr0.0005_seed2021_shrinkmax_bench_0",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H96_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.25_h0.25_lr0.00012_seed2021_shrinkmax_bench_0",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H96_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H192_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H336_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_sparsemax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_assmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_asentmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_asentmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_asentmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H192_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_tsallis1d_temp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_tsallis1d_temp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_tsallis1d_temp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_exp_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_exp_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_exp_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_exp",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_sparse_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_sparse_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_sparse_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_sparse",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_diffmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_heavy_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_TimeBridge_ETTh1_H720_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "TimeBridge",
+        "dataset": "ETTh1",
+        "pred_len": 720
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_diffmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_heavy_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_sparsemax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_heavy_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_heavy",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_sparsemax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_learnable_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_entmax15_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_learnable_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_entmax15_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H96_shrinkmax_learnable_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_learnable",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 96
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_entmax15_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H192_softmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H192_softmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_assmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H192_softmax_s2023",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh2_H336_assmax_s2022",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh2",
+        "pred_len": 336
+      }
+    },
+    {
+      "run_id": "local_tsf_PatchTST_ETTh1_H192_diffmax_s2021",
+      "status": "REUSED_LOCAL",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "checkpoint_path": "",
+      "config": {
+        "backbone": "PatchTST",
+        "dataset": "ETTh1",
+        "pred_len": 192
+      }
+    }
+  ]
+}

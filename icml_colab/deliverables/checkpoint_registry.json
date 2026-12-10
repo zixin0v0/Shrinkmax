@@ -1,0 +1,1291 @@
+{
+  "total_verified_checkpoints": 241,
+  "all_val_selections_zero_test_leakage": true,
+  "zero_test_leakage_audit": {
+    "counting:shrinkmax_2d": {
+      "val_metric_name": "val_count_acc_pct",
+      "n_candidates": 9,
+      "best_val_metric": 99.8169,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true
+    },
+    "counting:shrinkmax_fixed": {
+      "val_metric_name": "val_count_acc_pct",
+      "n_candidates": 12,
+      "best_val_metric": 99.3896,
+      "selected_params": {
+        "normalizer": "shrinkmax_fixed",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "counting:tsallis1d_temp": {
+      "val_metric_name": "val_count_acc_pct",
+      "n_candidates": 9,
+      "best_val_metric": 98.7183,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": null,
+        "init_alpha": 1.5,
+        "init_tau": 1.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true
+    },
+    "trigger:shrinkmax_2d": {
+      "val_metric_name": "val_total_mse",
+      "n_candidates": 9,
+      "best_val_metric": 1.9040163e-07,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "trigger:shrinkmax_fixed": {
+      "val_metric_name": "val_total_mse",
+      "n_candidates": 12,
+      "best_val_metric": 2.2802181e-07,
+      "selected_params": {
+        "normalizer": "shrinkmax_fixed",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "trigger:tsallis1d_temp": {
+      "val_metric_name": "val_total_mse",
+      "n_candidates": 9,
+      "best_val_metric": 3.1594465e-07,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": null,
+        "init_alpha": 0.75,
+        "init_tau": 2.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/asentmax_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/asentmax_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/asentmax_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/assmax_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/assmax_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/assmax_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/diffmax_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/diffmax_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/diffmax_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/entmax15_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/entmax15_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/entmax15_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/fixed_contraction_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/fixed_contraction_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/fixed_contraction_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/harmonic_owl_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/harmonic_owl_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/harmonic_owl_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_exp_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_exp_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_exp_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_heavy_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_heavy_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_heavy_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_learnable_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_learnable_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_learnable_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_sparse_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_sparse_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_sparse_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_uncomp_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_uncomp_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/shrinkmax_uncomp_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/softmax_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/softmax_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/softmax_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparse_owl_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparse_owl_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparse_owl_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparsemax_seed2021.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparsemax_seed2022.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/sparsemax_seed2023.pt",
+      "size_mb": 0.04,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_temp_seed2021.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_temp_seed2022.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting/tsallis1d_temp_seed2023.pt",
+      "size_mb": 0.042,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/assmax_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/diffmax_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/entmax15_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/softmax_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2021.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2022.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k/sparsemax_seed2023.pt",
+      "size_mb": 0.041,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/asentmax_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/asentmax_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/asentmax_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/assmax_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/assmax_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/assmax_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/diffmax_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/diffmax_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/diffmax_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/entmax15_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/entmax15_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/entmax15_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/harmonic_owl_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/harmonic_owl_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/harmonic_owl_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_exp_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_exp_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_exp_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_heavy_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_heavy_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_heavy_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_learnable_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_learnable_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_learnable_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_sparse_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_sparse_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/shrinkmax_sparse_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/softmax_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/softmax_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/softmax_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparse_owl_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparse_owl_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparse_owl_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparsemax_seed2021.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparsemax_seed2022.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/sparsemax_seed2023.pt",
+      "size_mb": 0.15,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/tsallis1d_temp_seed2021.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/tsallis1d_temp_seed2022.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/max_retrieval/tsallis1d_temp_seed2023.pt",
+      "size_mb": 0.151,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/asentmax_seed2021.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/asentmax_seed2022.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/asentmax_seed2023.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/assmax_seed2021.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/assmax_seed2022.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/assmax_seed2023.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/diffmax_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/diffmax_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/diffmax_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/entmax15_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/entmax15_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/entmax15_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/harmonic_owl_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/harmonic_owl_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/harmonic_owl_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_exp_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_exp_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_exp_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_heavy_seed2021.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_heavy_seed2022.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_heavy_seed2023.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_learnable_seed2021.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_learnable_seed2022.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_learnable_seed2023.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_sparse_seed2021.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_sparse_seed2022.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/shrinkmax_sparse_seed2023.pt",
+      "size_mb": 5.148,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/softmax_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/softmax_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/softmax_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparse_owl_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparse_owl_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparse_owl_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparsemax_seed2021.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparsemax_seed2022.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/sparsemax_seed2023.pt",
+      "size_mb": 5.147,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/tsallis1d_temp_seed2021.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/tsallis1d_temp_seed2022.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/mqmtar/tsallis1d_temp_seed2023.pt",
+      "size_mb": 5.149,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/asentmax_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/asentmax_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/asentmax_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/assmax_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/assmax_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/assmax_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/cbas_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/cbas_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/cbas_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/diffmax_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/diffmax_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/diffmax_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/entmax15_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/entmax15_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/entmax15_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/harmonic_owl_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/harmonic_owl_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/harmonic_owl_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_exp_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_exp_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_exp_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_heavy_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_heavy_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_heavy_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_learnable_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_learnable_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_learnable_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_sparse_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_sparse_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/shrinkmax_sparse_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softmax_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softmax_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softmax_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softpick_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softpick_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/softpick_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparse_owl_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparse_owl_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparse_owl_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparsemax_seed2021.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparsemax_seed2022.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/sparsemax_seed2023.pt",
+      "size_mb": 0.019,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_seed2021.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_seed2022.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_2L2H/tsallis1d_temp_seed2023.pt",
+      "size_mb": 0.021,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/asentmax_seed2021.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/asentmax_seed2022.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/asentmax_seed2023.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/assmax_seed2021.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/assmax_seed2022.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/assmax_seed2023.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/cbas_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/cbas_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/cbas_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/diffmax_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/diffmax_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/diffmax_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/entmax15_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/entmax15_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/entmax15_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/harmonic_owl_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/harmonic_owl_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/harmonic_owl_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_exp_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_exp_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_exp_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_heavy_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_heavy_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_heavy_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_learnable_seed2021.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_learnable_seed2022.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_learnable_seed2023.pt",
+      "size_mb": 0.072,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_sparse_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_sparse_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/shrinkmax_sparse_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softmax_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softmax_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softmax_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softpick_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softpick_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/softpick_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparse_owl_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparse_owl_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparse_owl_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparsemax_seed2021.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparsemax_seed2022.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/sparsemax_seed2023.pt",
+      "size_mb": 0.069,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/tsallis1d_temp_seed2021.pt",
+      "size_mb": 0.071,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/tsallis1d_temp_seed2022.pt",
+      "size_mb": 0.071,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/trigger_averaging_4L4H/tsallis1d_temp_seed2023.pt",
+      "size_mb": 0.071,
+      "exists": true
+    },
+    {
+      "path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.25_h0.25_lr0.00012_seed2021_shrinkmax_bench_0/checkpoint.pth",
+      "size_mb": 5.023,
+      "exists": true
+    },
+    {
+      "path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnsoftmax_lr0.00012_seed2022_shrinkmax_bench_0/checkpoint.pth",
+      "size_mb": 5.02,
+      "exists": true
+    },
+    {
+      "path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.25_h0.25_lr0.0005_seed2021_shrinkmax_bench_0/checkpoint.pth",
+      "size_mb": 2.115,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_asentmax_seed2021.pt",
+      "size_mb": 309.333,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_assmax_seed2021.pt",
+      "size_mb": 309.332,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_diffmax_seed2021.pt",
+      "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_entmax15_seed2021.pt",
+      "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_shrinkmax_learnable_seed2021.pt",
+      "size_mb": 309.33,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_softmax_seed2021.pt",
+      "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_softpick_seed2021.pt",
+      "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_tsallis1d_temp_seed2021.pt",
+      "size_mb": 309.329,
+      "exists": true
+    }
+  ]
+}
