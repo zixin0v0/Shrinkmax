@@ -943,3 +943,26 @@ i/kernels/ee5de2c3-ddaa-4f9c-8863-b4395217c2d2
 
 ========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=69, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=446, ckpts=276)
+[main 9eec524] feat(icml-colab): sync wave4_ws7_ws8_patchtst (WS7_WS8_PatchTST)
+ 8 files changed, 309 insertions(+), 199 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_ws7_ws8_patchtst (WS7_WS8_PatchTST)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=14, max_k=20, chunk=80
+
+========== DETACHED WAVE wave4_tsf_formal: total=141, already_done=45, pending=96 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/2 (80 tasks, start_k=14, max_k=20, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 18149, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T18:18:56Z', 'started_epoch': 1796926736.67, 'reattached': True}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=54/80 run=20 fail=0 | K=20 | GPU=100.0% VRAM=7.57/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=54/80 run=20 fail=0 | K=20 | GPU=100.0% VRAM=7.57/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=57/80 run=20 fail=0 | K=20 | GPU=100.0% VRAM=7.149/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=57/80 run=20 fail=0 | K=20 | GPU=100.0% VRAM=7.525/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=62/80 run=18 fail=0 | K=20 | GPU=100.0% VRAM=6.746/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=64/80 run=16 fail=0 | K=20 | GPU=100.0% VRAM=6.086/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=71/80 run=9 fail=0 | K=20 | GPU=100.0% VRAM=3.428/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=73/80 run=7 fail=0 | K=20 | GPU=100.0% VRAM=2.667/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=DONE | done=80/80 run=0 fail=0 | K=20 | GPU=0.0% VRAM=0.0/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 35 newly completed records locally.
+[DETACHED wave4_tsf_formal] Chunk finished with state: {'status': 'DONE', 'pid': 18149, 'exitcode': 0, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T18:18:56Z', 'finished_utc': '2026-12-10T19:07:43Z', 'wall_sec': 2927.0}
+[SYNC] Synced 132 new files (21.04 MB, parts=6) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=871.44 CU | Spent=119.39 / 500.00 CU | RemPrimary=330.61 CU | Rate=21.91 CU/hr
+[UPGRADE HANDOFF] First chunk of wave4_tsf_formal completed & synced; returning cleanly for L4 -> G4 upgrade!
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=481, ckpts=281)

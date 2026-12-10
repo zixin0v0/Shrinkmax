@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796929137.31,
-  "updated_utc": "2026-12-10T18:58:57Z",
+  "updated_epoch": 1796929716.74,
+  "updated_utc": "2026-12-10T19:08:36Z",
   "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
@@ -8,14 +8,14 @@
     "vram_total_gib": 40.0,
     "vram_frac": 0.9022,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 55.0,
+    "mem_util_pct": 50.0,
     "temperature_c": 48.0,
-    "power_draw_w": 221.32,
+    "power_draw_w": 237.18,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0955
+    "ram_frac": 0.0953
   },
   "concurrency": {
     "current_k": 3,
@@ -28,7 +28,7 @@
     "failed": 0,
     "running": 3,
     "pending": 0,
-    "elapsed_sec": 1265.5,
+    "elapsed_sec": 1844.9,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
@@ -41,15 +41,15 @@
       "label": "tsallis1d_temp_val",
       "seed": 2021,
       "pid": 1985,
-      "wall_sec": 1265.5,
+      "wall_sec": 1844.9,
       "k_launch": 3,
-      "progress_pct": 15.0,
-      "step": 732,
+      "progress_pct": 20.0,
+      "step": 976,
       "total_steps": 4883,
-      "latest_loss": 4.8328,
-      "throughput": 20016.0,
+      "latest_loss": 4.5143,
+      "throughput": 29903.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 7176.2,
+      "eta_sec": 7385.3,
       "loss_curve": [
         [
           1,
@@ -66,6 +66,10 @@
         [
           732,
           4.8328
+        ],
+        [
+          976,
+          4.5143
         ]
       ]
     },
@@ -76,15 +80,15 @@
       "label": "entmax15",
       "seed": 2021,
       "pid": 1991,
-      "wall_sec": 1264.9,
+      "wall_sec": 1844.3,
       "k_launch": 3,
-      "progress_pct": 20.0,
-      "step": 976,
+      "progress_pct": 30.0,
+      "step": 1464,
       "total_steps": 4883,
-      "latest_loss": 4.5341,
-      "throughput": 25771.0,
+      "latest_loss": 4.4167,
+      "throughput": 27438.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 5063.4,
+      "eta_sec": 4307.2,
       "loss_curve": [
         [
           1,
@@ -105,6 +109,14 @@
         [
           976,
           4.5341
+        ],
+        [
+          1220,
+          4.3946
+        ],
+        [
+          1464,
+          4.4167
         ]
       ]
     },
@@ -115,15 +127,15 @@
       "label": "assmax",
       "seed": 2021,
       "pid": 1993,
-      "wall_sec": 1264.3,
+      "wall_sec": 1843.7,
       "k_launch": 3,
-      "progress_pct": 15.0,
-      "step": 732,
+      "progress_pct": 25.0,
+      "step": 1220,
       "total_steps": 4883,
-      "latest_loss": 4.8165,
-      "throughput": 23357.0,
+      "latest_loss": 4.3695,
+      "throughput": 24811.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 7169.4,
+      "eta_sec": 5535.7,
       "loss_curve": [
         [
           1,
@@ -140,6 +152,14 @@
         [
           732,
           4.8165
+        ],
+        [
+          976,
+          4.5143
+        ],
+        [
+          1220,
+          4.3695
         ]
       ]
     }

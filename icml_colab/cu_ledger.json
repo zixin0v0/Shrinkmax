@@ -6,10 +6,10 @@
   "elastic_buffer_cu": 50.0,
   "hard_floor_balance_cu": 522.94,
   "soft_stop_balance_cu": 572.94,
-  "current_balance_cu": 875.14,
-  "cumulative_spent_cu": 117.3358,
-  "remaining_authorized_cu": 382.6642,
-  "remaining_primary_cu": 332.6642,
+  "current_balance_cu": 871.44,
+  "cumulative_spent_cu": 119.3939,
+  "remaining_authorized_cu": 380.6061,
+  "remaining_primary_cu": 330.6061,
   "sessions": [
     {
       "session_name": "shrinkmax-alg",
@@ -1308,6 +1308,808 @@
         }
       ],
       "timestamp": "2026-12-10T18:15:47Z"
+    },
+    {
+      "wave": "wave4_tsf_formal",
+      "chunk": 0,
+      "k_star": 20,
+      "jobs_per_hr": 98.4,
+      "jobs_per_cu_est": 7.99,
+      "ramp_log": [
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 68.0,
+            "power_draw_w": 69.8,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3768,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 80.0,
+            "power_draw_w": 71.58,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3792,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.1,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3797,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.67,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3793,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 21.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 71.03,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3793,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.409,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2405,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.64,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3794,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 4.898,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2178,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 75.0,
+            "power_draw_w": 72.26,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3452,
+          "window_jph": 16.99,
+          "jobs_per_cu_est": 1.38,
+          "action": "HOLD"
+        },
+        {
+          "k": 14,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.002,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2224,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.02,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3591,
+          "window_jph": 29.74,
+          "jobs_per_cu_est": 2.41,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.351,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2379,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 74.3,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.3855,
+          "window_jph": 46.27,
+          "jobs_per_cu_est": 3.76,
+          "action": "WIDEN->16"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.523,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2456,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.9,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4058,
+          "window_jph": 177.45,
+          "jobs_per_cu_est": 14.4,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.135,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2727,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.13,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.436,
+          "window_jph": 118.6,
+          "jobs_per_cu_est": 9.63,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.1,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2712,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.53,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.436,
+          "window_jph": 138.32,
+          "jobs_per_cu_est": 11.23,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.1,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2712,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.32,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4362,
+          "window_jph": 103.84,
+          "jobs_per_cu_est": 8.43,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.1,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2712,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.66,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.437,
+          "window_jph": 83.11,
+          "jobs_per_cu_est": 6.75,
+          "action": "HOLD"
+        },
+        {
+          "k": 16,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.1,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2712,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.77,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4366,
+          "window_jph": 69.3,
+          "jobs_per_cu_est": 5.62,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.115,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2719,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.79,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4344,
+          "window_jph": 76.37,
+          "jobs_per_cu_est": 6.2,
+          "action": "WIDEN->18"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.693,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2976,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 25.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.18,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4705,
+          "window_jph": 59.16,
+          "jobs_per_cu_est": 4.8,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.914,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3074,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.8,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4838,
+          "window_jph": 59.28,
+          "jobs_per_cu_est": 4.81,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.875,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3056,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 25.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 70.82,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4843,
+          "window_jph": 59.36,
+          "jobs_per_cu_est": 4.82,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.938,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3084,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.99,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4838,
+          "window_jph": 59.38,
+          "jobs_per_cu_est": 4.82,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.552,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2913,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.81,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.468,
+          "window_jph": 59.39,
+          "jobs_per_cu_est": 4.82,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.55,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2912,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 26.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.96,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4648,
+          "window_jph": 69.31,
+          "jobs_per_cu_est": 5.63,
+          "action": "HOLD"
+        },
+        {
+          "k": 18,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 6.975,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3101,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 71.92,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4868,
+          "window_jph": 67.91,
+          "jobs_per_cu_est": 5.51,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 5.994,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.2665,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.26,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.4283,
+          "window_jph": 89.13,
+          "jobs_per_cu_est": 7.23,
+          "action": "WIDEN->20"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.822,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3477,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 28.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.88,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5419,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.822,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3477,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 28.0,
+            "temperature_c": 75.0,
+            "power_draw_w": 72.4,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5438,
+          "window_jph": 0.0,
+          "jobs_per_cu_est": null,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.863,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3496,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 26.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.75,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.544,
+          "window_jph": 39.49,
+          "jobs_per_cu_est": 3.21,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.936,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3528,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.9,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5407,
+          "window_jph": 74.1,
+          "jobs_per_cu_est": 6.01,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.565,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3363,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 73.13,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5178,
+          "window_jph": 83.05,
+          "jobs_per_cu_est": 6.74,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.949,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3534,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.11,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5369,
+          "window_jph": 89.01,
+          "jobs_per_cu_est": 7.22,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.949,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3534,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 25.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 70.18,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.537,
+          "window_jph": 76.32,
+          "jobs_per_cu_est": 6.19,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.366,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3275,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 27.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 73.66,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5045,
+          "window_jph": 103.87,
+          "jobs_per_cu_est": 8.43,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.871,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3499,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 70.54,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5346,
+          "window_jph": 59.52,
+          "jobs_per_cu_est": 4.83,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.818,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3476,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 73.0,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5298,
+          "window_jph": 89.21,
+          "jobs_per_cu_est": 7.24,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.429,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3303,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.85,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5119,
+          "window_jph": 79.28,
+          "jobs_per_cu_est": 6.44,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.799,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3467,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 71.68,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.53,
+          "window_jph": 59.48,
+          "jobs_per_cu_est": 4.83,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.664,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3407,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 23.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.54,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5254,
+          "window_jph": 106.93,
+          "jobs_per_cu_est": 8.68,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.6,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3378,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 70.63,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.527,
+          "window_jph": 89.12,
+          "jobs_per_cu_est": 7.23,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.167,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3186,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.51,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5073,
+          "window_jph": 93.37,
+          "jobs_per_cu_est": 7.58,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.57,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3365,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 24.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 71.32,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5286,
+          "window_jph": 59.54,
+          "jobs_per_cu_est": 4.83,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.57,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3365,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 25.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 72.34,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5288,
+          "window_jph": 29.75,
+          "jobs_per_cu_est": 2.41,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.57,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3365,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 71.48,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5288,
+          "window_jph": 19.82,
+          "jobs_per_cu_est": 1.61,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.149,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3178,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 26.0,
+            "temperature_c": 77.0,
+            "power_draw_w": 72.04,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5163,
+          "window_jph": 59.44,
+          "jobs_per_cu_est": 4.82,
+          "action": "HOLD"
+        },
+        {
+          "k": 20,
+          "telemetry": {
+            "gpu_name": "NVIDIA L4",
+            "vram_used_gib": 7.525,
+            "vram_total_gib": 22.494,
+            "vram_frac": 0.3345,
+            "gpu_util_pct": 100.0,
+            "mem_util_pct": 22.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 71.94,
+            "power_limit_w": 72.0
+          },
+          "ram_frac": 0.5342,
+          "window_jph": 47.55,
+          "jobs_per_cu_est": 3.86,
+          "action": "HOLD"
+        }
+      ],
+      "timestamp": "2026-12-10T19:09:11Z"
     }
   ],
   "snapshots": [
@@ -9554,11 +10356,273 @@
       "active_assignments": 3,
       "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
       "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T18:59:16Z",
+      "epoch_sec": 1796929156.67,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T18:59:24Z",
+      "epoch_sec": 1796929164.95,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T18:59:32Z",
+      "epoch_sec": 1796929172.82,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:00:29Z",
+      "epoch_sec": 1796929229.82,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:00:47Z",
+      "epoch_sec": 1796929247.92,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:01:09Z",
+      "epoch_sec": 1796929269.43,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:01:21Z",
+      "epoch_sec": 1796929281.35,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:02:01Z",
+      "epoch_sec": 1796929321.58,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:02:24Z",
+      "epoch_sec": 1796929344.01,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:02:34Z",
+      "epoch_sec": 1796929354.04,
+      "balance_cu": 875.14,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 875.14 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:02:53Z",
+      "epoch_sec": 1796929373.79,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:03:41Z",
+      "epoch_sec": 1796929421.39,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:03:44Z",
+      "epoch_sec": 1796929424.05,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:04:01Z",
+      "epoch_sec": 1796929441.31,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:04:33Z",
+      "epoch_sec": 1796929473.95,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:04:34Z",
+      "epoch_sec": 1796929474.33,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:05:24Z",
+      "epoch_sec": 1796929524.75,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:05:25Z",
+      "epoch_sec": 1796929525.48,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:05:37Z",
+      "epoch_sec": 1796929537.21,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:06:15Z",
+      "epoch_sec": 1796929575.07,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:06:17Z",
+      "epoch_sec": 1796929577.96,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:07:05Z",
+      "epoch_sec": 1796929625.22,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:07:09Z",
+      "epoch_sec": 1796929629.1,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:07:14Z",
+      "epoch_sec": 1796929634.52,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:07:55Z",
+      "epoch_sec": 1796929675.87,
+      "balance_cu": 873.3,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 873.30 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:08:46Z",
+      "epoch_sec": 1796929726.48,
+      "balance_cu": 871.44,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 871.44 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:08:51Z",
+      "epoch_sec": 1796929731.44,
+      "balance_cu": 871.44,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 871.44 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-10T19:08:54Z",
+      "epoch_sec": 1796929734.27,
+      "balance_cu": 871.44,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 871.44 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-10T19:09:11Z",
+      "epoch_sec": 1796929751.66,
+      "balance_cu": 871.44,
+      "usage_rate_cu_per_hr": 21.91,
+      "active_assignments": 3,
+      "raw": "Current balance: 871.44 compute units\nUsage rate: 21.91/hr\nActive assignments: 3",
+      "note": "detached_wave:wave4_tsf_formal:chunk0",
+      "workstream": "WS4_PatchTST"
     }
   ],
   "current_rate_cu_per_hr": 21.91,
   "active_assignments": 3,
-  "last_updated": "2026-12-10T18:59:10Z",
-  "account_total_spent_cu": 147.8,
-  "shrinkmax_attributed_spent_cu": 117.3358
+  "last_updated": "2026-12-10T19:09:11Z",
+  "account_total_spent_cu": 151.5,
+  "shrinkmax_attributed_spent_cu": 119.3939
 }

@@ -373,3 +373,14 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
 [POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
 [POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[RESUME-SYNC] Synced 2 in-progress LM resume checkpoint(s) from shrinkmax-lm-hi
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/3 run=3 fail=0 | K=3 | GPU=100.0% VRAM=36.088/40.0G

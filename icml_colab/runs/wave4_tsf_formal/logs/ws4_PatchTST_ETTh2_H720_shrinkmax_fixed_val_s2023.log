@@ -1,0 +1,118 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh2_96_720Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2023
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         shrinkmax           Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.00012             
+  Des:                icml_8994f03d       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.75_a2.0_h1.0_lr0.00012_seed2023_icml_8994f03d_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.8333206
+	speed: 0.1939s/iter; left time: 1880.6346s
+	iters: 200, epoch: 1 | loss: 1.3777460
+	speed: 0.1437s/iter; left time: 1379.8348s
+	iters: 300, epoch: 1 | loss: 0.6343766
+	speed: 0.1385s/iter; left time: 1316.2687s
+	iters: 400, epoch: 1 | loss: 0.7896437
+	speed: 0.1234s/iter; left time: 1159.7083s
+Epoch: 1 cost time: 71.61004424095154
+Epoch: 1, Steps: 490 | Train Loss: 0.7784817 Vali Loss: 0.7439995 Test Loss: 1.0102080
+Validation loss decreased (inf --> 0.744000).  Saving model ...
+Updating learning rate to 0.00012
+	iters: 100, epoch: 2 | loss: 0.4353937
+	speed: 0.6522s/iter; left time: 6007.3194s
+	iters: 200, epoch: 2 | loss: 1.2040020
+	speed: 0.1622s/iter; left time: 1477.7447s
+	iters: 300, epoch: 2 | loss: 0.8292186
+	speed: 0.1620s/iter; left time: 1459.5243s
+	iters: 400, epoch: 2 | loss: 0.5040921
+	speed: 0.1394s/iter; left time: 1242.5299s
+Epoch: 2 cost time: 75.26010608673096
+Epoch: 2, Steps: 490 | Train Loss: 0.7232849 Vali Loss: 0.6474838 Test Loss: 0.8604940
+Validation loss decreased (0.744000 --> 0.647484).  Saving model ...
+Updating learning rate to 0.00012
+	iters: 100, epoch: 3 | loss: 0.7645534
+	speed: 0.6767s/iter; left time: 5901.8099s
+	iters: 200, epoch: 3 | loss: 0.6632352
+	speed: 0.1822s/iter; left time: 1570.3219s
+	iters: 300, epoch: 3 | loss: 0.6993564
+	speed: 0.1731s/iter; left time: 1475.3589s
+	iters: 400, epoch: 3 | loss: 1.0116231
+	speed: 0.1615s/iter; left time: 1360.3723s
+Epoch: 3 cost time: 84.21927547454834
+Epoch: 3, Steps: 490 | Train Loss: 0.6965943 Vali Loss: 0.7494806 Test Loss: 1.0768637
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00012
+	iters: 100, epoch: 4 | loss: 0.7395774
+	speed: 0.5716s/iter; left time: 4705.0034s
+	iters: 200, epoch: 4 | loss: 1.2473178
+	speed: 0.2000s/iter; left time: 1626.3612s
+	iters: 300, epoch: 4 | loss: 0.4181883
+	speed: 0.1949s/iter; left time: 1565.4828s
+	iters: 400, epoch: 4 | loss: 0.3932922
+	speed: 0.1931s/iter; left time: 1531.3222s
+Epoch: 4 cost time: 93.78994226455688
+Epoch: 4, Steps: 490 | Train Loss: 0.6803815 Vali Loss: 0.7558226 Test Loss: 1.0552282
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00010800000000000001
+	iters: 100, epoch: 5 | loss: 0.4388812
+	speed: 0.6542s/iter; left time: 5064.1567s
+	iters: 200, epoch: 5 | loss: 0.7845927
+	speed: 0.1958s/iter; left time: 1496.4104s
+	iters: 300, epoch: 5 | loss: 1.0917864
+	speed: 0.1959s/iter; left time: 1477.2068s
+	iters: 400, epoch: 5 | loss: 0.3228282
+	speed: 0.1904s/iter; left time: 1416.4655s
+Epoch: 5 cost time: 93.6403157711029
+Epoch: 5, Steps: 490 | Train Loss: 0.6651373 Vali Loss: 0.8588100 Test Loss: 1.0998050
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=5 | avg_sec_per_epoch=83.704 | peak_vram_gib=0.1602
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.75_a2.0_h1.0_lr0.00012_seed2023_icml_8994f03d_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 720, 7) (2161, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse:0.8595682382583618, mae:0.6569616198539734, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2023/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl720_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.75_a2.0_h1.0_lr0.00012_seed2023_icml_8994f03d_0

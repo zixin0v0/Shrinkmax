@@ -1,0 +1,114 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh2_96_96Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2021
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         tsallis1d_temp      Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.00012             
+  Des:                icml_706ee70d       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.5_it0.5_lr0.00012_seed2021_icml_706ee70d_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4301289
+	speed: 0.1786s/iter; left time: 1871.6085s
+	iters: 200, epoch: 1 | loss: 0.9044749
+	speed: 0.1398s/iter; left time: 1450.9071s
+	iters: 300, epoch: 1 | loss: 0.3815556
+	speed: 0.1422s/iter; left time: 1462.1639s
+	iters: 400, epoch: 1 | loss: 0.4767061
+	speed: 0.1370s/iter; left time: 1394.9673s
+	iters: 500, epoch: 1 | loss: 0.3133107
+	speed: 0.1271s/iter; left time: 1281.0080s
+Epoch: 1 cost time: 76.21736335754395
+Epoch: 1, Steps: 529 | Train Loss: 0.5263004 Vali Loss: 0.2480473 Test Loss: 0.3683879
+Validation loss decreased (inf --> 0.248047).  Saving model ...
+Updating learning rate to 0.00012
+	iters: 100, epoch: 2 | loss: 1.0120685
+	speed: 0.4102s/iter; left time: 4082.3041s
+	iters: 200, epoch: 2 | loss: 0.3743759
+	speed: 0.1339s/iter; left time: 1319.1060s
+	iters: 300, epoch: 2 | loss: 0.4010257
+	speed: 0.1437s/iter; left time: 1401.7382s
+	iters: 400, epoch: 2 | loss: 0.4962035
+	speed: 0.1397s/iter; left time: 1348.6822s
+	iters: 500, epoch: 2 | loss: 0.4235261
+	speed: 0.1292s/iter; left time: 1233.7771s
+Epoch: 2 cost time: 70.52690005302429
+Epoch: 2, Steps: 529 | Train Loss: 0.4470861 Vali Loss: 0.2781398 Test Loss: 0.4757651
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.00012
+	iters: 100, epoch: 3 | loss: 0.6285344
+	speed: 0.4413s/iter; left time: 4158.2688s
+	iters: 200, epoch: 3 | loss: 0.3780290
+	speed: 0.1178s/iter; left time: 1098.4716s
+	iters: 300, epoch: 3 | loss: 0.2355922
+	speed: 0.1326s/iter; left time: 1222.7088s
+	iters: 400, epoch: 3 | loss: 0.2810025
+	speed: 0.1382s/iter; left time: 1261.1307s
+	iters: 500, epoch: 3 | loss: 0.5654066
+	speed: 0.1309s/iter; left time: 1181.1967s
+Epoch: 3 cost time: 67.24621224403381
+Epoch: 3, Steps: 529 | Train Loss: 0.4224467 Vali Loss: 0.2610096 Test Loss: 0.3477978
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00012
+	iters: 100, epoch: 4 | loss: 0.3870213
+	speed: 0.4777s/iter; left time: 4248.8076s
+	iters: 200, epoch: 4 | loss: 0.5763173
+	speed: 0.1219s/iter; left time: 1071.7285s
+	iters: 300, epoch: 4 | loss: 0.6125297
+	speed: 0.1167s/iter; left time: 1014.7608s
+	iters: 400, epoch: 4 | loss: 0.3325462
+	speed: 0.1237s/iter; left time: 1063.0182s
+	iters: 500, epoch: 4 | loss: 0.4653720
+	speed: 0.1227s/iter; left time: 1042.4461s
+Epoch: 4 cost time: 64.86588644981384
+Epoch: 4, Steps: 529 | Train Loss: 0.4049420 Vali Loss: 0.2976380 Test Loss: 0.4134033
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=4 | avg_sec_per_epoch=69.714 | peak_vram_gib=0.1163
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.5_it0.5_lr0.00012_seed2021_icml_706ee70d_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse:0.3697500228881836, mae:0.4134540259838104, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2021/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.5_it0.5_lr0.00012_seed2021_icml_706ee70d_0
