@@ -423,3 +423,8 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 
 [LM-CTRL lm51m_formal_fast] lm51m:shrinkmax_2d still tuning (<9/9); filtering to zero-leakage independent tasks!
 [LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA A100-SXM4-40GB (40.0GiB) heavy=False -> mb=16, ga=4 (eff=64), K=3..3, chunk=3
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=8, already_done=0, pending=8 ==========

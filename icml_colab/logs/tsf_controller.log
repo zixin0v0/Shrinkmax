@@ -1262,3 +1262,14 @@ STDERR:
 
 ========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=544, ckpts=282)
+[main 31f3cf3] feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+ 18 files changed, 3035 insertions(+), 2318 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (75%)
+ rewrite icml_colab/live_telemetry.json (60%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (75%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm-hi.json (61%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_timebridge_etth1 (WS4_TimeBridge_ETTh1)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB, 48CPU) -> start_k=20, max_k=24, chunk=80
+
+========== DETACHED WAVE wave4_tsf_formal: total=69, already_done=69, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=544, ckpts=282)
