@@ -259,8 +259,8 @@ print(verify.stdout.strip(), flush=True)
 
 
 def sync_results_from_remote(session_name: str, remote_rel_paths: list[str], local_extract_root: Path = REPO_ROOT) -> int:
-    """Incrementally pack only NEW/changed remote paths (skipping already-synced .pt/.pth weights), download, and extract locally."""
-    # Collect already-synced checkpoint paths locally so we never re-download 100-320MB weights!
+    """Incrementally pack only NEW/changed remote paths (skipping already-synced .pt/.pth weights),
+    split into <=35MB chunks if large so proxy TCP never drops, download with retry, and extract locally."""
     existing_ckpts: list[str] = []
     for r in remote_rel_paths:
         lp = local_extract_root / r
@@ -270,13 +270,18 @@ def sync_results_from_remote(session_name: str, remote_rel_paths: list[str], loc
                     existing_ckpts.append(str(f.relative_to(local_extract_root)))
 
     pack_py = f"""
-import json, tarfile
+import glob, json, os, tarfile
 from pathlib import Path
 
 base = Path("/content/workplace/a-Diffmax")
 rels = {json.dumps(remote_rel_paths)}
 skip_set = set({json.dumps(existing_ckpts)})
 out_tar = Path("/content/sync_bundle.tar.gz")
+for old_p in glob.glob("/content/sync_part_*"):
+    try:
+        os.remove(old_p)
+    except OSError:
+        pass
 count = 0
 with tarfile.open(out_tar, "w:gz") as tf:
     for r in rels:
@@ -294,24 +299,65 @@ with tarfile.open(out_tar, "w:gz") as tf:
                         continue
                     tf.add(f, arcname=rel_s)
                     count += 1
-print("SYNC_PACK_COUNT:" + str(count))
+size_bytes = out_tar.stat().st_size if out_tar.exists() else 0
+chunk_size = 35 * 1024 * 1024
+parts = []
+if count > 0 and size_bytes > chunk_size:
+    with out_tar.open("rb") as rf:
+        idx = 0
+        while True:
+            buf = rf.read(chunk_size)
+            if not buf:
+                break
+            pname = f"/content/sync_part_{{idx:03d}}"
+            Path(pname).write_bytes(buf)
+            parts.append(pname)
+            idx += 1
+print("SYNC_META:" + json.dumps({{"count": count, "size_bytes": size_bytes, "parts": parts}}))
 """
     proc = colab_cmd(["exec", "-s", session_name, "--timeout", "300"], input_text=pack_py, timeout=360)
-    count = 0
+    meta = {"count": 0, "size_bytes": 0, "parts": []}
     for line in proc.stdout.splitlines():
-        if line.startswith("SYNC_PACK_COUNT:"):
-            count = int(line.split(":")[1].strip())
+        if line.startswith("SYNC_META:"):
+            meta = json.loads(line[len("SYNC_META:"):])
+    count = int(meta["count"])
     if count == 0:
         print("[SYNC] No new files matched for sync.", flush=True)
         return 0
 
     local_tar = ICML_DIR / f"sync_bundle_{session_name}.tar.gz"
-    colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=1800)
+    parts = meta.get("parts") or []
+    if parts:
+        with local_tar.open("wb") as wf:
+            for idx, rpart in enumerate(parts):
+                lpart = ICML_DIR / f"sync_part_{session_name}_{idx:03d}"
+                for attempt in range(1, 5):
+                    try:
+                        colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=420, retries=2)
+                        break
+                    except Exception as e:
+                        if attempt == 4:
+                            raise
+                        print(f"[SYNC RETRY {attempt}/4] part {idx}: {e}", flush=True)
+                        time.sleep(5 * attempt)
+                wf.write(lpart.read_bytes())
+                lpart.unlink(missing_ok=True)
+    else:
+        for attempt in range(1, 5):
+            try:
+                colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=600, retries=2)
+                break
+            except Exception as e:
+                if attempt == 4:
+                    raise
+                print(f"[SYNC RETRY {attempt}/4] bundle: {e}", flush=True)
+                time.sleep(5 * attempt)
+
     with tarfile.open(local_tar, "r:gz") as tf:
         tf.extractall(local_extract_root)
     size_mb = local_tar.stat().st_size / (1024 * 1024)
     local_tar.unlink(missing_ok=True)
-    print(f"[SYNC] Synced {count} new files ({size_mb:.2f} MB) -> {local_extract_root}", flush=True)
+    print(f"[SYNC] Synced {count} new files ({size_mb:.2f} MB, parts={len(parts) or 1}) -> {local_extract_root}", flush=True)
     return count
 
 
