@@ -1,6 +1,6 @@
 {
-  "status": "STARTING",
-  "started_at": "2026-12-10T14:13:20Z",
+  "status": "RUNNING",
+  "started_at": "2026-12-10T14:38:44Z",
   "active_session": "shrinkmax-alg",
   "planned_waves": [
     "wave3_tsf_val",
@@ -10,8 +10,19 @@
     "wave4_ws7_ws8_transformer",
     "wave4_ws4_transformer"
   ],
-  "current_wave": null,
-  "completed_waves": [],
+  "current_wave": "wave4_tsf_formal",
+  "completed_waves": [
+    {
+      "wave": "wave4_tsf_formal",
+      "finished_at": "2026-12-10T14:44:23Z",
+      "result": {
+        "wave": "wave4_tsf_formal",
+        "completed_new": 0,
+        "skipped": 36,
+        "budget_stopped": false
+      }
+    }
+  ],
   "gpu_preference": [
     "L4",
     "G4",
@@ -22,7 +33,7 @@
   "last_error": null,
   "log_file": "icml_colab/logs/tsf_controller.log",
   "tmux_session": "shrinkmax-train",
-  "updated_at": "2026-12-10T14:13:20Z",
-  "updated_epoch": 1796912000.71,
-  "pid": 2138934
+  "updated_at": "2026-12-10T14:44:23Z",
+  "updated_epoch": 1796913863.11,
+  "pid": 2150820
 }

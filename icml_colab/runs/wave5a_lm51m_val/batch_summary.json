@@ -1,12 +1,12 @@
 {
-  "batch_file": "/content/chunk_wave5a_lm51m_val_20.json",
-  "completed": 10,
+  "batch_file": "/content/chunk_wave5a_lm51m_val_0.json",
+  "completed": 8,
   "failed": 0,
   "k_star": 1,
   "best_k": 1,
-  "total_wall_sec": 4101.66,
-  "jobs_per_hr": 8.78,
-  "jobs_per_cu_est": 0.71,
+  "total_wall_sec": 9285.28,
+  "jobs_per_hr": 3.1,
+  "jobs_per_cu_est": 0.21,
   "ramp_log": [],
   "failures": []
 }

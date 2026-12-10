@@ -1,0 +1,12 @@
+{
+  "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
+  "completed": 1,
+  "failed": 0,
+  "k_star": 1,
+  "best_k": 2,
+  "total_wall_sec": 1807.14,
+  "jobs_per_hr": 1.99,
+  "jobs_per_cu_est": 0.16,
+  "ramp_log": [],
+  "failures": []
+}

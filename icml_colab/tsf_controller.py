@@ -218,10 +218,10 @@ def main() -> None:
                 base_l4_start_k=5, base_l4_max_k=6, is_heavy_vram=True,
                 workstream_tag="WS3_tsf", sync_checkpoints=False, chunk_size=30,
             )
-        colab_ops.sync_results_from_remote(args.session, ["icml_colab/runs/wave3_tsf_val"], REPO_ROOT)
-        tsf_sel = orchestrator.select_val_winners("tsf_", higher_is_better=False)
-        print("[WS3-TSF] Locked all val winners (zero test leakage):", json.dumps({k: v["selected_params"] for k, v in tsf_sel.items()}, indent=2), flush=True)
-        orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)")
+            colab_ops.sync_results_from_remote(args.session, ["icml_colab/runs/wave3_tsf_val"], REPO_ROOT)
+            tsf_sel = orchestrator.select_val_winners("tsf_", higher_is_better=False)
+            print("[WS3-TSF] Locked all val winners (zero test leakage):", json.dumps({k: v["selected_params"] for k, v in tsf_sel.items()}, indent=2), flush=True)
+            orchestrator.git_checkpoint_push("feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)")
 
         # 2. Run all backbone-grouped Wave 4 TSF groups (WS4 + WS7-TSF + WS8-TSF)
         groups = orchestrator.build_wave4_grouped_specs()

@@ -1,127 +1,189 @@
 {
-  "updated_epoch": 1796911184.16,
-  "updated_utc": "2026-12-10T13:59:44Z",
+  "updated_epoch": 1796913855.29,
+  "updated_utc": "2026-12-10T14:44:15Z",
   "batch_name": "chunk_wave5a_lm51m_val_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 0.006,
+    "vram_used_gib": 34.335,
     "vram_total_gib": 40.0,
-    "vram_frac": 0.0001,
+    "vram_frac": 0.8584,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 3.0,
-    "temperature_c": 46.0,
-    "power_draw_w": 82.71,
+    "mem_util_pct": 25.0,
+    "temperature_c": 51.0,
+    "power_draw_w": 199.98,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0299
+    "ram_frac": 0.0643
   },
   "concurrency": {
-    "current_k": 1,
-    "max_k": 1,
-    "active_workers": 0
+    "current_k": 2,
+    "max_k": 2,
+    "active_workers": 2
   },
   "batch_progress": {
-    "total": 10,
-    "completed": 8,
+    "total": 4,
+    "completed": 0,
     "failed": 0,
-    "running": 0,
+    "running": 2,
     "pending": 2,
-    "elapsed_sec": 9285.2,
-    "jobs_per_hr": 3.1,
-    "jobs_per_cu_est": 0.21,
-    "eta_sec": 2322.6
+    "elapsed_sec": 1707.1,
+    "jobs_per_hr": 0.0,
+    "jobs_per_cu_est": 0.0,
+    "eta_sec": null
   },
-  "active_processes": [],
-  "recent_completed": [
+  "active_processes": [
     {
-      "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h0.25_s2021",
+      "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
       "workstream": "WS3",
       "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a0.75_h0.25_s2021",
+      "label": "ws3_lm51m_sfix_b0.75_a2.0_h0.25_s2021",
       "seed": 2021,
-      "wall_sec": 1189.0,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 223.8041,
-      "k": 1
+      "pid": 87041,
+      "wall_sec": 1707.1,
+      "k_launch": 2,
+      "progress_pct": 63.9,
+      "step": 390,
+      "total_steps": 610,
+      "latest_loss": 6.0017,
+      "throughput": 7915.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 963.0,
+      "loss_curve": [
+        [
+          1,
+          10.9297
+        ],
+        [
+          30,
+          8.4994
+        ],
+        [
+          60,
+          7.6781
+        ],
+        [
+          90,
+          7.48
+        ],
+        [
+          120,
+          7.2451
+        ],
+        [
+          150,
+          6.875
+        ],
+        [
+          180,
+          6.631
+        ],
+        [
+          210,
+          6.5824
+        ],
+        [
+          240,
+          6.3536
+        ],
+        [
+          270,
+          6.3193
+        ],
+        [
+          300,
+          6.1962
+        ],
+        [
+          330,
+          6.1855
+        ],
+        [
+          360,
+          6.0461
+        ],
+        [
+          390,
+          6.0017
+        ]
+      ]
     },
     {
-      "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h0.5_s2021",
+      "run_id": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
       "workstream": "WS3",
       "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a0.75_h0.5_s2021",
+      "label": "ws3_lm51m_sfix_b0.75_a2.0_h1.0_s2021",
       "seed": 2021,
-      "wall_sec": 1183.0,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 223.2218,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a0.75_h1.0_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a0.75_h1.0_s2021",
-      "seed": 2021,
-      "wall_sec": 1184.4,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 220.4242,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a1.0_h0.25_s2021",
-      "seed": 2021,
-      "wall_sec": 1148.3,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 150.8526,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h0.5_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a1.0_h0.5_s2021",
-      "seed": 2021,
-      "wall_sec": 1142.1,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 154.3685,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a1.0_h1.0_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a1.0_h1.0_s2021",
-      "seed": 2021,
-      "wall_sec": 1136.1,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 154.4991,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021",
-      "seed": 2021,
-      "wall_sec": 1151.2,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 164.161,
-      "k": 1
-    },
-    {
-      "run_id": "ws3_lm51m_sfix_b0.5_a1.5_h0.5_s2021",
-      "workstream": "WS3",
-      "kind": "lm",
-      "label": "ws3_lm51m_sfix_b0.5_a1.5_h0.5_s2021",
-      "seed": 2021,
-      "wall_sec": 1151.2,
-      "val_metric_name": "val_ppl",
-      "val_metric_value": 170.4733,
-      "k": 1
+      "pid": 87043,
+      "wall_sec": 1706.5,
+      "k_launch": 2,
+      "progress_pct": 63.9,
+      "step": 390,
+      "total_steps": 610,
+      "latest_loss": 5.8067,
+      "throughput": 7915.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 962.6,
+      "loss_curve": [
+        [
+          1,
+          10.9324
+        ],
+        [
+          30,
+          8.1709
+        ],
+        [
+          60,
+          7.4664
+        ],
+        [
+          90,
+          7.1352
+        ],
+        [
+          120,
+          6.831
+        ],
+        [
+          150,
+          6.5653
+        ],
+        [
+          180,
+          6.389
+        ],
+        [
+          210,
+          6.3851
+        ],
+        [
+          240,
+          6.1803
+        ],
+        [
+          270,
+          6.1348
+        ],
+        [
+          300,
+          6.0176
+        ],
+        [
+          330,
+          6.0002
+        ],
+        [
+          360,
+          5.8488
+        ],
+        [
+          390,
+          5.8067
+        ]
+      ]
     }
-  ]
+  ],
+  "recent_completed": []
 }

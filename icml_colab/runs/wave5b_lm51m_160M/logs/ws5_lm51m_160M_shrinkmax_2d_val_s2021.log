@@ -1,0 +1,2 @@
+[LM 60m N=512 shrinkmax_learnable] step 1/4883 | loss=10.9321 | gnorm=4.499 | tok/s/gpu=7,740
+[LM 60m N=512 shrinkmax_learnable] step 244/4883 | loss=6.1320 | gnorm=0.544 | tok/s/gpu=17,087

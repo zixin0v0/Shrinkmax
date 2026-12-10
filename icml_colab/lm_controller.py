@@ -80,8 +80,8 @@ def choose_lm_packing(tier: str, is_shrinkmax_heavy: bool, vram_gib: float) -> t
                 return 16, 4, 4, 5
             elif vram_gib >= 75.0:    # H100 / A100-80GB: mb=16 (~15.2G) x K=4 = 60.8 GiB (76% VRAM!)
                 return 16, 4, 4, 4
-            elif vram_gib >= 38.0:    # A100-40GB: mb=16 (~15.2G) x K=2 = 30.4 GiB (76% VRAM!)
-                return 16, 4, 2, 2
+            elif vram_gib >= 38.0:    # A100-40GB: empirically verified mb=32 K=1 (29.4G/73.5% VRAM) -> 17.85k tok/s beats mb=16 K=2 (34.3G) -> 15.84k tok/s (+12.6% output/CU!)
+                return 32, 2, 1, 1
             else:                     # L4 22.5GB: mb=8 (~8.0G) x K=2 = 16.0 GiB (71% VRAM!)
                 return 8, 8, 2, 2
         else:
@@ -183,6 +183,42 @@ def run_lm_subwave(
     return {"wave": wave_name, "completed_new": 0}
 
 
+def wait_for_inflight_lm(session_name: str, wave_name: str) -> None:
+    """Attach cleanly to an already-running detached LM batch on the VM without interrupting it."""
+    remote_dir = f"/content/workplace/a-Diffmax/icml_colab/runs/{wave_name}"
+    poll = colab_ops.poll_remote_batch(session_name, remote_dir)
+    if not poll["vm_alive"]:
+        return
+    st = poll.get("state") or {}
+    if st.get("status") != "RUNNING":
+        return
+    print(f"[ATTACH-LM] Re-attaching to in-flight detached {wave_name} (pid={st.get('pid')}) on {session_name}...", flush=True)
+    last_sync_ts = time.time()
+    while True:
+        time.sleep(45)
+        poll = colab_ops.poll_remote_batch(session_name, remote_dir)
+        if not poll["vm_alive"]:
+            raise RuntimeError(f"VM_RECLAIMED during attached {wave_name}")
+        st = poll.get("state") or {}
+        tel = poll.get("telemetry") or {}
+        bp = tel.get("batch_progress") or {}
+        gpu = tel.get("gpu") or {}
+        print(
+            f"[ATTACH-POLL {session_name}/{wave_name}] st={st.get('status')} | "
+            f"done={bp.get('completed','?')}/{bp.get('total','?')} run={bp.get('running','?')} | "
+            f"VRAM={gpu.get('vram_used_gib','?')}/{gpu.get('vram_total_gib','?')}G",
+            flush=True,
+        )
+        if time.time() - last_sync_ts >= 480:
+            colab_ops.merge_remote_completed(session_name, wave_name)
+            last_sync_ts = time.time()
+        if st.get("status") in ("DONE", "FAILED", "CRASHED_OR_EXITED"):
+            break
+    colab_ops.merge_remote_completed(session_name, wave_name)
+    colab_ops.sync_results_from_remote(session_name, [f"icml_colab/runs/{wave_name}"], REPO_ROOT)
+    print(f"[ATTACH-LM] Attached {wave_name} batch completed and synced.", flush=True)
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--session", default="shrinkmax-lm")
@@ -191,7 +227,8 @@ def main() -> None:
     p.add_argument("--val_steps", type=int, default=610)
     p.add_argument("--lm51m_steps", type=int, default=4883)
     p.add_argument("--lm124m_steps", type=int, default=11900)
-    p.add_argument("--stop_when_done", action="store_true", default=True)
+    p.add_argument("--stop_when_done", action="store_true", default=False)
+    p.add_argument("--handoff_peer", default="4141c619-30d6-4c78-9411-a7894005a4f1")
     args = p.parse_args()
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -233,6 +270,7 @@ def main() -> None:
             write_state(state)
 
             if stg == "lm51m_val":
+                wait_for_inflight_lm(args.session, "wave5a_lm51m_val")
                 tasks = lm_scheduler.build_wave5a_lm51m_val_tuning(args.val_steps)
                 # Ensure all 30/30 complete cleanly
                 for _pass in range(3):
@@ -345,7 +383,19 @@ def main() -> None:
         write_state(state)
         print(f"[LM-CTRL FATAL] {state['last_error']}", flush=True)
     finally:
-        if args.stop_when_done:
+        if args.handoff_peer:
+            handoff_file = ICML_DIR / "A100_READY_FOR_HANDOFF.json"
+            handoff_file.write_text(json.dumps({
+                "ready_at": cu_ledger.utc_now(),
+                "session_name": args.session,
+                "gpu_tier": state.get("gpu_tier"),
+                "hw_info": state.get("hw_info"),
+                "handoff_peer": args.handoff_peer,
+                "controller_status": state.get("status"),
+                "note": "Session kept alive per user instruction for handoff to peer conversation.",
+            }, indent=2))
+            print(f"[LM-HANDOFF] Session '{args.session}' KEPT ALIVE for peer {args.handoff_peer} -> {handoff_file}", flush=True)
+        elif args.stop_when_done:
             try:
                 colab_ops.stop_gpu_session(args.session)
                 state["active_session"] = None

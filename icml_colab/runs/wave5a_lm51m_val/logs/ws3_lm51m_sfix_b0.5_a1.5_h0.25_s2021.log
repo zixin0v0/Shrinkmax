@@ -1,73 +1,25 @@
-[W1210 08:50:45.311055344 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 536870912 bytes (free: 405405696, total: 42405855232).
-[W1210 08:50:45.395212149 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 69861376, total: 42405855232).
-[W1210 08:50:45.395377991 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 69861376, total: 42405855232).
-Traceback (most recent call last):
-  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 391, in <module>
-    main()
-    ~~~~^^
-  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 363, in main
-    report = run_train_or_pilot(args)
-  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 192, in run_train_or_pilot
-    _, loss = model(x, y)
-              ~~~~~^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 204, in forward
-    x, st = blk(x, cos, sin, return_stats=return_health)
-            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 148, in forward
-    attn = self.norm_op(scores.float(), is_causal=True)
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/content/workplace/a-Diffmax/src/shrinkmax/_module.py", line 80, in forward
-    return shrinkmax(
-        scores,
-    ...<9 lines>...
-        compensated=self.compensated,
-    )
-  File "/content/workplace/a-Diffmax/src/shrinkmax/_ops.py", line 748, in shrinkmax
-    y_2d, _, _, _, _, _, _ = torch.ops.shrinkmax.scan_forward(
-                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        s_2d, eta_1d, alpha_1d, float(h), mask_2d, is_causal, L_q, iters, ensure_sum_one, save_stats, alpha_mode
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/usr/local/lib/python3.13/dist-packages/torch/_ops.py", line 1350, in __call__
-    return self._op(*args, **kwargs)
-           ~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/_library/autograd.py", line 145, in autograd_impl
-    result = Generated.apply(*args, Metadata(keyset, keyword_only_args))  # type: ignore[attr-defined]
-  File "/usr/local/lib/python3.13/dist-packages/torch/_library/autograd.py", line 53, in forward
-    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/torch/_ops.py", line 925, in redispatch
-    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/_library/custom_ops.py", line 442, in backend_impl
-    result = self._backend_fns[device_type](*args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
-    return disable_fn(*args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
-    return fn(*args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
-    return fn(*args, **kwargs)
-  File "/content/workplace/a-Diffmax/src/shrinkmax/_ops.py", line 410, in _scan_forward_cuda
-    return _cuda_backend.shrinkmax_scan_forward_triton(
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        scores_2d, eta_1d, alpha_1d, h, valid_mask_2d, is_causal, L_q, n_iter, ensure_sum_one, save_stats, alpha_mode
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/content/workplace/a-Diffmax/src/shrinkmax/backends/cuda/triton_impl.py", line 1963, in shrinkmax_scan_forward_triton
-    n_safe_sorted = torch.empty((M, N), dtype=torch.float32, device=device)
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 66.62 MiB is free. Process 2438 has 29.67 GiB memory in use. Including non-PyTorch memory, this process has 9.74 GiB memory in use. Of the allocated memory 9.15 GiB is allocated by PyTorch, and 89.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[LM 60m N=512 shrinkmax_fixed] step 1/610 | loss=10.9337 | gnorm=6.264 | tok/s/gpu=8,051
+[LM 60m N=512 shrinkmax_fixed] step 30/610 | loss=7.9149 | gnorm=0.756 | tok/s/gpu=17,913
+[LM 60m N=512 shrinkmax_fixed] step 60/610 | loss=7.4173 | gnorm=0.668 | tok/s/gpu=17,841
+[LM 60m N=512 shrinkmax_fixed] step 90/610 | loss=6.9808 | gnorm=0.559 | tok/s/gpu=17,849
+[LM 60m N=512 shrinkmax_fixed] step 120/610 | loss=6.6954 | gnorm=0.467 | tok/s/gpu=17,839
+[LM 60m N=512 shrinkmax_fixed] step 150/610 | loss=6.4381 | gnorm=0.379 | tok/s/gpu=17,847
+[LM 60m N=512 shrinkmax_fixed] step 180/610 | loss=6.2414 | gnorm=0.364 | tok/s/gpu=17,841
+[LM 60m N=512 shrinkmax_fixed] step 210/610 | loss=6.2446 | gnorm=0.549 | tok/s/gpu=17,853
+[LM 60m N=512 shrinkmax_fixed] step 240/610 | loss=6.0241 | gnorm=0.392 | tok/s/gpu=17,841
+[LM 60m N=512 shrinkmax_fixed] step 270/610 | loss=5.9763 | gnorm=0.397 | tok/s/gpu=17,838
+[LM 60m N=512 shrinkmax_fixed] step 300/610 | loss=5.8468 | gnorm=0.361 | tok/s/gpu=17,845
+[LM CKPT] Saved resumable state at step 300/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021.pt
+[LM 60m N=512 shrinkmax_fixed] step 330/610 | loss=5.8264 | gnorm=0.371 | tok/s/gpu=17,840
+[LM 60m N=512 shrinkmax_fixed] step 360/610 | loss=5.6630 | gnorm=0.294 | tok/s/gpu=17,835
+[LM 60m N=512 shrinkmax_fixed] step 390/610 | loss=5.6458 | gnorm=0.333 | tok/s/gpu=17,834
+[LM 60m N=512 shrinkmax_fixed] step 420/610 | loss=5.4614 | gnorm=0.329 | tok/s/gpu=17,827
+[LM 60m N=512 shrinkmax_fixed] step 450/610 | loss=5.3612 | gnorm=0.354 | tok/s/gpu=17,836
+[LM 60m N=512 shrinkmax_fixed] step 480/610 | loss=5.2528 | gnorm=0.343 | tok/s/gpu=17,821
+[LM 60m N=512 shrinkmax_fixed] step 510/610 | loss=5.2358 | gnorm=0.337 | tok/s/gpu=17,828
+[LM 60m N=512 shrinkmax_fixed] step 540/610 | loss=5.2233 | gnorm=0.320 | tok/s/gpu=17,827
+[LM 60m N=512 shrinkmax_fixed] step 570/610 | loss=5.1764 | gnorm=0.304 | tok/s/gpu=17,804
+[LM 60m N=512 shrinkmax_fixed] step 600/610 | loss=4.9887 | gnorm=0.296 | tok/s/gpu=17,825
+[LM CKPT] Saved resumable state at step 600/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021.pt
+[LM 60m N=512 shrinkmax_fixed] step 610/610 | loss=5.0035 | gnorm=0.285 | tok/s/gpu=17,827
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_sfix_b0.5_a1.5_h0.25_s2021.json

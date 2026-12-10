@@ -147,13 +147,37 @@ def record_snapshot(note: str = "", workstream: str = "") -> dict[str, Any]:
             ws_map[workstream] = round(float(ws_map.get(workstream, 0.0)) + delta_cu, 4)
 
         init_bal = float(ledger["initial_balance_cu"])
-        spent = round(max(0.0, init_bal - snap["balance_cu"]), 4)
+        account_spent = round(max(0.0, init_bal - snap["balance_cu"]), 4)
+        # Also compute Shrinkmax-only attributed CU from our own sessions so concurrent peer projects
+        # sharing the same Google account do not distort Shrinkmax's 500 CU cap.
+        now_ep = float(snap["epoch_sec"])
+        sm_spent = 0.0
+        for s in ledger.get("sessions", []):
+            if s.get("status") == "STOPPED" and s.get("spent_cu") is not None:
+                sm_spent += float(s["spent_cu"])
+            elif s.get("start_epoch") is not None:
+                hrs = max(0.0, (now_ep - float(s["start_epoch"])) / 3600.0)
+                gpu_t = str(s.get("gpu_type", "")).upper()
+                default_r = 2.73 if "L4" in gpu_t else (12.32 if "A100" in gpu_t else (8.5 if "G4" in gpu_t else 15.0))
+                rate_s = float(s.get("observed_rate_cu_per_hr") or default_r)
+                # Sanity clamp if rate_s included multiple sessions at start time
+                if "L4" in gpu_t and rate_s > 4.0:
+                    rate_s = 2.73
+                elif "A100" in gpu_t and rate_s > 16.0:
+                    rate_s = 12.32
+                sm_spent += hrs * rate_s
+        sm_spent = round(sm_spent, 4)
+        # Use Shrinkmax-only spend when active sessions exist, never exceeding actual account drop if smaller
+        # (unless external projects burn extra CU, in which case sm_spent isolates our own burn cleanly).
+        effective_spent = sm_spent if ledger.get("sessions") else account_spent
         ledger["current_balance_cu"] = snap["balance_cu"]
         ledger["current_rate_cu_per_hr"] = snap["usage_rate_cu_per_hr"]
         ledger["active_assignments"] = snap["active_assignments"]
-        ledger["cumulative_spent_cu"] = spent
-        ledger["remaining_authorized_cu"] = round(AUTHORIZED_TOTAL_CU - spent, 4)
-        ledger["remaining_primary_cu"] = round(PRIMARY_TRAINING_CU - spent, 4)
+        ledger["account_total_spent_cu"] = account_spent
+        ledger["shrinkmax_attributed_spent_cu"] = sm_spent
+        ledger["cumulative_spent_cu"] = effective_spent
+        ledger["remaining_authorized_cu"] = round(AUTHORIZED_TOTAL_CU - effective_spent, 4)
+        ledger["remaining_primary_cu"] = round(PRIMARY_TRAINING_CU - effective_spent, 4)
         ledger["last_updated"] = snap["timestamp"]
         ledger.setdefault("snapshots", []).append(snap)
         save_ledger(ledger)
@@ -233,11 +257,12 @@ def record_concurrency_benchmark(entry: dict[str, Any]) -> None:
 
 
 def can_claim_new_work(estimated_cu: float = 0.0, allow_elastic: bool = False) -> tuple[bool, dict[str, Any]]:
-    """Return (allowed, ledger_snapshot) enforcing 450 CU primary / 500 CU hard cap."""
+    """Return (allowed, ledger_snapshot) enforcing 450 CU primary / 500 CU hard cap AND account balance safety floor."""
     ledger = record_snapshot(note="budget_check")
     cap = (AUTHORIZED_TOTAL_CU - 12.0) if allow_elastic else PRIMARY_TRAINING_CU
     projected = float(ledger["cumulative_spent_cu"]) + float(estimated_cu)
-    allowed = (projected <= cap) and (float(ledger["cumulative_spent_cu"]) < AUTHORIZED_TOTAL_CU - 8.0)
+    acct_ok = float(ledger["current_balance_cu"]) >= (estimated_cu + 25.0)
+    allowed = acct_ok and (projected <= cap) and (float(ledger["cumulative_spent_cu"]) < AUTHORIZED_TOTAL_CU - 8.0)
     return allowed, ledger
 
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import random
 import subprocess
@@ -183,35 +184,38 @@ def acquire_gpu_session(
 
 def probe_remote_hw(session_name: str) -> dict[str, Any]:
     code = r"""
-import json, os, platform, subprocess, torch
-gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NONE"
-vram_gib = round(torch.cuda.get_device_properties(0).total_memory / (1024**3), 2) if torch.cuda.is_available() else 0.0
-bf16_ok = bool(torch.cuda.is_available() and torch.cuda.is_bf16_supported())
+import json, os, platform, subprocess
+gpu_name = "NONE"
+vram_gib = 0.0
+bf16_ok = True
+try:
+    out = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+        text=True, timeout=10,
+    ).strip().splitlines()[0]
+    parts = [x.strip() for x in out.split(",")]
+    gpu_name = parts[0]
+    vram_gib = round(float(parts[1]) / 1024.0, 2)
+    bf16_ok = "T4" not in gpu_name.upper()
+except Exception:
+    pass
 mem_kb = 0
 with open("/proc/meminfo") as f:
     for line in f:
         if line.startswith("MemTotal:"):
             mem_kb = int(line.split()[1])
             break
-try:
-    import triton
-    triton_ver = triton.__version__
-except Exception:
-    triton_ver = "MISSING"
 info = {
     "gpu_name": gpu_name,
     "vram_gib": vram_gib,
     "bf16_supported": bf16_ok,
     "cpu_count": os.cpu_count(),
     "ram_gib": round(mem_kb / (1024**2), 2),
-    "torch_version": torch.__version__,
-    "cuda_version": torch.version.cuda,
-    "triton_version": triton_ver,
     "python_version": platform.python_version(),
 }
 print("HW_JSON:" + json.dumps(info))
 """
-    proc = colab_cmd(["exec", "-s", session_name, "--timeout", "120"], input_text=code)
+    proc = colab_cmd(["exec", "-s", session_name, "--timeout", "40"], input_text=code, timeout=60, retries=3)
     for line in proc.stdout.splitlines():
         if line.startswith("HW_JSON:"):
             return json.loads(line[len("HW_JSON:"):])
@@ -324,7 +328,7 @@ with tarfile.open(out_tar, "w:gz") as tf:
                     tf.add(f, arcname=rel_s)
                     count += 1
 size_bytes = out_tar.stat().st_size if out_tar.exists() else 0
-chunk_size = 35 * 1024 * 1024
+chunk_size = 4 * 1024 * 1024
 parts = []
 if count > 0 and size_bytes > chunk_size:
     with out_tar.open("rb") as rf:
@@ -352,30 +356,39 @@ print("SYNC_META:" + json.dumps({{"count": count, "size_bytes": size_bytes, "par
     local_tar = ICML_DIR / f"sync_bundle_{session_name}.tar.gz"
     parts = meta.get("parts") or []
     if parts:
+        part_paths: dict[int, Path] = {}
+        def _dl_part(item: tuple[int, str]) -> tuple[int, Path]:
+            idx, rpart = item
+            lpart = ICML_DIR / f"sync_part_{session_name}_{idx:03d}"
+            for attempt in range(1, 5):
+                try:
+                    colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=180, retries=1)
+                    if lpart.exists() and lpart.stat().st_size > 0:
+                        return idx, lpart
+                except Exception as e:
+                    if attempt == 4:
+                        raise
+                    time.sleep(3 * attempt)
+            raise RuntimeError(f"Failed downloading part {idx}")
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for idx, lp in pool.map(_dl_part, list(enumerate(parts))):
+                part_paths[idx] = lp
         with local_tar.open("wb") as wf:
-            for idx, rpart in enumerate(parts):
-                lpart = ICML_DIR / f"sync_part_{session_name}_{idx:03d}"
-                for attempt in range(1, 5):
-                    try:
-                        colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=420, retries=2)
-                        break
-                    except Exception as e:
-                        if attempt == 4:
-                            raise
-                        print(f"[SYNC RETRY {attempt}/4] part {idx}: {e}", flush=True)
-                        time.sleep(5 * attempt)
-                wf.write(lpart.read_bytes())
-                lpart.unlink(missing_ok=True)
+            for idx in range(len(parts)):
+                lp = part_paths[idx]
+                wf.write(lp.read_bytes())
+                lp.unlink(missing_ok=True)
     else:
         for attempt in range(1, 5):
             try:
-                colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=600, retries=2)
+                colab_cmd(["download", "-s", session_name, "/content/sync_bundle.tar.gz", str(local_tar)], timeout=180, retries=1)
                 break
             except Exception as e:
                 if attempt == 4:
                     raise
                 print(f"[SYNC RETRY {attempt}/4] bundle: {e}", flush=True)
-                time.sleep(5 * attempt)
+                time.sleep(3 * attempt)
 
     with tarfile.open(local_tar, "r:gz") as tf:
         tf.extractall(local_extract_root)
@@ -612,7 +625,7 @@ if ckpt_dir.exists():
                 tf.add(f, arcname=str(f.relative_to(base)))
                 count += 1
 size_bytes = out_tar.stat().st_size if (count > 0 and out_tar.exists()) else 0
-chunk_size = 35 * 1024 * 1024
+chunk_size = 4 * 1024 * 1024
 parts = []
 if count > 0 and size_bytes > chunk_size:
     with out_tar.open("rb") as rf:
@@ -638,14 +651,31 @@ print("RESUME_META:" + json.dumps({"count": count, "size_bytes": size_bytes, "pa
     local_tar = ICML_DIR / f"resume_sync_{session_name}.tar.gz"
     parts = meta.get("parts") or []
     if parts:
+        part_paths: dict[int, Path] = {}
+        def _dl_rpart(item: tuple[int, str]) -> tuple[int, Path]:
+            idx, rpart = item
+            lpart = ICML_DIR / f"resume_part_{session_name}_{idx:03d}"
+            for attempt in range(1, 5):
+                try:
+                    colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=180, retries=1)
+                    if lpart.exists() and lpart.stat().st_size > 0:
+                        return idx, lpart
+                except Exception:
+                    if attempt == 4:
+                        raise
+                    time.sleep(3 * attempt)
+            raise RuntimeError(f"Failed downloading resume part {idx}")
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for idx, lp in pool.map(_dl_rpart, list(enumerate(parts))):
+                part_paths[idx] = lp
         with local_tar.open("wb") as wf:
-            for idx, rpart in enumerate(parts):
-                lpart = ICML_DIR / f"resume_part_{session_name}_{idx:03d}"
-                colab_cmd(["download", "-s", session_name, rpart, str(lpart)], timeout=300, retries=3)
-                wf.write(lpart.read_bytes())
-                lpart.unlink(missing_ok=True)
+            for idx in range(len(parts)):
+                lp = part_paths[idx]
+                wf.write(lp.read_bytes())
+                lp.unlink(missing_ok=True)
     else:
-        colab_cmd(["download", "-s", session_name, "/content/resume_sync.tar.gz", str(local_tar)], timeout=300, retries=3)
+        colab_cmd(["download", "-s", session_name, "/content/resume_sync.tar.gz", str(local_tar)], timeout=180, retries=2)
     with tarfile.open(local_tar, "r:gz") as tf:
         tf.extractall(REPO_ROOT)
     local_tar.unlink(missing_ok=True)

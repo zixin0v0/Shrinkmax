@@ -8,6 +8,7 @@ import json
 import math
 import subprocess
 import sys
+import threading
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -798,16 +799,26 @@ def execute_wave_detached(
                 print(f"[DETACHED {wave_name}] Chunk finished with state: {st}", flush=True)
                 break
 
-        # Final sync for this chunk (results + logs + checkpoints!)
+        # Final fast JSONL merge first; offload heavy tar/checkpoint download to background thread so GPU has ZERO idle gap!
         colab_ops.merge_remote_completed(session_name, wave_name)
         sync_paths = [f"icml_colab/runs/{wave_name}"]
         if sync_checkpoints:
-            sync_paths.extend([
-                "reproduction/algorithmic/checkpoints",
-                "reproduction/forecasting/checkpoints",
-                "reproduction/lm/checkpoints",
-            ])
-        colab_ops.sync_results_from_remote(session_name, sync_paths, REPO_ROOT)
+            if "tsf" in wave_name or "pems" in wave_name:
+                sync_paths.append("reproduction/forecasting/checkpoints")
+            elif "lm" in wave_name:
+                sync_paths.append("reproduction/lm/checkpoints")
+            else:
+                sync_paths.append("reproduction/algorithmic/checkpoints")
+        if sync_checkpoints and not budget_stopped and (c_idx + chunk_size < len(pending)):
+            def _bg_sync(sess=session_name, spaths=list(sync_paths)):
+                try:
+                    colab_ops.sync_results_from_remote(sess, spaths, REPO_ROOT)
+                except Exception as exc:
+                    print(f"[BG-SYNC WARN {sess}] {exc}", flush=True)
+            threading.Thread(target=_bg_sync, daemon=True).start()
+            print(f"[SYNC] Started async background checkpoint sync for {session_name} so GPU launches next chunk with zero idle gap.", flush=True)
+        else:
+            colab_ops.sync_results_from_remote(session_name, sync_paths, REPO_ROOT)
 
         led_after = cu_ledger.record_snapshot(note=f"detached_wave:{wave_name}:chunk{c_idx}", workstream=workstream_tag)
         bs_path = wave_out_local / "batch_summary.json"
@@ -911,11 +922,12 @@ if rc != 0:
         # Continuously sync results, logs, and checkpoints back to local disk!
         sync_paths = [f"icml_colab/runs/{wave_name}"]
         if sync_checkpoints:
-            sync_paths.extend([
-                "reproduction/algorithmic/checkpoints",
-                "reproduction/forecasting/checkpoints",
-                "reproduction/lm/checkpoints",
-            ])
+            if "tsf" in wave_name or "pems" in wave_name:
+                sync_paths.append("reproduction/forecasting/checkpoints")
+            elif "lm" in wave_name:
+                sync_paths.append("reproduction/lm/checkpoints")
+            else:
+                sync_paths.append("reproduction/algorithmic/checkpoints")
         colab_ops.sync_results_from_remote(session_name, sync_paths, REPO_ROOT)
 
         # Record CU snapshot & concurrency benchmark

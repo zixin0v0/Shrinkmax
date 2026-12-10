@@ -284,3 +284,36 @@ STDERR:
   }
 }
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=294, ckpts=275)
+[main 0fe5485] feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)
+ 14 files changed, 2679 insertions(+), 208 deletions(-)
+ create mode 100644 icml_colab/sync_bundle_shrinkmax-lm.tar.gz
+ create mode 100644 icml_colab/waves/wave4_tsf_formal_chunk0.json
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): complete WS3 90/90 time-series validation tuning (zero test leakage)
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.0GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=0, pending=36 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (36 tasks, start_k=13, max_k=19, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 145294, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T14:14:35Z', 'started_epoch': 1796912075.35}
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=7.154/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=7.156/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=7.156/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=0/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=7.156/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=3/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=6.606/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=4/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=7.164/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=8/36 run=13 fail=0 | K=13 | GPU=100.0% VRAM=6.362/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=10/36 run=15 fail=0 | K=15 | GPU=100.0% VRAM=7.597/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=11/36 run=15 fail=0 | K=15 | GPU=100.0% VRAM=8.496/22.494G
+[INCR-SYNC shrinkmax-alg/wave4_tsf_formal] Merged 11 newly completed records locally.
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=13/36 run=15 fail=0 | K=15 | GPU=100.0% VRAM=8.438/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=13/36 run=15 fail=0 | K=15 | GPU=100.0% VRAM=8.475/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=15/36 run=15 fail=0 | K=15 | GPU=100.0% VRAM=7.823/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=18/36 run=17 fail=0 | K=17 | GPU=100.0% VRAM=7.121/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=21/36 run=15 fail=0 | K=17 | GPU=100.0% VRAM=7.934/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=RUNNING | done=27/36 run=9 fail=0 | K=17 | GPU=100.0% VRAM=4.664/22.494G
+[POLL shrinkmax-alg/wave4_tsf_formal] st=DONE | done=36/36 run=0 fail=0 | K=17 | GPU=0.0% VRAM=0.003/22.494G
+[DETACHED wave4_tsf_formal] Chunk finished with state: {'status': 'DONE', 'pid': 145294, 'exitcode': 0, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-10T14:14:35Z', 'finished_utc': '2026-12-10T14:30:03Z', 'wall_sec': 928.6}
+[WAIT-W3] In-flight wave3_tsf_val done (merged 0 new records).
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.0GiB, 12CPU) -> start_k=13, max_k=19
+
+========== DETACHED WAVE wave4_tsf_formal: total=36, already_done=36, pending=0 ==========
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=330, ckpts=276)
