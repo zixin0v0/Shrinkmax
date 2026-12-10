@@ -1,0 +1,25 @@
+[LM 60m N=512 tsallis1d_temp] step 1/610 | loss=10.9298 | gnorm=2.248 | tok/s/gpu=12,776
+[LM 60m N=512 tsallis1d_temp] step 30/610 | loss=7.7478 | gnorm=0.807 | tok/s/gpu=67,742
+[LM 60m N=512 tsallis1d_temp] step 60/610 | loss=7.1830 | gnorm=0.503 | tok/s/gpu=67,755
+[LM 60m N=512 tsallis1d_temp] step 90/610 | loss=6.7716 | gnorm=0.381 | tok/s/gpu=67,792
+[LM 60m N=512 tsallis1d_temp] step 120/610 | loss=6.5004 | gnorm=0.379 | tok/s/gpu=67,760
+[LM 60m N=512 tsallis1d_temp] step 150/610 | loss=6.2602 | gnorm=0.450 | tok/s/gpu=67,795
+[LM 60m N=512 tsallis1d_temp] step 180/610 | loss=6.0629 | gnorm=0.405 | tok/s/gpu=67,781
+[LM 60m N=512 tsallis1d_temp] step 210/610 | loss=6.0358 | gnorm=0.341 | tok/s/gpu=67,778
+[LM 60m N=512 tsallis1d_temp] step 240/610 | loss=5.8280 | gnorm=0.404 | tok/s/gpu=67,671
+[LM 60m N=512 tsallis1d_temp] step 270/610 | loss=5.7871 | gnorm=0.421 | tok/s/gpu=67,841
+[LM 60m N=512 tsallis1d_temp] step 300/610 | loss=5.6767 | gnorm=0.356 | tok/s/gpu=67,771
+[LM CKPT] Saved resumable state at step 300/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_tsallis_a1.0_t2.0_s2021.pt
+[LM 60m N=512 tsallis1d_temp] step 330/610 | loss=5.6452 | gnorm=0.325 | tok/s/gpu=67,759
+[LM 60m N=512 tsallis1d_temp] step 360/610 | loss=5.5125 | gnorm=0.326 | tok/s/gpu=67,728
+[LM 60m N=512 tsallis1d_temp] step 390/610 | loss=5.5003 | gnorm=0.364 | tok/s/gpu=67,781
+[LM 60m N=512 tsallis1d_temp] step 420/610 | loss=5.3334 | gnorm=0.346 | tok/s/gpu=67,762
+[LM 60m N=512 tsallis1d_temp] step 450/610 | loss=5.2207 | gnorm=0.351 | tok/s/gpu=67,779
+[LM 60m N=512 tsallis1d_temp] step 480/610 | loss=5.1119 | gnorm=0.360 | tok/s/gpu=67,784
+[LM 60m N=512 tsallis1d_temp] step 510/610 | loss=5.0960 | gnorm=0.361 | tok/s/gpu=67,766
+[LM 60m N=512 tsallis1d_temp] step 540/610 | loss=5.0727 | gnorm=0.361 | tok/s/gpu=67,799
+[LM 60m N=512 tsallis1d_temp] step 570/610 | loss=5.0234 | gnorm=0.320 | tok/s/gpu=67,815
+[LM 60m N=512 tsallis1d_temp] step 600/610 | loss=4.8525 | gnorm=0.305 | tok/s/gpu=67,735
+[LM CKPT] Saved resumable state at step 600/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_tsallis_a1.0_t2.0_s2021.pt
+[LM 60m N=512 tsallis1d_temp] step 610/610 | loss=4.8393 | gnorm=0.300 | tok/s/gpu=67,783
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_tsallis_a1.0_t2.0_s2021.json

@@ -7,7 +7,7 @@
     "wave3_tsf_val",
     "wave4_tsf_formal"
   ],
-  "current_wave": "wave2_alg_formal",
+  "current_wave": "wave3_tsf_val",
   "completed_waves": [
     {
       "wave": "wave2_alg_formal",
@@ -29,7 +29,7 @@
   "last_error": null,
   "log_file": "icml_colab/logs/daemon_scheduler.log",
   "tmux_session": "shrinkmax-train",
-  "updated_at": "2026-12-10T08:31:58Z",
-  "updated_epoch": 1796891518.31,
+  "updated_at": "2026-12-10T08:32:04Z",
+  "updated_epoch": 1796891524.03,
   "pid": 1641883
 }

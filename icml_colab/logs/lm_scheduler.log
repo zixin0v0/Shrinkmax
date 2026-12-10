@@ -1,0 +1,73 @@
+[ACQUIRE rnd=1] Requesting Colab GPU=A100 [] as 'shrinkmax-lm'...
+[ACQUIRE] Acquired A100 []: {'gpu_name': 'NVIDIA A100-SXM4-40GB', 'vram_gib': 39.49, 'bf16_supported': True, 'cpu_count': 12, 'ram_gib': 83.47, 'torch_version': '2.14.1+cu130', 'cuda_version': '13.0', 'triton_version': '3.8.0', 'python_version': '3.13.18'}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (145.04 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm: A100 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 274.3s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+
+========== WAVE wave5a_lm51m_val: total=30, already_done=0, pending=30 ==========
+[WAVE wave5a_lm51m_val] Running chunk 1/3 (10 tasks, start_k=2, max_k=2)...
+
+[SYNC] Synced 13 files (0.00 MB) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=1007.43 CU | Spent=15.51 / 500.00 CU | Rate=12.32 CU/hr
+[WAVE wave5a_lm51m_val] Running chunk 2/3 (10 tasks, start_k=2, max_k=2)...
+
+[SYNC] Synced 25 files (0.01 MB) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=1003.36 CU | Spent=19.58 / 500.00 CU | Rate=12.32 CU/hr
+[WAVE wave5a_lm51m_val] Running chunk 3/3 (10 tasks, start_k=1, max_k=2)...
+
+[SYNC] Synced 45 files (0.01 MB) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=988.97 CU | Spent=33.97 / 500.00 CU | Rate=12.32 CU/hr
+[WS3-LM51M] Locked val winners: {
+  "lm51m:shrinkmax_2d": {
+    "normalizer": "shrinkmax_learnable",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": null,
+    "h": 1.0
+  },
+  "lm51m:shrinkmax_fixed": {
+    "normalizer": "shrinkmax_fixed",
+    "init_beta": 0.5,
+    "init_alpha": 1.5,
+    "init_tau": null,
+    "h": 1.0
+  },
+  "lm51m:tsallis1d_temp": {
+    "normalizer": "tsallis1d_temp",
+    "init_beta": null,
+    "init_alpha": 1.0,
+    "init_tau": 2.0,
+    "h": 0.5
+  }
+}
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=195, ckpts=275)

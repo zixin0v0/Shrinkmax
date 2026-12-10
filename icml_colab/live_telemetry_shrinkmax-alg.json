@@ -1,204 +1,256 @@
 {
-  "updated_epoch": 1796891489.94,
-  "updated_utc": "2026-12-10T08:31:29Z",
-  "batch_name": "chunk_wave2_alg_formal_0.json",
+  "updated_epoch": 1796899143.83,
+  "updated_utc": "2026-12-10T10:39:03Z",
+  "batch_name": "chunk_wave3_tsf_val_0.json",
   "gpu": {
     "gpu_name": "NVIDIA L4",
-    "vram_used_gib": 0.003,
+    "vram_used_gib": 9.71,
     "vram_total_gib": 22.494,
-    "vram_frac": 0.0001,
-    "gpu_util_pct": 0.0,
-    "mem_util_pct": 0.0,
-    "temperature_c": 67.0,
-    "power_draw_w": 24.14,
+    "vram_frac": 0.4317,
+    "gpu_util_pct": 100.0,
+    "mem_util_pct": 76.0,
+    "temperature_c": 77.0,
+    "power_draw_w": 71.21,
     "power_limit_w": 72.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0389
+    "ram_frac": 0.1649
   },
   "concurrency": {
-    "current_k": 6,
-    "max_k": 16,
-    "active_workers": 0
+    "current_k": 5,
+    "max_k": 14,
+    "active_workers": 5
   },
   "batch_progress": {
-    "total": 95,
-    "completed": 109,
-    "failed": 0,
-    "running": 0,
-    "pending": 0,
-    "elapsed_sec": 8133.7,
-    "jobs_per_hr": 48.24,
-    "jobs_per_cu_est": 17.67,
-    "eta_sec": 0.0
+    "total": 90,
+    "completed": 7,
+    "failed": 14,
+    "running": 5,
+    "pending": 64,
+    "elapsed_sec": 7587.6,
+    "jobs_per_hr": 3.32,
+    "jobs_per_cu_est": 1.22,
+    "eta_sec": 74819.3
   },
-  "active_processes": [],
+  "active_processes": [
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t2.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.0_t2.0_s2021",
+      "seed": 2021,
+      "pid": 80663,
+      "wall_sec": 1809.5,
+      "k_launch": 5,
+      "progress_pct": 0.0,
+      "step": 0,
+      "total_steps": 0,
+      "latest_loss": null,
+      "throughput": null,
+      "throughput_unit": "",
+      "eta_sec": null,
+      "loss_curve": []
+    },
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t0.5_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t0.5_s2021",
+      "seed": 2021,
+      "pid": 80673,
+      "wall_sec": 1808.0,
+      "k_launch": 5,
+      "progress_pct": 0.0,
+      "step": 0,
+      "total_steps": 0,
+      "latest_loss": null,
+      "throughput": null,
+      "throughput_unit": "",
+      "eta_sec": null,
+      "loss_curve": []
+    },
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t1.0_s2021",
+      "seed": 2021,
+      "pid": 81870,
+      "wall_sec": 1533.8,
+      "k_launch": 5,
+      "progress_pct": 0.0,
+      "step": 0,
+      "total_steps": 0,
+      "latest_loss": null,
+      "throughput": null,
+      "throughput_unit": "",
+      "eta_sec": null,
+      "loss_curve": []
+    },
+    {
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t2.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_tsallis_a1.5_t2.0_s2021",
+      "seed": 2021,
+      "pid": 86344,
+      "wall_sec": 497.1,
+      "k_launch": 5,
+      "progress_pct": 10.0,
+      "step": 2,
+      "total_steps": 20,
+      "latest_loss": 0.2061344,
+      "throughput": 0.004,
+      "throughput_unit": "ep/s",
+      "eta_sec": 1988.5,
+      "loss_curve": [
+        [
+          1,
+          0.3384416,
+          1.1889105
+        ],
+        [
+          2,
+          0.2061344,
+          1.0749693
+        ]
+      ],
+      "latest_val_loss": 1.0749693
+    },
+    {
+      "run_id": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_PatchTST_ETTh2_H336_sfix_b0.5_a0.75_h0.25_s2021",
+      "seed": 2021,
+      "pid": 86381,
+      "wall_sec": 489.6,
+      "k_launch": 5,
+      "progress_pct": 35.0,
+      "step": 7,
+      "total_steps": 20,
+      "latest_loss": 0.51786,
+      "throughput": 0.014,
+      "throughput_unit": "ep/s",
+      "eta_sec": 209.8,
+      "loss_curve": [
+        [
+          1,
+          0.665413,
+          0.5080284
+        ],
+        [
+          2,
+          0.608142,
+          0.524157
+        ],
+        [
+          3,
+          0.5817532,
+          0.5126024
+        ],
+        [
+          4,
+          0.5605125,
+          0.4371487
+        ],
+        [
+          5,
+          0.5451138,
+          0.454192
+        ],
+        [
+          6,
+          0.5314333,
+          0.4669927
+        ],
+        [
+          7,
+          0.51786,
+          0.4593221
+        ]
+      ],
+      "latest_val_loss": 0.4593221
+    }
+  ],
   "recent_completed": [
     {
-      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2023",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.25_1.5",
-      "seed": 2023,
-      "wall_sec": 382.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 97.6746,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2021",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.5_0.75",
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.25_s2021",
       "seed": 2021,
-      "wall_sec": 379.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 96.2585,
-      "k": 6
+      "wall_sec": 2236.8,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0583791,
+      "k": 10
     },
     {
-      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2022",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.5_0.75",
-      "seed": 2022,
-      "wall_sec": 377.7,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 96.3196,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2023",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.5_0.75",
-      "seed": 2023,
-      "wall_sec": 376.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 74.9329,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2021",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_0.75",
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h0.5_s2021",
       "seed": 2021,
-      "wall_sec": 376.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 93.8354,
-      "k": 6
+      "wall_sec": 2237.8,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0104577,
+      "k": 10
     },
     {
-      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2022",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_0.75",
-      "seed": 2022,
-      "wall_sec": 374.7,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 97.1497,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2023",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_0.75",
-      "seed": 2023,
-      "wall_sec": 377.7,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 83.0017,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2021",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.0",
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h0.25_s2021",
       "seed": 2021,
-      "wall_sec": 379.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 98.407,
-      "k": 6
+      "wall_sec": 2559.5,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.9101306,
+      "k": 10
     },
     {
-      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2022",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.0",
-      "seed": 2022,
-      "wall_sec": 377.7,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 95.9839,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2023",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.0",
-      "seed": 2023,
-      "wall_sec": 377.7,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 76.0376,
-      "k": 6
-    },
-    {
-      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2021",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.5",
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.5_h1.0_s2021",
       "seed": 2021,
-      "wall_sec": 344.6,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 99.6582,
-      "k": 6
+      "wall_sec": 2585.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.9373755,
+      "k": 10
     },
     {
-      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2022",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.5",
-      "seed": 2022,
-      "wall_sec": 337.1,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 99.6582,
-      "k": 6
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.5_a1.0_h1.0_s2021",
+      "seed": 2021,
+      "wall_sec": 2912.3,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.9504606,
+      "k": 10
     },
     {
-      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2023",
-      "workstream": "WS8",
-      "kind": "counting",
-      "label": "ws8_init_0.75_1.5",
-      "seed": 2023,
-      "wall_sec": 335.6,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 97.8577,
-      "k": 6
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h1.0_s2021",
+      "seed": 2021,
+      "wall_sec": 1767.0,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0567067,
+      "k": 5
     },
     {
-      "run_id": "ws7_counting_A3_fixed_contraction_const_s2022",
-      "workstream": "WS7",
-      "kind": "counting",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2022,
-      "wall_sec": 1186.2,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 98.3215,
-      "k": 6
-    },
-    {
-      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2023",
-      "workstream": "WS7",
-      "kind": "counting",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2023,
-      "wall_sec": 1193.8,
-      "val_metric_name": "val_count_acc_pct",
-      "val_metric_value": 96.9299,
-      "k": 6
+      "run_id": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021",
+      "workstream": "WS3",
+      "kind": "tsf",
+      "label": "ws3_tsf_Transformer_ETTh2_H336_sfix_b0.75_a2.0_h0.5_s2021",
+      "seed": 2021,
+      "wall_sec": 1776.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0899292,
+      "k": 5
     }
   ]
 }

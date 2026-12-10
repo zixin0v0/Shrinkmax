@@ -1,0 +1,25 @@
+[LM 60m N=512 shrinkmax_learnable] step 1/610 | loss=10.9321 | gnorm=4.499 | tok/s/gpu=176
+[LM 60m N=512 shrinkmax_learnable] step 30/610 | loss=7.8769 | gnorm=0.729 | tok/s/gpu=17,039
+[LM 60m N=512 shrinkmax_learnable] step 60/610 | loss=7.3700 | gnorm=0.524 | tok/s/gpu=17,117
+[LM 60m N=512 shrinkmax_learnable] step 90/610 | loss=6.9723 | gnorm=0.520 | tok/s/gpu=17,126
+[LM 60m N=512 shrinkmax_learnable] step 120/610 | loss=6.6796 | gnorm=0.517 | tok/s/gpu=17,116
+[LM 60m N=512 shrinkmax_learnable] step 150/610 | loss=6.4129 | gnorm=0.426 | tok/s/gpu=17,107
+[LM 60m N=512 shrinkmax_learnable] step 180/610 | loss=6.2141 | gnorm=0.356 | tok/s/gpu=17,108
+[LM 60m N=512 shrinkmax_learnable] step 210/610 | loss=6.2098 | gnorm=0.365 | tok/s/gpu=17,110
+[LM 60m N=512 shrinkmax_learnable] step 240/610 | loss=5.9907 | gnorm=0.362 | tok/s/gpu=17,098
+[LM 60m N=512 shrinkmax_learnable] step 270/610 | loss=5.9429 | gnorm=0.369 | tok/s/gpu=17,103
+[LM 60m N=512 shrinkmax_learnable] step 300/610 | loss=5.8269 | gnorm=0.362 | tok/s/gpu=17,088
+[LM CKPT] Saved resumable state at step 300/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_s2d_b0.5_a1.5_h1.0_s2021.pt
+[LM 60m N=512 shrinkmax_learnable] step 330/610 | loss=5.7977 | gnorm=0.334 | tok/s/gpu=17,098
+[LM 60m N=512 shrinkmax_learnable] step 360/610 | loss=5.6503 | gnorm=0.319 | tok/s/gpu=17,098
+[LM 60m N=512 shrinkmax_learnable] step 390/610 | loss=5.6224 | gnorm=0.322 | tok/s/gpu=17,094
+[LM 60m N=512 shrinkmax_learnable] step 420/610 | loss=5.4398 | gnorm=0.333 | tok/s/gpu=17,093
+[LM 60m N=512 shrinkmax_learnable] step 450/610 | loss=5.3411 | gnorm=0.365 | tok/s/gpu=17,090
+[LM 60m N=512 shrinkmax_learnable] step 480/610 | loss=5.2349 | gnorm=0.332 | tok/s/gpu=17,084
+[LM 60m N=512 shrinkmax_learnable] step 510/610 | loss=5.2117 | gnorm=0.323 | tok/s/gpu=17,088
+[LM 60m N=512 shrinkmax_learnable] step 540/610 | loss=5.1899 | gnorm=0.318 | tok/s/gpu=17,087
+[LM 60m N=512 shrinkmax_learnable] step 570/610 | loss=5.1402 | gnorm=0.309 | tok/s/gpu=17,073
+[LM 60m N=512 shrinkmax_learnable] step 600/610 | loss=4.9570 | gnorm=0.295 | tok/s/gpu=17,085
+[LM CKPT] Saved resumable state at step 600/610 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws3_lm51m_s2d_b0.5_a1.5_h1.0_s2021.pt
+[LM 60m N=512 shrinkmax_learnable] step 610/610 | loss=4.9552 | gnorm=0.287 | tok/s/gpu=17,081
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave5a_lm51m_val/meta_ws3_lm51m_s2d_b0.5_a1.5_h1.0_s2021.json

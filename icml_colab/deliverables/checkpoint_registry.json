@@ -79,6 +79,45 @@
         "h": 0.5
       },
       "zero_test_leakage_verified": true
+    },
+    "lm51m:shrinkmax_2d": {
+      "val_metric_name": "val_ppl",
+      "n_candidates": 1,
+      "best_val_metric": 157.6472,
+      "selected_params": {
+        "normalizer": "shrinkmax_learnable",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "lm51m:shrinkmax_fixed": {
+      "val_metric_name": "val_ppl",
+      "n_candidates": 2,
+      "best_val_metric": 164.485,
+      "selected_params": {
+        "normalizer": "shrinkmax_fixed",
+        "init_beta": 0.5,
+        "init_alpha": 1.5,
+        "init_tau": null,
+        "h": 1.0
+      },
+      "zero_test_leakage_verified": true
+    },
+    "lm51m:tsallis1d_temp": {
+      "val_metric_name": "val_ppl",
+      "n_candidates": 9,
+      "best_val_metric": 140.7724,
+      "selected_params": {
+        "normalizer": "tsallis1d_temp",
+        "init_beta": null,
+        "init_alpha": 1.0,
+        "init_tau": 2.0,
+        "h": 0.5
+      },
+      "zero_test_leakage_verified": true
     }
   },
   "checkpoints": [
