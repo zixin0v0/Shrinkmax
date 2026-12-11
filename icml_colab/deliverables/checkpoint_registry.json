@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 318,
+  "total_verified_checkpoints": 329,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1749,12 +1749,37 @@
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_asentmax_160M_asentmax_seed2021.pt",
+      "size_mb": 146.467,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_60m_N512_assmax_160M_assmax_seed2021.pt",
       "size_mb": 146.466,
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_assmax_160M_assmax_seed2022.pt",
+      "size_mb": 146.466,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_assmax_160M_assmax_seed2023.pt",
+      "size_mb": 146.466,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_60m_N512_entmax15_160M_entmax15_seed2021.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_entmax15_160M_entmax15_seed2022.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_entmax15_160M_entmax15_seed2023.pt",
       "size_mb": 146.457,
       "exists": true
     },
@@ -1784,7 +1809,37 @@
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_softmax_160M_softmax_seed2022.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_softmax_160M_softmax_seed2023.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_softpick_160M_softpick_seed2021.pt",
+      "size_mb": 146.457,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_tsallis1d_160M_A1_tsallis1d_seed2021.pt",
+      "size_mb": 146.461,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_60m_N512_tsallis1d_temp_160M_tsallis1d_temp_val_seed2021.pt",
+      "size_mb": 146.465,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_tsallis1d_temp_160M_tsallis1d_temp_val_seed2022.pt",
+      "size_mb": 146.465,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_60m_N512_tsallis1d_temp_160M_tsallis1d_temp_val_seed2023.pt",
       "size_mb": 146.465,
       "exists": true
     },

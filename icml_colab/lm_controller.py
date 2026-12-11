@@ -235,7 +235,7 @@ def wait_for_inflight_lm(session_name: str, wave_name: str, sync_checkpoints: bo
     print(f"[ATTACH-LM] Re-attaching to in-flight detached {wave_name} (pid={st.get('pid')}) on {session_name}...", flush=True)
     last_sync_ts = time.time()
     last_resume_ts = time.time()
-    is_formal = ("5b" in wave_name) or ("wave6" in wave_name)
+    is_formal = "wave6" in wave_name
     while True:
         time.sleep(45)
         poll = colab_ops.poll_remote_batch(session_name, remote_dir)
@@ -427,7 +427,7 @@ def main() -> None:
                         vram = float(hw.get("vram_gib", 95.0))
                         mb_5, ga_5, sk_5, mk_5 = choose_lm_packing("60m", False, vram)
                         adj_5 = apply_batch_params(tasks_5, mb_5, ga_5)
-                        print(f"[P0-3 PACK] GPU={gpu_tier} ({vram:.1f}GiB) -> mb={mb_5}, ga={ga_5}, K={sk_5}..{mk_5}, continuous chunk={len(adj_5)}", flush=True)
+                        print(f"[P0-3 PACK] GPU={gpu_tier} ({vram:.1f}GiB) -> mb={mb_5}, ga={ga_5}, K={sk_5}..{mk_5}, chunk={sk_5} (fast sync)", flush=True)
                         r_p03 = orchestrator.execute_wave_detached(
                             session_name=args.session,
                             wave_name="wave5b_lm51m_160M",
@@ -435,8 +435,8 @@ def main() -> None:
                             start_k=sk_5, max_k=mk_5, fixed_k=0,
                             ramp_probe_sec=90.0,
                             workstream_tag="P0_3_WS5_51M_non_shrinkmax_all",
-                            sync_checkpoints=True, chunk_size=len(adj_5),
-                            poll_interval_sec=45, incremental_sync_sec=480,
+                            sync_checkpoints=True, chunk_size=sk_5,
+                            poll_interval_sec=45, incremental_sync_sec=300,
                             sync_lm_resume=False, allow_elastic=True, min_estimated_cu=4.0,
                         )
                         orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 complete ALL non-Shrinkmax WS5 51M 3-seed baselines & A1 ablation")
@@ -467,12 +467,13 @@ def main() -> None:
                         gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
                         colab_ops.setup_remote_env(args.session, include_tsf_data=False)
                         adj_a3 = apply_batch_params(rem_a3, 8, 8)
+                        k_a3 = 2 if float(hw.get("vram_gib", 40.0)) >= 75.0 else 1
                         r_a3 = orchestrator.execute_wave_detached(
                             session_name=args.session, wave_name="wave5b_lm51m_160M", tasks=adj_a3,
-                            start_k=2, max_k=2, fixed_k=2, ramp_probe_sec=90.0,
+                            start_k=k_a3, max_k=k_a3, fixed_k=k_a3, ramp_probe_sec=90.0,
                             workstream_tag="P0_3_WS7_51M_A3_non_shrinkmax",
                             sync_checkpoints=True, chunk_size=2, poll_interval_sec=45,
-                            incremental_sync_sec=480, sync_lm_resume=False, allow_elastic=True, min_estimated_cu=4.0,
+                            incremental_sync_sec=300, sync_lm_resume=False, allow_elastic=True, min_estimated_cu=4.0,
                         )
                         orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 complete WS7 51M non-Shrinkmax A3 fixed-contraction ablations")
                         if r_a3.get("budget_stopped"):
@@ -673,18 +674,20 @@ def main() -> None:
                 local_ckpts = sorted((REPO_ROOT / "reproduction" / "lm" / "checkpoints").glob("lm_*_390M_*.pt"))
                 local_ckpts += sorted((REPO_ROOT / "reproduction" / "lm" / "checkpoints").glob("lm_*_160M_*.pt"))
                 if local_ckpts:
-                    colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "30", "import os; os.makedirs('/content/workplace/a-Diffmax/reproduction/lm/checkpoints', exist_ok=True)"], check=False)
+                    colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "30"], input_text="import os; os.makedirs('/content/workplace/a-Diffmax/reproduction/lm/checkpoints', exist_ok=True)\n", check=False)
                     for cp in local_ckpts:
                         rpath = f"/content/workplace/a-Diffmax/reproduction/lm/checkpoints/{cp.name}"
-                        chk = colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "20", f"import os; print('YES' if os.path.exists({rpath!r}) else 'NO')"], check=False).stdout
+                        chk = colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "20"], input_text=f"import os; print('YES' if os.path.exists({rpath!r}) else 'NO')\n", check=False).stdout
                         if "YES" not in chk:
                             colab_ops.colab_cmd(["upload", "-s", args.session, str(cp), rpath], timeout=300, check=False)
                 eval_cmd = (
-                    "import subprocess; "
-                    "subprocess.run(['python3', '-u', '/content/workplace/a-Diffmax/icml_colab/eval_lm_zeroshot_batch.py', '--ckpt_glob', 'lm_*_390M_*.pt'], check=True); "
-                    "subprocess.run(['python3', '-u', '/content/workplace/a-Diffmax/icml_colab/eval_lm_zeroshot_batch.py', '--ckpt_glob', 'lm_*_160M_*.pt'], check=True)"
+                    "import subprocess, sys\n"
+                    "for pat in ('lm_*_390M_*.pt', 'lm_*_160M_*.pt'):\n"
+                    "    r = subprocess.run([sys.executable, '-u', '/content/workplace/a-Diffmax/icml_colab/eval_lm_zeroshot_batch.py', '--ckpt_glob', pat], text=True)\n"
+                    "    print(f'[EVAL_BATCH {pat}] rc={r.returncode}', flush=True)\n"
                 )
-                colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "900", eval_cmd], timeout=960, check=False)
+                ev_res = colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "900"], input_text=eval_cmd, timeout=960, check=False)
+                print(f"[EVAL-LM-ZS] rc={ev_res.returncode}\n{(ev_res.stdout or '')[-1500:]}\n{(ev_res.stderr or '')[-800:]}", flush=True)
                 colab_ops.sync_results_from_remote(args.session, ["icml_colab/deliverables/lm_zeroshot_and_health.json"], REPO_ROOT)
                 orchestrator.git_checkpoint_push("feat(icml-colab): sync 6-task zero-shot & corrected attention health eval for WS5/WS6 LM")
 

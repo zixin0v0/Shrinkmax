@@ -1,9 +1,9 @@
 {
   "out_dir": "/content/workplace/a-Diffmax/icml_colab/runs/wave5b_lm51m_160M",
   "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
-  "start_k": "1",
-  "max_k": "2",
+  "start_k": "6",
+  "max_k": "7",
   "fixed_k": "0",
-  "ramp_probe_sec": "60.0",
-  "cu_rate_per_hr": "24.67"
+  "ramp_probe_sec": "90.0",
+  "cu_rate_per_hr": "12.35"
 }

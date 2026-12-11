@@ -1,42 +1,1723 @@
 {
   "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
-  "completed": 0,
-  "failed": 2,
-  "k_star": 1,
-  "best_k": 1,
-  "total_wall_sec": 106.92,
-  "jobs_per_hr": 0.0,
-  "jobs_per_cu_est": 0.0,
+  "completed": 11,
+  "failed": 0,
+  "k_star": 6,
+  "best_k": 6,
+  "total_wall_sec": 14038.04,
+  "jobs_per_hr": 2.82,
+  "jobs_per_cu_est": 0.23,
   "ramp_log": [
     {
-      "k": 1,
+      "k": 6,
       "telemetry": {
-        "gpu_name": "NVIDIA A100-SXM4-40GB",
-        "vram_used_gib": 29.719,
-        "vram_total_gib": 40.0,
-        "vram_frac": 0.743,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 34.0,
-        "power_draw_w": 189.47,
-        "power_limit_w": 400.0
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 57.0,
+        "power_draw_w": 383.97,
+        "power_limit_w": 600.0
       },
-      "ram_frac": 0.0638,
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 383.79,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0789,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 392.86,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0789,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 386.48,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0789,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 66.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 398.59,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 388.68,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0789,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 50.0,
+        "temperature_c": 59.0,
+        "power_draw_w": 386.76,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0789,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 388.54,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 385.63,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 66.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 396.84,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 383.38,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 392.7,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 63.0,
+        "power_draw_w": 388.08,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 391.51,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 63.0,
+        "power_draw_w": 388.64,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 400.75,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 58.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 394.98,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 64.0,
+        "power_draw_w": 388.19,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 67.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 390.57,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0794,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 66.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 383.44,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0796,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 394.14,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0798,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 387.88,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0799,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.878,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7624,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 67.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 396.72,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0798,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 398.51,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0802,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 387.6,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0802,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 397.09,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0803,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 384.25,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0802,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 390.48,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0808,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 396.74,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0808,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 59.0,
+        "power_draw_w": 384.68,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0808,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 398.88,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0807,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 66.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 394.35,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0809,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 58.0,
+        "power_draw_w": 386.14,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0809,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 389.1,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0809,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 383.76,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0808,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 392.66,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0808,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 385.96,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 394.88,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 381.84,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.39,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.17,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 401.05,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 386.79,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 397.54,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 381.6,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0814,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 391.64,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 387.97,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 393.76,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 58.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 385.95,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 400.41,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 386.7,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 392.84,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 393.74,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.1,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 393.74,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 384.85,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 390.48,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0815,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 393.01,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.86,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 382.23,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.7,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 58.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 388.13,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 398.74,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 59.0,
+        "power_draw_w": 384.97,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 382.35,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 391.32,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 385.25,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 68.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 390.33,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 63.0,
+        "temperature_c": 59.0,
+        "power_draw_w": 388.21,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 396.42,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0816,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 384.97,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0818,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 385.89,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 393.18,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 394.46,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 74.011,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7742,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 383.42,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0817,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 398.24,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 1.05,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 394.07,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 1.04,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 41.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 393.73,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 1.02,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 64.0,
+        "power_draw_w": 407.12,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 1.01,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 401.13,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 1.0,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 394.17,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.079,
+      "window_jph": 0.98,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 396.32,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.97,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 73.851,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7726,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 383.39,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.96,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 65.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 399.89,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0784,
+      "window_jph": 1.9,
+      "jobs_per_cu_est": 0.15,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 63.0,
+        "power_draw_w": 404.86,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0784,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 48.0,
+        "temperature_c": 60.0,
+        "power_draw_w": 407.36,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 56.0,
+        "temperature_c": 63.0,
+        "power_draw_w": 400.83,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 64.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 409.99,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 57.0,
+        "temperature_c": 64.0,
+        "power_draw_w": 403.36,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 62.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 404.15,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 61.0,
+        "power_draw_w": 407.26,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 60.0,
+        "temperature_c": 63.0,
+        "power_draw_w": 410.42,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 58.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 405.49,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0785,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 59.0,
+        "temperature_c": 64.0,
+        "power_draw_w": 404.24,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "vram_used_gib": 72.776,
+        "vram_total_gib": 95.593,
+        "vram_frac": 0.7613,
+        "gpu_util_pct": 97.0,
+        "mem_util_pct": 50.0,
+        "temperature_c": 62.0,
+        "power_draw_w": 410.71,
+        "power_limit_w": 600.0
+      },
+      "ram_frac": 0.0791,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     }
   ],
-  "failures": [
-    {
-      "run_id": "ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021",
-      "rc": 1,
-      "tail": "all_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 795, in forward\n    s_tilde_2d = _FixedContractionScanFn.apply(s_2d, gamma_2d, self.h, vmask_2d)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 694, in forward\n    out, saved = _fixed_contraction_scan_fwd(s_2d, gamma_2d, h, vmask_2d)\n                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 568, in _fixed_contraction_scan_fwd\n    wl_a, wdl_a = _wing_fwd_tile(P, L1, M_L, q_m1, -1.0)\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 56, in _wing_fwd_tile\n    D = _central_moments_range(P, a, b, q, 5)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 29, in _central_moments_range\n    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])\n                      ~~~~~~~~^~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.22 MiB is reserved by PyTorch but unallocated.\n"
-    },
-    {
-      "run_id": "ws7_lm51m_160M_A3_fixed_contraction_const_s2021",
-      "rc": 1,
-      "tail": "all_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 795, in forward\n    s_tilde_2d = _FixedContractionScanFn.apply(s_2d, gamma_2d, self.h, vmask_2d)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 694, in forward\n    out, saved = _fixed_contraction_scan_fwd(s_2d, gamma_2d, h, vmask_2d)\n                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 568, in _fixed_contraction_scan_fwd\n    wl_a, wdl_a = _wing_fwd_tile(P, L1, M_L, q_m1, -1.0)\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 56, in _wing_fwd_tile\n    D = _central_moments_range(P, a, b, q, 5)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 29, in _central_moments_range\n    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])\n                      ~~~~~~~~^~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.23 MiB is reserved by PyTorch but unallocated.\n"
-    }
-  ]
+  "failures": []
 }

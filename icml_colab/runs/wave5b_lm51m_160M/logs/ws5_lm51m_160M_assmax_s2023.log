@@ -1,0 +1,35 @@
+[LM 60m N=512 assmax] step 1/4883 | loss=10.9113 | gnorm=2.202 | tok/s/gpu=13,553
+[LM 60m N=512 assmax] step 244/4883 | loss=5.9823 | gnorm=0.454 | tok/s/gpu=23,116
+[LM 60m N=512 assmax] step 488/4883 | loss=5.1821 | gnorm=0.378 | tok/s/gpu=21,340
+[LM CKPT] Saved resumable state at step 600/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 732/4883 | loss=4.7258 | gnorm=0.365 | tok/s/gpu=23,142
+[LM 60m N=512 assmax] step 976/4883 | loss=4.5571 | gnorm=0.360 | tok/s/gpu=21,010
+[LM CKPT] Saved resumable state at step 1200/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 1220/4883 | loss=4.3478 | gnorm=0.335 | tok/s/gpu=23,840
+[LM 60m assmax] step 1220/4883 | mid_val_ppl=83.751 (best=83.751)
+[LM 60m N=512 assmax] step 1464/4883 | loss=4.3697 | gnorm=0.336 | tok/s/gpu=21,760
+[LM 60m N=512 assmax] step 1708/4883 | loss=4.2521 | gnorm=0.330 | tok/s/gpu=20,314
+[LM CKPT] Saved resumable state at step 1800/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 1952/4883 | loss=4.1831 | gnorm=0.340 | tok/s/gpu=21,105
+[LM 60m N=512 assmax] step 2196/4883 | loss=4.1967 | gnorm=0.334 | tok/s/gpu=20,632
+[LM CKPT] Saved resumable state at step 2400/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 2440/4883 | loss=4.0785 | gnorm=0.317 | tok/s/gpu=21,900
+[LM 60m assmax] step 2440/4883 | mid_val_ppl=63.661 (best=63.661)
+[LM 60m N=512 assmax] step 2684/4883 | loss=4.0443 | gnorm=0.360 | tok/s/gpu=21,262
+[LM 60m N=512 assmax] step 2928/4883 | loss=4.0943 | gnorm=0.362 | tok/s/gpu=22,774
+[LM CKPT] Saved resumable state at step 3000/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 3172/4883 | loss=4.0913 | gnorm=0.321 | tok/s/gpu=22,890
+[LM 60m N=512 assmax] step 3416/4883 | loss=4.0590 | gnorm=0.338 | tok/s/gpu=21,063
+[LM CKPT] Saved resumable state at step 3600/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 3660/4883 | loss=4.0106 | gnorm=0.429 | tok/s/gpu=21,856
+[LM 60m assmax] step 3660/4883 | mid_val_ppl=56.839 (best=56.839)
+[LM 60m N=512 assmax] step 3904/4883 | loss=4.0199 | gnorm=0.346 | tok/s/gpu=20,836
+[LM 60m N=512 assmax] step 4148/4883 | loss=3.9275 | gnorm=0.348 | tok/s/gpu=20,632
+[LM CKPT] Saved resumable state at step 4200/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 4392/4883 | loss=3.8449 | gnorm=0.347 | tok/s/gpu=21,850
+[LM 60m N=512 assmax] step 4636/4883 | loss=3.8984 | gnorm=0.315 | tok/s/gpu=23,785
+[LM CKPT] Saved resumable state at step 4800/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_assmax_s2023.pt
+[LM 60m N=512 assmax] step 4880/4883 | loss=3.7860 | gnorm=0.305 | tok/s/gpu=22,547
+[LM 60m assmax] step 4880/4883 | mid_val_ppl=46.726 (best=46.726)
+[LM 60m N=512 assmax] step 4883/4883 | loss=3.7894 | gnorm=0.304 | tok/s/gpu=20,543
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_assmax_s2023.json

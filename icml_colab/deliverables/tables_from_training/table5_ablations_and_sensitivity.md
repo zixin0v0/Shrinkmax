@@ -80,5 +80,6 @@
 | WS8_TSF_Sensitivity | Transformer_ETTh2_H336 | ws8_init_0.75_0.75 | 3 | MSE=4.6838 +/- 0.4012 | MAE=1.7503 +/- 0.0958 |
 | WS8_TSF_Sensitivity | Transformer_ETTh2_H336 | ws8_init_0.75_1.0 | 3 | MSE=4.3135 +/- 1.2331 | MAE=1.6602 +/- 0.2670 |
 | WS8_TSF_Sensitivity | Transformer_ETTh2_H336 | ws8_init_0.75_1.5 | 3 | MSE=3.2214 +/- 0.6146 | MAE=1.4432 +/- 0.1282 |
+| WS7_Ablation | LM_60m_160M | A1_tsallis1d | 1 | Val PPL=48.52 +/- 0.00 | WT103=144.38 +/- 0.00 |
 
 > WS8_Unified_Bandwidth_init(0.5,1.5) uses single fixed formal WS3 init=(0.5,1.5) across all 6 bandwidths; WS8_Legacy_Bandwidth_init(0.5,1.25) is strictly separated (never spliced).

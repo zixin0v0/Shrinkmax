@@ -1,0 +1,35 @@
+[LM 60m N=512 tsallis1d_temp] step 1/4883 | loss=10.9326 | gnorm=2.295 | tok/s/gpu=14,627
+[LM 60m N=512 tsallis1d_temp] step 244/4883 | loss=5.9049 | gnorm=0.397 | tok/s/gpu=17,558
+[LM 60m N=512 tsallis1d_temp] step 488/4883 | loss=5.0990 | gnorm=0.380 | tok/s/gpu=18,986
+[LM CKPT] Saved resumable state at step 600/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 732/4883 | loss=4.7375 | gnorm=0.359 | tok/s/gpu=18,690
+[LM 60m N=512 tsallis1d_temp] step 976/4883 | loss=4.5402 | gnorm=0.343 | tok/s/gpu=17,317
+[LM CKPT] Saved resumable state at step 1200/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 1220/4883 | loss=4.3633 | gnorm=0.324 | tok/s/gpu=17,650
+[LM 60m tsallis1d_temp] step 1220/4883 | mid_val_ppl=83.533 (best=83.533)
+[LM 60m N=512 tsallis1d_temp] step 1464/4883 | loss=4.3586 | gnorm=0.333 | tok/s/gpu=18,308
+[LM 60m N=512 tsallis1d_temp] step 1708/4883 | loss=4.2995 | gnorm=0.328 | tok/s/gpu=19,048
+[LM CKPT] Saved resumable state at step 1800/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 1952/4883 | loss=4.1127 | gnorm=0.317 | tok/s/gpu=20,111
+[LM 60m N=512 tsallis1d_temp] step 2196/4883 | loss=4.2389 | gnorm=0.328 | tok/s/gpu=19,256
+[LM CKPT] Saved resumable state at step 2400/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 2440/4883 | loss=4.1163 | gnorm=0.343 | tok/s/gpu=19,216
+[LM 60m tsallis1d_temp] step 2440/4883 | mid_val_ppl=63.814 (best=63.814)
+[LM 60m N=512 tsallis1d_temp] step 2684/4883 | loss=4.1556 | gnorm=0.331 | tok/s/gpu=19,463
+[LM 60m N=512 tsallis1d_temp] step 2928/4883 | loss=4.1276 | gnorm=0.337 | tok/s/gpu=18,540
+[LM CKPT] Saved resumable state at step 3000/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 3172/4883 | loss=4.0420 | gnorm=0.415 | tok/s/gpu=19,900
+[LM 60m N=512 tsallis1d_temp] step 3416/4883 | loss=4.0765 | gnorm=0.329 | tok/s/gpu=18,940
+[LM CKPT] Saved resumable state at step 3600/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 3660/4883 | loss=4.0583 | gnorm=0.336 | tok/s/gpu=18,287
+[LM 60m tsallis1d_temp] step 3660/4883 | mid_val_ppl=56.913 (best=56.913)
+[LM 60m N=512 tsallis1d_temp] step 3904/4883 | loss=4.0111 | gnorm=0.334 | tok/s/gpu=19,720
+[LM 60m N=512 tsallis1d_temp] step 4148/4883 | loss=3.9421 | gnorm=0.336 | tok/s/gpu=18,646
+[LM CKPT] Saved resumable state at step 4200/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 4392/4883 | loss=3.9759 | gnorm=0.337 | tok/s/gpu=19,273
+[LM 60m N=512 tsallis1d_temp] step 4636/4883 | loss=3.8817 | gnorm=0.330 | tok/s/gpu=19,623
+[LM CKPT] Saved resumable state at step 4800/4883 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws5_lm51m_160M_tsallis1d_temp_val_s2022.pt
+[LM 60m N=512 tsallis1d_temp] step 4880/4883 | loss=3.7401 | gnorm=0.297 | tok/s/gpu=20,109
+[LM 60m tsallis1d_temp] step 4880/4883 | mid_val_ppl=46.662 (best=46.662)
+[LM 60m N=512 tsallis1d_temp] step 4883/4883 | loss=3.8828 | gnorm=0.297 | tok/s/gpu=19,036
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_tsallis1d_temp_val_s2022.json

@@ -2263,3 +2263,535 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
 [SYNC] No new files matched for sync.
 [DELIV WARN] name 'cu_ledger' is not defined
+[main d844232] feat(icml-colab): sync 6-task zero-shot & corrected attention health eval for WS5/WS6 LM
+ 18 files changed, 605 insertions(+), 45 deletions(-)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync 6-task zero-shot & corrected attention health eval for WS5/WS6 LM
+[P0-3 ADMISSION] all_non_shrinkmax_51m: pending=11 est=18.7 CU spendable=100.7 CU -> ok=True
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[P0-3 PACK] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) -> mb=16, ga=4, K=6..7, continuous chunk=11
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=11, already_done=0, pending=11 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/1 (11 tasks, start_k=6, max_k=7, fixed_k=0)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 306360, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T15:15:54Z', 'started_epoch': 1797002154.8}
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=99.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=99.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5b_lm51m_160M (pid=306360) on shrinkmax-alg...
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=72.878/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=72.878/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=72.878/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=72.878/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=72.878/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 | VRAM=74.011/95.593G
+[ATTACH-RESUME WARN] Command failed (1): colab --auth=adc download -s shrinkmax-alg /content/resume_part_619 /home/caowenbo/workplace/a-Diffmax/icml_colab/resume_part_shrinkmax-alg_619
+STDOUT:
+[colab] Download failed: File or directory not found: /content/resume_part_619
+
+STDERR:
+
+[ATTACH-LM] Session 'shrinkmax-alg' was reclaimed during attached wave5b_lm51m_160M; handing off to recovery loop.
+[P0-3 ADMISSION] all_non_shrinkmax_51m: pending=11 est=18.7 CU spendable=73.4 CU -> ok=True
+[LM-RECOVERY] Probe failed on 'shrinkmax-alg' (Command failed (1): colab --auth=adc exec -s shrinkmax-alg --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-alg' not found.
+
+STDERR:
+); acquiring GPU ['G4']...
+[2026-12-11T17:27:53Z] [acquire] attempt=1 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:28:27Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:28:30Z] [acquire] backing off 67s (next=2026-12-11T17:29:34Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:29:42Z] [acquire] attempt=2 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:30:15Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:30:18Z] [acquire] backing off 134s (next=2026-12-11T17:32:29Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:32:37Z] [acquire] attempt=3 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:33:10Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:33:13Z] [acquire] backing off 162s (next=2026-12-11T17:35:52Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:36:00Z] [acquire] attempt=4 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:36:33Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:36:36Z] [acquire] backing off 325s (next=2026-12-11T17:41:58Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:42:06Z] [acquire] attempt=5 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:42:39Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:42:43Z] [acquire] backing off 327s (next=2026-12-11T17:48:06Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:48:15Z] [acquire] attempt=6 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:48:48Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:48:51Z] [acquire] backing off 308s (next=2026-12-11T17:53:56Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:54:05Z] [acquire] attempt=7 session=shrinkmax-alg tier=G4 []
+[2026-12-11T17:54:39Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T17:54:42Z] [acquire] backing off 290s (next=2026-12-11T17:59:29Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T17:59:37Z] [acquire] attempt=8 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:00:09Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:00:12Z] [acquire] backing off 267s (next=2026-12-11T18:04:36Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:04:45Z] [acquire] attempt=9 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:05:18Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:05:21Z] [acquire] backing off 303s (next=2026-12-11T18:10:21Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:10:29Z] [acquire] attempt=10 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:11:02Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:11:04Z] [acquire] backing off 283s (next=2026-12-11T18:15:45Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:15:52Z] [acquire] attempt=11 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:16:25Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:16:28Z] [acquire] backing off 274s (next=2026-12-11T18:20:59Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:21:08Z] [acquire] attempt=12 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:21:42Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:21:44Z] [acquire] backing off 296s (next=2026-12-11T18:26:38Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:26:45Z] [acquire] attempt=13 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:27:19Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:27:23Z] [acquire] backing off 300s (next=2026-12-11T18:32:19Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:32:28Z] [acquire] attempt=14 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:33:01Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:33:04Z] [acquire] backing off 306s (next=2026-12-11T18:38:07Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:38:16Z] [acquire] attempt=15 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:38:49Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:38:51Z] [acquire] backing off 330s (next=2026-12-11T18:44:19Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:44:29Z] [acquire] attempt=16 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:45:02Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:45:05Z] [acquire] backing off 300s (next=2026-12-11T18:50:02Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:50:11Z] [acquire] attempt=17 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:50:44Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:50:47Z] [acquire] backing off 317s (next=2026-12-11T18:56:01Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T18:56:10Z] [acquire] attempt=18 session=shrinkmax-alg tier=G4 []
+[2026-12-11T18:56:43Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T18:56:46Z] [acquire] backing off 314s (next=2026-12-11T19:01:57Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T19:02:13Z] [acquire] attempt=19 session=shrinkmax-alg tier=G4 []
+[2026-12-11T19:02:46Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T19:02:48Z] [acquire] backing off 286s (next=2026-12-11T19:07:32Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T19:07:40Z] [acquire] attempt=20 session=shrinkmax-alg tier=G4 []
+[ACQUIRE] Acquired G4 []: {'gpu_name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'vram_gib': 95.59, 'bf16_supported': True, 'cpu_count': 48, 'ram_gib': 176.88, 'python_version': '3.13.18', 'workspace_ready': False, 'tslib_ready': False}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-alg: G4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 130.9s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[P0-3 PACK] GPU=G4 (95.6GiB) -> mb=16, ga=4, K=6..7, continuous chunk=11
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=11, already_done=0, pending=11 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/1 (11 tasks, start_k=6, max_k=7, fixed_k=0)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 2089, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T19:11:52Z', 'started_epoch': 1797016312.13}
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.878/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=99.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=99.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=74.011/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.812/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[INCR-SYNC shrinkmax-alg/wave5b_lm51m_160M] Merged 2 newly completed records locally.
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=2/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=73.851/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[INCR-SYNC shrinkmax-alg/wave5b_lm51m_160M] Merged 2 newly completed records locally.
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=98.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=97.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=4/11 run=6 fail=0 | K=6 | GPU=99.0% VRAM=72.776/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[INCR-SYNC shrinkmax-alg/wave5b_lm51m_160M] Merged 2 newly completed records locally.
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=96.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=97.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=6/11 run=5 fail=0 | K=6 | GPU=98.0% VRAM=61.529/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[INCR-SYNC shrinkmax-alg/wave5b_lm51m_160M] Merged 2 newly completed records locally.
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=97.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=8/11 run=3 fail=0 | K=6 | GPU=98.0% VRAM=38.452/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=9/11 run=2 fail=0 | K=6 | GPU=98.0% VRAM=26.912/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=9/11 run=2 fail=0 | K=6 | GPU=97.0% VRAM=26.912/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=9/11 run=2 fail=0 | K=6 | GPU=98.0% VRAM=26.912/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=98.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=95.0% VRAM=14.298/95.593G
+[INCR-SYNC shrinkmax-alg/wave5b_lm51m_160M] Merged 2 newly completed records locally.
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=95.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=98.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=98.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=98.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=96.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=10/11 run=1 fail=0 | K=6 | GPU=98.0% VRAM=14.298/95.593G
+[POLL shrinkmax-alg/wave5b_lm51m_160M] st=DONE | done=11/11 run=0 fail=0 | K=6 | GPU=0.0% VRAM=0.0/95.593G
+[DETACHED wave5b_lm51m_160M] Chunk finished with state: {'status': 'DONE', 'pid': 2089, 'exitcode': 0, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T19:11:52Z', 'finished_utc': '2026-12-11T23:05:50Z', 'wall_sec': 14038.1}
+[SYNC] Synced 40 new files (1281.85 MB, parts=321) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=338.61 CU | Spent=562.28 / 500.00 CU | RemPrimary=-12.28 CU | Rate=12.35 CU/hr
+[DELIVERABLES] Built all reports, tables (table2..table5), provenance (1042 rows), protocol audit & budget reconciliation under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=749, ckpts=329)
