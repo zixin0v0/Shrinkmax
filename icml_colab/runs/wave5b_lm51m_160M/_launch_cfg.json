@@ -5,5 +5,5 @@
   "max_k": "4",
   "fixed_k": "4",
   "ramp_probe_sec": "120.0",
-  "cu_rate_per_hr": "27.4"
+  "cu_rate_per_hr": "21.94"
 }

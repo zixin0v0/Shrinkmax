@@ -482,3 +482,146 @@ STDERR:
 [SYNC] Synced 52 new files (0.03 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
 [ATTACH-LM] Attached wave4_tsf_formal batch completed and synced (['icml_colab/runs/wave4_tsf_formal', 'reproduction/forecasting/checkpoints']).
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=644, ckpts=287)
+[main befd952] feat(icml-colab): sync in-flight wave4_tsf_formal chunk on shrinkmax-lm
+ 67 files changed, 6550 insertions(+), 2813 deletions(-)
+ rewrite icml_colab/runs/wave4_tsf_formal/batch_summary.json (83%)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_assmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_assmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_diffmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_diffmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_entmax15_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_entmax15_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_softmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_softmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_assmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_assmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_diffmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_diffmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_entmax15_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_entmax15_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_softmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_softmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2023.log
+ rewrite icml_colab/runs/wave4_tsf_formal/runner.log (99%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync in-flight wave4_tsf_formal chunk on shrinkmax-lm
+[TSF-GROUP wave4_tsf_formal] GPU=NVIDIA L4 (22.5GiB, 12CPU) -> start_k=5, max_k=5, chunk=40
+
+========== DETACHED WAVE wave4_tsf_formal: total=26, already_done=0, pending=26 ==========
+[DETACHED wave4_tsf_formal] Launching chunk 1/1 (26 tasks, start_k=5, max_k=5, fixed_k=0)...
+[DETACHED wave4_tsf_formal] Launched: {'status': 'RUNNING', 'pid': 29125, 'batch_file': '/content/chunk_wave4_tsf_formal_0.json', 'started_utc': '2026-12-11T00:10:04Z', 'started_epoch': 1796947804.66}
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=0.0% VRAM=10.028/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=0.0% VRAM=16.474/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=0.0% VRAM=16.474/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=0.0% VRAM=16.474/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=0.0% VRAM=16.854/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.864/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=0/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=13.5/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[INCR-SYNC shrinkmax-lm/wave4_tsf_formal] Merged 1 newly completed records locally.
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.872/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=1/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.872/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[INCR-SYNC shrinkmax-lm/wave4_tsf_formal] Merged 3 newly completed records locally.
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.862/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=4/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.868/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[INCR-SYNC shrinkmax-lm/wave4_tsf_formal] Merged 1 newly completed records locally.
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.87/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=?/? run=? fail=? | K=? | GPU=?% VRAM=?/?G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.872/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=5/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.874/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G
+[POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=7/26 run=5 fail=0 | K=5 | GPU=100.0% VRAM=16.866/22.494G

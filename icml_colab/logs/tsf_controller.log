@@ -1591,3 +1591,54 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
 [ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
 [ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[RESUME-SYNC] Synced 4 in-progress LM resume checkpoint(s) from shrinkmax-alg
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=0/4 run=4 | VRAM=69.304/95.593G
+[RESUME-SYNC] Synced 4 in-progress LM resume checkpoint(s) from shrinkmax-alg
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=?/? run=? | VRAM=?/?G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=RUNNING | done=1/4 run=3 | VRAM=51.979/95.593G
+[ATTACH-POLL shrinkmax-alg/wave5b_lm51m_160M] st=DONE | done=4/4 run=0 | VRAM=0.0/95.593G
+[SYNC] Synced 19 new files (466.12 MB, parts=117) -> /home/caowenbo/workplace/a-Diffmax
+[ATTACH-LM] Attached wave5b_lm51m_160M batch completed and synced (['icml_colab/runs/wave5b_lm51m_160M', 'reproduction/lm/checkpoints']).
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=658, ckpts=291)
