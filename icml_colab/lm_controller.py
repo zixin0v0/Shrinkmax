@@ -544,23 +544,31 @@ def main() -> None:
                             )
                             orchestrator.git_checkpoint_push("feat(icml-colab): P0-2 close TimeBridge PEMS04 H=12 3-seed matrix")
 
-            elif stg == "p1_wave6b_gated":
+            elif stg in ("p1_wave6b_gated", "p1_wave6b_fast_gated", "p1_wave6b_shrinkmax_gated"):
                 if _peer_is_running_stage(stg):
                     print(f"[STAGE GUARD] Peer active GPU already executing {stg}; skipping on {args.session}.", flush=True)
                     state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
                     write_state(state)
                     continue
                 # P1 Wave 6B: Live-CU-gated multi-seed reinforcement (remaining_cu - 15.0 >= 1.15 * est_cu)
+                # Strictly prioritizes ALL non-Shrinkmax baselines first before Shrinkmax runs!
                 done_6b = orchestrator.load_all_completed_runs()
                 all_6 = {t["run_id"]: t for t in lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)}
-                # Priority pairs: (Shrinkmax 2D s2022 + Softmax/Tsallis s2022) -> s2023 -> AS-Smax/Entmax15 -> Shrinkmax Fixed s2021
-                wave6b_groups = [
-                    ("s2022_fast_core", ["ws6_lm124m_390M_softmax_s2022", "ws6_lm124m_390M_tsallis1d_temp_val_s2022", "ws6_lm124m_390M_assmax_s2022"], False, 34.0),
+                fast_6b_groups = [
+                    ("s2022_fast_core", ["ws6_lm124m_390M_softmax_s2022", "ws6_lm124m_390M_tsallis1d_temp_val_s2022", "ws6_lm124m_390M_assmax_s2022", "ws6_lm124m_390M_entmax15_s2022"], False, 44.0),
+                    ("s2023_fast_core", ["ws6_lm124m_390M_softmax_s2023", "ws6_lm124m_390M_tsallis1d_temp_val_s2023", "ws6_lm124m_390M_assmax_s2023", "ws6_lm124m_390M_entmax15_s2023"], False, 44.0),
+                ]
+                shrinkmax_6b_groups = [
                     ("s2022_heavy_s2d", ["ws6_lm124m_390M_shrinkmax_2d_val_s2022"], True, 62.0),
-                    ("s2023_fast_core", ["ws6_lm124m_390M_softmax_s2023", "ws6_lm124m_390M_tsallis1d_temp_val_s2023", "ws6_lm124m_390M_assmax_s2023"], False, 34.0),
                     ("s2023_heavy_s2d", ["ws6_lm124m_390M_shrinkmax_2d_val_s2023"], True, 62.0),
                     ("s2021_sfix_resume", ["ws6_lm124m_390M_shrinkmax_fixed_val_s2021"], True, 50.0),
                 ]
+                if stg == "p1_wave6b_fast_gated":
+                    wave6b_groups = fast_6b_groups
+                elif stg == "p1_wave6b_shrinkmax_gated":
+                    wave6b_groups = shrinkmax_6b_groups
+                else:
+                    wave6b_groups = fast_6b_groups + shrinkmax_6b_groups
                 for g_tag, rids, is_h, est_cu in wave6b_groups:
                     sub = [all_6[r] for r in rids if r in all_6 and r not in done_6b]
                     if not sub:
@@ -569,11 +577,27 @@ def main() -> None:
                     print(f"[WAVE 6B GATE] {g_tag}: est={est_cu:.1f} CU, spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
                     if not ok_adm:
                         continue
-                    r_6b = run_lm_subwave(
-                        args.session, args.gpus, "wave6_lm124m_390M", sub,
-                        tier="124m", is_shrinkmax_heavy=is_h, workstream_tag=f"P1_Wave6B_{g_tag}",
-                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=12.0, allow_elastic=True,
-                    )
+                    if (not is_h) and len(sub) == 4:
+                        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                        colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                        vram = float(hw.get("vram_gib", 95.0))
+                        mb_w6, ga_w6, k_w6 = (8, 8, 4) if vram >= 75.0 else (8, 8, 2)
+                        adj_sub = apply_batch_params(sub, mb_w6, ga_w6)
+                        r_6b = orchestrator.execute_wave_detached(
+                            session_name=args.session,
+                            wave_name="wave6_lm124m_390M",
+                            tasks=adj_sub,
+                            start_k=k_w6, max_k=k_w6, fixed_k=k_w6,
+                            ramp_probe_sec=120.0, workstream_tag=f"P1_Wave6B_{g_tag}",
+                            sync_checkpoints=True, chunk_size=4, poll_interval_sec=45,
+                            incremental_sync_sec=480, sync_lm_resume=True, allow_elastic=True, min_estimated_cu=12.0,
+                        )
+                    else:
+                        r_6b = run_lm_subwave(
+                            args.session, args.gpus, "wave6_lm124m_390M", sub,
+                            tier="124m", is_shrinkmax_heavy=is_h, workstream_tag=f"P1_Wave6B_{g_tag}",
+                            sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=12.0, allow_elastic=True,
+                        )
                     orchestrator.git_checkpoint_push(f"feat(icml-colab): P1 Wave 6B {g_tag}")
                     if r_6b.get("budget_stopped"):
                         state["status"] = "BUDGET_STOP"

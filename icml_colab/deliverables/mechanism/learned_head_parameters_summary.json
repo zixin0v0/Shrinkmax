@@ -1,7 +1,7 @@
 {
   "parameterization_verified": "AdmissibleShrinkmaxMap(alpha_min=1e-3, eta_min=0.0): alpha=1e-3+softplus(raw_alpha), eta=softplus(raw_eta), beta=eta+1-alpha (compensated) or beta=eta (uncompensated)",
-  "total_checkpoints_scanned": 295,
-  "total_head_records_extracted": 1748,
+  "total_checkpoints_scanned": 311,
+  "total_head_records_extracted": 1952,
   "checkpoint_load_errors": [
     {
       "path": "reproduction/nlp/checkpoints/modernbert_diffmax_seed2021/norm_state.pt",
@@ -288,6 +288,281 @@
           "mean_beta": -0.3769,
           "mean_eta": 0.0,
           "q4_frac": 0.0,
+          "alpha_gt1_frac": 1.0
+        }
+      }
+    },
+    {
+      "domain": "algorithmic",
+      "task": "histogram_counting_12k_ws8_unified",
+      "regime": "sensitivity_ws8",
+      "operator_family": "shrinkmax_2d",
+      "label": "ws8_unified_h0.05",
+      "n_seeds": 3,
+      "seeds": [
+        2021,
+        2022,
+        2023
+      ],
+      "total_heads_analyzed": 12,
+      "init_beta": 0.5,
+      "init_alpha": 1.5,
+      "init_eta": 1.0,
+      "alpha_mean": 1.4359,
+      "alpha_min": 1.2524,
+      "alpha_max": 1.6556,
+      "beta_mean": 0.0241,
+      "beta_min": -0.6247,
+      "beta_max": 0.7113,
+      "eta_mean": 0.46,
+      "fourth_quadrant_count": 6,
+      "fourth_quadrant_pct": 50.0,
+      "alpha_gt_1_pct": 100.0,
+      "beta_gt_0_pct": 50.0,
+      "crossed_alpha_gt1_from_le1_pct": 0.0,
+      "per_seed": {
+        "2021": {
+          "n_heads": 4,
+          "mean_alpha": 1.458,
+          "mean_beta": 0.0383,
+          "mean_eta": 0.4962,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2022": {
+          "n_heads": 4,
+          "mean_alpha": 1.421,
+          "mean_beta": 0.0376,
+          "mean_eta": 0.4586,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2023": {
+          "n_heads": 4,
+          "mean_alpha": 1.4287,
+          "mean_beta": -0.0035,
+          "mean_eta": 0.4253,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        }
+      }
+    },
+    {
+      "domain": "algorithmic",
+      "task": "histogram_counting_12k_ws8_unified",
+      "regime": "sensitivity_ws8",
+      "operator_family": "shrinkmax_2d",
+      "label": "ws8_unified_h0.1",
+      "n_seeds": 3,
+      "seeds": [
+        2021,
+        2022,
+        2023
+      ],
+      "total_heads_analyzed": 12,
+      "init_beta": 0.5,
+      "init_alpha": 1.5,
+      "init_eta": 1.0,
+      "alpha_mean": 1.4171,
+      "alpha_min": 1.0736,
+      "alpha_max": 1.6355,
+      "beta_mean": 0.118,
+      "beta_min": -0.4703,
+      "beta_max": 0.8685,
+      "eta_mean": 0.5351,
+      "fourth_quadrant_count": 6,
+      "fourth_quadrant_pct": 50.0,
+      "alpha_gt_1_pct": 100.0,
+      "beta_gt_0_pct": 50.0,
+      "crossed_alpha_gt1_from_le1_pct": 0.0,
+      "per_seed": {
+        "2021": {
+          "n_heads": 4,
+          "mean_alpha": 1.4802,
+          "mean_beta": -0.0042,
+          "mean_eta": 0.476,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2022": {
+          "n_heads": 4,
+          "mean_alpha": 1.4344,
+          "mean_beta": 0.0791,
+          "mean_eta": 0.5135,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2023": {
+          "n_heads": 4,
+          "mean_alpha": 1.3369,
+          "mean_beta": 0.279,
+          "mean_eta": 0.6159,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        }
+      }
+    },
+    {
+      "domain": "algorithmic",
+      "task": "histogram_counting_12k_ws8_unified",
+      "regime": "sensitivity_ws8",
+      "operator_family": "shrinkmax_2d",
+      "label": "ws8_unified_h0.25",
+      "n_seeds": 3,
+      "seeds": [
+        2021,
+        2022,
+        2023
+      ],
+      "total_heads_analyzed": 12,
+      "init_beta": 0.5,
+      "init_alpha": 1.5,
+      "init_eta": 1.0,
+      "alpha_mean": 1.4167,
+      "alpha_min": 1.2293,
+      "alpha_max": 1.6692,
+      "beta_mean": 0.2393,
+      "beta_min": -0.6307,
+      "beta_max": 1.6146,
+      "eta_mean": 0.656,
+      "fourth_quadrant_count": 6,
+      "fourth_quadrant_pct": 50.0,
+      "alpha_gt_1_pct": 100.0,
+      "beta_gt_0_pct": 50.0,
+      "crossed_alpha_gt1_from_le1_pct": 0.0,
+      "per_seed": {
+        "2021": {
+          "n_heads": 4,
+          "mean_alpha": 1.482,
+          "mean_beta": 0.2195,
+          "mean_eta": 0.7015,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2022": {
+          "n_heads": 4,
+          "mean_alpha": 1.4026,
+          "mean_beta": 0.2249,
+          "mean_eta": 0.6275,
+          "q4_frac": 0.75,
+          "alpha_gt1_frac": 1.0
+        },
+        "2023": {
+          "n_heads": 4,
+          "mean_alpha": 1.3654,
+          "mean_beta": 0.2736,
+          "mean_eta": 0.639,
+          "q4_frac": 0.25,
+          "alpha_gt1_frac": 1.0
+        }
+      }
+    },
+    {
+      "domain": "algorithmic",
+      "task": "histogram_counting_12k_ws8_unified",
+      "regime": "sensitivity_ws8",
+      "operator_family": "shrinkmax_2d",
+      "label": "ws8_unified_h1.0",
+      "n_seeds": 3,
+      "seeds": [
+        2021,
+        2022,
+        2023
+      ],
+      "total_heads_analyzed": 12,
+      "init_beta": 0.5,
+      "init_alpha": 1.5,
+      "init_eta": 1.0,
+      "alpha_mean": 1.3658,
+      "alpha_min": 0.9643,
+      "alpha_max": 1.9678,
+      "beta_mean": 0.2144,
+      "beta_min": -0.7897,
+      "beta_max": 0.9695,
+      "eta_mean": 0.5802,
+      "fourth_quadrant_count": 6,
+      "fourth_quadrant_pct": 50.0,
+      "alpha_gt_1_pct": 91.67,
+      "beta_gt_0_pct": 58.33,
+      "crossed_alpha_gt1_from_le1_pct": 0.0,
+      "per_seed": {
+        "2021": {
+          "n_heads": 4,
+          "mean_alpha": 1.4717,
+          "mean_beta": 0.1394,
+          "mean_eta": 0.6111,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2022": {
+          "n_heads": 4,
+          "mean_alpha": 1.3903,
+          "mean_beta": 0.1263,
+          "mean_eta": 0.5166,
+          "q4_frac": 0.25,
+          "alpha_gt1_frac": 0.75
+        },
+        "2023": {
+          "n_heads": 4,
+          "mean_alpha": 1.2353,
+          "mean_beta": 0.3776,
+          "mean_eta": 0.6128,
+          "q4_frac": 0.75,
+          "alpha_gt1_frac": 1.0
+        }
+      }
+    },
+    {
+      "domain": "algorithmic",
+      "task": "histogram_counting_12k_ws8_unified",
+      "regime": "sensitivity_ws8",
+      "operator_family": "shrinkmax_2d",
+      "label": "ws8_unified_h2.0",
+      "n_seeds": 3,
+      "seeds": [
+        2021,
+        2022,
+        2023
+      ],
+      "total_heads_analyzed": 12,
+      "init_beta": 0.5,
+      "init_alpha": 1.5,
+      "init_eta": 1.0,
+      "alpha_mean": 1.1567,
+      "alpha_min": 0.9953,
+      "alpha_max": 1.4682,
+      "beta_mean": 0.1637,
+      "beta_min": -0.1992,
+      "beta_max": 0.5271,
+      "eta_mean": 0.3203,
+      "fourth_quadrant_count": 8,
+      "fourth_quadrant_pct": 66.67,
+      "alpha_gt_1_pct": 91.67,
+      "beta_gt_0_pct": 75.0,
+      "crossed_alpha_gt1_from_le1_pct": 0.0,
+      "per_seed": {
+        "2021": {
+          "n_heads": 4,
+          "mean_alpha": 1.1359,
+          "mean_beta": 0.023,
+          "mean_eta": 0.1589,
+          "q4_frac": 0.5,
+          "alpha_gt1_frac": 1.0
+        },
+        "2022": {
+          "n_heads": 4,
+          "mean_alpha": 1.1304,
+          "mean_beta": 0.2491,
+          "mean_eta": 0.3794,
+          "q4_frac": 0.75,
+          "alpha_gt1_frac": 0.75
+        },
+        "2023": {
+          "n_heads": 4,
+          "mean_alpha": 1.2037,
+          "mean_beta": 0.2189,
+          "mean_eta": 0.4226,
+          "q4_frac": 0.75,
           "alpha_gt1_frac": 1.0
         }
       }
@@ -844,6 +1119,43 @@
     },
     {
       "domain": "causal_lm",
+      "task": "LM_124m_formal_390M",
+      "regime": "formal_390M",
+      "operator_family": "shrinkmax_2d",
+      "label": "lm_124m_N512_shrinkmax_learnable_390M_shrinkmax_2d_val",
+      "n_seeds": 1,
+      "seeds": [
+        2021
+      ],
+      "total_heads_analyzed": 144,
+      "init_beta": 0.5,
+      "init_alpha": 1.0,
+      "init_eta": 0.5,
+      "alpha_mean": 1.038,
+      "alpha_min": 0.8217,
+      "alpha_max": 1.2737,
+      "beta_mean": 0.4462,
+      "beta_min": 0.1357,
+      "beta_max": 1.3689,
+      "eta_mean": 0.4842,
+      "fourth_quadrant_count": 97,
+      "fourth_quadrant_pct": 67.36,
+      "alpha_gt_1_pct": 67.36,
+      "beta_gt_0_pct": 100.0,
+      "crossed_alpha_gt1_from_le1_pct": 67.36,
+      "per_seed": {
+        "2021": {
+          "n_heads": 144,
+          "mean_alpha": 1.038,
+          "mean_beta": 0.4462,
+          "mean_eta": 0.4842,
+          "q4_frac": 0.6736,
+          "alpha_gt1_frac": 0.6736
+        }
+      }
+    },
+    {
+      "domain": "causal_lm",
       "task": "LM_124m_historical_local_160M",
       "regime": "historical_local_160M",
       "operator_family": "shrinkmax_2d",
@@ -930,26 +1242,26 @@
       "init_beta": 0.5,
       "init_alpha": 1.0,
       "init_eta": 0.5,
-      "alpha_mean": 1.0688,
-      "alpha_min": 0.9624,
-      "alpha_max": 1.1743,
-      "beta_mean": 0.4463,
-      "beta_min": 0.3492,
-      "beta_max": 0.5564,
-      "eta_mean": 0.5151,
-      "fourth_quadrant_count": 129,
-      "fourth_quadrant_pct": 89.58,
-      "alpha_gt_1_pct": 89.58,
+      "alpha_mean": 1.0453,
+      "alpha_min": 0.8257,
+      "alpha_max": 1.2858,
+      "beta_mean": 0.4431,
+      "beta_min": 0.1356,
+      "beta_max": 1.3546,
+      "eta_mean": 0.4884,
+      "fourth_quadrant_count": 104,
+      "fourth_quadrant_pct": 72.22,
+      "alpha_gt_1_pct": 72.22,
       "beta_gt_0_pct": 100.0,
-      "crossed_alpha_gt1_from_le1_pct": 89.58,
+      "crossed_alpha_gt1_from_le1_pct": 72.22,
       "per_seed": {
         "2021": {
           "n_heads": 144,
-          "mean_alpha": 1.0688,
-          "mean_beta": 0.4463,
-          "mean_eta": 0.5151,
-          "q4_frac": 0.8958,
-          "alpha_gt1_frac": 0.8958
+          "mean_alpha": 1.0453,
+          "mean_beta": 0.4431,
+          "mean_eta": 0.4884,
+          "q4_frac": 0.7222,
+          "alpha_gt1_frac": 0.7222
         }
       }
     },
