@@ -405,7 +405,7 @@ def _local_multiplicity(scores_row: Tensor, h: float) -> float:
 def run_panel_b_counting_and_tsf_audit() -> list[dict[str, Any]]:
     """Run Panel B: Counting 12k layerwise score geometry (L=512) + eta<-0 counterfactual + TSF real_attention_audit aggregation."""
     rng = np.random.default_rng(77777)
-    X_512, Y_512 = rhc.sample_histogram_batch(rng, batch_size=32, seq_len=512, vocab_a=64, max_count=32)
+    X_512, Y_512 = rhc.sample_histogram_batch(rng, batch_size=8, seq_len=512, vocab_a=64, max_count=32)
 
     ckpt_dir = REPO_ROOT / "reproduction" / "algorithmic" / "checkpoints" / "histogram_counting_12k"
     val_sels = _load_val_selections()
@@ -550,6 +550,8 @@ def run_panel_b_counting_and_tsf_audit() -> list[dict[str, Any]]:
     if ra_path.exists():
         ra = json.loads(ra_path.read_text())
         for case_name, info in sorted(ra.items()):
+            if not isinstance(info, dict):
+                continue
             base_mse = (info.get("baseline_metrics") or {}).get("test_mse", "")
             for site_name, sd in sorted((info.get("sites") or {}).items()):
                 nh_map = sd.get("nh_by_h") or {}

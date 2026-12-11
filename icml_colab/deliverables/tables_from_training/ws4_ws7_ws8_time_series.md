@@ -204,6 +204,7 @@
 | Transformer | ETTh2 | 192 | shrinkmax_sparse | 1 | 3.7665 +/- 0.0000 | 1.5227 +/- 0.0000 | - |
 | Transformer | ETTh2 | 192 | softmax | 3 | 5.1971 +/- 0.7048 | 1.8348 +/- 0.1524 | 1.0830 +/- 0.0046 |
 | Transformer | ETTh2 | 192 | sparsemax | 3 | 3.5225 +/- 0.9795 | 1.5072 +/- 0.2218 | 0.9649 +/- 0.1719 |
+| Transformer | ETTh2 | 192 | tsallis1d_temp_val | 3 | 5.8600 +/- 0.1820 | 1.9770 +/- 0.0979 | 1.3225 +/- 0.1219 |
 | Transformer | ETTh2 | 336 | A1_tsallis1d | 3 | 4.5476 +/- 0.2847 | 1.7243 +/- 0.0798 | 0.9813 +/- 0.0684 |
 | Transformer | ETTh2 | 336 | A2_shrinkmax_2d_temp | 3 | 3.1540 +/- 0.6494 | 1.4325 +/- 0.1624 | 0.8851 +/- 0.0583 |
 | Transformer | ETTh2 | 336 | A3_fixed_contraction_const | 3 | 4.5718 +/- 0.5630 | 1.7580 +/- 0.1054 | 1.0491 +/- 0.1076 |
@@ -214,7 +215,9 @@
 | Transformer | ETTh2 | 336 | A4a_uncomp_b0.5_a1.0 | 3 | 4.0580 +/- 0.5367 | 1.6065 +/- 0.1271 | 0.9339 +/- 0.0077 |
 | Transformer | ETTh2 | 336 | A4a_uncomp_b0.5_a1.5 | 3 | 3.4214 +/- 0.7567 | 1.4766 +/- 0.1522 | 0.9411 +/- 0.1036 |
 | Transformer | ETTh2 | 336 | A4a_uncomp_b0.5_a2.0 | 3 | 3.0593 +/- 0.5411 | 1.3913 +/- 0.1624 | 0.8863 +/- 0.0093 |
+| Transformer | ETTh2 | 336 | asentmax | 3 | 3.2356 +/- 0.9222 | 1.4425 +/- 0.1839 | 0.9031 +/- 0.1119 |
 | Transformer | ETTh2 | 336 | diffmax | 1 | 3.4004 +/- 0.0000 | 1.5108 +/- 0.0000 | - |
+| Transformer | ETTh2 | 336 | shrinkmax_2d_val | 2 | 3.4264 +/- 0.5192 | 1.4688 +/- 0.1004 | 0.8854 +/- 0.0644 |
 | Transformer | ETTh2 | 336 | shrinkmax_exp | 1 | 5.3810 +/- 0.0000 | 1.9015 +/- 0.0000 | - |
 | Transformer | ETTh2 | 336 | shrinkmax_heavy | 1 | 3.4081 +/- 0.0000 | 1.5125 +/- 0.0000 | - |
 | Transformer | ETTh2 | 336 | shrinkmax_sparse | 1 | 3.0726 +/- 0.0000 | 1.3752 +/- 0.0000 | - |

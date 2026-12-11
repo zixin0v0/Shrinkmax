@@ -41,6 +41,24 @@ SHRINKMAX_HEAVY_NORMS = {
 }
 
 
+def _peer_is_running_stage(stage_name: str) -> bool:
+    """Return True if another ACTIVE controller (with an allocated GPU) is already executing stage_name."""
+    for _sf in (ICML_DIR / "lm_scheduler_state.json", ICML_DIR / "lm_hi_scheduler_state.json", ICML_DIR / "scheduler_state.json"):
+        if _sf.resolve() == STATE_FILE.resolve() or not _sf.exists():
+            continue
+        try:
+            _ps = json.loads(_sf.read_text())
+            if (
+                _ps.get("status") == "RUNNING"
+                and _ps.get("current_stage") == stage_name
+                and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4")
+            ):
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def write_state(payload: dict[str, Any]) -> None:
     ICML_DIR.mkdir(parents=True, exist_ok=True)
     payload["updated_at"] = cu_ledger.utc_now()
@@ -366,6 +384,11 @@ def main() -> None:
                     orchestrator.git_checkpoint_push("feat(icml-colab): P0-2 close WS4 Vanilla Transformer ETTh2 H=192/336/720 core 3-seed matrix")
 
             elif stg == "p0_3_ws5_fast_3seed":
+                if _peer_is_running_stage(stg):
+                    print(f"[STAGE GUARD] Peer active GPU already executing {stg}; skipping on {args.session}.", flush=True)
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
+                    write_state(state)
+                    continue
                 # P0-3: Close 3-seed core 51M fast baselines (Softmax, Tsallis+Temp, AS-Smax, Entmax15 s22/23 + A1 s21)
                 wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
                 target_ids = {
@@ -394,6 +417,11 @@ def main() -> None:
                         break
 
             elif stg == "p0_3_ws7_51m_a2_a3":
+                if _peer_is_running_stage(stg):
+                    print(f"[STAGE GUARD] Peer active GPU already executing {stg}; skipping on {args.session}.", flush=True)
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
+                    write_state(state)
+                    continue
                 # P0-3: WS7 51M core ablations A2 (Shrinkmax 2D + Temp) & A3 (Fixed Contraction learnable/const) at mb=8 ga=8 (zero OOM on G4!)
                 wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
                 target_a = {
@@ -436,18 +464,7 @@ def main() -> None:
                             break
 
             elif stg == "p1_wave6a_fast4":
-                # Cross-controller guard: skip if another ACTIVE session is already executing p1_wave6a_fast4
-                _peer_claim = False
-                for _sf in (ICML_DIR / "lm_scheduler_state.json", ICML_DIR / "lm_hi_scheduler_state.json"):
-                    if _sf.resolve() == STATE_FILE.resolve() or not _sf.exists():
-                        continue
-                    try:
-                        _ps = json.loads(_sf.read_text())
-                        if _ps.get("status") == "RUNNING" and _ps.get("current_stage") == "p1_wave6a_fast4" and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4"):
-                            _peer_claim = True
-                    except Exception:
-                        pass
-                if _peer_claim:
+                if _peer_is_running_stage(stg):
                     print(f"[WAVE 6A GUARD] Peer active GPU already executing p1_wave6a_fast4; skipping on {args.session} to prevent duplicate runs.", flush=True)
                     state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
                     write_state(state)
@@ -525,6 +542,11 @@ def main() -> None:
                             orchestrator.git_checkpoint_push("feat(icml-colab): P0-2 close TimeBridge PEMS04 H=12 3-seed matrix")
 
             elif stg == "p1_wave6b_gated":
+                if _peer_is_running_stage(stg):
+                    print(f"[STAGE GUARD] Peer active GPU already executing {stg}; skipping on {args.session}.", flush=True)
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
+                    write_state(state)
+                    continue
                 # P1 Wave 6B: Live-CU-gated multi-seed reinforcement (remaining_cu - 15.0 >= 1.15 * est_cu)
                 done_6b = orchestrator.load_all_completed_runs()
                 all_6 = {t["run_id"]: t for t in lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)}
@@ -553,6 +575,29 @@ def main() -> None:
                     if r_6b.get("budget_stopped"):
                         state["status"] = "BUDGET_STOP"
                         break
+
+            elif stg == "eval_lm_zeroshot":
+                # Piggybacked <5 min (<1 CU) 6-task zero-shot + corrected attention health eval on warm GPU before shutdown
+                gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=10, include_tsf_data=False, prepare_lm_data=True)
+                colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                # Ensure all locally synced 390M and core 160M checkpoints exist on remote VM
+                local_ckpts = sorted((REPO_ROOT / "reproduction" / "lm" / "checkpoints").glob("lm_*_390M_*.pt"))
+                local_ckpts += sorted((REPO_ROOT / "reproduction" / "lm" / "checkpoints").glob("lm_*_160M_*.pt"))
+                if local_ckpts:
+                    colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "30", "import os; os.makedirs('/content/workplace/a-Diffmax/reproduction/lm/checkpoints', exist_ok=True)"], check=False)
+                    for cp in local_ckpts:
+                        rpath = f"/content/workplace/a-Diffmax/reproduction/lm/checkpoints/{cp.name}"
+                        chk = colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "20", f"import os; print('YES' if os.path.exists({rpath!r}) else 'NO')"], check=False).stdout
+                        if "YES" not in chk:
+                            colab_ops.colab_cmd(["upload", "-s", args.session, str(cp), rpath], timeout=300, check=False)
+                eval_cmd = (
+                    "import subprocess; "
+                    "subprocess.run(['python3', '-u', '/content/workplace/a-Diffmax/icml_colab/eval_lm_zeroshot_batch.py', '--ckpt_glob', 'lm_*_390M_*.pt'], check=True); "
+                    "subprocess.run(['python3', '-u', '/content/workplace/a-Diffmax/icml_colab/eval_lm_zeroshot_batch.py', '--ckpt_glob', 'lm_*_160M_*.pt'], check=True)"
+                )
+                colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "900", eval_cmd], timeout=960, check=False)
+                colab_ops.sync_results_from_remote(args.session, ["icml_colab/deliverables/lm_zeroshot_and_health.json"], REPO_ROOT)
+                orchestrator.git_checkpoint_push("feat(icml-colab): sync 6-task zero-shot & corrected attention health eval for WS5/WS6 LM")
 
             elif stg == "lm51m_val":
                 wait_for_inflight_lm(args.session, "wave5a_lm51m_val")
