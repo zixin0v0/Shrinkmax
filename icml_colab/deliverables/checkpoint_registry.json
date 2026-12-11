@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 314,
+  "total_verified_checkpoints": 318,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1689,6 +1689,11 @@
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_assmax_390M_assmax_seed2021.pt",
+      "size_mb": 309.335,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_124m_N512_assmax_seed2021.pt",
       "size_mb": 309.332,
       "exists": true
@@ -1696,6 +1701,11 @@
     {
       "path": "reproduction/lm/checkpoints/lm_124m_N512_diffmax_seed2021.pt",
       "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_entmax15_390M_entmax15_seed2021.pt",
+      "size_mb": 309.322,
       "exists": true
     },
     {
@@ -1714,6 +1724,11 @@
       "exists": true
     },
     {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_softmax_390M_softmax_seed2021.pt",
+      "size_mb": 309.321,
+      "exists": true
+    },
+    {
       "path": "reproduction/lm/checkpoints/lm_124m_N512_softmax_seed2021.pt",
       "size_mb": 309.319,
       "exists": true
@@ -1721,6 +1736,11 @@
     {
       "path": "reproduction/lm/checkpoints/lm_124m_N512_softpick_seed2021.pt",
       "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_tsallis1d_temp_390M_tsallis1d_temp_val_seed2021.pt",
+      "size_mb": 309.334,
       "exists": true
     },
     {

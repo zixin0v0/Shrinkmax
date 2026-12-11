@@ -1,0 +1,38 @@
+[LM 124m N=512 tsallis1d_temp] step 1/11900 | loss=10.9708 | gnorm=2.914 | tok/s/gpu=11,756
+[LM 124m N=512 tsallis1d_temp] step 595/11900 | loss=5.1033 | gnorm=0.400 | tok/s/gpu=14,164
+[LM CKPT] Saved resumable state at step 1000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 1190/11900 | loss=4.4185 | gnorm=0.371 | tok/s/gpu=13,533
+[LM 124m N=512 tsallis1d_temp] step 1785/11900 | loss=4.2288 | gnorm=0.367 | tok/s/gpu=12,217
+[LM 124m tsallis1d_temp] step 2000/11900 | mid_val_ppl=63.930 (best=63.930)
+[LM CKPT] Saved resumable state at step 2000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 2380/11900 | loss=4.0280 | gnorm=0.373 | tok/s/gpu=12,795
+[LM 124m N=512 tsallis1d_temp] step 2975/11900 | loss=3.9785 | gnorm=0.392 | tok/s/gpu=13,398
+[LM CKPT] Saved resumable state at step 3000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 3570/11900 | loss=3.9583 | gnorm=0.401 | tok/s/gpu=13,290
+[LM 124m tsallis1d_temp] step 4000/11900 | mid_val_ppl=50.087 (best=50.087)
+[LM CKPT] Saved resumable state at step 4000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 4165/11900 | loss=3.8890 | gnorm=0.407 | tok/s/gpu=14,064
+[LM 124m N=512 tsallis1d_temp] step 4760/11900 | loss=3.8398 | gnorm=0.402 | tok/s/gpu=13,508
+[LM CKPT] Saved resumable state at step 5000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 5355/11900 | loss=3.7495 | gnorm=0.411 | tok/s/gpu=13,727
+[LM 124m N=512 tsallis1d_temp] step 5950/11900 | loss=3.7664 | gnorm=0.404 | tok/s/gpu=13,656
+[LM 124m tsallis1d_temp] step 6000/11900 | mid_val_ppl=44.696 (best=44.696)
+[LM CKPT] Saved resumable state at step 6000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 6545/11900 | loss=3.7087 | gnorm=0.445 | tok/s/gpu=15,802
+[LM CKPT] Saved resumable state at step 7000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 7140/11900 | loss=3.7057 | gnorm=0.404 | tok/s/gpu=12,937
+[LM 124m N=512 tsallis1d_temp] step 7735/11900 | loss=3.6743 | gnorm=0.418 | tok/s/gpu=12,698
+[LM 124m tsallis1d_temp] step 8000/11900 | mid_val_ppl=41.935 (best=41.935)
+[LM CKPT] Saved resumable state at step 8000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 8330/11900 | loss=3.6521 | gnorm=0.409 | tok/s/gpu=14,624
+[LM 124m N=512 tsallis1d_temp] step 8925/11900 | loss=3.5308 | gnorm=0.433 | tok/s/gpu=17,855
+[LM CKPT] Saved resumable state at step 9000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 9520/11900 | loss=3.5920 | gnorm=0.419 | tok/s/gpu=27,085
+[LM 124m tsallis1d_temp] step 10000/11900 | mid_val_ppl=39.984 (best=39.984)
+[LM CKPT] Saved resumable state at step 10000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 10115/11900 | loss=3.7280 | gnorm=0.471 | tok/s/gpu=27,510
+[LM 124m N=512 tsallis1d_temp] step 10710/11900 | loss=3.5642 | gnorm=0.418 | tok/s/gpu=56,562
+[LM CKPT] Saved resumable state at step 11000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_tsallis1d_temp_val_s2021.pt
+[LM 124m N=512 tsallis1d_temp] step 11305/11900 | loss=3.5978 | gnorm=0.407 | tok/s/gpu=56,538
+[LM 124m N=512 tsallis1d_temp] step 11900/11900 | loss=3.4936 | gnorm=0.393 | tok/s/gpu=56,552
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_tsallis1d_temp_val_s2021.json

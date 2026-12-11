@@ -126,8 +126,8 @@ def choose_lm_packing(tier: str, is_shrinkmax_heavy: bool, vram_gib: float) -> t
                 return 8, 8, 2, 2
         else:
             # Fast non-Shrinkmax 51M LM (softmax, tsallis, entmax15, assmax, asentmax, softpick, fixed_contraction)
-            if vram_gib >= 90.0:      # G4 96GB: mb=32 (~22.8G) x K=3 = 68.5 GiB (72% VRAM) or mb=16 (~12.5G) x K=6 = 75 GiB (78% VRAM, zero OOM headroom!)
-                return 16, 4, 5, 6
+            if vram_gib >= 90.0:      # G4 96GB: mb=16 (~11.8G/proc) x K=6..7 = 71-83 GiB (74-86% VRAM saturation!)
+                return 16, 4, 6, 7
             elif vram_gib >= 75.0:    # H100 / A100-80GB: mb=32 (~19.4G) x K=3 = 58.2 GiB (73% VRAM!)
                 return 32, 2, 3, 3
             elif vram_gib >= 38.0:    # A100-40GB: mb=16 (~10.2G) x K=3 = 30.6 GiB (76.5% VRAM!)
@@ -399,35 +399,85 @@ def main() -> None:
                     state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
                     write_state(state)
                     continue
-                # P0-3: Close 3-seed core 51M fast baselines (Softmax, Tsallis+Temp, AS-Smax, Entmax15 s22/23 + A1 s21)
+                # P0-3: Close ALL 11 remaining non-Shrinkmax 51M baselines in ONE high-VRAM continuous stream on G4 (K=6..7, 74-86% VRAM, ~17 CU):
+                #   Softmax/Tsallis+Temp/AS-Smax/Entmax15 (s2022 & s2023) + A1_tsallis1d (s2021) + AS-Entmax/Softpick (s2021)
                 wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
-                target_ids = {
+                all_5 = {t["run_id"]: t for t in lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)}
+                ordered_ids = [
                     "ws5_lm51m_160M_softmax_s2022", "ws5_lm51m_160M_softmax_s2023",
                     "ws5_lm51m_160M_tsallis1d_temp_val_s2022", "ws5_lm51m_160M_tsallis1d_temp_val_s2023",
                     "ws5_lm51m_160M_assmax_s2022", "ws5_lm51m_160M_assmax_s2023",
                     "ws5_lm51m_160M_entmax15_s2022", "ws5_lm51m_160M_entmax15_s2023",
                     "ws7_lm51m_160M_A1_tsallis1d_s2021",
-                }
+                    "ws5_lm51m_160M_asentmax_s2021",
+                    "ws5_lm51m_160M_softpick_s2021",
+                ]
                 done_5 = orchestrator.load_all_completed_runs()
-                tasks_5 = [t for t in lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps) if t["run_id"] in target_ids and t["run_id"] not in done_5]
+                tasks_5 = [all_5[rid] for rid in ordered_ids if rid in all_5 and rid not in done_5]
                 if tasks_5:
-                    # Ensure remote VM has updated model.py (unmasked_zero_frac & normalized m_eff)
-                    gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
-                    state["gpu_tier"] = gpu_tier
-                    state["hw_info"] = hw
+                    est_cu = max(6.0, 1.7 * len(tasks_5))
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.10)
+                    print(f"[P0-3 ADMISSION] all_non_shrinkmax_51m: pending={len(tasks_5)} est={est_cu:.1f} CU spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
+                    if ok_adm:
+                        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                        state["gpu_tier"] = gpu_tier
+                        state["hw_info"] = hw
+                        write_state(state)
+                        colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                        vram = float(hw.get("vram_gib", 95.0))
+                        mb_5, ga_5, sk_5, mk_5 = choose_lm_packing("60m", False, vram)
+                        adj_5 = apply_batch_params(tasks_5, mb_5, ga_5)
+                        print(f"[P0-3 PACK] GPU={gpu_tier} ({vram:.1f}GiB) -> mb={mb_5}, ga={ga_5}, K={sk_5}..{mk_5}, continuous chunk={len(adj_5)}", flush=True)
+                        r_p03 = orchestrator.execute_wave_detached(
+                            session_name=args.session,
+                            wave_name="wave5b_lm51m_160M",
+                            tasks=adj_5,
+                            start_k=sk_5, max_k=mk_5, fixed_k=0,
+                            ramp_probe_sec=90.0,
+                            workstream_tag="P0_3_WS5_51M_non_shrinkmax_all",
+                            sync_checkpoints=True, chunk_size=len(adj_5),
+                            poll_interval_sec=45, incremental_sync_sec=480,
+                            sync_lm_resume=False, allow_elastic=True, min_estimated_cu=4.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 complete ALL non-Shrinkmax WS5 51M 3-seed baselines & A1 ablation")
+                        if r_p03.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
+
+            elif stg == "p0_3_ws7_51m_a3_only":
+                if _peer_is_running_stage(stg):
+                    print(f"[STAGE GUARD] Peer active GPU already executing {stg}; skipping on {args.session}.", flush=True)
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
                     write_state(state)
-                    colab_ops.setup_remote_env(args.session, include_tsf_data=False)
-                    # Pair softmax together first, then tsallis/assmax/entmax15/A1
-                    tasks_5.sort(key=lambda t: (0 if t["normalizer"] == "softmax" else 1, int(t["seed"]), str(t["run_id"])))
-                    r_p03 = run_lm_subwave(
-                        args.session, args.gpus, "wave5b_lm51m_160M", tasks_5,
-                        tier="60m", is_shrinkmax_heavy=False, workstream_tag="P0_3_WS5_51M_3seed_fast",
-                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0, allow_elastic=True,
-                    )
-                    orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 close WS5 51M core 3-seed baselines & A1 ablation")
-                    if r_p03.get("budget_stopped"):
-                        state["status"] = "BUDGET_STOP"
-                        break
+                    continue
+                # Non-Shrinkmax WS7 51M A3_fixed_contraction FP64 ablations (2 runs at mb=8, ga=8, K=2 on G4 -> zero OOM, ~10 CU)
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
+                target_a3 = [
+                    "ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021",
+                    "ws7_lm51m_160M_A3_fixed_contraction_const_s2021",
+                ]
+                done_a3 = orchestrator.load_all_completed_runs()
+                all_5 = {t["run_id"]: t for t in lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps)}
+                rem_a3 = [all_5[r] for r in target_a3 if r in all_5 and r not in done_a3]
+                if rem_a3:
+                    est_cu = 6.0 * len(rem_a3)
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.10)
+                    print(f"[WS7-A3 ADMISSION] pending={len(rem_a3)} est={est_cu:.1f} CU spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
+                    if ok_adm:
+                        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                        colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                        adj_a3 = apply_batch_params(rem_a3, 8, 8)
+                        r_a3 = orchestrator.execute_wave_detached(
+                            session_name=args.session, wave_name="wave5b_lm51m_160M", tasks=adj_a3,
+                            start_k=2, max_k=2, fixed_k=2, ramp_probe_sec=90.0,
+                            workstream_tag="P0_3_WS7_51M_A3_non_shrinkmax",
+                            sync_checkpoints=True, chunk_size=2, poll_interval_sec=45,
+                            incremental_sync_sec=480, sync_lm_resume=False, allow_elastic=True, min_estimated_cu=4.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 complete WS7 51M non-Shrinkmax A3 fixed-contraction ablations")
+                        if r_a3.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
 
             elif stg == "p0_3_ws7_51m_a2_a3":
                 if _peer_is_running_stage(stg):
@@ -565,8 +615,8 @@ def main() -> None:
                 done_6b = orchestrator.load_all_completed_runs()
                 all_6 = {t["run_id"]: t for t in lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)}
                 fast_6b_groups = [
-                    ("s2022_fast_core", ["ws6_lm124m_390M_softmax_s2022", "ws6_lm124m_390M_tsallis1d_temp_val_s2022", "ws6_lm124m_390M_assmax_s2022", "ws6_lm124m_390M_entmax15_s2022"], False, 44.0),
-                    ("s2023_fast_core", ["ws6_lm124m_390M_softmax_s2023", "ws6_lm124m_390M_tsallis1d_temp_val_s2023", "ws6_lm124m_390M_assmax_s2023", "ws6_lm124m_390M_entmax15_s2023"], False, 44.0),
+                    ("s2022_fast_core", ["ws6_lm124m_390M_softmax_s2022", "ws6_lm124m_390M_tsallis1d_temp_val_s2022", "ws6_lm124m_390M_assmax_s2022", "ws6_lm124m_390M_entmax15_s2022"], False, 40.0),
+                    ("s2023_fast_core", ["ws6_lm124m_390M_softmax_s2023", "ws6_lm124m_390M_tsallis1d_temp_val_s2023", "ws6_lm124m_390M_assmax_s2023", "ws6_lm124m_390M_entmax15_s2023"], False, 40.0),
                 ]
                 shrinkmax_6b_groups = [
                     ("s2022_heavy_s2d", ["ws6_lm124m_390M_shrinkmax_2d_val_s2022"], True, 62.0),
@@ -583,7 +633,7 @@ def main() -> None:
                     sub = [all_6[r] for r in rids if r in all_6 and r not in done_6b]
                     if not sub:
                         continue
-                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.15)
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.10)
                     print(f"[WAVE 6B GATE] {g_tag}: est={est_cu:.1f} CU, spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
                     if not ok_adm:
                         continue
@@ -591,8 +641,10 @@ def main() -> None:
                         gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
                         colab_ops.setup_remote_env(args.session, include_tsf_data=False)
                         vram = float(hw.get("vram_gib", 95.0))
-                        mb_w6, ga_w6, k_w6 = (8, 8, 4) if vram >= 75.0 else (8, 8, 2)
+                        # G4 96GB: empirically verified mb=8 peaks 8.5-11.5G -> mb=16, ga=4, K=4 packs ~72 GiB (75% VRAM, 2x larger GEMMs!)
+                        mb_w6, ga_w6, k_w6 = (16, 4, 4) if vram >= 90.0 else ((8, 8, 4) if vram >= 75.0 else (8, 8, 2))
                         adj_sub = apply_batch_params(sub, mb_w6, ga_w6)
+                        print(f"[WAVE 6B PACK] {g_tag} GPU={gpu_tier} ({vram:.1f}GiB) -> mb={mb_w6}, ga={ga_w6}, K={k_w6} (~75% VRAM)", flush=True)
                         r_6b = orchestrator.execute_wave_detached(
                             session_name=args.session,
                             wave_name="wave6_lm124m_390M",
@@ -888,7 +940,7 @@ def main() -> None:
         print(f"[LM-CTRL FATAL] {state['last_error']}", flush=True)
     finally:
         if args.handoff_peer:
-            handoff_file = ICML_DIR / "A100_READY_FOR_HANDOFF.json"
+            handoff_file = ICML_DIR / "G4_READY_FOR_HANDOFF.json"
             handoff_file.write_text(json.dumps({
                 "ready_at": cu_ledger.utc_now(),
                 "session_name": args.session,

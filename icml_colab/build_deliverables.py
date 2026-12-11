@@ -410,19 +410,21 @@ def build_all_deliverables() -> dict[str, Any]:
     sm_attr = float(ledger.get("shrinkmax_attributed_spent_cu", ledger.get("cumulative_spent_cu", 0.0)) or 0.0)
     peer_est = round(max(0.0, acct_drop - sm_attr), 4)
     active_sess = [s for s in ledger.get("sessions", []) if s.get("status") == "ACTIVE"]
+    auth_cap = float(ledger.get("authorized_total_cu") or cu_ledger.AUTHORIZED_TOTAL_CU)
+    active_ceil = auth_cap - float(cu_ledger.SAFETY_RESERVE_CU)
     budget_recon = {
-        "authorized_hard_cap_cu": 500.0,
-        "mandatory_safety_reserve_cu": 15.0,
-        "max_active_spend_ceiling_cu": 485.0,
+        "authorized_hard_cap_cu": auth_cap,
+        "mandatory_safety_reserve_cu": float(cu_ledger.SAFETY_RESERVE_CU),
+        "max_active_spend_ceiling_cu": active_ceil,
         "initial_account_balance_cu": init_bal,
         "current_account_balance_cu": cur_bal,
         "account_total_balance_drop_cu": acct_drop,
         "shrinkmax_attributed_spent_cu": round(sm_attr, 4),
         "estimated_concurrent_peer_project_spent_cu": peer_est,
         "peer_project_note": "Shared Google Colab account with sibling NIPS27-RL session; Shrinkmax spend attributed strictly by per-session wall-time * isolated single-GPU rate.",
-        "remaining_hard_budget_cu": round(500.0 - sm_attr, 4),
-        "remaining_spendable_before_15cu_reserve": round(485.0 - sm_attr, 4),
-        "within_500_cu_hard_cap": sm_attr <= 500.0,
+        "remaining_hard_budget_cu": round(auth_cap - sm_attr, 4),
+        "remaining_spendable_before_15cu_reserve": round(active_ceil - sm_attr, 4),
+        "within_authorized_hard_cap": sm_attr <= auth_cap,
         "active_shrinkmax_sessions": len(active_sess),
         "active_session_details": [
             {
@@ -777,11 +779,11 @@ def build_all_deliverables() -> dict[str, Any]:
     cu_lines = [
         "# Shrinkmax ICML Colab 算力单元 (CU) 消耗与对账报告",
         "",
-        "## 账本汇总与双口径对账（500 CU 硬顶 · 15.00 CU 强制安全储备）",
+        f"## 账本汇总与双口径对账（{auth_cap:.0f} CU 授权硬顶 · 15.00 CU 强制安全储备）",
         f"- 账户初始余额（`cu_ledger.json`）：`{init_bal:.2f} CU`",
         f"- 账户当前实时余额：`{cur_bal:.2f} CU`（账户总降幅 `{acct_drop:.2f} CU`，含同账户并行 sibling `NIPS27-RL` 约 `{peer_est:.2f} CU`）",
-        f"- **Shrinkmax 项目归因累计总消耗**：**`{sm_attr:.2f} / 500.00 CU`**",
-        f"- 扣除 `15.00 CU` 安全储备后的可用训练余量：`{max(0.0, 485.0 - sm_attr):.2f} CU`",
+        f"- **Shrinkmax 项目归因累计总消耗**：**`{sm_attr:.2f} / {auth_cap:.2f} CU`**",
+        f"- 扣除 `15.00 CU` 安全储备后的可用训练余量：`{max(0.0, active_ceil - sm_attr):.2f} CU`",
         f"- 当前活跃 Shrinkmax Runtime 数量：`{len(active_sess)}`",
         "",
         "> **吞吐日志隔离声明（Step 3.1 / 5.4）**：所有 Colab 训练日志中的 `tokens/s` 均为多进程打包并发训练日志（`K > 1` packed-worker logs），仅用于调度与单位 CU 成本核算，**严禁与单进程 `K=1` 算子/端到端延迟微基准混用**。",

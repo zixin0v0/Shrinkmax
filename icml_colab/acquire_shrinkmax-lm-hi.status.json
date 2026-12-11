@@ -4,12 +4,12 @@
   "tiers": [
     "G4"
   ],
-  "attempts": 31,
+  "attempts": 11,
   "last_error_class": "CAPACITY_STOCKOUT_OR_503",
   "last_error": "t;-webkit-background-size:100% 100%}}#logo{display:inline-block;height:54px;width:150px}\n  </style>\n  <a href=//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.",
-  "sleep_seconds": 258,
-  "next_attempt_utc": "2026-12-11T07:00:43Z",
-  "cu_balance": 619.13,
-  "account_active_assignments": 2,
-  "updated_at": "2026-12-11T06:56:27Z"
+  "sleep_seconds": 327,
+  "next_attempt_utc": "2026-12-11T09:40:01Z",
+  "cu_balance": 568.3,
+  "account_active_assignments": 1,
+  "updated_at": "2026-12-11T09:34:37Z"
 }

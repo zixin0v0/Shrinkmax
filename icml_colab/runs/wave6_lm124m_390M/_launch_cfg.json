@@ -1,9 +1,9 @@
 {
   "out_dir": "/content/workplace/a-Diffmax/icml_colab/runs/wave6_lm124m_390M",
   "batch_file": "/content/chunk_wave6_lm124m_390M_0.json",
-  "start_k": "2",
-  "max_k": "2",
-  "fixed_k": "2",
+  "start_k": "1",
+  "max_k": "1",
+  "fixed_k": "1",
   "ramp_probe_sec": "120.0",
-  "cu_rate_per_hr": "24.67"
+  "cu_rate_per_hr": "12.35"
 }

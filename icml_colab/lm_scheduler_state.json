@@ -1,17 +1,17 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-11T05:23:59Z",
+  "started_at": "2026-12-11T13:54:18Z",
   "active_session": "shrinkmax-alg",
   "planned_stages": [
-    "wait_inflight_lm124m",
     "p1_wave6a_fast4",
-    "p0_3_ws7_51m_a2_a3",
-    "p0_3_ws5_fast_3seed",
     "eval_lm_zeroshot",
-    "p1_wave6b_gated",
+    "p0_3_ws5_fast_3seed",
+    "p0_3_ws7_51m_a3_only",
+    "eval_lm_zeroshot",
+    "p1_wave6b_fast_gated",
     "eval_lm_zeroshot"
   ],
-  "current_stage": "wait_inflight_lm124m",
+  "current_stage": "p1_wave6a_fast4",
   "completed_stages": [],
   "gpu_preference": [
     "G4"
@@ -20,9 +20,9 @@
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-11T05:24:29Z",
-  "updated_epoch": 1796966669.58,
-  "pid": 2627700,
+  "updated_at": "2026-12-11T13:54:40Z",
+  "updated_epoch": 1796997280.78,
+  "pid": 2895175,
   "hw_info": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
     "vram_gib": 95.59,

@@ -1,0 +1,38 @@
+[LM 124m N=512 softmax] step 1/11900 | loss=10.9590 | gnorm=3.154 | tok/s/gpu=42,715
+[LM 124m N=512 softmax] step 595/11900 | loss=5.1224 | gnorm=0.420 | tok/s/gpu=17,466
+[LM CKPT] Saved resumable state at step 1000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 1190/11900 | loss=4.4202 | gnorm=0.365 | tok/s/gpu=16,786
+[LM 124m N=512 softmax] step 1785/11900 | loss=4.2335 | gnorm=0.380 | tok/s/gpu=17,789
+[LM 124m softmax] step 2000/11900 | mid_val_ppl=63.790 (best=63.790)
+[LM CKPT] Saved resumable state at step 2000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 2380/11900 | loss=4.0258 | gnorm=0.361 | tok/s/gpu=16,161
+[LM 124m N=512 softmax] step 2975/11900 | loss=3.9882 | gnorm=0.396 | tok/s/gpu=18,713
+[LM CKPT] Saved resumable state at step 3000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 3570/11900 | loss=3.9644 | gnorm=0.385 | tok/s/gpu=17,500
+[LM 124m softmax] step 4000/11900 | mid_val_ppl=50.110 (best=50.110)
+[LM CKPT] Saved resumable state at step 4000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 4165/11900 | loss=3.8872 | gnorm=0.403 | tok/s/gpu=18,554
+[LM 124m N=512 softmax] step 4760/11900 | loss=3.8490 | gnorm=0.400 | tok/s/gpu=17,469
+[LM CKPT] Saved resumable state at step 5000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 5355/11900 | loss=3.7559 | gnorm=0.406 | tok/s/gpu=16,281
+[LM 124m N=512 softmax] step 5950/11900 | loss=3.7680 | gnorm=0.389 | tok/s/gpu=16,352
+[LM 124m softmax] step 6000/11900 | mid_val_ppl=44.746 (best=44.746)
+[LM CKPT] Saved resumable state at step 6000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 6545/11900 | loss=3.7104 | gnorm=0.417 | tok/s/gpu=16,867
+[LM CKPT] Saved resumable state at step 7000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 7140/11900 | loss=3.7094 | gnorm=0.392 | tok/s/gpu=18,198
+[LM 124m N=512 softmax] step 7735/11900 | loss=3.6815 | gnorm=0.416 | tok/s/gpu=17,938
+[LM 124m softmax] step 8000/11900 | mid_val_ppl=42.106 (best=42.106)
+[LM CKPT] Saved resumable state at step 8000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 8330/11900 | loss=3.6563 | gnorm=0.413 | tok/s/gpu=18,520
+[LM 124m N=512 softmax] step 8925/11900 | loss=3.5285 | gnorm=0.414 | tok/s/gpu=18,046
+[LM CKPT] Saved resumable state at step 9000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 9520/11900 | loss=3.5918 | gnorm=0.416 | tok/s/gpu=16,297
+[LM 124m softmax] step 10000/11900 | mid_val_ppl=40.125 (best=40.125)
+[LM CKPT] Saved resumable state at step 10000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 10115/11900 | loss=3.7353 | gnorm=0.444 | tok/s/gpu=18,723
+[LM 124m N=512 softmax] step 10710/11900 | loss=3.5668 | gnorm=0.416 | tok/s/gpu=17,901
+[LM CKPT] Saved resumable state at step 11000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_softmax_s2021.pt
+[LM 124m N=512 softmax] step 11305/11900 | loss=3.5972 | gnorm=0.401 | tok/s/gpu=20,769
+[LM 124m N=512 softmax] step 11900/11900 | loss=3.4975 | gnorm=0.393 | tok/s/gpu=23,720
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_softmax_s2021.json

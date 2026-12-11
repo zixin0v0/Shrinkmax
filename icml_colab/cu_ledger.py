@@ -28,8 +28,8 @@ def _ledger_lock():
         finally:
             fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
-AUTHORIZED_TOTAL_CU = 500.0
-PRIMARY_TRAINING_CU = 450.0
+AUTHORIZED_TOTAL_CU = 600.0
+PRIMARY_TRAINING_CU = 550.0
 ELASTIC_BUFFER_CU = 50.0
 SAFETY_RESERVE_CU = 15.0
 

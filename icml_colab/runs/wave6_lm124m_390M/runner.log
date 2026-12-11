@@ -11,3 +11,14 @@ duction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_fixed_val_s2021.pt
 
 [DONE 1/2] ws6_lm124m_390M_shrinkmax_2d_val_s2021 | wall=19814.5s | val=35.1187 | K=2
 [RUNNER] Batch complete: {"batch_file": "/content/chunk_wave6_lm124m_390M_0.json", "completed": 1, "failed": 1, "k_star": 2, "best_k": 2, "total_wall_sec": 19816.01, "jobs_per_hr": 0.18, "jobs_per_cu_est": 0.01, "ramp_log": []}
+[RUNNER] Batch chunk_wave6_lm124m_390M_0.json: total=4, skipped_done=0, pending=4
+[LAUNCH K=4 active=1 pending=3] ws6_lm124m_390M_softmax_s2021
+[LAUNCH K=4 active=2 pending=2] ws6_lm124m_390M_tsallis1d_temp_val_s2021
+[LAUNCH K=4 active=3 pending=1] ws6_lm124m_390M_assmax_s2021
+[LAUNCH K=4 active=4 pending=0] ws6_lm124m_390M_entmax15_s2021
+[DONE 1/4] ws6_lm124m_390M_entmax15_s2021 | wall=21203.0s | val=35.3815 | K=4
+[DONE 2/4] ws6_lm124m_390M_softmax_s2021 | wall=22270.6s | val=35.0691 | K=4
+[DONE 3/4] ws6_lm124m_390M_assmax_s2021 | wall=23424.2s | val=35.1422 | K=4
+[DONE 4/4] ws6_lm124m_390M_tsallis1d_temp_val_s2021 | wall=24420.2s | val=34.995 | K=4
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave6_lm124m_390M_0.json", "completed": 4, "failed": 0, "k_star": 4, "best_k": 4, "total_wall_sec": 24422.34, "jobs_per_hr": 0.59, "jobs_per_cu_est": 0.04, "ramp_log": []}
+[RUNNER] Batch chunk_wave6_lm124m_390M_0.json: total=1, skipped_done=1, pending=0

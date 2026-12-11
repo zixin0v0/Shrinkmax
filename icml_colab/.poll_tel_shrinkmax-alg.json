@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796972075.98,
-  "updated_utc": "2026-12-11T06:54:35Z",
+  "updated_epoch": 1796996811.65,
+  "updated_utc": "2026-12-11T13:46:51Z",
   "batch_name": "chunk_wave6_lm124m_390M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -9,42 +9,75 @@
     "vram_frac": 0.0,
     "gpu_util_pct": 0.0,
     "mem_util_pct": 0.0,
-    "temperature_c": 51.0,
-    "power_draw_w": 57.57,
+    "temperature_c": 49.0,
+    "power_draw_w": 89.54,
     "power_limit_w": 600.0
   },
   "host": {
     "cpu_count": 48,
-    "ram_frac": 0.0305
+    "ram_frac": 0.0313
   },
   "concurrency": {
-    "current_k": 2,
-    "max_k": 2,
+    "current_k": 4,
+    "max_k": 4,
     "active_workers": 0
   },
   "batch_progress": {
-    "total": 2,
-    "completed": 1,
-    "failed": 1,
+    "total": 4,
+    "completed": 4,
+    "failed": 0,
     "running": 0,
     "pending": 0,
-    "elapsed_sec": 19816.0,
-    "jobs_per_hr": 0.18,
-    "jobs_per_cu_est": 0.01,
+    "elapsed_sec": 24422.3,
+    "jobs_per_hr": 0.59,
+    "jobs_per_cu_est": 0.04,
     "eta_sec": 0.0
   },
   "active_processes": [],
   "recent_completed": [
     {
-      "run_id": "ws6_lm124m_390M_shrinkmax_2d_val_s2021",
+      "run_id": "ws6_lm124m_390M_entmax15_s2021",
       "workstream": "WS6",
       "kind": "lm",
-      "label": "shrinkmax_2d_val",
+      "label": "entmax15",
       "seed": 2021,
-      "wall_sec": 19814.5,
+      "wall_sec": 21203.0,
       "val_metric_name": "val_ppl",
-      "val_metric_value": 35.1187,
-      "k": 2
+      "val_metric_value": 35.3815,
+      "k": 4
+    },
+    {
+      "run_id": "ws6_lm124m_390M_softmax_s2021",
+      "workstream": "WS6",
+      "kind": "lm",
+      "label": "softmax",
+      "seed": 2021,
+      "wall_sec": 22270.6,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.0691,
+      "k": 4
+    },
+    {
+      "run_id": "ws6_lm124m_390M_assmax_s2021",
+      "workstream": "WS6",
+      "kind": "lm",
+      "label": "assmax",
+      "seed": 2021,
+      "wall_sec": 23424.2,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.1422,
+      "k": 4
+    },
+    {
+      "run_id": "ws6_lm124m_390M_tsallis1d_temp_val_s2021",
+      "workstream": "WS6",
+      "kind": "lm",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "wall_sec": 24420.2,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 34.995,
+      "k": 4
     }
   ]
 }

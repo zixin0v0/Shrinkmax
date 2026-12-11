@@ -1435,3 +1435,223 @@ STDERR:
 
 [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
 [2026-12-11T06:56:27Z] [acquire] backing off 258s (next=2026-12-11T07:00:43Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:00:51Z] [acquire] attempt=32 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:01:24Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:01:28Z] [acquire] backing off 308s (next=2026-12-11T07:06:32Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:06:41Z] [acquire] attempt=33 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:07:14Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:07:17Z] [acquire] backing off 296s (next=2026-12-11T07:12:10Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:12:19Z] [acquire] attempt=34 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:12:52Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:12:55Z] [acquire] backing off 292s (next=2026-12-11T07:17:44Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:17:54Z] [acquire] attempt=35 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:18:27Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:18:30Z] [acquire] backing off 278s (next=2026-12-11T07:23:05Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:23:14Z] [acquire] attempt=36 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:23:48Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:23:50Z] [acquire] backing off 338s (next=2026-12-11T07:29:26Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:29:34Z] [acquire] attempt=37 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T07:30:07Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T07:30:10Z] [acquire] backing off 296s (next=2026-12-11T07:35:03Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T07:35:11Z] [acquire] attempt=38 session=shrinkmax-lm-hi tier=G4 []
+[ACQUIRE] Acquired G4 []: {'gpu_name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'vram_gib': 95.59, 'bf16_supported': True, 'cpu_count': 48, 'ram_gib': 176.88, 'python_version': '3.13.18', 'workspace_ready': False, 'tslib_ready': False}
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-SCHED] Provisioned shrinkmax-lm-hi: G4 | backend={'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+/content/lm_data/fineweb_val_5M.bin (9.5 MiB)
+Materialized 420,000,000 tokens -> /content/lm_data/fineweb_train_420M.bin (801.1 MiB)
+README.md:   0%|          | 0.00/10.5k [00:00<?, ?B/s]
+wikitext-103-raw-v1/test-00000-of-00001.(…): reconstructing file:   0%|         
+|  0.00B /  733kB            
+wikitext-103-raw-v1/test-00000-of-00001.(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00000-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00000-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/train-00001-of-00002(…): reconstructing file:   0%|         
+|  0.00B /  157MB            
+wikitext-103-raw-v1/train-00001-of-00002(…): downloading bytes:           |  
+0.00B            
+wikitext-103-raw-v1/validation-00000-of-(…): reconstructing file:   0%|         
+|  0.00B /  657kB            
+wikitext-103-raw-v1/validation-00000-of-(…): downloading bytes:           |  
+0.00B            
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Materialized WikiText-103 test: 286,178 tokens -> /content/lm_data/wikitext103_test.bin
+LM_DATA_READY in 108.3s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[WAVE 6A GUARD] Peer active GPU already executing p1_wave6a_fast4; skipping on shrinkmax-lm-hi to prevent duplicate runs.
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave5b_lm51m_160M] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) heavy=False -> mb=16, ga=4 (eff=64), K=5..6, chunk=6
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=9, already_done=0, pending=9 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/2 (6 tasks, start_k=5, max_k=6, fixed_k=0)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 2038, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T07:39:15Z', 'started_epoch': 1796974755.33}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=97.0% VRAM=58.934/95.593G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 fail=0 | K=5 | GPU=98.0% VRAM=58.934/95.593G
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[ATTACH-LM] Re-attaching to in-flight detached wave5b_lm51m_160M (pid=2038) on shrinkmax-lm-hi...
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/6 run=5 | VRAM=58.934/95.593G
+[ATTACH-RESUME WARN] Command failed (1): colab --auth=adc download -s shrinkmax-lm-hi /content/resume_part_550 /home/caowenbo/workplace/a-Diffmax/icml_colab/resume_part_shrinkmax-lm-hi_550
+STDOUT:
+[colab] Download failed: File or directory not found: /content/resume_part_550
+
+STDERR:
+
+[ATTACH-LM] Session 'shrinkmax-lm-hi' was reclaimed during attached wave5b_lm51m_160M; handing off to recovery loop.
+[LM-RECOVERY] Probe failed on 'shrinkmax-lm-hi' (Command failed (1): colab --auth=adc exec -s shrinkmax-lm-hi --timeout 40
+STDOUT:
+[colab] Session 'shrinkmax-lm-hi' not found.
+
+STDERR:
+); acquiring GPU ['G4']...
+[2026-12-11T08:43:30Z] [acquire] attempt=1 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T08:44:03Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T08:44:06Z] [acquire] backing off 56s (next=2026-12-11T08:44:59Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T08:45:08Z] [acquire] attempt=2 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T08:45:41Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T08:45:44Z] [acquire] backing off 124s (next=2026-12-11T08:47:45Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T08:47:53Z] [acquire] attempt=3 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T08:48:37Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T08:48:39Z] [acquire] backing off 206s (next=2026-12-11T08:52:03Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T08:52:11Z] [acquire] attempt=4 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T08:52:44Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T08:52:47Z] [acquire] backing off 259s (next=2026-12-11T08:57:03Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T08:57:11Z] [acquire] attempt=5 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T08:57:44Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T08:57:47Z] [acquire] backing off 329s (next=2026-12-11T09:03:13Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:03:21Z] [acquire] attempt=6 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:03:54Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:03:57Z] [acquire] backing off 338s (next=2026-12-11T09:09:32Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:09:40Z] [acquire] attempt=7 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:10:13Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:10:16Z] [acquire] backing off 337s (next=2026-12-11T09:15:50Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:15:58Z] [acquire] attempt=8 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:16:32Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:16:34Z] [acquire] backing off 312s (next=2026-12-11T09:21:44Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:21:51Z] [acquire] attempt=9 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:22:24Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:22:27Z] [acquire] backing off 326s (next=2026-12-11T09:27:50Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:27:58Z] [acquire] attempt=10 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:28:31Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:28:34Z] [acquire] backing off 322s (next=2026-12-11T09:33:53Z, class=CAPACITY_STOCKOUT_OR_503)
+[2026-12-11T09:34:01Z] [acquire] attempt=11 session=shrinkmax-lm-hi tier=G4 []
+[2026-12-11T09:34:34Z] [acquire] failed tier=G4 class=CAPACITY_STOCKOUT_OR_503 (rc=1):   <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
+  <p><b>503.</b> <ins>That’s an error.</ins>
+  <p>  <ins>That’s all we know.</ins>
+
+[colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+[2026-12-11T09:34:37Z] [acquire] backing off 327s (next=2026-12-11T09:40:01Z, class=CAPACITY_STOCKOUT_OR_503)

@@ -1,3180 +1,966 @@
 {
   "batch_file": "/content/chunk_wave4_tsf_formal_0.json",
-  "completed": 26,
+  "completed": 35,
   "failed": 0,
-  "k_star": 5,
-  "best_k": 5,
-  "total_wall_sec": 11604.45,
-  "jobs_per_hr": 8.07,
-  "jobs_per_cu_est": 0.33,
+  "k_star": 2,
+  "best_k": 4,
+  "total_wall_sec": 17791.53,
+  "jobs_per_hr": 7.08,
+  "jobs_per_cu_est": 0.47,
   "ramp_log": [
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.474,
+        "vram_used_gib": 11.729,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7324,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 66.0,
-        "power_draw_w": 33.48,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1523,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.474,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7324,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 68.0,
-        "power_draw_w": 33.93,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1525,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.474,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7324,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 70.0,
-        "power_draw_w": 34.62,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1557,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
+        "vram_frac": 0.5214,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 78.0,
-        "power_draw_w": 70.32,
+        "mem_util_pct": 83.0,
+        "temperature_c": 81.0,
+        "power_draw_w": 73.16,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1786,
+      "ram_frac": 0.1933,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
-      "action": "HOLD"
+      "action": "WIDEN_VRAM->8"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
+        "vram_used_gib": 18.469,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
+        "vram_frac": 0.821,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 84.0,
+        "mem_util_pct": 87.0,
         "temperature_c": 75.0,
-        "power_draw_w": 71.07,
+        "power_draw_w": 70.51,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.179,
+      "ram_frac": 0.2488,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.65,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1789,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 69.98,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1788,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1788,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.74,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1791,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.854,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7493,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 70.0,
-        "power_draw_w": 34.89,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1821,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.864,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7497,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 39.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.85,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.06,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.4,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.45,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1828,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 81.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 69.37,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.56,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 48.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1832,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1834,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 58.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.61,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 75.0,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1827,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 89.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.48,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.96,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.74,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1832,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 77.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.0,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
         "temperature_c": 76.0,
-        "power_draw_w": 71.98,
+        "power_draw_w": 70.79,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1828,
+      "ram_frac": 0.2499,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 85.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.44,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.1,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.183,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 89.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.01,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1829,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 52.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.73,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1831,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 69.91,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1836,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.33,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1811,
-      "window_jph": 1.76,
-      "jobs_per_cu_est": 0.07,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.07,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1808,
-      "window_jph": 1.71,
-      "jobs_per_cu_est": 0.07,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.66,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.181,
-      "window_jph": 1.66,
-      "jobs_per_cu_est": 0.07,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 79.0,
         "temperature_c": 77.0,
-        "power_draw_w": 72.09,
+        "power_draw_w": 71.05,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1808,
-      "window_jph": 1.61,
-      "jobs_per_cu_est": 0.07,
+      "ram_frac": 0.2501,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
+        "mem_util_pct": 74.0,
         "temperature_c": 76.0,
         "power_draw_w": 71.17,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.181,
-      "window_jph": 1.57,
-      "jobs_per_cu_est": 0.06,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.84,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1814,
-      "window_jph": 1.53,
-      "jobs_per_cu_est": 0.06,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 61.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.89,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1815,
-      "window_jph": 1.49,
-      "jobs_per_cu_est": 0.06,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 89.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.49,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1743,
-      "window_jph": 5.83,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.07,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1745,
+      "ram_frac": 0.2501,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.16,
+        "mem_util_pct": 86.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 69.97,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1744,
+      "ram_frac": 0.2502,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 83.0,
         "temperature_c": 77.0,
-        "power_draw_w": 72.44,
+        "power_draw_w": 72.02,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1744,
+      "ram_frac": 0.2502,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
+        "vram_used_gib": 18.486,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
+        "vram_frac": 0.8218,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 70.78,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2505,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 8,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.486,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8218,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 79.0,
         "temperature_c": 77.0,
-        "power_draw_w": 72.03,
+        "power_draw_w": 72.8,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1744,
+      "ram_frac": 0.2502,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.862,
+        "vram_used_gib": 18.49,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7496,
+        "vram_frac": 0.822,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 83.0,
+        "mem_util_pct": 81.0,
         "temperature_c": 77.0,
-        "power_draw_w": 71.13,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1744,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.868,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7499,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.49,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1753,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.87,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.81,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.49,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.32,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.34,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.61,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 4.98,
-      "jobs_per_cu_est": 0.2,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 51.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.5,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 4.6,
-      "jobs_per_cu_est": 0.19,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.52,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 4.27,
-      "jobs_per_cu_est": 0.17,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.63,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 3.98,
-      "jobs_per_cu_est": 0.16,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.01,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 3.73,
-      "jobs_per_cu_est": 0.15,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 55.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.88,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 3.52,
-      "jobs_per_cu_est": 0.14,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.45,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 3.32,
-      "jobs_per_cu_est": 0.13,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 74.54,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 3.15,
-      "jobs_per_cu_est": 0.13,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.04,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 2.99,
-      "jobs_per_cu_est": 0.12,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.34,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 2.85,
-      "jobs_per_cu_est": 0.12,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 84.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 2.72,
-      "jobs_per_cu_est": 0.11,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.48,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1738,
-      "window_jph": 2.6,
-      "jobs_per_cu_est": 0.11,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.36,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 2.49,
-      "jobs_per_cu_est": 0.1,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.97,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.174,
-      "window_jph": 2.39,
-      "jobs_per_cu_est": 0.1,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 87.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 2.3,
-      "jobs_per_cu_est": 0.09,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.7,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1738,
-      "window_jph": 2.21,
-      "jobs_per_cu_est": 0.09,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.32,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1747,
-      "window_jph": 2.13,
-      "jobs_per_cu_est": 0.09,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 80.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.94,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 6.18,
-      "jobs_per_cu_est": 0.25,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.96,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1727,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 69.24,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1728,
-      "window_jph": 5.78,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 75.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.51,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 5.6,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.02,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1728,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.868,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7499,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.92,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 5.27,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 69.96,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1742,
-      "window_jph": 5.12,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.81,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 80.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.56,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 90.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.6,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.75,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.06,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 54.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.92,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 58.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.55,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.6,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.16,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 93.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.35,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 75.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 69.99,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 4.98,
-      "jobs_per_cu_est": 0.2,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 58.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.49,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.174,
-      "window_jph": 4.6,
-      "jobs_per_cu_est": 0.19,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.1,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 91.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.84,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 7.97,
-      "jobs_per_cu_est": 0.32,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.23,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.03,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 7.03,
-      "jobs_per_cu_est": 0.28,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 84.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.57,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.0,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 6.29,
-      "jobs_per_cu_est": 0.25,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 52.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.85,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.33,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 5.69,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.0,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.0,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 5.2,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.31,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 4.98,
-      "jobs_per_cu_est": 0.2,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.03,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 4.78,
-      "jobs_per_cu_est": 0.19,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 79.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.46,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 4.6,
-      "jobs_per_cu_est": 0.19,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 48.0,
-        "temperature_c": 75.0,
-        "power_draw_w": 71.37,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 4.43,
-      "jobs_per_cu_est": 0.18,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 13.765,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.6119,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.51,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1577,
-      "window_jph": 6.4,
-      "jobs_per_cu_est": 0.26,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.55,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 6.18,
-      "jobs_per_cu_est": 0.25,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 84.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.24,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.4,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 5.78,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.42,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 5.6,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 80.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.9,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 44.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.42,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 5.27,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.5,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1747,
-      "window_jph": 5.12,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.25,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 8.3,
-      "jobs_per_cu_est": 0.34,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 69.88,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.43,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1729,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.93,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1729,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 75.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.07,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 79.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.91,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1744,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 74.19,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.77,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 77.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.57,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 76.0,
         "power_draw_w": 72.09,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1735,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
+      "ram_frac": 0.251,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 18.49,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.822,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
+        "mem_util_pct": 69.0,
         "temperature_c": 77.0,
-        "power_draw_w": 71.04,
+        "power_draw_w": 73.22,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1733,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
+      "ram_frac": 0.2509,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 18.494,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.8222,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
+        "mem_util_pct": 92.0,
         "temperature_c": 76.0,
-        "power_draw_w": 72.51,
+        "power_draw_w": 72.79,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1732,
-      "window_jph": 4.98,
-      "jobs_per_cu_est": 0.2,
+      "ram_frac": 0.251,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
+        "vram_used_gib": 18.494,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
+        "vram_frac": 0.8222,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
+        "mem_util_pct": 88.0,
         "temperature_c": 76.0,
-        "power_draw_w": 73.12,
+        "power_draw_w": 72.33,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1741,
-      "window_jph": 4.6,
-      "jobs_per_cu_est": 0.19,
+      "ram_frac": 0.2511,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 18.494,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.8222,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.12,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 83.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.56,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 7.97,
-      "jobs_per_cu_est": 0.32,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 83.0,
+        "mem_util_pct": 91.0,
         "temperature_c": 77.0,
-        "power_draw_w": 71.94,
+        "power_draw_w": 71.32,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1732,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
+      "ram_frac": 0.2512,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 8,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 18.494,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 52.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.41,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 7.03,
-      "jobs_per_cu_est": 0.28,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 55.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.7,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.08,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 6.29,
-      "jobs_per_cu_est": 0.25,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.15,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1741,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.74,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.95,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 8.15,
-      "jobs_per_cu_est": 0.33,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 80.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.37,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 7.79,
-      "jobs_per_cu_est": 0.32,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.44,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 77.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.36,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 7.17,
-      "jobs_per_cu_est": 0.29,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.22,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 6.9,
-      "jobs_per_cu_est": 0.28,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.09,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.174,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.32,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1738,
-      "window_jph": 6.4,
-      "jobs_per_cu_est": 0.26,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 85.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.38,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.174,
-      "window_jph": 6.18,
-      "jobs_per_cu_est": 0.25,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 83.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.91,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 80.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.93,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 5.78,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
+        "vram_frac": 0.8222,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 81.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.07,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 5.6,
-      "jobs_per_cu_est": 0.23,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
         "temperature_c": 77.0,
-        "power_draw_w": 71.74,
+        "power_draw_w": 71.84,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1736,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 79.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.22,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 5.27,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.72,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1742,
-      "window_jph": 5.12,
-      "jobs_per_cu_est": 0.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.68,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 79.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.13,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
+      "ram_frac": 0.2509,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 7,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 20.287,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.9019,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
+        "mem_util_pct": 78.0,
         "temperature_c": 76.0,
-        "power_draw_w": 70.73,
+        "power_draw_w": 71.36,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1734,
+      "ram_frac": 0.2525,
+      "window_jph": 3.73,
+      "jobs_per_cu_est": 0.25,
+      "action": "BACKOFF->7"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 20.287,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.9019,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 83.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.25,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2524,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
-      "action": "HOLD"
+      "action": "BACKOFF->6"
     },
     {
       "k": 5,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
+        "vram_used_gib": 20.287,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
+        "vram_frac": 0.9019,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 57.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.08,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1733,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.88,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.89,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1743,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.51,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.41,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.22,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 93.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.74,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 52.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 4.98,
-      "jobs_per_cu_est": 0.2,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.872,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7501,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 54.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.94,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1746,
-      "window_jph": 4.6,
-      "jobs_per_cu_est": 0.19,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.85,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1731,
-      "window_jph": 12.81,
-      "jobs_per_cu_est": 0.52,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.08,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 11.95,
-      "jobs_per_cu_est": 0.48,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.45,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.173,
-      "window_jph": 11.2,
-      "jobs_per_cu_est": 0.45,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.39,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 10.55,
-      "jobs_per_cu_est": 0.43,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.866,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7498,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 55.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.64,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1735,
-      "window_jph": 9.96,
-      "jobs_per_cu_est": 0.4,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.868,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7499,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.52,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
-      "window_jph": 9.44,
-      "jobs_per_cu_est": 0.38,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.87,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.75,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.96,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 8.96,
-      "jobs_per_cu_est": 0.36,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.59,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1737,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 61.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.18,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1739,
-      "window_jph": 8.15,
-      "jobs_per_cu_est": 0.33,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.22,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1736,
-      "window_jph": 7.79,
-      "jobs_per_cu_est": 0.32,
-      "action": "HOLD"
-    },
-    {
-      "k": 5,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 89.0,
+        "mem_util_pct": 96.0,
         "temperature_c": 76.0,
         "power_draw_w": 72.21,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1738,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
+      "ram_frac": 0.2525,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "BACKOFF->5"
     },
     {
-      "k": 5,
+      "k": 4,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
+        "vram_used_gib": 20.287,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
+        "vram_frac": 0.9019,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.56,
+        "mem_util_pct": 86.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.57,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1737,
-      "window_jph": 7.17,
-      "jobs_per_cu_est": 0.29,
+      "ram_frac": 0.2527,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "BACKOFF->4"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.71,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8318,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 71.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.98,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.227,
+      "window_jph": 59.74,
+      "jobs_per_cu_est": 3.96,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 4,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
+        "vram_used_gib": 18.71,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
+        "vram_frac": 0.8318,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
+        "mem_util_pct": 74.0,
         "temperature_c": 77.0,
-        "power_draw_w": 70.29,
+        "power_draw_w": 71.12,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2269,
+      "window_jph": 29.86,
+      "jobs_per_cu_est": 1.98,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.71,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8318,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 71.31,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2266,
+      "window_jph": 19.91,
+      "jobs_per_cu_est": 1.32,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 15.311,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.6806,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 84.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.78,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2015,
+      "window_jph": 29.86,
+      "jobs_per_cu_est": 1.98,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 14.798,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.6579,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 76.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.14,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1735,
+      "window_jph": 35.84,
+      "jobs_per_cu_est": 2.38,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 14.8,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.6579,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 70.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.49,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1734,
+      "window_jph": 29.86,
+      "jobs_per_cu_est": 1.98,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 14.8,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.6579,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.36,
         "power_limit_w": 72.0
       },
       "ram_frac": 0.1736,
-      "window_jph": 6.9,
-      "jobs_per_cu_est": 0.28,
+      "window_jph": 25.6,
+      "jobs_per_cu_est": 1.7,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 4,
       "telemetry": {
         "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 16.874,
+        "vram_used_gib": 12.463,
         "vram_total_gib": 22.494,
-        "vram_frac": 0.7502,
+        "vram_frac": 0.5541,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 58.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.45,
+        "mem_util_pct": 67.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.41,
         "power_limit_w": 72.0
       },
-      "ram_frac": 0.1739,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
+      "ram_frac": 0.1457,
+      "window_jph": 29.87,
+      "jobs_per_cu_est": 1.98,
       "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 53.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 74.03,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1456,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 83.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 73.14,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1456,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 61.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.37,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1457,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 74.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.46,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1457,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 73.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 71.72,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1458,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 71.35,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1457,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 12.463,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.5541,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.32,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1456,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 11.094,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.4932,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 90.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.32,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.138,
+      "window_jph": 7.47,
+      "jobs_per_cu_est": 0.5,
+      "action": "WIDEN_VRAM->6"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.965,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8431,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 70.91,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1864,
+      "window_jph": 6.64,
+      "jobs_per_cu_est": 0.44,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.965,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8431,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 93.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.16,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1867,
+      "window_jph": 5.97,
+      "jobs_per_cu_est": 0.4,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 18.65,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.8291,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.97,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1871,
+      "window_jph": 10.86,
+      "jobs_per_cu_est": 0.72,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 94.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.12,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1984,
+      "window_jph": 14.93,
+      "jobs_per_cu_est": 0.99,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 79.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 69.55,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1989,
+      "window_jph": 13.78,
+      "jobs_per_cu_est": 0.91,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.13,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1986,
+      "window_jph": 12.8,
+      "jobs_per_cu_est": 0.85,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 71.86,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1985,
+      "window_jph": 11.95,
+      "jobs_per_cu_est": 0.79,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 71.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.65,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1985,
+      "window_jph": 11.2,
+      "jobs_per_cu_est": 0.74,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.48,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1986,
+      "window_jph": 10.54,
+      "jobs_per_cu_est": 0.7,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 77.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.33,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1992,
+      "window_jph": 9.95,
+      "jobs_per_cu_est": 0.66,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 86.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 69.34,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2008,
+      "window_jph": 9.43,
+      "jobs_per_cu_est": 0.63,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 80.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 71.91,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2011,
+      "window_jph": 8.96,
+      "jobs_per_cu_est": 0.59,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 71.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.21,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.201,
+      "window_jph": 8.53,
+      "jobs_per_cu_est": 0.57,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 66.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 70.99,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2011,
+      "window_jph": 8.14,
+      "jobs_per_cu_est": 0.54,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 70.12,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.201,
+      "window_jph": 7.79,
+      "jobs_per_cu_est": 0.52,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 89.0,
+        "temperature_c": 76.0,
+        "power_draw_w": 72.39,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2011,
+      "window_jph": 7.47,
+      "jobs_per_cu_est": 0.5,
+      "action": "HOLD"
+    },
+    {
+      "k": 6,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 17.533,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.7795,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 67.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 74.55,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.2014,
+      "window_jph": 7.17,
+      "jobs_per_cu_est": 0.48,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA L4",
+        "vram_used_gib": 15.511,
+        "vram_total_gib": 22.494,
+        "vram_frac": 0.6895,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 77.0,
+        "power_draw_w": 72.53,
+        "power_limit_w": 72.0
+      },
+      "ram_frac": 0.1822,
+      "window_jph": 9.19,
+      "jobs_per_cu_est": 0.61,
+      "action": "SETTLE_BEST->4"
     }
   ],
   "failures": []

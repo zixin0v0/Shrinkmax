@@ -1,5 +1,5 @@
 {
-  "n_colab_completed": 734,
+  "n_colab_completed": 738,
   "n_reused_local_tsf": 287,
   "n_reused_local_trigger_rows": 360,
   "n_reused_local_counting_d2_rows": 168,
@@ -20302,6 +20302,92 @@
         "h": 0.25,
         "init_beta": 0.5,
         "init_alpha": 1.0
+      }
+    },
+    {
+      "run_id": "ws6_lm124m_390M_entmax15_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS6",
+      "regime": "formal",
+      "kind": "lm",
+      "label": "entmax15",
+      "seed": 2021,
+      "config_hash": "fc576c1eca6e",
+      "concurrency_k": 4,
+      "wall_sec": 21203.01,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.3815,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_124m_N512_entmax15_390M_entmax15_seed2021.pt",
+      "config": {
+        "normalizer": "entmax15",
+        "tier": "124m",
+        "steps": 11900,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws6_lm124m_390M_softmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS6",
+      "regime": "formal",
+      "kind": "lm",
+      "label": "softmax",
+      "seed": 2021,
+      "config_hash": "62fbcc28e3ea",
+      "concurrency_k": 4,
+      "wall_sec": 22270.62,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.0691,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_124m_N512_softmax_390M_softmax_seed2021.pt",
+      "config": {
+        "normalizer": "softmax",
+        "tier": "124m",
+        "steps": 11900,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws6_lm124m_390M_assmax_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS6",
+      "regime": "formal",
+      "kind": "lm",
+      "label": "assmax",
+      "seed": 2021,
+      "config_hash": "66ca2c750818",
+      "concurrency_k": 4,
+      "wall_sec": 23424.2,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.1422,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_124m_N512_assmax_390M_assmax_seed2021.pt",
+      "config": {
+        "normalizer": "assmax",
+        "tier": "124m",
+        "steps": 11900,
+        "h": 0.5
+      }
+    },
+    {
+      "run_id": "ws6_lm124m_390M_tsallis1d_temp_val_s2021",
+      "status": "COMPLETED_ON_COLAB",
+      "workstream": "WS6",
+      "regime": "formal",
+      "kind": "lm",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "config_hash": "66f40b5ede12",
+      "concurrency_k": 4,
+      "wall_sec": 24420.23,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 34.995,
+      "checkpoint_path": "reproduction/lm/checkpoints/lm_124m_N512_tsallis1d_temp_390M_tsallis1d_temp_val_seed2021.pt",
+      "config": {
+        "normalizer": "tsallis1d_temp",
+        "tier": "124m",
+        "steps": 11900,
+        "h": 0.5,
+        "init_alpha": 1.0,
+        "init_tau": 2.0
       }
     },
     {

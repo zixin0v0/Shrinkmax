@@ -1,9 +1,9 @@
 {
   "status": "DONE",
-  "pid": 85020,
+  "pid": 286321,
   "exitcode": 0,
   "batch_file": "/content/chunk_wave6_lm124m_390M_0.json",
-  "started_utc": "2026-12-11T01:24:19Z",
-  "finished_utc": "2026-12-11T06:54:35Z",
-  "wall_sec": 19816.0
+  "started_utc": "2026-12-11T13:56:05Z",
+  "finished_utc": "2026-12-11T13:56:05Z",
+  "wall_sec": 0.0
 }
