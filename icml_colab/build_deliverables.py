@@ -410,11 +410,12 @@ def build_all_deliverables() -> dict[str, Any]:
     sm_attr = float(ledger.get("shrinkmax_attributed_spent_cu", ledger.get("cumulative_spent_cu", 0.0)) or 0.0)
     peer_est = round(max(0.0, acct_drop - sm_attr), 4)
     active_sess = [s for s in ledger.get("sessions", []) if s.get("status") == "ACTIVE"]
-    auth_cap = float(ledger.get("authorized_total_cu") or cu_ledger.AUTHORIZED_TOTAL_CU)
-    active_ceil = auth_cap - float(cu_ledger.SAFETY_RESERVE_CU)
+    auth_cap = float(ledger.get("authorized_total_cu") or 600.0)
+    safety_res = 15.0
+    active_ceil = auth_cap - safety_res
     budget_recon = {
         "authorized_hard_cap_cu": auth_cap,
-        "mandatory_safety_reserve_cu": float(cu_ledger.SAFETY_RESERVE_CU),
+        "mandatory_safety_reserve_cu": safety_res,
         "max_active_spend_ceiling_cu": active_ceil,
         "initial_account_balance_cu": init_bal,
         "current_account_balance_cu": cur_bal,

@@ -2203,3 +2203,63 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [SYNC] Synced 22 new files (983.64 MB, parts=246) -> /home/caowenbo/workplace/a-Diffmax
 [CU LEDGER] Balance=433.41 CU | Spent=479.20 / 500.00 CU | RemPrimary=70.80 CU | Rate=12.35 CU/hr
 [DELIV WARN] name 'cu_ledger' is not defined
+[main d11f33a] feat(icml-colab): P1 Wave 6A complete 124M 390M-tok core 5-method seed=2021 closure
+ 78 files changed, 9593 insertions(+), 3763 deletions(-)
+ rewrite icml_colab/acquire_shrinkmax-lm.status.json (87%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm-hi.json (68%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm.json (92%)
+ rewrite icml_colab/runs/wave4_tsf_formal/batch_summary.json (80%)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H192_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_softmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_softmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H336_tsallis1d_temp_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_asentmax_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_asentmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_asentmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_2d_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_fixed_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_shrinkmax_fixed_val_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_softmax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_softmax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_sparsemax_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_sparsemax_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_tsallis1d_temp_val_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws4_Transformer_ETTh2_H720_tsallis1d_temp_val_s2023.log
+ rewrite icml_colab/runs/wave6_lm124m_390M/batch_summary.json (93%)
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/logs/ws6_lm124m_390M_assmax_s2021.log
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/logs/ws6_lm124m_390M_entmax15_s2021.log
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/logs/ws6_lm124m_390M_softmax_s2021.log
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/logs/ws6_lm124m_390M_tsallis1d_temp_val_s2021.log
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_assmax_s2021.json
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_entmax15_s2021.json
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_softmax_s2021.json
+ create mode 100644 icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_tsallis1d_temp_val_s2021.json
+ rewrite icml_colab/waves/wave6_lm124m_390M_chunk0.json (69%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): P1 Wave 6A complete 124M 390M-tok core 5-method seed=2021 closure
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[STAGE] Built workspace bundle: /home/caowenbo/workplace/a-Diffmax/icml_colab/workspace_bundle.tar.gz (0.27 MB)
+[SETUP] Uploading bundle to /content/workspace_bundle.tar.gz...
+[SETUP] Remote environment verified: {'cpu_backend': 'pytorch_scan_reference', 'cuda_backend': 'triton', 'cuda_available': True, 'triton_available': True}
+[SYNC] No new files matched for sync.
+[DELIV WARN] name 'cu_ledger' is not defined

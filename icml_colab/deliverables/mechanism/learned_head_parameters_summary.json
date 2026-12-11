@@ -1,7 +1,7 @@
 {
   "parameterization_verified": "AdmissibleShrinkmaxMap(alpha_min=1e-3, eta_min=0.0): alpha=1e-3+softplus(raw_alpha), eta=softplus(raw_eta), beta=eta+1-alpha (compensated) or beta=eta (uncompensated)",
-  "total_checkpoints_scanned": 314,
-  "total_head_records_extracted": 1872,
+  "total_checkpoints_scanned": 318,
+  "total_head_records_extracted": 2016,
   "checkpoint_load_errors": [
     {
       "path": "reproduction/nlp/checkpoints/modernbert_diffmax_seed2021/norm_state.pt",
@@ -1151,6 +1151,43 @@
           "mean_eta": 0.4842,
           "q4_frac": 0.6736,
           "alpha_gt1_frac": 0.6736
+        }
+      }
+    },
+    {
+      "domain": "causal_lm",
+      "task": "LM_124m_formal_390M",
+      "regime": "formal_390M",
+      "operator_family": "tsallis1d_temp",
+      "label": "lm_124m_N512_tsallis1d_temp_390M_tsallis1d_temp_val",
+      "n_seeds": 1,
+      "seeds": [
+        2021
+      ],
+      "total_heads_analyzed": 144,
+      "init_beta": "",
+      "init_alpha": 1.0,
+      "init_eta": 0.0,
+      "alpha_mean": 1.0285,
+      "alpha_min": 0.8848,
+      "alpha_max": 1.2103,
+      "beta_mean": -0.0285,
+      "beta_min": -0.2103,
+      "beta_max": 0.1152,
+      "eta_mean": 0.0,
+      "fourth_quadrant_count": 0,
+      "fourth_quadrant_pct": 0.0,
+      "alpha_gt_1_pct": 58.33,
+      "beta_gt_0_pct": 41.67,
+      "crossed_alpha_gt1_from_le1_pct": 58.33,
+      "per_seed": {
+        "2021": {
+          "n_heads": 144,
+          "mean_alpha": 1.0285,
+          "mean_beta": -0.0285,
+          "mean_eta": 0.0,
+          "q4_frac": 0.0,
+          "alpha_gt1_frac": 0.5833
         }
       }
     },

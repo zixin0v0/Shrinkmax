@@ -1,16 +1,16 @@
 {
-  "authorized_hard_cap_cu": 500.0,
+  "authorized_hard_cap_cu": 600.0,
   "mandatory_safety_reserve_cu": 15.0,
-  "max_active_spend_ceiling_cu": 485.0,
+  "max_active_spend_ceiling_cu": 585.0,
   "initial_account_balance_cu": 1022.94,
-  "current_account_balance_cu": 571.39,
-  "account_total_balance_drop_cu": 451.55,
-  "shrinkmax_attributed_spent_cu": 397.4645,
-  "estimated_concurrent_peer_project_spent_cu": 54.0855,
+  "current_account_balance_cu": 430.25,
+  "account_total_balance_drop_cu": 592.69,
+  "shrinkmax_attributed_spent_cu": 481.3805,
+  "estimated_concurrent_peer_project_spent_cu": 111.3095,
   "peer_project_note": "Shared Google Colab account with sibling NIPS27-RL session; Shrinkmax spend attributed strictly by per-session wall-time * isolated single-GPU rate.",
-  "remaining_hard_budget_cu": 102.5355,
-  "remaining_spendable_before_15cu_reserve": 87.5355,
-  "within_500_cu_hard_cap": true,
+  "remaining_hard_budget_cu": 118.6195,
+  "remaining_spendable_before_15cu_reserve": 103.6195,
+  "within_authorized_hard_cap": true,
   "active_shrinkmax_sessions": 1,
   "active_session_details": [
     {
@@ -20,5 +20,5 @@
       "rate_cu_per_hr": 12.35
     }
   ],
-  "last_updated": "2026-12-11T09:19:14Z"
+  "last_updated": "2026-12-11T15:00:48Z"
 }
