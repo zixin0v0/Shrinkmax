@@ -18,8 +18,8 @@
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T22:50:45Z",
-  "updated_epoch": 1796943045.42,
+  "updated_at": "2026-12-10T23:01:13Z",
+  "updated_epoch": 1796943673.41,
   "pid": 2407440,
   "hw_info": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
@@ -30,5 +30,6 @@
     "python_version": "3.13.18",
     "workspace_ready": true,
     "tslib_ready": true
-  }
+  },
+  "current_wave": "wave4_tsf_formal"
 }

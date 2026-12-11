@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796943624.44,
-  "updated_utc": "2026-12-10T23:00:24Z",
+  "updated_epoch": 1796947403.13,
+  "updated_utc": "2026-12-11T00:03:23Z",
   "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -8,14 +8,14 @@
     "vram_total_gib": 95.593,
     "vram_frac": 0.725,
     "gpu_util_pct": 99.0,
-    "mem_util_pct": 44.0,
-    "temperature_c": 64.0,
-    "power_draw_w": 446.94,
+    "mem_util_pct": 47.0,
+    "temperature_c": 62.0,
+    "power_draw_w": 448.02,
     "power_limit_w": 600.0
   },
   "host": {
     "cpu_count": 48,
-    "ram_frac": 0.0636
+    "ram_frac": 0.0639
   },
   "concurrency": {
     "current_k": 4,
@@ -28,7 +28,7 @@
     "failed": 0,
     "running": 4,
     "pending": 0,
-    "elapsed_sec": 4906.7,
+    "elapsed_sec": 8685.4,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
@@ -41,15 +41,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2021,
       "pid": 24019,
-      "wall_sec": 4906.7,
+      "wall_sec": 8685.4,
       "k_launch": 4,
-      "progress_pct": 35.0,
-      "step": 1708,
+      "progress_pct": 60.0,
+      "step": 2928,
       "total_steps": 4883,
-      "latest_loss": 4.2853,
-      "throughput": 11797.0,
+      "latest_loss": 4.0377,
+      "throughput": 11805.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 9121.1,
+      "eta_sec": 5799.2,
       "loss_curve": [
         [
           1,
@@ -82,6 +82,26 @@
         [
           1708,
           4.2853
+        ],
+        [
+          1952,
+          4.2708
+        ],
+        [
+          2196,
+          4.1575
+        ],
+        [
+          2440,
+          4.1298
+        ],
+        [
+          2684,
+          4.1414
+        ],
+        [
+          2928,
+          4.0377
         ]
       ]
     },
@@ -92,15 +112,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2022,
       "pid": 24025,
-      "wall_sec": 4906.1,
+      "wall_sec": 8684.8,
       "k_launch": 4,
-      "progress_pct": 35.0,
-      "step": 1708,
+      "progress_pct": 60.0,
+      "step": 2928,
       "total_steps": 4883,
-      "latest_loss": 4.3059,
-      "throughput": 11796.0,
+      "latest_loss": 4.1343,
+      "throughput": 11794.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 9120.0,
+      "eta_sec": 5798.8,
       "loss_curve": [
         [
           1,
@@ -133,6 +153,26 @@
         [
           1708,
           4.3059
+        ],
+        [
+          1952,
+          4.1291
+        ],
+        [
+          2196,
+          4.251
+        ],
+        [
+          2440,
+          4.1322
+        ],
+        [
+          2684,
+          4.1604
+        ],
+        [
+          2928,
+          4.1343
         ]
       ]
     },
@@ -143,15 +183,15 @@
       "label": "shrinkmax_2d_val",
       "seed": 2023,
       "pid": 24028,
-      "wall_sec": 4905.5,
+      "wall_sec": 8684.2,
       "k_launch": 4,
-      "progress_pct": 35.0,
-      "step": 1708,
+      "progress_pct": 60.0,
+      "step": 2928,
       "total_steps": 4883,
-      "latest_loss": 4.2709,
-      "throughput": 11794.0,
+      "latest_loss": 4.1053,
+      "throughput": 11802.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 9118.9,
+      "eta_sec": 5798.4,
       "loss_curve": [
         [
           1,
@@ -184,6 +224,26 @@
         [
           1708,
           4.2709
+        ],
+        [
+          1952,
+          4.202
+        ],
+        [
+          2196,
+          4.2077
+        ],
+        [
+          2440,
+          4.0847
+        ],
+        [
+          2684,
+          4.0579
+        ],
+        [
+          2928,
+          4.1053
         ]
       ]
     },
@@ -194,15 +254,15 @@
       "label": "shrinkmax_fixed_val",
       "seed": 2021,
       "pid": 24037,
-      "wall_sec": 4904.9,
+      "wall_sec": 8683.6,
       "k_launch": 4,
-      "progress_pct": 35.0,
-      "step": 1708,
+      "progress_pct": 70.0,
+      "step": 3416,
       "total_steps": 4883,
-      "latest_loss": 4.2914,
-      "throughput": 13202.0,
+      "latest_loss": 4.0543,
+      "throughput": 13200.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 9117.8,
+      "eta_sec": 3729.2,
       "loss_curve": [
         [
           1,
@@ -235,6 +295,34 @@
         [
           1708,
           4.2914
+        ],
+        [
+          1952,
+          4.2749
+        ],
+        [
+          2196,
+          4.1565
+        ],
+        [
+          2440,
+          4.1306
+        ],
+        [
+          2684,
+          4.1453
+        ],
+        [
+          2928,
+          4.0462
+        ],
+        [
+          3172,
+          4.0175
+        ],
+        [
+          3416,
+          4.0543
         ]
       ]
     }
