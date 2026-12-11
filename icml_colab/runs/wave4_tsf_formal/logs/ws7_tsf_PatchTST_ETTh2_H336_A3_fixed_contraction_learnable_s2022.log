@@ -1,0 +1,114 @@
+Using GPU
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           PatchTST_ETTh2_96_336Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh2               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh2.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2022
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           336                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            128                 
+  n heads:            16                  e layers:           3                   
+  d layers:           1                   d FF:               256                 
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mAttention Normalizer[0m
+  Normalizer:         fixed_contraction   Diffmax Alpha:      0.5                 
+  Diffmax N Iter:     50                  
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       20                  Batch Size:         16                  
+  Patience:           3                   Learning Rate:      0.0002              
+  Des:                icml_6eaa7b66       Loss:               mse                 
+  Lradj:              type3               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnfixed_contraction_fixed_contraction_ia1.5_h1.0_lr0.0002_seed2022_icml_6eaa7b66_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.9828158
+	speed: 0.2729s/iter; left time: 2778.1008s
+	iters: 200, epoch: 1 | loss: 0.6607382
+	speed: 0.2462s/iter; left time: 2481.8764s
+	iters: 300, epoch: 1 | loss: 0.4279399
+	speed: 0.3179s/iter; left time: 3172.6202s
+	iters: 400, epoch: 1 | loss: 0.6323320
+	speed: 0.4141s/iter; left time: 4091.7943s
+	iters: 500, epoch: 1 | loss: 0.7894642
+	speed: 0.5896s/iter; left time: 5767.2770s
+Epoch: 1 cost time: 192.37850522994995
+Epoch: 1, Steps: 514 | Train Loss: 0.6544945 Vali Loss: 0.4339788 Test Loss: 0.5469931
+Validation loss decreased (inf --> 0.433979).  Saving model ...
+Updating learning rate to 0.0002
+	iters: 100, epoch: 2 | loss: 0.7227256
+	speed: 1.5677s/iter; left time: 15155.2977s
+	iters: 200, epoch: 2 | loss: 0.3968414
+	speed: 0.5595s/iter; left time: 5353.2145s
+	iters: 300, epoch: 2 | loss: 0.3112903
+	speed: 0.5568s/iter; left time: 5271.2209s
+	iters: 400, epoch: 2 | loss: 0.4340644
+	speed: 0.5778s/iter; left time: 5412.6594s
+	iters: 500, epoch: 2 | loss: 0.7435002
+	speed: 0.5987s/iter; left time: 5548.4581s
+Epoch: 2 cost time: 296.57632756233215
+Epoch: 2, Steps: 514 | Train Loss: 0.5857389 Vali Loss: 0.4980275 Test Loss: 0.7642350
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0002
+	iters: 100, epoch: 3 | loss: 0.3220900
+	speed: 1.5682s/iter; left time: 14353.4892s
+	iters: 200, epoch: 3 | loss: 0.5627915
+	speed: 0.5609s/iter; left time: 5078.0437s
+	iters: 300, epoch: 3 | loss: 0.7301601
+	speed: 0.5604s/iter; left time: 5017.6595s
+	iters: 400, epoch: 3 | loss: 0.4380997
+	speed: 0.5830s/iter; left time: 5161.0941s
+	iters: 500, epoch: 3 | loss: 0.3580409
+	speed: 0.6028s/iter; left time: 5276.0712s
+Epoch: 3 cost time: 297.8603205680847
+Epoch: 3, Steps: 514 | Train Loss: 0.5587070 Vali Loss: 0.4808911 Test Loss: 0.7164354
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.0002
+	iters: 100, epoch: 4 | loss: 0.5260835
+	speed: 1.5685s/iter; left time: 13550.6553s
+	iters: 200, epoch: 4 | loss: 0.5213534
+	speed: 0.5628s/iter; left time: 4805.7503s
+	iters: 300, epoch: 4 | loss: 0.5213789
+	speed: 0.5639s/iter; left time: 4758.6888s
+	iters: 400, epoch: 4 | loss: 0.3802639
+	speed: 0.5895s/iter; left time: 4916.0575s
+	iters: 500, epoch: 4 | loss: 0.7117941
+	speed: 0.6038s/iter; left time: 4974.8686s
+Epoch: 4 cost time: 299.161025762558
+Epoch: 4, Steps: 514 | Train Loss: 0.5392965 Vali Loss: 0.4629096 Test Loss: 0.6512865
+EarlyStopping counter: 3 out of 3
+Early stopping
+Train summary | epochs=4 | avg_sec_per_epoch=271.494 | peak_vram_gib=0.7639
+>>>>>>>testing : long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnfixed_contraction_fixed_contraction_ia1.5_h1.0_lr0.0002_seed2022_icml_6eaa7b66_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 336, 7) (2545, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.5430782437324524, mae:0.5088518261909485, dtw:Not calculated
+Deleted checkpoint directory: /content/workplace/Time-Series-Library-shrinkmax/tmp_ckpts_ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2022/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnfixed_contraction_fixed_contraction_ia1.5_h1.0_lr0.0002_seed2022_icml_6eaa7b66_0

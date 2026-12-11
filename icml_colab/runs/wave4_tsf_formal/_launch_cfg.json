@@ -2,7 +2,7 @@
   "out_dir": "/content/workplace/a-Diffmax/icml_colab/runs/wave4_tsf_formal",
   "batch_file": "/content/chunk_wave4_tsf_formal_0.json",
   "start_k": "5",
-  "max_k": "6",
+  "max_k": "7",
   "fixed_k": "0",
   "ramp_probe_sec": "60.0",
   "cu_rate_per_hr": "24.67"

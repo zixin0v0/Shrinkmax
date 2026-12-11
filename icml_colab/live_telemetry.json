@@ -1,95 +1,39 @@
 {
-  "updated_epoch": 1796952202.48,
-  "updated_utc": "2026-12-11T01:23:22Z",
+  "updated_epoch": 1796957222.35,
+  "updated_utc": "2026-12-11T02:47:02Z",
   "batch_name": "chunk_wave4_tsf_formal_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 20.719,
+    "vram_used_gib": 0.0,
     "vram_total_gib": 40.0,
-    "vram_frac": 0.518,
-    "gpu_util_pct": 99.0,
-    "mem_util_pct": 88.0,
-    "temperature_c": 42.0,
-    "power_draw_w": 183.88,
+    "vram_frac": 0.0,
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "temperature_c": 36.0,
+    "power_draw_w": 45.65,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0698
+    "ram_frac": 0.0496
   },
   "concurrency": {
     "current_k": 1,
     "max_k": 7,
-    "active_workers": 1
+    "active_workers": 0
   },
   "batch_progress": {
     "total": 12,
-    "completed": 8,
+    "completed": 12,
     "failed": 0,
-    "running": 1,
-    "pending": 3,
-    "elapsed_sec": 8516.2,
-    "jobs_per_hr": 3.38,
-    "jobs_per_cu_est": 0.14,
-    "eta_sec": 4260.4
+    "running": 0,
+    "pending": 0,
+    "elapsed_sec": 13536.1,
+    "jobs_per_hr": 3.19,
+    "jobs_per_cu_est": 0.13,
+    "eta_sec": 0.0
   },
-  "active_processes": [
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2021",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2021,
-      "pid": 99561,
-      "wall_sec": 2643.9,
-      "k_launch": 1,
-      "progress_pct": 35.0,
-      "step": 7,
-      "total_steps": 20,
-      "latest_loss": 0.1256801,
-      "throughput": 0.003,
-      "throughput_unit": "ep/s",
-      "eta_sec": 1133.1,
-      "loss_curve": [
-        [
-          1,
-          0.3680771,
-          1.150658
-        ],
-        [
-          2,
-          0.2267782,
-          1.1448064
-        ],
-        [
-          3,
-          0.1853268,
-          1.1509318
-        ],
-        [
-          4,
-          0.1652226,
-          1.1878848
-        ],
-        [
-          5,
-          0.1489398,
-          1.1447947
-        ],
-        [
-          6,
-          0.1349601,
-          1.1520369
-        ],
-        [
-          7,
-          0.1256801,
-          1.1492599
-        ]
-      ],
-      "latest_val_loss": 1.1492599
-    }
-  ],
+  "active_processes": [],
   "recent_completed": [
     {
       "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2023",
@@ -178,6 +122,50 @@
       "val_metric_name": "best_vali_loss",
       "val_metric_value": 0.9100271,
       "k": 7
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2021",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2021,
+      "wall_sec": 2892.7,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1447947,
+      "k": 1
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "wall_sec": 1828.4,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.0408626,
+      "k": 1
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2022",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "wall_sec": 1468.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 0.9326604,
+      "k": 1
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2021",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2021,
+      "wall_sec": 1473.1,
+      "val_metric_name": "best_vali_loss",
+      "val_metric_value": 1.1467873,
+      "k": 1
     }
   ],
   "session_name": "shrinkmax-lm-hi"

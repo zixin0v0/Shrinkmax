@@ -1,1451 +1,3611 @@
 {
   "batch_file": "/content/chunk_wave4_tsf_formal_0.json",
-  "completed": 45,
+  "completed": 12,
   "failed": 0,
-  "k_star": 6,
-  "best_k": 6,
-  "total_wall_sec": 6072.94,
-  "jobs_per_hr": 26.68,
-  "jobs_per_cu_est": 1.08,
+  "k_star": 1,
+  "best_k": 5,
+  "total_wall_sec": 13536.11,
+  "jobs_per_hr": 3.19,
+  "jobs_per_cu_est": 0.13,
   "ramp_log": [
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.604,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2492,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 68.0,
-        "power_draw_w": 71.04,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.152,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5038,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 83.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 198.61,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1601,
+      "ram_frac": 0.07,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.63,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2503,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 63.0,
-        "temperature_c": 79.0,
-        "power_draw_w": 71.39,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 91.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 196.73,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1625,
+      "ram_frac": 0.0701,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.63,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2503,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 75.0,
-        "power_draw_w": 71.7,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 186.24,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1627,
+      "ram_frac": 0.0705,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.63,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2503,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 61.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.99,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 192.15,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1627,
+      "ram_frac": 0.07,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.63,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2503,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 43.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.89,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 189.38,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1626,
+      "ram_frac": 0.0699,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.62,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2498,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 56.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.2,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 207.15,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1603,
-      "window_jph": 29.78,
-      "jobs_per_cu_est": 1.21,
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.22,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 91.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 197.13,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 196.26,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 173.32,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 90.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 197.13,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 191.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 188.86,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 198.28,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 203.38,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 84.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 229.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 94.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 206.27,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 94.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 197.13,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 173.32,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 193.3,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 193.9,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 178.9,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 201.24,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.64,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 3,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 1.299,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.0325,
+        "gpu_util_pct": 94.0,
+        "mem_util_pct": 40.0,
+        "temperature_c": 40.0,
+        "power_draw_w": 157.39,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0697,
+      "window_jph": 2.49,
+      "jobs_per_cu_est": 0.1,
+      "action": "WIDEN_VRAM->3"
     },
     {
       "k": 5,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.634,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2505,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 3.918,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.0979,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.2,
-        "power_limit_w": 72.0
+        "mem_util_pct": 38.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 160.61,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.162,
-      "window_jph": 25.54,
-      "jobs_per_cu_est": 1.04,
+      "ram_frac": 0.109,
+      "window_jph": 2.39,
+      "jobs_per_cu_est": 0.1,
+      "action": "WIDEN_VRAM->5"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 6.51,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.1627,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 39.0,
+        "temperature_c": 40.0,
+        "power_draw_w": 157.11,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1473,
+      "window_jph": 2.3,
+      "jobs_per_cu_est": 0.09,
+      "action": "WIDEN_VRAM->7"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.228,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7057,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 45.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 162.7,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1871,
+      "window_jph": 2.21,
+      "jobs_per_cu_est": 0.09,
       "action": "HOLD"
     },
     {
-      "k": 5,
+      "k": 7,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.634,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2505,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.29,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7073,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 48.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 162.97,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1873,
+      "window_jph": 2.13,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.29,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7073,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 48.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.92,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1869,
+      "window_jph": 2.06,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.349,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7087,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 45.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 160.34,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1873,
+      "window_jph": 1.99,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.349,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7087,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 161.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1872,
+      "window_jph": 1.93,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.378,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7094,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.22,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1876,
+      "window_jph": 1.87,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 166.8,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1875,
+      "window_jph": 1.81,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 48.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.05,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1876,
+      "window_jph": 1.76,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 44.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 166.53,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1877,
+      "window_jph": 1.71,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 164.45,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1875,
+      "window_jph": 1.66,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 163.9,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.188,
+      "window_jph": 1.61,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 163.14,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1878,
+      "window_jph": 1.57,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.65,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1877,
+      "window_jph": 1.53,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.89,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1878,
+      "window_jph": 1.49,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.18,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1876,
+      "window_jph": 1.46,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 162.97,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1875,
+      "window_jph": 1.42,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 163.3,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1879,
+      "window_jph": 1.39,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 48.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 162.97,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1878,
+      "window_jph": 1.36,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.01,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1877,
+      "window_jph": 1.33,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 44.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.92,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1876,
+      "window_jph": 1.3,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 44.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 164.45,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1874,
+      "window_jph": 1.27,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.671,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7168,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 40.0,
+        "power_draw_w": 154.76,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1875,
+      "window_jph": 1.24,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 7,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 28.978,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.7244,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 52.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.88,
-        "power_limit_w": 72.0
+        "temperature_c": 41.0,
+        "power_draw_w": 165.05,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.162,
-      "window_jph": 22.36,
-      "jobs_per_cu_est": 0.91,
+      "ram_frac": 0.1829,
+      "window_jph": 2.44,
+      "jobs_per_cu_est": 0.1,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.63,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2503,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 27.347,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6837,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 59.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.1,
-        "power_limit_w": 72.0
+        "mem_util_pct": 48.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 164.34,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1612,
-      "window_jph": 26.5,
-      "jobs_per_cu_est": 1.07,
-      "action": "WIDEN->6"
+      "ram_frac": 0.1679,
+      "window_jph": 2.39,
+      "jobs_per_cu_est": 0.1,
+      "action": "BACKOFF->4"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 6.855,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3048,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.26,
-        "power_limit_w": 72.0
+        "mem_util_pct": 49.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.05,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1891,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.925,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2634,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.76,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1732,
-      "window_jph": 89.63,
-      "jobs_per_cu_est": 3.63,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.146,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3177,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.99,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1948,
-      "window_jph": 59.75,
-      "jobs_per_cu_est": 2.42,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.254,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3225,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.31,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1974,
-      "window_jph": 59.74,
-      "jobs_per_cu_est": 2.42,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.258,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3227,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1975,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.354,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3269,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.71,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1994,
-      "window_jph": 29.87,
-      "jobs_per_cu_est": 1.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.154,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3181,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.69,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.192,
-      "window_jph": 39.83,
-      "jobs_per_cu_est": 1.61,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.488,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3329,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.2,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1947,
-      "window_jph": 29.87,
-      "jobs_per_cu_est": 1.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 6.729,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2991,
-        "gpu_util_pct": 95.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.72,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.166,
-      "window_jph": 71.68,
-      "jobs_per_cu_est": 2.91,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.148,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3622,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 70.0,
-        "power_draw_w": 34.69,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1734,
+      "ram_frac": 0.1486,
       "window_jph": 59.76,
       "jobs_per_cu_est": 2.42,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.227,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3657,
-        "gpu_util_pct": 97.0,
-        "mem_util_pct": 52.0,
-        "temperature_c": 82.0,
-        "power_draw_w": 71.53,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1793,
-      "window_jph": 29.88,
-      "jobs_per_cu_est": 1.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.383,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3727,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 57.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.54,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1898,
-      "window_jph": 19.92,
-      "jobs_per_cu_est": 0.81,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.617,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3831,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 56.0,
-        "temperature_c": 81.0,
-        "power_draw_w": 70.81,
-        "power_limit_w": 72.0
+        "temperature_c": 41.0,
+        "power_draw_w": 163.9,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.2044,
-      "window_jph": 14.94,
-      "jobs_per_cu_est": 0.61,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.623,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3833,
-        "gpu_util_pct": 0.0,
-        "mem_util_pct": 0.0,
-        "temperature_c": 69.0,
-        "power_draw_w": 34.53,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2118,
-      "window_jph": 11.95,
-      "jobs_per_cu_est": 0.48,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.623,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3833,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 54.0,
-        "temperature_c": 80.0,
-        "power_draw_w": 71.58,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2134,
-      "window_jph": 9.96,
-      "jobs_per_cu_est": 0.4,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.629,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3836,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 49.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.82,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2163,
-      "window_jph": 8.54,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.629,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3836,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.35,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.217,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.629,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3836,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.5,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2175,
-      "window_jph": 6.64,
-      "jobs_per_cu_est": 0.27,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.629,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3836,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 60.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.46,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2175,
-      "window_jph": 5.98,
-      "jobs_per_cu_est": 0.24,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.629,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3836,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 46.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.2,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2176,
-      "window_jph": 5.43,
-      "jobs_per_cu_est": 0.22,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.393,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3731,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.92,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2126,
-      "window_jph": 9.96,
-      "jobs_per_cu_est": 0.4,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.92,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3521,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 58.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.83,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.203,
-      "window_jph": 18.39,
-      "jobs_per_cu_est": 0.75,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.928,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3524,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 53.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.74,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.204,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.932,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3526,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 61.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.1,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2048,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.932,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3526,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 50.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.13,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2048,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.932,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3526,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 51.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.07,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.2048,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 5.606,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.2492,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.45,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1637,
-      "window_jph": 35.84,
-      "jobs_per_cu_est": 1.45,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.973,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3544,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.49,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1875,
+      "ram_frac": 0.1484,
       "window_jph": 29.87,
       "jobs_per_cu_est": 1.21,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.021,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3121,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.0,
-        "power_limit_w": 72.0
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 165.65,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1619,
-      "window_jph": 42.67,
-      "jobs_per_cu_est": 1.73,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.729,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.388,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.63,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1868,
-      "window_jph": 59.73,
-      "jobs_per_cu_est": 2.42,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.74,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3886,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 64.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.84,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1878,
-      "window_jph": 29.86,
-      "jobs_per_cu_est": 1.21,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.742,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3886,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.28,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1881,
-      "window_jph": 19.91,
+      "ram_frac": 0.1484,
+      "window_jph": 19.92,
       "jobs_per_cu_est": 0.81,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.744,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3887,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.27,
-        "power_limit_w": 72.0
+        "mem_util_pct": 54.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 173.32,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1882,
-      "window_jph": 14.93,
-      "jobs_per_cu_est": 0.61,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.748,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3889,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 66.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.28,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1879,
-      "window_jph": 11.95,
-      "jobs_per_cu_est": 0.48,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.748,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3889,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.38,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1883,
-      "window_jph": 9.96,
-      "jobs_per_cu_est": 0.4,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.748,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3889,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 81.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.24,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1881,
-      "window_jph": 8.53,
-      "jobs_per_cu_est": 0.35,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.748,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3889,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.21,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1882,
-      "window_jph": 7.47,
-      "jobs_per_cu_est": 0.3,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.744,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3887,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.42,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1866,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.74,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3886,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.26,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1861,
-      "window_jph": 23.89,
-      "jobs_per_cu_est": 0.97,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.744,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3887,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.15,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1869,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.746,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3888,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 74.28,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1873,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.75,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.389,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 68.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.09,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1879,
-      "window_jph": 0.0,
-      "jobs_per_cu_est": null,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.928,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3969,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.17,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1891,
+      "ram_frac": 0.1483,
       "window_jph": 14.94,
       "jobs_per_cu_est": 0.61,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.928,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3969,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.12,
-        "power_limit_w": 72.0
+        "mem_util_pct": 53.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 166.53,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1893,
+      "ram_frac": 0.1482,
       "window_jph": 11.95,
       "jobs_per_cu_est": 0.48,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.928,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3969,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.97,
-        "power_limit_w": 72.0
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 164.45,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1894,
+      "ram_frac": 0.1482,
       "window_jph": 9.96,
       "jobs_per_cu_est": 0.4,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 8.928,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3969,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 72.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 73.1,
-        "power_limit_w": 72.0
+        "mem_util_pct": 45.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 167.4,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1895,
-      "window_jph": 8.53,
+      "ram_frac": 0.1483,
+      "window_jph": 8.54,
       "jobs_per_cu_est": 0.35,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.084,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4038,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.65,
-        "power_limit_w": 72.0
+        "mem_util_pct": 53.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.28,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1911,
-      "window_jph": 14.93,
-      "jobs_per_cu_est": 0.61,
+      "ram_frac": 0.1487,
+      "window_jph": 7.47,
+      "jobs_per_cu_est": 0.3,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 4,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.258,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4116,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 169.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1489,
+      "window_jph": 6.64,
+      "jobs_per_cu_est": 0.27,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 45.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 170.03,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1485,
+      "window_jph": 5.97,
+      "jobs_per_cu_est": 0.24,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 53.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 169.76,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1489,
+      "window_jph": 5.43,
+      "jobs_per_cu_est": 0.22,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 169.16,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1488,
+      "window_jph": 4.98,
+      "jobs_per_cu_est": 0.2,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 54.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 169.16,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1486,
+      "window_jph": 4.6,
+      "jobs_per_cu_est": 0.19,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 43.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.61,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1486,
+      "window_jph": 4.27,
+      "jobs_per_cu_est": 0.17,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 46.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.61,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1486,
+      "window_jph": 3.98,
+      "jobs_per_cu_est": 0.16,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 55.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.28,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1485,
+      "window_jph": 3.73,
+      "jobs_per_cu_est": 0.15,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 159.19,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1487,
+      "window_jph": 3.51,
+      "jobs_per_cu_est": 0.14,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 50.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 170.96,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1484,
+      "window_jph": 3.32,
+      "jobs_per_cu_est": 0.13,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 171.84,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1488,
+      "window_jph": 3.14,
+      "jobs_per_cu_est": 0.13,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 161.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1484,
+      "window_jph": 2.99,
+      "jobs_per_cu_est": 0.12,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 167.13,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1484,
+      "window_jph": 2.85,
+      "jobs_per_cu_est": 0.12,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 168.89,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1484,
+      "window_jph": 2.72,
+      "jobs_per_cu_est": 0.11,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 51.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 166.1,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1485,
+      "window_jph": 2.6,
+      "jobs_per_cu_est": 0.11,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 162.87,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1486,
+      "window_jph": 2.49,
+      "jobs_per_cu_est": 0.1,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 173.17,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1485,
+      "window_jph": 2.39,
+      "jobs_per_cu_est": 0.1,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 53.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 162.7,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1485,
+      "window_jph": 2.3,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 47.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 169.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1488,
+      "window_jph": 2.21,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 26.021,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6505,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 52.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 172.99,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1486,
+      "window_jph": 2.13,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 24.696,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6174,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 55.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 170.81,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.1288,
+      "window_jph": 4.12,
+      "jobs_per_cu_est": 0.17,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 24.696,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6174,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 57.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 163.58,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.129,
+      "window_jph": 3.98,
+      "jobs_per_cu_est": 0.16,
+      "action": "HOLD"
+    },
+    {
+      "k": 4,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 24.696,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.6174,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 54.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 166.53,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.129,
+      "window_jph": 3.85,
+      "jobs_per_cu_est": 0.16,
+      "action": "HOLD"
+    },
+    {
+      "k": 2,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 22.046,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5511,
         "gpu_util_pct": 100.0,
         "mem_util_pct": 73.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.56,
-        "power_limit_w": 72.0
+        "temperature_c": 41.0,
+        "power_draw_w": 172.11,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1926,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
+      "ram_frac": 0.0899,
+      "window_jph": 7.47,
+      "jobs_per_cu_est": 0.3,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.279,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4125,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.24,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 196.86,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1931,
-      "window_jph": 17.92,
-      "jobs_per_cu_est": 0.73,
+      "ram_frac": 0.0706,
+      "window_jph": 59.73,
+      "jobs_per_cu_est": 2.42,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.279,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4125,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 77.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.38,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 177.7,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1938,
-      "window_jph": 16.29,
-      "jobs_per_cu_est": 0.66,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.436,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4195,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 77.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.35,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1955,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
-      "action": "HOLD"
-    },
-    {
-      "k": 6,
-      "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.455,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4203,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 82.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.1,
-        "power_limit_w": 72.0
-      },
-      "ram_frac": 0.1953,
+      "ram_frac": 0.0704,
       "window_jph": 0.0,
       "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 7.978,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.3546,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 75.0,
-        "temperature_c": 75.0,
-        "power_draw_w": 70.46,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.55,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.176,
-      "window_jph": 59.7,
-      "jobs_per_cu_est": 2.42,
+      "ram_frac": 0.0701,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 75.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.94,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 171.51,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1972,
-      "window_jph": 39.81,
-      "jobs_per_cu_est": 1.61,
+      "ram_frac": 0.0706,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 183.28,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
         "mem_util_pct": 81.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.22,
-        "power_limit_w": 72.0
+        "temperature_c": 42.0,
+        "power_draw_w": 190.34,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1973,
-      "window_jph": 29.86,
-      "jobs_per_cu_est": 1.21,
+      "ram_frac": 0.0705,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 206.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 170.64,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 182.74,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 201.56,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 197.13,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 212.74,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.721,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 93.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 193.02,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0705,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.152,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5038,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 97.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 205.67,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 4.26,
+      "jobs_per_cu_est": 0.17,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 191.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 3.98,
+      "jobs_per_cu_est": 0.16,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 173.17,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 3.73,
+      "jobs_per_cu_est": 0.15,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 197.4,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 3.51,
+      "jobs_per_cu_est": 0.14,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 183.88,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0698,
+      "window_jph": 3.32,
+      "jobs_per_cu_est": 0.13,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.64,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 3.14,
+      "jobs_per_cu_est": 0.13,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.22,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 2.99,
+      "jobs_per_cu_est": 0.12,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 97.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 198.01,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 2.84,
+      "jobs_per_cu_est": 0.12,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 194.77,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 2.71,
+      "jobs_per_cu_est": 0.11,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 173.59,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 2.6,
+      "jobs_per_cu_est": 0.11,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 191.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 2.49,
+      "jobs_per_cu_est": 0.1,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 99.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 184.95,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 2.39,
+      "jobs_per_cu_est": 0.1,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 199.21,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 2.3,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 98.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.64,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 2.21,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 202.99,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0698,
+      "window_jph": 2.13,
+      "jobs_per_cu_est": 0.09,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 193.02,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 2.06,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 204.4,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 1.99,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 197.74,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.93,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
         "mem_util_pct": 90.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.85,
-        "power_limit_w": 72.0
+        "temperature_c": 43.0,
+        "power_draw_w": 191.22,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1979,
-      "window_jph": 23.89,
-      "jobs_per_cu_est": 0.97,
+      "ram_frac": 0.0701,
+      "window_jph": 1.87,
+      "jobs_per_cu_est": 0.08,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 74.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 72.18,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 175.95,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1978,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
+      "ram_frac": 0.0702,
+      "window_jph": 1.81,
+      "jobs_per_cu_est": 0.07,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 194.5,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.76,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 211.26,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.71,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 192.15,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.66,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
         "mem_util_pct": 83.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.72,
-        "power_limit_w": 72.0
+        "temperature_c": 43.0,
+        "power_draw_w": 198.01,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1981,
-      "window_jph": 17.06,
-      "jobs_per_cu_est": 0.69,
+      "ram_frac": 0.0701,
+      "window_jph": 1.61,
+      "jobs_per_cu_est": 0.07,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.631,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4281,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 79.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.97,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 182.13,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1982,
-      "window_jph": 14.93,
-      "jobs_per_cu_est": 0.61,
+      "ram_frac": 0.0701,
+      "window_jph": 1.57,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.057,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4471,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 77.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 73.33,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 193.3,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.197,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
+      "ram_frac": 0.0701,
+      "window_jph": 1.53,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.482,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.466,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.08,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 195.92,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1966,
-      "window_jph": 23.89,
-      "jobs_per_cu_est": 0.97,
+      "ram_frac": 0.0702,
+      "window_jph": 1.49,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.908,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4849,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 70.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.74,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 187.71,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1957,
-      "window_jph": 59.72,
-      "jobs_per_cu_est": 2.42,
+      "ram_frac": 0.0701,
+      "window_jph": 1.46,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.914,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4852,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 76.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.76,
-        "power_limit_w": 72.0
+        "mem_util_pct": 99.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 191.22,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1966,
-      "window_jph": 29.86,
-      "jobs_per_cu_est": 1.21,
+      "ram_frac": 0.0702,
+      "window_jph": 1.42,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.914,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4852,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 69.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.08,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 85.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 195.65,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1968,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
+      "ram_frac": 0.0701,
+      "window_jph": 1.39,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 10.926,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4857,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 71.23,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 179.18,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1993,
-      "window_jph": 14.93,
-      "jobs_per_cu_est": 0.61,
+      "ram_frac": 0.0701,
+      "window_jph": 1.36,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 9.869,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.4387,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 73.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.03,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 186.24,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.1911,
-      "window_jph": 23.89,
-      "jobs_per_cu_est": 0.97,
+      "ram_frac": 0.0702,
+      "window_jph": 1.33,
+      "jobs_per_cu_est": 0.05,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 11.957,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.5316,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 62.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 70.7,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 84.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 211.86,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.201,
-      "window_jph": 29.86,
-      "jobs_per_cu_est": 1.21,
+      "ram_frac": 0.0699,
+      "window_jph": 1.3,
+      "jobs_per_cu_est": 0.05,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 11.957,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.5316,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 65.0,
-        "temperature_c": 77.0,
-        "power_draw_w": 72.94,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.82,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.201,
-      "window_jph": 25.6,
-      "jobs_per_cu_est": 1.04,
+      "ram_frac": 0.07,
+      "window_jph": 1.27,
+      "jobs_per_cu_est": 0.05,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 11.957,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.5316,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 71.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 70.52,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 198.88,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.201,
-      "window_jph": 22.4,
-      "jobs_per_cu_est": 0.91,
+      "ram_frac": 0.0703,
+      "window_jph": 1.24,
+      "jobs_per_cu_est": 0.05,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 11.957,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.5316,
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
         "gpu_util_pct": 100.0,
-        "mem_util_pct": 78.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.69,
-        "power_limit_w": 72.0
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 177.7,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.2021,
-      "window_jph": 19.91,
-      "jobs_per_cu_est": 0.81,
+      "ram_frac": 0.07,
+      "window_jph": 1.22,
+      "jobs_per_cu_est": 0.05,
       "action": "HOLD"
     },
     {
-      "k": 6,
+      "k": 1,
       "telemetry": {
-        "gpu_name": "NVIDIA L4",
-        "vram_used_gib": 11.957,
-        "vram_total_gib": 22.494,
-        "vram_frac": 0.5316,
-        "gpu_util_pct": 100.0,
-        "mem_util_pct": 67.0,
-        "temperature_c": 76.0,
-        "power_draw_w": 71.79,
-        "power_limit_w": 72.0
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 201.24,
+        "power_limit_w": 400.0
       },
-      "ram_frac": 0.2037,
-      "window_jph": 17.92,
-      "jobs_per_cu_est": 0.73,
+      "ram_frac": 0.07,
+      "window_jph": 1.19,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 192.7,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.17,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 177.43,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.15,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 99.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 181.8,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.13,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 184.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.11,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 183.88,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.09,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 178.3,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.07,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 186.51,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.05,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 172.71,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.03,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 93.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 183.61,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.01,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 93.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 189.47,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.0,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 207.7,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 0.98,
+      "jobs_per_cu_est": 0.04,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 176.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.93,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 97.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 193.9,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.9,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 97.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 190.95,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.87,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 172.02,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.84,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 194.77,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.81,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 94.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 209.84,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.78,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 187.71,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.76,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 199.76,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0706,
+      "window_jph": 1.73,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 85.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 194.17,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.71,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 193.02,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.68,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 177.43,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.66,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 89.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.08,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0705,
+      "window_jph": 1.64,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 180.05,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.61,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 178.58,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.59,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 203.92,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.57,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 85.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 196.26,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.55,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 199.21,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.53,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 89.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 194.5,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.51,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 81.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 193.3,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.49,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 208.9,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.47,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 201.84,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0706,
+      "window_jph": 1.46,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 90.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 198.28,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.44,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 220.07,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.42,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 89.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 199.21,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0705,
+      "window_jph": 1.4,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 92.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 191.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0705,
+      "window_jph": 1.39,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 197.74,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.37,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 176.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.36,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 184.76,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.34,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 209.77,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.33,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 205.95,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.31,
+      "jobs_per_cu_est": 0.05,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.152,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5038,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 82.0,
+        "temperature_c": 41.0,
+        "power_draw_w": 199.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.95,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 182.74,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.93,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 211.53,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.91,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 175.07,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0704,
+      "window_jph": 1.89,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.96,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 1.87,
+      "jobs_per_cu_est": 0.08,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 90.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 202.44,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.85,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 207.21,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.83,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 176.22,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 1.81,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 85.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 189.8,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.79,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 206.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.77,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 95.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 184.16,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.76,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 98.0,
+        "mem_util_pct": 91.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 194.17,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.74,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 177.7,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 1.72,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 184.49,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.71,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 185.36,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.69,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 88.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 190.34,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.67,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 178.58,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.66,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 206.82,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.64,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.426,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.5106,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 176.55,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.07,
+      "window_jph": 1.63,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 85.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 200.36,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0702,
+      "window_jph": 1.61,
+      "jobs_per_cu_est": 0.07,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 96.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 209.5,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0698,
+      "window_jph": 1.6,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 42.0,
+        "power_draw_w": 181.26,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0701,
+      "window_jph": 1.59,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 194.5,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0699,
+      "window_jph": 1.57,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 99.0,
+        "mem_util_pct": 99.0,
+        "temperature_c": 43.0,
+        "power_draw_w": 190.07,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0703,
+      "window_jph": 1.56,
+      "jobs_per_cu_est": 0.06,
+      "action": "HOLD"
+    },
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 20.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.518,
+        "gpu_util_pct": 100.0,
+        "mem_util_pct": 100.0,
+        "temperature_c": 44.0,
+        "power_draw_w": 199.76,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0706,
+      "window_jph": 1.54,
+      "jobs_per_cu_est": 0.06,
       "action": "HOLD"
     }
   ],

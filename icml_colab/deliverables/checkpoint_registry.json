@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 291,
+  "total_verified_checkpoints": 289,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1674,23 +1674,13 @@
       "exists": true
     },
     {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_shrinkmax_2d_val_s2021.pt",
-      "size_mb": 682.38,
+      "path": "reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt",
+      "size_mb": 1561.388,
       "exists": true
     },
     {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_shrinkmax_2d_val_s2022.pt",
-      "size_mb": 682.38,
-      "exists": true
-    },
-    {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_shrinkmax_2d_val_s2023.pt",
-      "size_mb": 682.38,
-      "exists": true
-    },
-    {
-      "path": "reproduction/lm/checkpoints/resume_ws5_lm51m_160M_shrinkmax_fixed_val_s2021.pt",
-      "size_mb": 682.358,
+      "path": "reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_fixed_val_s2021.pt",
+      "size_mb": 1561.355,
       "exists": true
     }
   ]

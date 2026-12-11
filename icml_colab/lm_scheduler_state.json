@@ -8,8 +8,13 @@
     "lm51m_formal_heavy_core",
     "lm124m_formal_heavy_s2022"
   ],
-  "current_stage": "wait_inflight_lm51m",
-  "completed_stages": [],
+  "current_stage": "lm124m_s2021_heavy",
+  "completed_stages": [
+    {
+      "stage": "wait_inflight_lm51m",
+      "finished_at": "2026-12-11T01:23:41Z"
+    }
+  ],
   "gpu_preference": [
     "G4"
   ],
@@ -17,8 +22,8 @@
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-10T22:56:46Z",
-  "updated_epoch": 1796943406.08,
+  "updated_at": "2026-12-11T01:23:44Z",
+  "updated_epoch": 1796952224.54,
   "pid": 2410707,
   "hw_info": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",

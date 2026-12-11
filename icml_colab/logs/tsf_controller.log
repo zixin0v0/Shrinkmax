@@ -1642,3 +1642,91 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [SYNC] Synced 19 new files (466.12 MB, parts=117) -> /home/caowenbo/workplace/a-Diffmax
 [ATTACH-LM] Attached wave5b_lm51m_160M batch completed and synced (['icml_colab/runs/wave5b_lm51m_160M', 'reproduction/lm/checkpoints']).
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=658, ckpts=291)
+[main 4a9d3f3] feat(icml-colab): sync in-flight WS5 51M LM 160M-token Shrinkmax chunk before 124M priority
+ 38 files changed, 4244 insertions(+), 1666 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (81%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (81%)
+ rewrite icml_colab/live_telemetry_shrinkmax-lm.json (75%)
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/.merge.lock
+ rewrite icml_colab/runs/wave5b_lm51m_160M/batch_summary.json (98%)
+ rewrite icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_shrinkmax_2d_val_s2021.log (100%)
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_shrinkmax_2d_val_s2022.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_shrinkmax_2d_val_s2023.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/logs/ws5_lm51m_160M_shrinkmax_fixed_val_s2021.log
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_shrinkmax_2d_val_s2021.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_shrinkmax_2d_val_s2022.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_shrinkmax_2d_val_s2023.json
+ create mode 100644 icml_colab/runs/wave5b_lm51m_160M/meta_ws5_lm51m_160M_shrinkmax_fixed_val_s2021.json
+ rewrite icml_colab/runs/wave5b_lm51m_160M/runner.log (97%)
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync in-flight WS5 51M LM 160M-token Shrinkmax chunk before 124M priority
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-alg'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-PACK wave6_lm124m_390M] GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition (95.6GiB) heavy=True -> mb=16, ga=4 (eff=64), K=2..2, chunk=2
+
+========== DETACHED WAVE wave6_lm124m_390M: total=2, already_done=0, pending=2 ==========
+[DETACHED wave6_lm124m_390M] Launching chunk 1/1 (2 tasks, start_k=2, max_k=2, fixed_k=2)...
+[DETACHED wave6_lm124m_390M] Launched: {'status': 'RUNNING', 'pid': 85020, 'batch_file': '/content/chunk_wave6_lm124m_390M_0.json', 'started_utc': '2026-12-11T01:24:19Z', 'started_epoch': 1796952259.94}
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[RESUME-SYNC] Synced 1 in-progress LM resume checkpoint(s) from shrinkmax-alg
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[RESUME-SYNC] Synced 2 in-progress LM resume checkpoint(s) from shrinkmax-alg
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
