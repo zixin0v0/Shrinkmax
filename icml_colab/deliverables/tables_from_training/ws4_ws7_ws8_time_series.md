@@ -197,8 +197,9 @@
 | Transformer | ETTh2 | 192 | assmax | 3 | 5.1538 +/- 0.8827 | 1.8217 +/- 0.1891 | 1.1726 +/- 0.2737 |
 | Transformer | ETTh2 | 192 | diffmax | 3 | 4.0741 +/- 0.4146 | 1.6526 +/- 0.1123 | 0.9951 +/- 0.0570 |
 | Transformer | ETTh2 | 192 | entmax15 | 3 | 3.9221 +/- 0.1824 | 1.6279 +/- 0.0901 | 1.0247 +/- 0.0607 |
+| Transformer | ETTh2 | 192 | shrinkmax_2d_val | 3 | 3.7031 +/- 0.5962 | 1.5551 +/- 0.1462 | 1.1548 +/- 0.0338 |
 | Transformer | ETTh2 | 192 | shrinkmax_exp | 1 | 5.5277 +/- 0.0000 | 1.9222 +/- 0.0000 | - |
-| Transformer | ETTh2 | 192 | shrinkmax_fixed_val | 1 | 5.7895 +/- 0.0000 | 1.9614 +/- 0.0000 | 1.3523 +/- 0.0000 |
+| Transformer | ETTh2 | 192 | shrinkmax_fixed_val | 3 | 5.0635 +/- 0.7030 | 1.8187 +/- 0.1248 | 1.1658 +/- 0.1616 |
 | Transformer | ETTh2 | 192 | shrinkmax_heavy | 1 | 4.0620 +/- 0.0000 | 1.6539 +/- 0.0000 | - |
 | Transformer | ETTh2 | 192 | shrinkmax_sparse | 1 | 3.7665 +/- 0.0000 | 1.5227 +/- 0.0000 | - |
 | Transformer | ETTh2 | 192 | softmax | 3 | 5.1971 +/- 0.7048 | 1.8348 +/- 0.1524 | 1.0830 +/- 0.0046 |

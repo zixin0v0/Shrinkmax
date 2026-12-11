@@ -827,3 +827,9 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
 [POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
 [POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G
+[POLL shrinkmax-lm-hi/wave4_tsf_formal] st=RUNNING | done=3/12 run=5 fail=0 | K=4 | GPU=100.0% VRAM=26.021/40.0G

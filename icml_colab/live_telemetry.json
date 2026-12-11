@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796947402.38,
-  "updated_utc": "2026-12-11T00:03:22Z",
+  "updated_epoch": 1796947771.4,
+  "updated_utc": "2026-12-11T00:09:31Z",
   "batch_name": "chunk_wave4_tsf_formal_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
@@ -8,9 +8,9 @@
     "vram_total_gib": 40.0,
     "vram_frac": 0.6505,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 47.0,
+    "mem_util_pct": 55.0,
     "temperature_c": 41.0,
-    "power_draw_w": 174.74,
+    "power_draw_w": 174.19,
     "power_limit_w": 400.0
   },
   "host": {
@@ -28,10 +28,10 @@
     "failed": 0,
     "running": 5,
     "pending": 4,
-    "elapsed_sec": 3716.1,
-    "jobs_per_hr": 2.91,
-    "jobs_per_cu_est": 0.12,
-    "eta_sec": 11134.0
+    "elapsed_sec": 4085.1,
+    "jobs_per_hr": 2.64,
+    "jobs_per_cu_est": 0.11,
+    "eta_sec": 12272.7
   },
   "active_processes": [
     {
@@ -41,15 +41,15 @@
       "label": "A3_fixed_contraction_learnable",
       "seed": 2021,
       "pid": 80355,
-      "wall_sec": 2235.0,
+      "wall_sec": 2604.1,
       "k_launch": 1,
-      "progress_pct": 35.0,
-      "step": 7,
+      "progress_pct": 40.0,
+      "step": 8,
       "total_steps": 20,
-      "latest_loss": 0.5013799,
+      "latest_loss": 0.491839,
       "throughput": 0.003,
       "throughput_unit": "ep/s",
-      "eta_sec": 957.9,
+      "eta_sec": 651.0,
       "loss_curve": [
         [
           1,
@@ -85,9 +85,14 @@
           7,
           0.5013799,
           0.4770875
+        ],
+        [
+          8,
+          0.491839,
+          0.4103523
         ]
       ],
-      "latest_val_loss": 0.4770875
+      "latest_val_loss": 0.4103523
     },
     {
       "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
@@ -96,15 +101,15 @@
       "label": "A3_fixed_contraction_learnable",
       "seed": 2023,
       "pid": 80488,
-      "wall_sec": 2207.6,
+      "wall_sec": 2576.7,
       "k_launch": 3,
-      "progress_pct": 30.0,
-      "step": 6,
+      "progress_pct": 35.0,
+      "step": 7,
       "total_steps": 20,
-      "latest_loss": 0.5129816,
+      "latest_loss": 0.4972632,
       "throughput": 0.003,
       "throughput_unit": "ep/s",
-      "eta_sec": 1471.8,
+      "eta_sec": 1104.3,
       "loss_curve": [
         [
           1,
@@ -135,9 +140,14 @@
           6,
           0.5129816,
           0.4614475
+        ],
+        [
+          7,
+          0.4972632,
+          0.4345515
         ]
       ],
-      "latest_val_loss": 0.4614475
+      "latest_val_loss": 0.4345515
     },
     {
       "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2021",
@@ -146,15 +156,15 @@
       "label": "A3_fixed_contraction_const",
       "seed": 2021,
       "pid": 80770,
-      "wall_sec": 2147.4,
+      "wall_sec": 2516.4,
       "k_launch": 5,
-      "progress_pct": 30.0,
-      "step": 6,
+      "progress_pct": 35.0,
+      "step": 7,
       "total_steps": 20,
-      "latest_loss": 0.5128148,
+      "latest_loss": 0.5011286,
       "throughput": 0.003,
       "throughput_unit": "ep/s",
-      "eta_sec": 1431.6,
+      "eta_sec": 1078.5,
       "loss_curve": [
         [
           1,
@@ -185,9 +195,14 @@
           6,
           0.5128148,
           0.4585182
+        ],
+        [
+          7,
+          0.5011286,
+          0.4786346
         ]
       ],
-      "latest_val_loss": 0.4585182
+      "latest_val_loss": 0.4786346
     },
     {
       "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2023",
@@ -196,15 +211,15 @@
       "label": "A3_fixed_contraction_const",
       "seed": 2023,
       "pid": 81051,
-      "wall_sec": 2086.9,
+      "wall_sec": 2455.9,
       "k_launch": 7,
-      "progress_pct": 30.0,
-      "step": 6,
+      "progress_pct": 35.0,
+      "step": 7,
       "total_steps": 20,
-      "latest_loss": 0.5129146,
+      "latest_loss": 0.4972434,
       "throughput": 0.003,
       "throughput_unit": "ep/s",
-      "eta_sec": 1391.2,
+      "eta_sec": 1052.5,
       "loss_curve": [
         [
           1,
@@ -235,9 +250,14 @@
           6,
           0.5129146,
           0.4612599
+        ],
+        [
+          7,
+          0.4972434,
+          0.4323527
         ]
       ],
-      "latest_val_loss": 0.4612599
+      "latest_val_loss": 0.4323527
     },
     {
       "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2022",
@@ -246,25 +266,23 @@
       "label": "A3_fixed_contraction_learnable",
       "seed": 2022,
       "pid": 81056,
-      "wall_sec": 2086.6,
+      "wall_sec": 2455.6,
       "k_launch": 7,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
-      "latest_loss": 0.3322549,
-      "throughput": null,
-      "throughput_unit": "",
-      "eta_sec": null,
+      "latest_loss": 0.3696247,
+      "throughput": 0.0,
+      "throughput_unit": "ep/s",
+      "eta_sec": 22100.3,
       "loss_curve": [
         [
           1,
-          0.4359091
-        ],
-        [
-          2,
-          0.3322549
+          0.3696247,
+          0.9100271
         ]
-      ]
+      ],
+      "latest_val_loss": 0.9100271
     }
   ],
   "recent_completed": [

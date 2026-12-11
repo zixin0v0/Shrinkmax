@@ -471,3 +471,14 @@ STDERR:
 [ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=41/45 run=4 | VRAM=8.254/22.494G
 [ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=41/45 run=4 | VRAM=8.254/22.494G
 [ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=42/45 run=3 | VRAM=6.188/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=42/45 run=3 | VRAM=6.188/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=43/45 run=2 | VRAM=4.127/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=43/45 run=2 | VRAM=4.127/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=43/45 run=2 | VRAM=4.127/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=43/45 run=2 | VRAM=4.127/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=44/45 run=1 | VRAM=2.064/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=RUNNING | done=44/45 run=1 | VRAM=2.064/22.494G
+[ATTACH-POLL shrinkmax-lm/wave4_tsf_formal] st=DONE | done=45/45 run=0 | VRAM=0.0/22.494G
+[SYNC] Synced 52 new files (0.03 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[ATTACH-LM] Attached wave4_tsf_formal batch completed and synced (['icml_colab/runs/wave4_tsf_formal', 'reproduction/forecasting/checkpoints']).
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=644, ckpts=287)

@@ -1,6 +1,6 @@
 # Shrinkmax ICML Colab 训练执行汇总
 
-- Colab 已完成并同步任务数：**639**
+- Colab 已完成并同步任务数：**644**
 - 本地严格复用 TSF 任务数：**287**（跳过 Weather）
 - 本地严格复用 Trigger 2L2H 基线数据行：**360**（10 基线 × 3 seeds）
 - 已验证本地保留 Checkpoint 数量：**287**
