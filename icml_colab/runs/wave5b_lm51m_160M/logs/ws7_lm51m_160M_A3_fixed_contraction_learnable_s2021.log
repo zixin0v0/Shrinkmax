@@ -1,0 +1,46 @@
+[W1211 02:49:53.962648347 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3604480, total: 42405855232).
+[W1211 02:49:53.410202947 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3604480, total: 42405855232).
+[W1211 02:49:53.414191905 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3604480, total: 42405855232).
+Traceback (most recent call last):
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 391, in <module>
+    main()
+    ~~~~^^
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 363, in main
+    report = run_train_or_pilot(args)
+  File "/content/workplace/a-Diffmax/reproduction/lm/train_lm.py", line 192, in run_train_or_pilot
+    _, loss = model(x, y)
+              ~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 204, in forward
+    x, st = blk(x, cos, sin, return_stats=return_health)
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/workplace/a-Diffmax/reproduction/lm/model.py", line 148, in forward
+    attn = self.norm_op(scores.float(), is_causal=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/workplace/a-Diffmax/src/shrinkmax/baselines.py", line 795, in forward
+    s_tilde_2d = _FixedContractionScanFn.apply(s_2d, gamma_2d, self.h, vmask_2d)
+  File "/content/workplace/a-Diffmax/src/shrinkmax/baselines.py", line 694, in forward
+    out, saved = _fixed_contraction_scan_fwd(s_2d, gamma_2d, h, vmask_2d)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/workplace/a-Diffmax/src/shrinkmax/baselines.py", line 568, in _fixed_contraction_scan_fwd
+    wl_a, wdl_a = _wing_fwd_tile(P, L1, M_L, q_m1, -1.0)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py", line 56, in _wing_fwd_tile
+    D = _central_moments_range(P, a, b, q, 5)
+  File "/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py", line 29, in _central_moments_range
+    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])
+                      ~~~~~~~~^~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.22 MiB is reserved by PyTorch but unallocated.

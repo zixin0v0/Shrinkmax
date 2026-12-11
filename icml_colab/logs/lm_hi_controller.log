@@ -1025,3 +1025,38 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [SYNC] Synced 59 new files (0.04 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
 [CU LEDGER] Balance=682.98 CU | Spent=285.63 / 500.00 CU | RemPrimary=164.37 CU | Rate=24.67 CU/hr
 [DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=674, ckpts=289)
+[main 4be7651] feat(icml-colab): sync wave4_ws7_a3_fp64_tsf on shrinkmax-lm-hi (WS7_A3_FixedContraction_TSF)
+ 38 files changed, 22981 insertions(+), 11602 deletions(-)
+ rewrite icml_colab/.poll_tel_shrinkmax-alg.json (77%)
+ rewrite icml_colab/live_telemetry_shrinkmax-alg.json (77%)
+ rewrite icml_colab/runs/wave4_tsf_formal/batch_summary.json (71%)
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2023.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2021.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2022.log
+ create mode 100644 icml_colab/runs/wave4_tsf_formal/logs/ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2023.log
+ rewrite icml_colab/runs/wave4_tsf_formal/runner.log (98%)
+ create mode 100644 icml_colab/waves/wave6_lm124m_390M_chunk0.json
+[GIT] Pushed cleanly to shrinkmax/main: feat(icml-colab): sync wave4_ws7_a3_fp64_tsf on shrinkmax-lm-hi (WS7_A3_FixedContraction_TSF)
+[LM-DATA] Ensuring FineWeb-Edu (420M train, 5M val) on 'shrinkmax-lm-hi'...
+LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/content/lm_data/fineweb_train_420M.bin (840.0MB), wt=/content/lm_data/wikitext103_test.bin
+
+[LM-A3-FP64] Running 2 FP64 A3_fixed_contraction 51M LM runs on NVIDIA A100-SXM4-40GB (mb=16, ga=4, start_k=1, max_k=2)
+
+========== DETACHED WAVE wave5b_lm51m_160M: total=2, already_done=0, pending=2 ==========
+[DETACHED wave5b_lm51m_160M] Launching chunk 1/1 (2 tasks, start_k=1, max_k=2, fixed_k=0)...
+[DETACHED wave5b_lm51m_160M] Launched: {'status': 'RUNNING', 'pid': 133230, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T02:48:20Z', 'started_epoch': 1796957300.74}
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/2 run=1 fail=0 | K=1 | GPU=100.0% VRAM=0.0/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=RUNNING | done=0/2 run=1 fail=1 | K=1 | GPU=100.0% VRAM=0.0/40.0G
+[POLL shrinkmax-lm-hi/wave5b_lm51m_160M] st=DONE | done=0/2 run=0 fail=2 | K=1 | GPU=0.0% VRAM=0.0/40.0G
+[DETACHED wave5b_lm51m_160M] Chunk finished with state: {'status': 'DONE', 'pid': 133230, 'exitcode': 0, 'batch_file': '/content/chunk_wave5b_lm51m_160M_0.json', 'started_utc': '2026-12-11T02:48:20Z', 'finished_utc': '2026-12-11T02:50:07Z', 'wall_sec': 107.0}
+[SYNC] Synced 18 new files (0.01 MB, parts=1) -> /home/caowenbo/workplace/a-Diffmax
+[CU LEDGER] Balance=680.93 CU | Spent=287.08 / 500.00 CU | RemPrimary=162.92 CU | Rate=24.67 CU/hr
+[DELIVERABLES] Built all reports & tables under /home/caowenbo/workplace/a-Diffmax/icml_colab/deliverables (colab_runs=674, ckpts=289)

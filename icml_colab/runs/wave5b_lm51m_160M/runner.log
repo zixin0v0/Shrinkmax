@@ -1,10 +1,49 @@
-[RUNNER] Batch chunk_wave5b_lm51m_160M_0.json: total=4, skipped_done=0, pending=4
-[LAUNCH K=4 active=1 pending=3] ws5_lm51m_160M_shrinkmax_2d_val_s2021
-[LAUNCH K=4 active=2 pending=2] ws5_lm51m_160M_shrinkmax_2d_val_s2022
-[LAUNCH K=4 active=3 pending=1] ws5_lm51m_160M_shrinkmax_2d_val_s2023
-[LAUNCH K=4 active=4 pending=0] ws5_lm51m_160M_shrinkmax_fixed_val_s2021
-[DONE 1/4] ws5_lm51m_160M_shrinkmax_fixed_val_s2021 | wall=12349.5s | val=48.7108 | K=4
-[DONE 2/4] ws5_lm51m_160M_shrinkmax_2d_val_s2021 | wall=13298.5s | val=48.604 | K=4
-[DONE 3/4] ws5_lm51m_160M_shrinkmax_2d_val_s2022 | wall=13307.0s | val=48.6941 | K=4
-[DONE 4/4] ws5_lm51m_160M_shrinkmax_2d_val_s2023 | wall=13306.4s | val=48.8288 | K=4
-[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave5b_lm51m_160M_0.json", "completed": 4, "failed": 0, "k_star": 4, "best_k": 4, "total_wall_sec": 13309.08, "jobs_per_hr": 1.08, "jobs_per_cu_est": 0.05, "ramp_log": []}
+[RUNNER] Batch chunk_wave5b_lm51m_160M_0.json: total=3, skipped_done=0, pending=3
+[LAUNCH K=3 active=1 pending=2] ws5_lm51m_160M_tsallis1d_temp_val_s2021
+[LAUNCH K=3 active=2 pending=1] ws5_lm51m_160M_entmax15_s2021
+[LAUNCH K=3 active=3 pending=0] ws5_lm51m_160M_assmax_s2021
+[DONE 1/3] ws5_lm51m_160M_entmax15_s2021 | wall=6123.2s | val=48.8632 | K=3
+[DONE 2/3] ws5_lm51m_160M_assmax_s2021 | wall=6443.2s | val=48.3779 | K=3
+[DONE 3/3] ws5_lm51m_160M_tsallis1d_temp_val_s2021 | wall=6924.5s | val=48.3558 | K=3
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave5b_lm51m_160M_0.json", "completed": 3, "failed": 0, "k_star": 3, "best_k": 3, "total_wall_sec": 6925.99, "jobs_per_hr": 1.56, "jobs_per_cu_est": 0.07, "ramp_log": []}
+[RUNNER] Batch chunk_wave5b_lm51m_160M_0.json: total=3, skipped_done=0, pending=3
+[LAUNCH K=3 active=1 pending=2] ws5_lm51m_160M_asentmax_s2021
+[LAUNCH K=3 active=2 pending=1] ws5_lm51m_160M_softpick_s2021
+[LAUNCH K=3 active=3 pending=0] ws7_lm51m_160M_A1_tsallis1d_s2021
+[RUNNER] Batch chunk_wave5b_lm51m_160M_0.json: total=2, skipped_done=0, pending=2
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_const_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_const_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_const_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_const_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_const_s2021
+[ADAPT K=1] vram=29.72/40.0GiB (74.3%), util=0%, pwr=189.47W, ram=6.4%, win_jph=0.0 -> HOLD
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_const_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_const_s2021
+[OOM BACKOFF] ws7_lm51m_160M_A3_fixed_contraction_const_s2021 hit OOM/kill (rc=1); reducing K: 1 -> 1 and re-queuing
+[LAUNCH K=1 active=1 pending=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021
+[FAIL rc=1] ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021 (wall=10.5s)
+n.py", line 56, in _wing_fwd_tile
+    D = _central_moments_range(P, a, b, q, 5)
+  File "/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py", line 29, in _central_moments_range
+    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])
+                      ~~~~~~~~^~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.22 MiB is reserved by PyTorch but unallocated.
+
+[LAUNCH K=1 active=1 pending=0] ws7_lm51m_160M_A3_fixed_contraction_const_s2021
+[FAIL rc=1] ws7_lm51m_160M_A3_fixed_contraction_const_s2021 (wall=10.5s)
+n.py", line 56, in _wing_fwd_tile
+    D = _central_moments_range(P, a, b, q, 5)
+  File "/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py", line 29, in _central_moments_range
+    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])
+                      ~~~~~~~~^~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.23 MiB is reserved by PyTorch but unallocated.
+
+[RUNNER] Batch complete: {"batch_file": "/content/chunk_wave5b_lm51m_160M_0.json", "completed": 0, "failed": 2, "k_star": 1, "best_k": 1, "total_wall_sec": 106.92, "jobs_per_hr": 0.0, "jobs_per_cu_est": 0.0, "ramp_log": [{"k": 1, "telemetry": {"gpu_name": "NVIDIA A100-SXM4-40GB", "vram_used_gib": 29.719, "vram_total_gib": 40.0, "vram_frac": 0.743, "gpu_util_pct": 0.0, "mem_util_pct": 0.0, "temperature_c": 34.0, "power_draw_w": 189.47, "power_limit_w": 400.0}, "ram_frac": 0.0638, "window_jph": 0.0, "jobs_per_cu_est": null, "action": "HOLD"}]}

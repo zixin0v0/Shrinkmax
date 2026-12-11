@@ -1,9 +1,9 @@
 {
   "status": "DONE",
-  "pid": 24018,
+  "pid": 133230,
   "exitcode": 0,
   "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
-  "started_utc": "2026-12-10T21:38:37Z",
-  "finished_utc": "2026-12-11T01:20:26Z",
-  "wall_sec": 13309.1
+  "started_utc": "2026-12-11T02:48:20Z",
+  "finished_utc": "2026-12-11T02:50:07Z",
+  "wall_sec": 107.0
 }

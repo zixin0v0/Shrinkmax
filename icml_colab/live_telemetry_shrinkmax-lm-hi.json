@@ -1,7 +1,7 @@
 {
-  "updated_epoch": 1796957222.35,
-  "updated_utc": "2026-12-11T02:47:02Z",
-  "batch_name": "chunk_wave4_tsf_formal_0.json",
+  "updated_epoch": 1796957407.73,
+  "updated_utc": "2026-12-11T02:50:07Z",
+  "batch_name": "chunk_wave5b_lm51m_160M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA A100-SXM4-40GB",
     "vram_used_gib": 0.0,
@@ -9,163 +9,30 @@
     "vram_frac": 0.0,
     "gpu_util_pct": 0.0,
     "mem_util_pct": 0.0,
-    "temperature_c": 36.0,
-    "power_draw_w": 45.65,
+    "temperature_c": 32.0,
+    "power_draw_w": 64.17,
     "power_limit_w": 400.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.0496
+    "ram_frac": 0.0497
   },
   "concurrency": {
     "current_k": 1,
-    "max_k": 7,
+    "max_k": 2,
     "active_workers": 0
   },
   "batch_progress": {
-    "total": 12,
-    "completed": 12,
-    "failed": 0,
+    "total": 2,
+    "completed": 0,
+    "failed": 2,
     "running": 0,
     "pending": 0,
-    "elapsed_sec": 13536.1,
-    "jobs_per_hr": 3.19,
-    "jobs_per_cu_est": 0.13,
-    "eta_sec": 0.0
+    "elapsed_sec": 106.9,
+    "jobs_per_hr": 0.0,
+    "jobs_per_cu_est": 0.0,
+    "eta_sec": null
   },
   "active_processes": [],
-  "recent_completed": [
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2023",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2023,
-      "wall_sec": 1468.1,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 1.0699707,
-      "k": 1
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2022",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2022,
-      "wall_sec": 1498.4,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4339788,
-      "k": 3
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2022",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2022,
-      "wall_sec": 1541.6,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4339416,
-      "k": 5
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2021",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2021,
-      "wall_sec": 3324.1,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4103523,
-      "k": 1
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2023,
-      "wall_sec": 3445.8,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4113952,
-      "k": 3
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2021",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2021,
-      "wall_sec": 3411.2,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4085506,
-      "k": 5
-    },
-    {
-      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2023",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2023,
-      "wall_sec": 3379.3,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.4116332,
-      "k": 7
-    },
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2022",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2022,
-      "wall_sec": 4242.7,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.9100271,
-      "k": 7
-    },
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2021",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2021,
-      "wall_sec": 2892.7,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 1.1447947,
-      "k": 1
-    },
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2023,
-      "wall_sec": 1828.4,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 1.0408626,
-      "k": 1
-    },
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2022",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_const",
-      "seed": 2022,
-      "wall_sec": 1468.1,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 0.9326604,
-      "k": 1
-    },
-    {
-      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2021",
-      "workstream": "WS7",
-      "kind": "tsf",
-      "label": "A3_fixed_contraction_learnable",
-      "seed": 2021,
-      "wall_sec": 1473.1,
-      "val_metric_name": "best_vali_loss",
-      "val_metric_value": 1.1467873,
-      "k": 1
-    }
-  ]
+  "recent_completed": []
 }

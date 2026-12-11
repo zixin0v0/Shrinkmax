@@ -1,12 +1,42 @@
 {
   "batch_file": "/content/chunk_wave5b_lm51m_160M_0.json",
-  "completed": 4,
-  "failed": 0,
-  "k_star": 4,
-  "best_k": 4,
-  "total_wall_sec": 13309.08,
-  "jobs_per_hr": 1.08,
-  "jobs_per_cu_est": 0.05,
-  "ramp_log": [],
-  "failures": []
+  "completed": 0,
+  "failed": 2,
+  "k_star": 1,
+  "best_k": 1,
+  "total_wall_sec": 106.92,
+  "jobs_per_hr": 0.0,
+  "jobs_per_cu_est": 0.0,
+  "ramp_log": [
+    {
+      "k": 1,
+      "telemetry": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "vram_used_gib": 29.719,
+        "vram_total_gib": 40.0,
+        "vram_frac": 0.743,
+        "gpu_util_pct": 0.0,
+        "mem_util_pct": 0.0,
+        "temperature_c": 34.0,
+        "power_draw_w": 189.47,
+        "power_limit_w": 400.0
+      },
+      "ram_frac": 0.0638,
+      "window_jph": 0.0,
+      "jobs_per_cu_est": null,
+      "action": "HOLD"
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021",
+      "rc": 1,
+      "tail": "all_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 795, in forward\n    s_tilde_2d = _FixedContractionScanFn.apply(s_2d, gamma_2d, self.h, vmask_2d)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 694, in forward\n    out, saved = _fixed_contraction_scan_fwd(s_2d, gamma_2d, h, vmask_2d)\n                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 568, in _fixed_contraction_scan_fwd\n    wl_a, wdl_a = _wing_fwd_tile(P, L1, M_L, q_m1, -1.0)\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 56, in _wing_fwd_tile\n    D = _central_moments_range(P, a, b, q, 5)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 29, in _central_moments_range\n    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])\n                      ~~~~~~~~^~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.22 MiB is reserved by PyTorch but unallocated.\n"
+    },
+    {
+      "run_id": "ws7_lm51m_160M_A3_fixed_contraction_const_s2021",
+      "rc": 1,
+      "tail": "all_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 795, in forward\n    s_tilde_2d = _FixedContractionScanFn.apply(s_2d, gamma_2d, self.h, vmask_2d)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 694, in forward\n    out, saved = _fixed_contraction_scan_fwd(s_2d, gamma_2d, h, vmask_2d)\n                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/baselines.py\", line 568, in _fixed_contraction_scan_fwd\n    wl_a, wdl_a = _wing_fwd_tile(P, L1, M_L, q_m1, -1.0)\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 56, in _wing_fwd_tile\n    D = _central_moments_range(P, a, b, q, 5)\n  File \"/content/workplace/a-Diffmax/src/shrinkmax/backends/scan.py\", line 29, in _central_moments_range\n    out.append(M[2] - 2.0 * q * M[1] + q2 * M[0])\n                      ~~~~~~~~^~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 143.44 MiB is free. Including non-PyTorch memory, this process has 39.34 GiB memory in use. Of the allocated memory 38.75 GiB is allocated by PyTorch, and 98.23 MiB is reserved by PyTorch but unallocated.\n"
+    }
+  ]
 }

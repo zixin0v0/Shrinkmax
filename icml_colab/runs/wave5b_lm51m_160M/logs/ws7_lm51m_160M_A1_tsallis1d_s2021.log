@@ -1,0 +1,2 @@
+[LM 60m N=512 tsallis1d] step 1/4883 | loss=10.9317 | gnorm=2.351 | tok/s/gpu=9,654
+[LM 60m N=512 tsallis1d] step 244/4883 | loss=5.9828 | gnorm=0.435 | tok/s/gpu=22,269

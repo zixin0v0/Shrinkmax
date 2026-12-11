@@ -1730,3 +1730,7 @@ LM_DATA_READY in 0.0s: val=/content/lm_data/fineweb_val_5M.bin (10.0MB), train=/
 [RESUME-SYNC] Synced 2 in-progress LM resume checkpoint(s) from shrinkmax-alg
 [POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
 [POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G
+[POLL shrinkmax-alg/wave6_lm124m_390M] st=RUNNING | done=0/2 run=2 fail=0 | K=2 | GPU=99.0% VRAM=61.391/95.593G

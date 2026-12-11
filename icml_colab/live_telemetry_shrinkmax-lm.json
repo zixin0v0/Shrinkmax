@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796957242.6,
-  "updated_utc": "2026-12-11T02:47:22Z",
+  "updated_epoch": 1796957442.89,
+  "updated_utc": "2026-12-11T02:50:42Z",
   "batch_name": "chunk_wave4_tsf_formal_0.json",
   "gpu": {
     "gpu_name": "NVIDIA L4",
@@ -8,14 +8,14 @@
     "vram_total_gib": 22.494,
     "vram_frac": 0.75,
     "gpu_util_pct": 100.0,
-    "mem_util_pct": 77.0,
-    "temperature_c": 76.0,
-    "power_draw_w": 72.24,
+    "mem_util_pct": 75.0,
+    "temperature_c": 77.0,
+    "power_draw_w": 71.27,
     "power_limit_w": 72.0
   },
   "host": {
     "cpu_count": 12,
-    "ram_frac": 0.1732
+    "ram_frac": 0.1736
   },
   "concurrency": {
     "current_k": 5,
@@ -28,10 +28,10 @@
     "failed": 0,
     "running": 5,
     "pending": 3,
-    "elapsed_sec": 9437.8,
-    "jobs_per_hr": 6.87,
-    "jobs_per_cu_est": 0.28,
-    "eta_sec": 4192.1
+    "elapsed_sec": 9638.1,
+    "jobs_per_hr": 6.72,
+    "jobs_per_cu_est": 0.27,
+    "eta_sec": 4285.7
   },
   "active_processes": [
     {
@@ -41,7 +41,7 @@
       "label": "ws8_init_0.5_1.5",
       "seed": 2023,
       "pid": 58767,
-      "wall_sec": 2669.0,
+      "wall_sec": 2869.3,
       "k_launch": 5,
       "progress_pct": 30.0,
       "step": 6,
@@ -49,7 +49,7 @@
       "latest_loss": 0.126106,
       "throughput": 0.002,
       "throughput_unit": "ep/s",
-      "eta_sec": 1779.3,
+      "eta_sec": 1912.8,
       "loss_curve": [
         [
           1,
@@ -91,7 +91,7 @@
       "label": "ws8_init_0.75_0.75",
       "seed": 2023,
       "pid": 62474,
-      "wall_sec": 1823.8,
+      "wall_sec": 2024.1,
       "k_launch": 5,
       "progress_pct": 20.0,
       "step": 4,
@@ -99,7 +99,7 @@
       "latest_loss": 0.1799685,
       "throughput": 0.002,
       "throughput_unit": "ep/s",
-      "eta_sec": 2735.7,
+      "eta_sec": 3036.1,
       "loss_curve": [
         [
           1,
@@ -131,7 +131,7 @@
       "label": "ws8_init_0.75_1.0",
       "seed": 2021,
       "pid": 64419,
-      "wall_sec": 1379.5,
+      "wall_sec": 1579.8,
       "k_launch": 5,
       "progress_pct": 15.0,
       "step": 3,
@@ -139,7 +139,7 @@
       "latest_loss": 0.1899732,
       "throughput": 0.002,
       "throughput_unit": "ep/s",
-      "eta_sec": 3218.8,
+      "eta_sec": 3686.2,
       "loss_curve": [
         [
           1,
@@ -166,15 +166,15 @@
       "label": "ws8_init_0.75_1.0",
       "seed": 2022,
       "pid": 68227,
-      "wall_sec": 506.0,
+      "wall_sec": 706.3,
       "k_launch": 5,
       "progress_pct": 5.0,
       "step": 1,
       "total_steps": 20,
       "latest_loss": 0.379727,
-      "throughput": 0.002,
+      "throughput": 0.001,
       "throughput_unit": "ep/s",
-      "eta_sec": 4554.1,
+      "eta_sec": 6356.8,
       "loss_curve": [
         [
           1,
@@ -191,16 +191,25 @@
       "label": "ws8_init_0.75_1.0",
       "seed": 2023,
       "pid": 70050,
-      "wall_sec": 90.3,
+      "wall_sec": 290.6,
       "k_launch": 5,
-      "progress_pct": 0.0,
-      "step": 0,
-      "total_steps": 0,
-      "latest_loss": null,
+      "progress_pct": 5.0,
+      "step": 1,
+      "total_steps": 20,
+      "latest_loss": 0.2391624,
       "throughput": null,
       "throughput_unit": "",
       "eta_sec": null,
-      "loss_curve": []
+      "loss_curve": [
+        [
+          1,
+          0.3662451
+        ],
+        [
+          2,
+          0.2391624
+        ]
+      ]
     }
   ],
   "recent_completed": [

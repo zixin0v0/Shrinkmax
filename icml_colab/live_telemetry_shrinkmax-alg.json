@@ -1,6 +1,6 @@
 {
-  "updated_epoch": 1796957238.96,
-  "updated_utc": "2026-12-11T02:47:18Z",
+  "updated_epoch": 1796957438.93,
+  "updated_utc": "2026-12-11T02:50:38Z",
   "batch_name": "chunk_wave6_lm124m_390M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -8,9 +8,9 @@
     "vram_total_gib": 95.593,
     "vram_frac": 0.6422,
     "gpu_util_pct": 99.0,
-    "mem_util_pct": 45.0,
-    "temperature_c": 61.0,
-    "power_draw_w": 447.23,
+    "mem_util_pct": 49.0,
+    "temperature_c": 62.0,
+    "power_draw_w": 448.14,
     "power_limit_w": 600.0
   },
   "host": {
@@ -28,7 +28,7 @@
     "failed": 0,
     "running": 2,
     "pending": 0,
-    "elapsed_sec": 4979.0,
+    "elapsed_sec": 5178.9,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
@@ -41,7 +41,7 @@
       "label": "shrinkmax_2d_val",
       "seed": 2021,
       "pid": 85021,
-      "wall_sec": 4979.0,
+      "wall_sec": 5178.9,
       "k_launch": 2,
       "progress_pct": 10.0,
       "step": 1190,
@@ -49,7 +49,7 @@
       "latest_loss": 4.4167,
       "throughput": 10728.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 44810.6,
+      "eta_sec": 46610.4,
       "loss_curve": [
         [
           1,
@@ -72,7 +72,7 @@
       "label": "shrinkmax_fixed_val",
       "seed": 2021,
       "pid": 85027,
-      "wall_sec": 4978.4,
+      "wall_sec": 5178.3,
       "k_launch": 2,
       "progress_pct": 15.0,
       "step": 1785,
@@ -80,7 +80,7 @@
       "latest_loss": 4.231,
       "throughput": 12043.0,
       "throughput_unit": "tok/s",
-      "eta_sec": 28210.7,
+      "eta_sec": 29343.9,
       "loss_curve": [
         [
           1,
