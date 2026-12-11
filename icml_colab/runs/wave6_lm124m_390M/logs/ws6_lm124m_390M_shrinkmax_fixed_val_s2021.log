@@ -1,0 +1,8 @@
+[LM 124m N=512 shrinkmax_fixed] step 1/11900 | loss=10.9590 | gnorm=3.158 | tok/s/gpu=9,712
+[LM 124m N=512 shrinkmax_fixed] step 595/11900 | loss=5.1308 | gnorm=0.441 | tok/s/gpu=11,379
+[LM CKPT] Saved resumable state at step 1000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_fixed_val_s2021.pt
+[LM 124m N=512 shrinkmax_fixed] step 1190/11900 | loss=4.4249 | gnorm=0.366 | tok/s/gpu=12,311
+[LM 124m N=512 shrinkmax_fixed] step 1785/11900 | loss=4.2310 | gnorm=0.362 | tok/s/gpu=12,043
+[LM 124m shrinkmax_fixed] step 2000/11900 | mid_val_ppl=63.836 (best=63.836)
+[LM CKPT] Saved resumable state at step 2000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_fixed_val_s2021.pt
+[LM 124m N=512 shrinkmax_fixed] step 2380/11900 | loss=4.0278 | gnorm=0.358 | tok/s/gpu=11,373

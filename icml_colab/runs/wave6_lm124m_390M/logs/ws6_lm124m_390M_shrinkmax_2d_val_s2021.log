@@ -1,0 +1,38 @@
+[LM 124m N=512 shrinkmax_learnable] step 1/11900 | loss=10.9590 | gnorm=3.158 | tok/s/gpu=9,948
+[LM 124m N=512 shrinkmax_learnable] step 595/11900 | loss=5.1135 | gnorm=0.432 | tok/s/gpu=10,757
+[LM CKPT] Saved resumable state at step 1000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 1190/11900 | loss=4.4167 | gnorm=0.375 | tok/s/gpu=10,728
+[LM 124m N=512 shrinkmax_learnable] step 1785/11900 | loss=4.2267 | gnorm=0.367 | tok/s/gpu=10,739
+[LM 124m shrinkmax_learnable] step 2000/11900 | mid_val_ppl=63.815 (best=63.815)
+[LM CKPT] Saved resumable state at step 2000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 2380/11900 | loss=4.0229 | gnorm=0.355 | tok/s/gpu=24,406
+[LM 124m N=512 shrinkmax_learnable] step 2975/11900 | loss=3.9835 | gnorm=0.379 | tok/s/gpu=24,407
+[LM CKPT] Saved resumable state at step 3000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 3570/11900 | loss=3.9678 | gnorm=0.410 | tok/s/gpu=24,396
+[LM 124m shrinkmax_learnable] step 4000/11900 | mid_val_ppl=50.013 (best=50.013)
+[LM CKPT] Saved resumable state at step 4000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 4165/11900 | loss=3.8868 | gnorm=0.394 | tok/s/gpu=24,402
+[LM 124m N=512 shrinkmax_learnable] step 4760/11900 | loss=3.8465 | gnorm=0.389 | tok/s/gpu=24,400
+[LM CKPT] Saved resumable state at step 5000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 5355/11900 | loss=3.7536 | gnorm=0.410 | tok/s/gpu=24,402
+[LM 124m N=512 shrinkmax_learnable] step 5950/11900 | loss=3.7655 | gnorm=0.394 | tok/s/gpu=24,397
+[LM 124m shrinkmax_learnable] step 6000/11900 | mid_val_ppl=44.780 (best=44.780)
+[LM CKPT] Saved resumable state at step 6000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 6545/11900 | loss=3.7089 | gnorm=0.428 | tok/s/gpu=24,399
+[LM CKPT] Saved resumable state at step 7000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 7140/11900 | loss=3.7054 | gnorm=0.407 | tok/s/gpu=24,401
+[LM 124m N=512 shrinkmax_learnable] step 7735/11900 | loss=3.6783 | gnorm=0.416 | tok/s/gpu=24,403
+[LM 124m shrinkmax_learnable] step 8000/11900 | mid_val_ppl=42.078 (best=42.078)
+[LM CKPT] Saved resumable state at step 8000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 8330/11900 | loss=3.6564 | gnorm=0.423 | tok/s/gpu=24,399
+[LM 124m N=512 shrinkmax_learnable] step 8925/11900 | loss=3.5326 | gnorm=0.441 | tok/s/gpu=24,405
+[LM CKPT] Saved resumable state at step 9000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 9520/11900 | loss=3.5880 | gnorm=0.420 | tok/s/gpu=24,404
+[LM 124m shrinkmax_learnable] step 10000/11900 | mid_val_ppl=40.084 (best=40.084)
+[LM CKPT] Saved resumable state at step 10000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 10115/11900 | loss=3.7304 | gnorm=0.452 | tok/s/gpu=24,407
+[LM 124m N=512 shrinkmax_learnable] step 10710/11900 | loss=3.5614 | gnorm=0.417 | tok/s/gpu=24,409
+[LM CKPT] Saved resumable state at step 11000/11900 -> /content/workplace/a-Diffmax/reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_2d_val_s2021.pt
+[LM 124m N=512 shrinkmax_learnable] step 11305/11900 | loss=3.5985 | gnorm=0.400 | tok/s/gpu=24,401
+[LM 124m N=512 shrinkmax_learnable] step 11900/11900 | loss=3.4983 | gnorm=0.394 | tok/s/gpu=24,407
+Saved run metadata -> /content/workplace/a-Diffmax/icml_colab/runs/wave6_lm124m_390M/meta_ws6_lm124m_390M_shrinkmax_2d_val_s2021.json

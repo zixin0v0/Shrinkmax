@@ -51,7 +51,7 @@ def _peer_is_running_stage(stage_name: str) -> bool:
             if (
                 _ps.get("status") == "RUNNING"
                 and _ps.get("current_stage") == stage_name
-                and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4")
+                and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4", "WAITING_A100")
             ):
                 return True
         except Exception:
@@ -403,6 +403,9 @@ def main() -> None:
                 if tasks_5:
                     # Ensure remote VM has updated model.py (unmasked_zero_frac & normalized m_eff)
                     gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                    state["gpu_tier"] = gpu_tier
+                    state["hw_info"] = hw
+                    write_state(state)
                     colab_ops.setup_remote_env(args.session, include_tsf_data=False)
                     # Pair softmax together first, then tsallis/assmax/entmax15/A1
                     tasks_5.sort(key=lambda t: (0 if t["normalizer"] == "softmax" else 1, int(t["seed"]), str(t["run_id"])))
@@ -773,6 +776,17 @@ def main() -> None:
                 args.gpus = ["G4"]
                 state["gpu_preference"] = ["G4"]
                 state["gpu_tier"] = "WAITING_G4"
+                write_state(state)
+
+            elif stg == "stop_and_upgrade_to_a100":
+                print(f"[L4->A100] All TSF work complete on {args.session}; releasing L4 cleanly and upgrading to A100 for WS5 51M fast 3-seed!", flush=True)
+                try:
+                    colab_ops.stop_gpu_session(args.session)
+                except Exception as se:
+                    print(f"[L4->A100 WARN] stop_gpu_session: {se}", flush=True)
+                args.gpus = ["A100"]
+                state["gpu_preference"] = ["A100"]
+                state["gpu_tier"] = "WAITING_A100"
                 write_state(state)
 
             elif stg in ("lm124m_formal", "lm124m_formal_heavy", "lm124m_formal_heavy_s2022", "lm124m_formal_heavy_s2023", "lm124m_formal_fast", "lm124m_s2021_heavy", "lm124m_s2021_fast_top6", "lm124m_formal_rest"):

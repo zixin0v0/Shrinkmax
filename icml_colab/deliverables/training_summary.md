@@ -1,9 +1,9 @@
 # Shrinkmax ICML Colab 训练执行汇总
 
-- Colab 已完成并同步任务数：**706**
+- Colab 已完成并同步任务数：**723**
 - 本地严格复用 TSF 任务数：**287**（跳过 Weather）
 - 本地严格复用 Trigger 2L2H 基线数据行：**360**（10 基线 × 3 seeds）
-- 已验证本地保留 Checkpoint 数量：**310**
+- 已验证本地保留 Checkpoint 数量：**311**
 - 零测试泄露自动化审计：**PASS (100% 仅使用 disjoint val 指标)**
 
 ## WS3 零测试泄露验证集超参锁定结果

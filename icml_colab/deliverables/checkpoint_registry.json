@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 310,
+  "total_verified_checkpoints": 311,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -1686,6 +1686,11 @@
     {
       "path": "reproduction/lm/checkpoints/lm_124m_N512_entmax15_seed2021.pt",
       "size_mb": 309.319,
+      "exists": true
+    },
+    {
+      "path": "reproduction/lm/checkpoints/lm_124m_N512_shrinkmax_learnable_390M_shrinkmax_2d_val_seed2021.pt",
+      "size_mb": 309.334,
       "exists": true
     },
     {

@@ -1,82 +1,50 @@
 {
-  "updated_epoch": 1796960301.52,
-  "updated_utc": "2026-12-11T03:38:21Z",
+  "updated_epoch": 1796972075.98,
+  "updated_utc": "2026-12-11T06:54:35Z",
   "batch_name": "chunk_wave6_lm124m_390M_0.json",
   "gpu": {
     "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-    "vram_used_gib": 30.706,
+    "vram_used_gib": 0.0,
     "vram_total_gib": 95.593,
-    "vram_frac": 0.3212,
-    "gpu_util_pct": 99.0,
-    "mem_util_pct": 47.0,
-    "temperature_c": 64.0,
-    "power_draw_w": 476.64,
+    "vram_frac": 0.0,
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "temperature_c": 51.0,
+    "power_draw_w": 57.57,
     "power_limit_w": 600.0
   },
   "host": {
     "cpu_count": 48,
-    "ram_frac": 0.0385
+    "ram_frac": 0.0305
   },
   "concurrency": {
     "current_k": 2,
     "max_k": 2,
-    "active_workers": 1
+    "active_workers": 0
   },
   "batch_progress": {
     "total": 2,
-    "completed": 0,
+    "completed": 1,
     "failed": 1,
-    "running": 1,
+    "running": 0,
     "pending": 0,
-    "elapsed_sec": 8041.5,
-    "jobs_per_hr": 0.0,
-    "jobs_per_cu_est": 0.0,
-    "eta_sec": null
+    "elapsed_sec": 19816.0,
+    "jobs_per_hr": 0.18,
+    "jobs_per_cu_est": 0.01,
+    "eta_sec": 0.0
   },
-  "active_processes": [
+  "active_processes": [],
+  "recent_completed": [
     {
       "run_id": "ws6_lm124m_390M_shrinkmax_2d_val_s2021",
       "workstream": "WS6",
       "kind": "lm",
       "label": "shrinkmax_2d_val",
       "seed": 2021,
-      "pid": 85021,
-      "wall_sec": 8041.5,
-      "k_launch": 2,
-      "progress_pct": 25.0,
-      "step": 2975,
-      "total_steps": 11900,
-      "latest_loss": 3.9835,
-      "throughput": 24407.0,
-      "throughput_unit": "tok/s",
-      "eta_sec": 24124.6,
-      "loss_curve": [
-        [
-          1,
-          10.959
-        ],
-        [
-          595,
-          5.1135
-        ],
-        [
-          1190,
-          4.4167
-        ],
-        [
-          1785,
-          4.2267
-        ],
-        [
-          2380,
-          4.0229
-        ],
-        [
-          2975,
-          3.9835
-        ]
-      ]
+      "wall_sec": 19814.5,
+      "val_metric_name": "val_ppl",
+      "val_metric_value": 35.1187,
+      "k": 2
     }
-  ],
-  "recent_completed": []
+  ]
 }
