@@ -42,16 +42,26 @@ SHRINKMAX_HEAVY_NORMS = {
 
 
 def _peer_is_running_stage(stage_name: str) -> bool:
-    """Return True if another ACTIVE controller (with an allocated GPU) is already executing stage_name."""
+    """Return True if another ACTIVE controller (with a genuinely ACTIVE session in cu_ledger) is already executing stage_name."""
+    try:
+        active_sessions = {
+            s.get("session_name")
+            for s in (cu_ledger.load_ledger().get("sessions") or [])
+            if s.get("status") == "ACTIVE"
+        }
+    except Exception:
+        active_sessions = set()
     for _sf in (ICML_DIR / "lm_scheduler_state.json", ICML_DIR / "lm_hi_scheduler_state.json", ICML_DIR / "scheduler_state.json"):
         if _sf.resolve() == STATE_FILE.resolve() or not _sf.exists():
             continue
         try:
             _ps = json.loads(_sf.read_text())
+            _sess = _ps.get("active_session")
             if (
                 _ps.get("status") == "RUNNING"
                 and _ps.get("current_stage") == stage_name
                 and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4", "WAITING_A100")
+                and (_sess in active_sessions)
             ):
                 return True
         except Exception:

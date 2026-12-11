@@ -192,12 +192,14 @@
 | Transformer | ETTh2 | 336 | 6.25 (top>=2: 33.0%) | tsallis1d_temp_val | 3 | 4.3394 +/- 0.2445 | 1.6669 +/- 0.0649 |
 | Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | asentmax | 3 | 3.6433 +/- 1.1609 | 1.5203 +/- 0.3127 |
 | Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | diffmax | 1 | 3.3519 +/- 0.0000 | 1.5510 +/- 0.0000 |
-| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_2d_val | 2 | 2.9265 +/- 0.2244 | 1.3429 +/- 0.0991 |
+| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_2d_val | 3 | 3.2259 +/- 0.5423 | 1.4278 +/- 0.1630 |
 | Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_exp | 1 | 3.6887 +/- 0.0000 | 1.5694 +/- 0.0000 |
+| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_fixed_val | 3 | 3.5591 +/- 0.5507 | 1.5335 +/- 0.1662 |
 | Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_heavy | 1 | 3.3502 +/- 0.0000 | 1.5504 +/- 0.0000 |
 | Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | shrinkmax_sparse | 1 | 4.2311 +/- 0.0000 | 1.6694 +/- 0.0000 |
-| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | softmax | 1 | 3.7179 +/- 0.0000 | 1.5738 +/- 0.0000 |
-| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | sparsemax | 1 | 4.8641 +/- 0.0000 | 1.8142 +/- 0.0000 |
+| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | softmax | 3 | 3.5816 +/- 0.5247 | 1.5391 +/- 0.1614 |
+| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | sparsemax | 3 | 3.6507 +/- 1.0585 | 1.5135 +/- 0.2618 |
+| Transformer | ETTh2 | 720 | 14.53 (top>=2: 62.9%) | tsallis1d_temp_val | 3 | 3.6682 +/- 0.1822 | 1.5715 +/- 0.0878 |
 | ModernBERT-base | FineWeb-MLM-16.384M | 512 | encoder_dropin | softmax | 1 | val_mlm=1.5343 | step1=1.6058 |
 | ModernBERT-base | FineWeb-MLM-16.384M | 512 | encoder_dropin | entmax15 | 1 | val_mlm=1.7007 | step1=1.6059 |
 | ModernBERT-base | FineWeb-MLM-16.384M | 512 | encoder_dropin | diffmax | 1 | val_mlm=2.0395 | step1=1.6059 |

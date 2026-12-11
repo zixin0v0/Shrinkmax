@@ -242,9 +242,11 @@
 | Transformer | ETTh2 | 336 | ws8_init_0.75_1.5 | 3 | 3.2214 +/- 0.6146 | 1.4432 +/- 0.1282 | 0.9087 +/- 0.0674 |
 | Transformer | ETTh2 | 720 | asentmax | 3 | 3.6433 +/- 1.1609 | 1.5203 +/- 0.3127 | 1.1555 +/- 0.1446 |
 | Transformer | ETTh2 | 720 | diffmax | 1 | 3.3519 +/- 0.0000 | 1.5510 +/- 0.0000 | - |
-| Transformer | ETTh2 | 720 | shrinkmax_2d_val | 2 | 2.9265 +/- 0.2244 | 1.3429 +/- 0.0991 | 1.0808 +/- 0.0780 |
+| Transformer | ETTh2 | 720 | shrinkmax_2d_val | 3 | 3.2259 +/- 0.5423 | 1.4278 +/- 0.1630 | 1.1170 +/- 0.0834 |
 | Transformer | ETTh2 | 720 | shrinkmax_exp | 1 | 3.6887 +/- 0.0000 | 1.5694 +/- 0.0000 | - |
+| Transformer | ETTh2 | 720 | shrinkmax_fixed_val | 3 | 3.5591 +/- 0.5507 | 1.5335 +/- 0.1662 | 1.0769 +/- 0.0688 |
 | Transformer | ETTh2 | 720 | shrinkmax_heavy | 1 | 3.3502 +/- 0.0000 | 1.5504 +/- 0.0000 | - |
 | Transformer | ETTh2 | 720 | shrinkmax_sparse | 1 | 4.2311 +/- 0.0000 | 1.6694 +/- 0.0000 | - |
-| Transformer | ETTh2 | 720 | softmax | 1 | 3.7179 +/- 0.0000 | 1.5738 +/- 0.0000 | - |
-| Transformer | ETTh2 | 720 | sparsemax | 1 | 4.8641 +/- 0.0000 | 1.8142 +/- 0.0000 | - |
+| Transformer | ETTh2 | 720 | softmax | 3 | 3.5816 +/- 0.5247 | 1.5391 +/- 0.1614 | 1.0540 +/- 0.0458 |
+| Transformer | ETTh2 | 720 | sparsemax | 3 | 3.6507 +/- 1.0585 | 1.5135 +/- 0.2618 | 1.1038 +/- 0.0652 |
+| Transformer | ETTh2 | 720 | tsallis1d_temp_val | 3 | 3.6682 +/- 0.1822 | 1.5715 +/- 0.0878 | 1.0736 +/- 0.0091 |
