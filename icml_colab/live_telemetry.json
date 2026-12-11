@@ -1,39 +1,83 @@
 {
-  "updated_epoch": 1796957407.73,
-  "updated_utc": "2026-12-11T02:50:07Z",
-  "batch_name": "chunk_wave5b_lm51m_160M_0.json",
+  "updated_epoch": 1796960554.1,
+  "updated_utc": "2026-12-11T03:42:34Z",
+  "batch_name": "chunk_wave6_lm124m_390M_0.json",
   "gpu": {
-    "gpu_name": "NVIDIA A100-SXM4-40GB",
-    "vram_used_gib": 0.0,
-    "vram_total_gib": 40.0,
-    "vram_frac": 0.0,
-    "gpu_util_pct": 0.0,
-    "mem_util_pct": 0.0,
-    "temperature_c": 32.0,
-    "power_draw_w": 64.17,
-    "power_limit_w": 400.0
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_used_gib": 30.706,
+    "vram_total_gib": 95.593,
+    "vram_frac": 0.3212,
+    "gpu_util_pct": 99.0,
+    "mem_util_pct": 46.0,
+    "temperature_c": 63.0,
+    "power_draw_w": 479.76,
+    "power_limit_w": 600.0
   },
   "host": {
-    "cpu_count": 12,
-    "ram_frac": 0.0497
+    "cpu_count": 48,
+    "ram_frac": 0.0388
   },
   "concurrency": {
-    "current_k": 1,
+    "current_k": 2,
     "max_k": 2,
-    "active_workers": 0
+    "active_workers": 1
   },
   "batch_progress": {
     "total": 2,
     "completed": 0,
-    "failed": 2,
-    "running": 0,
+    "failed": 1,
+    "running": 1,
     "pending": 0,
-    "elapsed_sec": 106.9,
+    "elapsed_sec": 8294.1,
     "jobs_per_hr": 0.0,
     "jobs_per_cu_est": 0.0,
     "eta_sec": null
   },
-  "active_processes": [],
+  "active_processes": [
+    {
+      "run_id": "ws6_lm124m_390M_shrinkmax_2d_val_s2021",
+      "workstream": "WS6",
+      "kind": "lm",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "pid": 85021,
+      "wall_sec": 8294.1,
+      "k_launch": 2,
+      "progress_pct": 25.0,
+      "step": 2975,
+      "total_steps": 11900,
+      "latest_loss": 3.9835,
+      "throughput": 24407.0,
+      "throughput_unit": "tok/s",
+      "eta_sec": 24882.3,
+      "loss_curve": [
+        [
+          1,
+          10.959
+        ],
+        [
+          595,
+          5.1135
+        ],
+        [
+          1190,
+          4.4167
+        ],
+        [
+          1785,
+          4.2267
+        ],
+        [
+          2380,
+          4.0229
+        ],
+        [
+          2975,
+          3.9835
+        ]
+      ]
+    }
+  ],
   "recent_completed": [],
-  "session_name": "shrinkmax-lm-hi"
+  "session_name": "shrinkmax-alg"
 }

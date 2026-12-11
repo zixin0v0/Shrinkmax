@@ -1,5 +1,5 @@
 {
-  "total_verified_checkpoints": 289,
+  "total_verified_checkpoints": 310,
   "all_val_selections_zero_test_leakage": true,
   "zero_test_leakage_audit": {
     "counting:shrinkmax_2d": {
@@ -655,6 +655,81 @@
     },
     {
       "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_abl/A3_fixed_contraction_learnable_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h1.0_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h1.0_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h1.0_seed2023.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h2.0_seed2021.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h2.0_seed2022.pt",
+      "size_mb": 0.043,
+      "exists": true
+    },
+    {
+      "path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h2.0_seed2023.pt",
       "size_mb": 0.043,
       "exists": true
     },
@@ -1681,6 +1756,36 @@
     {
       "path": "reproduction/lm/checkpoints/resume_ws6_lm124m_390M_shrinkmax_fixed_val_s2021.pt",
       "size_mb": 1561.355,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_asentmax_seed2021/norm_state.pt",
+      "size_mb": 0.018,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_diffmax_seed2021/norm_state.pt",
+      "size_mb": 0.001,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_entmax15_seed2021/norm_state.pt",
+      "size_mb": 0.001,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_shrinkmax_learnable_seed2021/norm_state.pt",
+      "size_mb": 0.012,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_softmax_seed2021/norm_state.pt",
+      "size_mb": 0.001,
+      "exists": true
+    },
+    {
+      "path": "reproduction/nlp/checkpoints/modernbert_tsallis1d_temp_seed2021/norm_state.pt",
+      "size_mb": 0.012,
       "exists": true
     }
   ]

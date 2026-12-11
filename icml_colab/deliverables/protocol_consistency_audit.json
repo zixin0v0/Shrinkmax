@@ -1,0 +1,51 @@
+{
+  "zero_test_leakage_pass": true,
+  "ws8_counting_bandwidth_audit": {
+    "empirical_finding": "Raw config inspection shows BOTH legacy histogram_d2_h{0.1,0.25,1.0,2.0} AND wave2 ws8_counting12k_h{0.05,0.5} ran under init=(beta0=0.5, alpha0=1.25, steps=12000, lr=0.003), NOT the WS3 validation-locked formal init=(0.5, 1.5). Under init=(0.5, 1.25), h=0.5 exhibits high seed variance (mean 35.20% at L=512), whereas WS1 shrinkmax_2d_val under init=(0.5, 1.5) achieves 76.97% at L=512. Therefore legacy init=(0.5, 1.25) and protocol-unified init=(0.5, 1.5) curves are reported strictly separately in table5_ablations_and_sensitivity without splicing.",
+    "legacy_h_sweep_raw_configs": {
+      "h=0.1": {
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "steps": 12000,
+        "lr": 0.003
+      },
+      "h=0.25": {
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "steps": 12000,
+        "lr": 0.003
+      },
+      "h=1.0": {
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "steps": 12000,
+        "lr": 0.003
+      },
+      "h=2.0": {
+        "init_beta": 0.5,
+        "init_alpha": 1.25,
+        "steps": 12000,
+        "lr": 0.003
+      }
+    },
+    "unified_b0.5_a1.5_new_runs_completed": 15,
+    "unified_h0.5_reused_from": "ws1_counting12k_shrinkmax_2d_val_s{2021,2022,2023} (init_beta=0.5, init_alpha=1.5, h=0.5, 12000 steps)"
+  },
+  "lm_sparsity_metric_fix": {
+    "causal_structural_zero_formula": "N*(N-1)/(2*N^2) = (N-1)/(2N) (= 49.9023% at N=512)",
+    "unmasked_exact_sparsity_formula": "(2*N*z_full - (N-1)) / (N+1)",
+    "model_py_updated": true,
+    "sub_stochastic_operators_annotated": [
+      "cbas",
+      "softpick"
+    ],
+    "normalized_m_eff_formula": "(sum_j p_j)^2 / sum_j p_j^2 (excluding all-zero rows)"
+  },
+  "throughput_quarantine": "Colab multi-process packed-worker tokens/s (K>1) are quarantined in cu_consumption_report.md and never mixed with single-process K=1 microbenchmark throughput comparisons.",
+  "historical_vs_formal_separation": {
+    "lm_124m_historical_local": "160M tokens (5000 steps, local checkpoints without 390M tag)",
+    "lm_124m_formal_ws6": "390M tokens (11900 steps, Colab WS6 checkpoints tagged 390M_*)",
+    "counting_historical_8k": "8000 steps (results/algorithmic/histogram_counting.json)",
+    "counting_formal_ws1": "12000 steps (icml_colab/runs/wave2_alg_formal/completed.jsonl)"
+  }
+}

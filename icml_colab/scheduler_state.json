@@ -1,15 +1,14 @@
 {
   "status": "RUNNING",
-  "started_at": "2026-12-10T22:56:22Z",
+  "started_at": "2026-12-11T03:22:09Z",
   "active_session": "shrinkmax-lm",
   "planned_stages": [
-    "tsf_l4_ws4",
-    "lm51m_formal_fast_no_a3",
-    "stop_and_upgrade_to_g4",
-    "lm51m_formal_heavy_a4a",
-    "lm124m_formal_heavy_s2023"
+    "p0_1_ws8_counting_unified",
+    "p0_2_ws4_etth2_core",
+    "p0_3_ws5_fast_3seed",
+    "p0_2_pems04_core_gated"
   ],
-  "current_stage": "tsf_l4_ws4",
+  "current_stage": "p0_1_ws8_counting_unified",
   "completed_stages": [],
   "gpu_preference": [
     "L4"
@@ -18,9 +17,9 @@
   "last_error": null,
   "tmux_session": "shrinkmax-lm",
   "log_file": "icml_colab/logs/lm_controller.log",
-  "updated_at": "2026-12-11T00:09:52Z",
-  "updated_epoch": 1796947792.01,
-  "pid": 2410710,
+  "updated_at": "2026-12-11T03:22:16Z",
+  "updated_epoch": 1796959336.07,
+  "pid": 2560103,
   "hw_info": {
     "gpu_name": "NVIDIA L4",
     "vram_gib": 22.49,
@@ -30,6 +29,5 @@
     "python_version": "3.13.18",
     "workspace_ready": true,
     "tslib_ready": true
-  },
-  "current_wave": "wave4_tsf_formal"
+  }
 }

@@ -154,10 +154,33 @@ class CausalBlock(nn.Module):
         x = x + self.w_down(F.silu(self.w_gate(h2)) * self.w_up(h2))
 
         if return_stats:
+            tril_mask = torch.tril(torch.ones((L, L), device=attn.device, dtype=torch.bool))
+            valid_denom = tril_mask.sum().clamp(min=1).to(dtype=torch.float32) * float(attn.shape[0] * attn.shape[1])
+            row_sum = attn.sum(dim=-1)
+            row_sq = attn.pow(2).sum(dim=-1)
+            nonzero_rows = row_sum > 1e-12
+            m_eff_norm_per_row = torch.where(
+                nonzero_rows,
+                row_sum.pow(2) / row_sq.clamp(min=1e-12),
+                torch.zeros_like(row_sum),
+            )
+            m_eff_unnorm_per_row = torch.where(
+                nonzero_rows,
+                1.0 / row_sq.clamp(min=1e-12),
+                torch.zeros_like(row_sum),
+            )
+            n_nz = nonzero_rows.float().sum().clamp(min=1.0)
+            unmasked_zeros = ((attn == 0) & tril_mask).float().sum() / valid_denom
+            unmasked_underflow = (((attn > 0) & (attn < 1e-7)) & tril_mask).float().sum() / valid_denom
             stats = {
                 "sink_pos0": attn[:, :, 1:, 0].mean().detach(),
-                "m_eff": (1.0 / attn.pow(2).sum(dim=-1).clamp(min=1e-12)).mean().detach(),
+                "m_eff": (m_eff_norm_per_row.sum() / n_nz).detach(),
+                "m_eff_unnorm": (m_eff_unnorm_per_row.sum() / n_nz).detach(),
+                "attn_mass_mean": row_sum.mean().detach(),
+                "all_zero_row_frac": (~nonzero_rows).float().mean().detach(),
                 "zero_frac": (attn == 0).float().mean().detach(),
+                "unmasked_zero_frac": unmasked_zeros.detach(),
+                "unmasked_underflow_frac": unmasked_underflow.detach(),
             }
             return x, stats
         return x, None
@@ -196,7 +219,16 @@ class ShrinkmaxCausalLM(nn.Module):
             cos, sin = self.rope_cos, self.rope_sin
 
         x = self.tok_emb(input_ids)
-        health_acc = {"sink_pos0": 0.0, "m_eff": 0.0, "zero_frac": 0.0}
+        health_acc = {
+            "sink_pos0": 0.0,
+            "m_eff": 0.0,
+            "m_eff_unnorm": 0.0,
+            "attn_mass_mean": 0.0,
+            "all_zero_row_frac": 0.0,
+            "zero_frac": 0.0,
+            "unmasked_zero_frac": 0.0,
+            "unmasked_underflow_frac": 0.0,
+        }
         for blk in self.blocks:
             if self.cfg.grad_checkpoint and self.training:
                 x, _ = checkpoint(blk, x, cos, sin, False, use_reentrant=False)

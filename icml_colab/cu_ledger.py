@@ -31,6 +31,7 @@ def _ledger_lock():
 AUTHORIZED_TOTAL_CU = 500.0
 PRIMARY_TRAINING_CU = 450.0
 ELASTIC_BUFFER_CU = 50.0
+SAFETY_RESERVE_CU = 15.0
 
 SINGLE_GPU_DEFAULT_RATES = {
     "T4": 1.32,
@@ -310,14 +311,67 @@ def record_concurrency_benchmark(entry: dict[str, Any]) -> None:
         save_ledger(ledger)
 
 
+def estimate_committed_inflight_cu(exclude_session: str = "") -> float:
+    """Estimate remaining CU committed by healthy in-flight jobs on other active sessions."""
+    ledger = load_ledger()
+    committed = 0.0
+    now_ep = time.time()
+    for s in ledger.get("sessions", []):
+        if s.get("status") != "ACTIVE":
+            continue
+        sn = str(s.get("session_name") or "")
+        if not sn or sn == exclude_session:
+            continue
+        rate = float(s.get("observed_rate_cu_per_hr") or default_rate_for_gpu(s.get("gpu_type", "")))
+        tel_p = ICML_DIR / f"live_telemetry_{sn}.json"
+        if tel_p.exists():
+            try:
+                tel = json.loads(tel_p.read_text())
+                if (now_ep - float(tel.get("updated_epoch", 0.0))) < 600:
+                    etas = [
+                        float(pr["eta_sec"])
+                        for pr in (tel.get("active_processes") or [])
+                        if pr.get("eta_sec") is not None and float(pr["eta_sec"]) > 0
+                    ]
+                    if etas:
+                        committed += (max(etas) / 3600.0) * rate
+            except Exception:
+                pass
+    return round(committed, 3)
+
+
 def can_claim_new_work(estimated_cu: float = 0.0, allow_elastic: bool = False) -> tuple[bool, dict[str, Any]]:
-    """Return (allowed, ledger_snapshot) enforcing 450 CU primary / 500 CU hard cap AND account balance safety floor."""
+    """Return (allowed, ledger_snapshot) enforcing 500 CU hard cap AND 15.00 CU mandatory safety reserve floor."""
     ledger = record_snapshot(note="budget_check")
-    cap = (AUTHORIZED_TOTAL_CU - 12.0) if allow_elastic else PRIMARY_TRAINING_CU
+    cap = (AUTHORIZED_TOTAL_CU - SAFETY_RESERVE_CU) if allow_elastic else PRIMARY_TRAINING_CU
     projected = float(ledger["cumulative_spent_cu"]) + float(estimated_cu)
-    acct_ok = float(ledger["current_balance_cu"]) >= (estimated_cu + 25.0)
-    allowed = acct_ok and (projected <= cap) and (float(ledger["cumulative_spent_cu"]) < AUTHORIZED_TOTAL_CU - 8.0)
+    acct_ok = float(ledger["current_balance_cu"]) >= (estimated_cu + SAFETY_RESERVE_CU + 10.0)
+    allowed = acct_ok and (projected <= cap) and (float(ledger["cumulative_spent_cu"]) < AUTHORIZED_TOTAL_CU - SAFETY_RESERVE_CU)
     return allowed, ledger
+
+
+def can_admit_group(
+    estimated_cu: float,
+    exclude_session: str = "",
+    margin: float = 1.15,
+    include_inflight: bool = True,
+) -> tuple[bool, dict[str, Any]]:
+    """Strict Step 5.1 admission gate: remaining_cu - 15.0 >= 1.15 * estimated_cu (accounting for in-flight commitments)."""
+    ledger = record_snapshot(note="group_admission_check")
+    spent = float(ledger["cumulative_spent_cu"])
+    committed = estimate_committed_inflight_cu(exclude_session=exclude_session) if include_inflight else 0.0
+    rem_cu = AUTHORIZED_TOTAL_CU - spent - committed
+    spendable = rem_cu - SAFETY_RESERVE_CU
+    needed = float(estimated_cu) * float(margin)
+    acct_ok = float(ledger["current_balance_cu"]) >= (needed + SAFETY_RESERVE_CU + 5.0)
+    allowed = acct_ok and (spendable >= needed)
+    info = {
+        **ledger,
+        "committed_other_inflight_cu": committed,
+        "spendable_after_reserve_cu": round(spendable, 3),
+        "required_with_margin_cu": round(needed, 3),
+    }
+    return allowed, info
 
 
 if __name__ == "__main__":

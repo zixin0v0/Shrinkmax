@@ -286,8 +286,8 @@ def main() -> None:
 
     rc = 0
     try:
-        needs_tsf = any(s.startswith("tsf_") for s in args.stages)
-        first_is_tsf = bool(args.stages and args.stages[0].startswith("tsf_"))
+        needs_tsf = any(s.startswith(("tsf_", "p0_2_")) for s in args.stages)
+        first_is_tsf = bool(args.stages and args.stages[0].startswith(("tsf_", "p0_1_", "p0_2_")))
         gpu_tier, hw = ensure_lm_session(
             args.session, args.gpus,
             max_rounds=args.max_acquire_rounds,
@@ -300,9 +300,12 @@ def main() -> None:
         write_state(state)
 
         for stg in args.stages:
-            allowed, led = cu_ledger.can_claim_new_work(estimated_cu=2.0 if stg.startswith("tsf_") else 4.0, allow_elastic=False)
+            allowed, led = cu_ledger.can_claim_new_work(
+                estimated_cu=1.0 if stg.startswith(("tsf_", "p0_1", "p0_2", "eval_")) else 4.0,
+                allow_elastic=True,
+            )
             if not allowed and not stg.startswith("wait_inflight"):
-                print(f"[LM-CTRL] Primary budget cap reached ({led['cumulative_spent_cu']} CU). Winding down cleanly.", flush=True)
+                print(f"[LM-CTRL] Reserve-gated budget cap reached ({led['cumulative_spent_cu']} CU / 485 CU active ceiling). Winding down cleanly.", flush=True)
                 state["status"] = "BUDGET_STOP"
                 write_state(state)
                 break
@@ -313,6 +316,243 @@ def main() -> None:
             if stg == "wait_inflight_lm51m":
                 wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
                 orchestrator.git_checkpoint_push("feat(icml-colab): sync in-flight WS5 51M LM 160M-token Shrinkmax chunk before 124M priority")
+
+            elif stg == "wait_inflight_lm124m":
+                wait_for_inflight_lm(args.session, "wave6_lm124m_390M", sync_checkpoints=True)
+                orchestrator.git_checkpoint_push("feat(icml-colab): sync completed WS6 124M Shrinkmax 2D s2021 (Wave 6A core #1)")
+
+            elif stg == "p0_1_ws8_counting_unified":
+                # P0-1: Protocol-unified 6-point WS8 Counting 12k bandwidth sweep under fixed WS3 init (0.5, 1.5) (<0.8 CU on L4)
+                wait_for_inflight_lm(args.session, "wave4_tsf_formal", sync_checkpoints=True)
+                tasks_u = orchestrator.build_p0_1_ws8_counting_unified()
+                done_u = orchestrator.load_all_completed_runs()
+                rem_u = [t for t in tasks_u if t["run_id"] not in done_u]
+                if rem_u:
+                    orchestrator.execute_wave_detached(
+                        session_name=args.session,
+                        wave_name="wave2_alg_formal",
+                        tasks=rem_u,
+                        start_k=8,
+                        max_k=10,
+                        fixed_k=0,
+                        ramp_probe_sec=45.0,
+                        workstream_tag="WS8_counting_unified_h",
+                        sync_checkpoints=True,
+                        chunk_size=15,
+                        poll_interval_sec=30,
+                        incremental_sync_sec=180,
+                        sync_lm_resume=False,
+                        allow_elastic=True,
+                        min_estimated_cu=1.0,
+                    )
+                    orchestrator.git_checkpoint_push("feat(icml-colab): P0-1 unified WS8 Counting 12k bandwidth curve under init=(0.5, 1.5)")
+
+            elif stg == "p0_2_ws4_etth2_core":
+                import tsf_controller
+                tsf_controller.STATE_FILE = STATE_FILE
+                wait_for_inflight_lm(args.session, "wave4_tsf_formal", sync_checkpoints=True)
+                hw_now = colab_ops.probe_remote_hw(args.session)
+                if not hw_now.get("tslib_ready"):
+                    colab_ops.setup_remote_env(args.session, include_tsf_data=True)
+                rem_e2 = [t for t in orchestrator.build_p0_2_ws4_etth2_core() if t["run_id"] not in orchestrator.load_all_completed_runs()]
+                if rem_e2:
+                    tsf_controller.run_detached_group_with_recovery(
+                        state, args.session, args.gpus, "wave4_tsf_formal", rem_e2,
+                        base_l4_start_k=6, base_l4_max_k=8,
+                        is_heavy_vram=True, workstream_tag="P0_2_WS4_Transformer_ETTh2_Core",
+                        sync_checkpoints=True, chunk_size=35,
+                        max_acquire_rounds=args.max_acquire_rounds,
+                    )
+                    orchestrator.git_checkpoint_push("feat(icml-colab): P0-2 close WS4 Vanilla Transformer ETTh2 H=192/336/720 core 3-seed matrix")
+
+            elif stg == "p0_3_ws5_fast_3seed":
+                # P0-3: Close 3-seed core 51M fast baselines (Softmax, Tsallis+Temp, AS-Smax, Entmax15 s22/23 + A1 s21)
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
+                target_ids = {
+                    "ws5_lm51m_160M_softmax_s2022", "ws5_lm51m_160M_softmax_s2023",
+                    "ws5_lm51m_160M_tsallis1d_temp_val_s2022", "ws5_lm51m_160M_tsallis1d_temp_val_s2023",
+                    "ws5_lm51m_160M_assmax_s2022", "ws5_lm51m_160M_assmax_s2023",
+                    "ws5_lm51m_160M_entmax15_s2022", "ws5_lm51m_160M_entmax15_s2023",
+                    "ws7_lm51m_160M_A1_tsallis1d_s2021",
+                }
+                done_5 = orchestrator.load_all_completed_runs()
+                tasks_5 = [t for t in lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps) if t["run_id"] in target_ids and t["run_id"] not in done_5]
+                if tasks_5:
+                    # Ensure remote VM has updated model.py (unmasked_zero_frac & normalized m_eff)
+                    gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                    colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                    # Pair softmax together first, then tsallis/assmax/entmax15/A1
+                    tasks_5.sort(key=lambda t: (0 if t["normalizer"] == "softmax" else 1, int(t["seed"]), str(t["run_id"])))
+                    r_p03 = run_lm_subwave(
+                        args.session, args.gpus, "wave5b_lm51m_160M", tasks_5,
+                        tier="60m", is_shrinkmax_heavy=False, workstream_tag="P0_3_WS5_51M_3seed_fast",
+                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=4.0, allow_elastic=True,
+                    )
+                    orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 close WS5 51M core 3-seed baselines & A1 ablation")
+                    if r_p03.get("budget_stopped"):
+                        state["status"] = "BUDGET_STOP"
+                        break
+
+            elif stg == "p0_3_ws7_51m_a2_a3":
+                # P0-3: WS7 51M core ablations A2 (Shrinkmax 2D + Temp) & A3 (Fixed Contraction learnable/const) at mb=8 ga=8 (zero OOM on G4!)
+                wait_for_inflight_lm(args.session, "wave5b_lm51m_160M", sync_checkpoints=True)
+                target_a = {
+                    "ws7_lm51m_160M_A2_shrinkmax_2d_temp_s2021",
+                    "ws7_lm51m_160M_A3_fixed_contraction_learnable_s2021",
+                    "ws7_lm51m_160M_A3_fixed_contraction_const_s2021",
+                }
+                done_a = orchestrator.load_all_completed_runs()
+                rem_a = [t for t in lm_scheduler.build_wave5b_lm51m_formal_and_ablations(args.lm51m_steps) if t["run_id"] in target_a and t["run_id"] not in done_a]
+                if rem_a:
+                    est_cu = 10.0 * len(rem_a)
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.10)
+                    if not ok_adm:
+                        print(f"[ADMISSION GATE] Skipping p0_3_ws7_51m_a2_a3 (est={est_cu} CU, spendable={adm_info['spendable_after_reserve_cu']} CU)", flush=True)
+                    else:
+                        gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                        # Refresh remote repo code so fixed model.py health metrics are active
+                        colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                        adj_a = apply_batch_params(rem_a, 8, 8)
+                        r_a = orchestrator.execute_wave_detached(
+                            session_name=args.session,
+                            wave_name="wave5b_lm51m_160M",
+                            tasks=adj_a,
+                            start_k=2,
+                            max_k=3 if float(hw.get("vram_gib", 40.0)) >= 90.0 else 2,
+                            fixed_k=0,
+                            ramp_probe_sec=90.0,
+                            workstream_tag="P0_3_WS7_51M_A2_A3",
+                            sync_checkpoints=True,
+                            chunk_size=3,
+                            poll_interval_sec=45,
+                            incremental_sync_sec=480,
+                            sync_lm_resume=True,
+                            allow_elastic=True,
+                            min_estimated_cu=6.0,
+                        )
+                        orchestrator.git_checkpoint_push("feat(icml-colab): P0-3 complete WS7 51M A2 & A3 core ablations")
+                        if r_a.get("budget_stopped"):
+                            state["status"] = "BUDGET_STOP"
+                            break
+
+            elif stg == "p1_wave6a_fast4":
+                # Cross-controller guard: skip if another ACTIVE session is already executing p1_wave6a_fast4
+                _peer_claim = False
+                for _sf in (ICML_DIR / "lm_scheduler_state.json", ICML_DIR / "lm_hi_scheduler_state.json"):
+                    if _sf.resolve() == STATE_FILE.resolve() or not _sf.exists():
+                        continue
+                    try:
+                        _ps = json.loads(_sf.read_text())
+                        if _ps.get("status") == "RUNNING" and _ps.get("current_stage") == "p1_wave6a_fast4" and str(_ps.get("gpu_tier", "")) not in ("", "None", "WAITING_G4"):
+                            _peer_claim = True
+                    except Exception:
+                        pass
+                if _peer_claim:
+                    print(f"[WAVE 6A GUARD] Peer active GPU already executing p1_wave6a_fast4; skipping on {args.session} to prevent duplicate runs.", flush=True)
+                    state.setdefault("completed_stages", []).append({"stage": stg, "finished_at": cu_ledger.utc_now(), "note": "delegated_to_peer"})
+                    write_state(state)
+                    continue
+                # P1 Wave 6A: Strictly the 4 remaining core 124M seed=2021 baselines (Softmax, Tsallis+Temp, AS-Smax, Entmax15)
+                wait_for_inflight_lm(args.session, "wave6_lm124m_390M", sync_checkpoints=True)
+                w6a_ids = [
+                    "ws6_lm124m_390M_softmax_s2021",
+                    "ws6_lm124m_390M_tsallis1d_temp_val_s2021",
+                    "ws6_lm124m_390M_assmax_s2021",
+                    "ws6_lm124m_390M_entmax15_s2021",
+                ]
+                done_6 = orchestrator.load_all_completed_runs()
+                all_6 = {t["run_id"]: t for t in lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)}
+                rem_6a = [all_6[rid] for rid in w6a_ids if rid in all_6 and rid not in done_6]
+                if rem_6a:
+                    est_6a = 11.0 * len(rem_6a)
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_6a, exclude_session=args.session, margin=1.10)
+                    print(f"[WAVE 6A ADMISSION] pending={len(rem_6a)} est={est_6a:.1f} CU spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
+                    if not ok_adm:
+                        state["status"] = "BUDGET_STOP"
+                        break
+                    gpu_tier, hw = ensure_lm_session(args.session, args.gpus, max_rounds=120, include_tsf_data=False, prepare_lm_data=True)
+                    # Stage latest model.py (with unmasked_zero_frac & normalized m_eff) onto remote VM!
+                    colab_ops.setup_remote_env(args.session, include_tsf_data=False)
+                    # Pack all 4 Wave 6A fast baselines cleanly in ONE batch at mb=8, ga=8, K=4 (~50 GiB / 95.6 GiB on G4, zero OOM, 99% SM!)
+                    vram = float(hw.get("vram_gib", 95.0))
+                    mb_w6, ga_w6, k_w6 = (8, 8, min(4, len(rem_6a))) if vram >= 75.0 else (8, 8, min(2, len(rem_6a)))
+                    adj_6a = apply_batch_params(rem_6a, mb_w6, ga_w6)
+                    print(f"[WAVE 6A PACK] GPU={gpu_tier} ({vram:.1f}GiB) -> mb={mb_w6}, ga={ga_w6}, K={k_w6}, tasks={len(adj_6a)}", flush=True)
+                    r_6a = orchestrator.execute_wave_detached(
+                        session_name=args.session,
+                        wave_name="wave6_lm124m_390M",
+                        tasks=adj_6a,
+                        start_k=k_w6,
+                        max_k=k_w6,
+                        fixed_k=k_w6,
+                        ramp_probe_sec=120.0,
+                        workstream_tag="P1_Wave6A_124M_s2021_fast4",
+                        sync_checkpoints=True,
+                        chunk_size=4,
+                        poll_interval_sec=45,
+                        incremental_sync_sec=480,
+                        sync_lm_resume=True,
+                        allow_elastic=True,
+                        min_estimated_cu=8.0,
+                    )
+                    orchestrator.git_checkpoint_push("feat(icml-colab): P1 Wave 6A complete 124M 390M-tok core 5-method seed=2021 closure")
+                    if r_6a.get("budget_stopped"):
+                        state["status"] = "BUDGET_STOP"
+                        break
+
+            elif stg == "p0_2_pems04_core_gated":
+                # P0-2 PEMS04: Strictly gated by live CU admission control (requires ~12 CU on L4)
+                import tsf_controller
+                tsf_controller.STATE_FILE = STATE_FILE
+                rem_pems = [t for t in orchestrator.build_p0_2_pems04_core() if t["run_id"] not in orchestrator.load_all_completed_runs()]
+                if rem_pems:
+                    est_pems = 0.85 * len(rem_pems)  # ~0.85 CU/run at K=3-4 on L4 (2.73 CU/hr)
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_pems, exclude_session=args.session, margin=1.15)
+                    print(f"[PEMS04 ADMISSION] pending={len(rem_pems)} est={est_pems:.1f} CU spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
+                    if ok_adm:
+                        # Upload PEMS04.npz (32MB) directly onto remote TSLib dataset/PEMS/
+                        local_pems = REPO_ROOT.parent / "Time-Series-Library-shrinkmax" / "dataset" / "PEMS" / "PEMS04.npz"
+                        if local_pems.exists():
+                            colab_ops.colab_cmd(["exec", "-s", args.session, "--timeout", "30", "import os; os.makedirs('/content/workplace/Time-Series-Library-shrinkmax/dataset/PEMS', exist_ok=True)"], check=False)
+                            colab_ops.colab_cmd(["upload", "-s", args.session, str(local_pems), "/content/workplace/Time-Series-Library-shrinkmax/dataset/PEMS/PEMS04.npz"], timeout=180, check=True)
+                            tsf_controller.run_detached_group_with_recovery(
+                                state, args.session, args.gpus, "wave4_tsf_formal", rem_pems,
+                                base_l4_start_k=3, base_l4_max_k=4,
+                                is_heavy_vram=True, workstream_tag="P0_2_WS4_PEMS04_TimeBridge_H12",
+                                sync_checkpoints=True, chunk_size=15,
+                                max_acquire_rounds=args.max_acquire_rounds,
+                            )
+                            orchestrator.git_checkpoint_push("feat(icml-colab): P0-2 close TimeBridge PEMS04 H=12 3-seed matrix")
+
+            elif stg == "p1_wave6b_gated":
+                # P1 Wave 6B: Live-CU-gated multi-seed reinforcement (remaining_cu - 15.0 >= 1.15 * est_cu)
+                done_6b = orchestrator.load_all_completed_runs()
+                all_6 = {t["run_id"]: t for t in lm_scheduler.build_wave6_lm124m_formal(args.lm124m_steps)}
+                # Priority pairs: (Shrinkmax 2D s2022 + Softmax/Tsallis s2022) -> s2023 -> AS-Smax/Entmax15 -> Shrinkmax Fixed s2021
+                wave6b_groups = [
+                    ("s2022_fast_core", ["ws6_lm124m_390M_softmax_s2022", "ws6_lm124m_390M_tsallis1d_temp_val_s2022", "ws6_lm124m_390M_assmax_s2022"], False, 34.0),
+                    ("s2022_heavy_s2d", ["ws6_lm124m_390M_shrinkmax_2d_val_s2022"], True, 62.0),
+                    ("s2023_fast_core", ["ws6_lm124m_390M_softmax_s2023", "ws6_lm124m_390M_tsallis1d_temp_val_s2023", "ws6_lm124m_390M_assmax_s2023"], False, 34.0),
+                    ("s2023_heavy_s2d", ["ws6_lm124m_390M_shrinkmax_2d_val_s2023"], True, 62.0),
+                    ("s2021_sfix_resume", ["ws6_lm124m_390M_shrinkmax_fixed_val_s2021"], True, 50.0),
+                ]
+                for g_tag, rids, is_h, est_cu in wave6b_groups:
+                    sub = [all_6[r] for r in rids if r in all_6 and r not in done_6b]
+                    if not sub:
+                        continue
+                    ok_adm, adm_info = cu_ledger.can_admit_group(est_cu, exclude_session=args.session, margin=1.15)
+                    print(f"[WAVE 6B GATE] {g_tag}: est={est_cu:.1f} CU, spendable={adm_info['spendable_after_reserve_cu']:.1f} CU -> ok={ok_adm}", flush=True)
+                    if not ok_adm:
+                        continue
+                    r_6b = run_lm_subwave(
+                        args.session, args.gpus, "wave6_lm124m_390M", sub,
+                        tier="124m", is_shrinkmax_heavy=is_h, workstream_tag=f"P1_Wave6B_{g_tag}",
+                        sync_checkpoints=True, sync_lm_resume=True, min_estimated_cu=12.0, allow_elastic=True,
+                    )
+                    orchestrator.git_checkpoint_push(f"feat(icml-colab): P1 Wave 6B {g_tag}")
+                    if r_6b.get("budget_stopped"):
+                        state["status"] = "BUDGET_STOP"
+                        break
 
             elif stg == "lm51m_val":
                 wait_for_inflight_lm(args.session, "wave5a_lm51m_val")

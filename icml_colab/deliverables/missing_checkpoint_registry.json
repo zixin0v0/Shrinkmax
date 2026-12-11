@@ -1,0 +1,4585 @@
+{
+  "total_non_ws3_completed_runs_checked": 513,
+  "verified_local_checkpoints_matched": 56,
+  "missing_or_unsaved_count": 457,
+  "missing_by_workstream": {
+    "WS4:not_saved_by_config": 216,
+    "WS4:path_missing_on_local_disk": 6,
+    "WS7:not_saved_by_config": 106,
+    "WS7:path_missing_on_local_disk": 2,
+    "WS8:not_saved_by_config": 117,
+    "WS8:path_missing_on_local_disk": 10
+  },
+  "missing_entries": [
+    {
+      "run_id": "ws7_counting_A1_tsallis1d_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A1_tsallis1d_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_comp_b0.5_a2.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A4a_uncomp_b0.5_a2.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A1_tsallis1d_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A1_tsallis1d_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_learnable_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_learnable_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_const_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_const_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A3_fixed_contraction_const_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_uncomp_b0.5_a2.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_trigger_A4a_comp_b0.5_a2.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "trigger",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.05_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.05",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_h0.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_h0.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a0.75_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.25_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.5_a0.75_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a0.75_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.0_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_init_b0.75_a1.5_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_const_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_counting_A3_fixed_contraction_learnable_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS7",
+      "kind": "counting",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.25_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.25",
+      "seed": 2022,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2022.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.25_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.25",
+      "seed": 2023,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2023.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h1.0_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h1.0_seed2021.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.1_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.1",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2021.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.05_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.05",
+      "seed": 2023,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2023.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.05_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.05",
+      "seed": 2022,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2022.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.1_s2022",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.1",
+      "seed": 2022,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2022.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.05_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.05",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.05_seed2021.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.25_s2021",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.25",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.25_seed2021.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws8_counting12k_unified_h0.1_s2023",
+      "wave": "wave2_alg_formal",
+      "workstream": "WS8",
+      "kind": "counting",
+      "label": "ws8_unified_h0.1",
+      "seed": 2023,
+      "expected_checkpoint_path": "reproduction/algorithmic/checkpoints/histogram_counting_12k_ws8_unified/ws8_unified_h0.1_seed2023.pt",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr0.0005_seed2021_icml_0d14f791_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.75_a2.0_h0.25_lr0.0005_seed2021_icml_15b9f0ee_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H96_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_TimeBridge_ETTh1_ftM_sl96_ll48_pl96_dm128_nh8_el2_dl1_df128_expand2_dc4_fc1_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.0_it0.5_lr0.0005_seed2021_icml_c3bb9661_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H720_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H192_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_TimeBridge_ETTh1_H336_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A1_tsallis1d_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A2_shrinkmax_2d_temp_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A2_shrinkmax_2d_temp_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_2d_temp_shrinkmax_2d_temp_ib0.5_ia1.5_it0.5_h1.0_lr0.0002_seed2021_icml_bf49c541_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A1_tsallis1d_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A1_tsallis1d_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A2_shrinkmax_2d_temp_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_comp_b0.5_a2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.05_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.1_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.25_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h0.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_h2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.25_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_PatchTST_ETTh2_H336_init_b0.75_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H96_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_shrinkmax_b0.75_a2.0_h1.0_lr0.0002_seed2021_icml_94478776_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_softmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H192_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_softmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_learnable_shrinkmax_learnable_ib0.5_ia1.5_it1.0_h1.0_lr0.0002_seed2021_icml_ebd9da4b_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_PatchTST_ETTh2_ftM_sl96_ll48_pl336_dm128_nh16_el3_dl1_df256_expand2_dc4_fc3_ebtimeF_dtTrue_attntsallis1d_temp_tsallis1d_temp_ia1.5_it0.5_lr0.0002_seed2021_icml_83e3dbcb_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H336_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh2_H720_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_sparsemax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H96_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_softmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_softmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_sparsemax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H192_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_softmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_softmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_softmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_diffmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_softmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_diffmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_sparsemax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H336_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_PatchTST_ETTh1_H720_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A1_tsallis1d_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A1_tsallis1d_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A1_tsallis1d_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A1_tsallis1d",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A2_shrinkmax_2d_temp_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A2_shrinkmax_2d_temp_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A2_shrinkmax_2d_temp_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A2_shrinkmax_2d_temp",
+      "seed": 2021,
+      "expected_checkpoint_path": "reproduction/forecasting/checkpoints/long_term_forecast_Transformer_ETTh2_ftM_sl96_ll48_pl336_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_attnshrinkmax_2d_temp_shrinkmax_2d_temp_ib0.5_ia1.5_it2.0_h0.5_lr0.0001_seed2021_icml_9caede1d_0",
+      "reason": "path_missing_on_local_disk"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.05_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.05_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_comp_b0.5_a2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_comp_b0.5_a2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.1_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A4a_uncomp_b0.5_a2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A4a_uncomp_b0.5_a2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.1_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.1_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.1",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.25_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.25_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.25_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.25",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_softmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_softmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.05_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.05",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h2.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h2.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h2.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h2.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_h0.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_h0.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H96_tsallis1d_temp_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "tsallis1d_temp_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_softmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_softmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "softmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_diffmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_sparsemax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_entmax15_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_entmax15_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_sparsemax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "sparsemax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_assmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_entmax15_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "entmax15",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_assmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_assmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "assmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_asentmax_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_diffmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "diffmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_asentmax_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_asentmax_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "asentmax",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_fixed_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_fixed_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws4_Transformer_ETTh2_H192_shrinkmax_2d_val_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS4",
+      "kind": "tsf",
+      "label": "shrinkmax_2d_val",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_PatchTST_ETTh2_H336_A3_fixed_contraction_const_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.25_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.25_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_const_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_const",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a0.75_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws7_tsf_Transformer_ETTh2_H336_A3_fixed_contraction_learnable_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS7",
+      "kind": "tsf",
+      "label": "A3_fixed_contraction_learnable",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a0.75_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.5_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.5_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a0.75_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_0.75",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.0_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.0_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.0_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.0",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.5_s2022",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2022,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.5_s2021",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2021,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    },
+    {
+      "run_id": "ws8_tsf_Transformer_ETTh2_H336_init_b0.75_a1.5_s2023",
+      "wave": "wave4_tsf_formal",
+      "workstream": "WS8",
+      "kind": "tsf",
+      "label": "ws8_init_0.75_1.5",
+      "seed": 2023,
+      "expected_checkpoint_path": null,
+      "reason": "not_saved_by_config"
+    }
+  ]
+}

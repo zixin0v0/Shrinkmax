@@ -192,9 +192,9 @@ def build_wave5b_lm51m_formal_and_ablations(
             "seed": 2021,
         })
 
-    # Seeds 2022 & 2023 on the top 4 core contenders to close 3-seed cells
+    # Seeds 2022 & 2023 on the top 6 core contenders (Softmax, Shrinkmax 2D, Shrinkmax Fixed, Tsallis+Temp, Entmax15, AS-Smax)
     for seed in (2022, 2023):
-        for ws, norm, lbl, h_v, ib, ia, it in core_specs[:4]:
+        for ws, norm, lbl, h_v, ib, ia, it in core_specs[:6]:
             rid = f"{ws.lower()}_lm51m_160M_{lbl}_s{seed}"
             tasks.append({
                 **common,

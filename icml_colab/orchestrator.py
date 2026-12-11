@@ -684,6 +684,121 @@ def build_wave4_grouped_specs() -> list[dict[str, Any]]:
     return [g for g in groups if g["tasks"]]
 
 
+def build_p0_1_ws8_counting_unified() -> list[dict[str, Any]]:
+    """P0-1: Protocol-unified 6-point WS8 Counting 12k bandwidth sweep under fixed formal WS3 init (beta0=0.5, alpha0=1.5).
+
+    Reuses completed WS1 `shrinkmax_2d_val` (beta0=0.5, alpha0=1.5, h=0.5, 3 seeds) for h=0.50,
+    and runs the 5 other bandwidths h in {0.05, 0.10, 0.25, 1.00, 2.00} x 3 seeds = 15 tiny runs (<0.8 CU on L4).
+    """
+    tasks: list[dict[str, Any]] = []
+    for h_val in (0.05, 0.1, 0.25, 1.0, 2.0):
+        for seed in SEEDS_3:
+            tasks.append({
+                "run_id": f"ws8_counting12k_unified_h{h_val}_s{seed}",
+                "workstream": "WS8",
+                "kind": "counting",
+                "normalizer": "shrinkmax_learnable",
+                "label": f"ws8_unified_h{h_val}",
+                "steps": 12000,
+                "h": h_val,
+                "init_beta": 0.5,
+                "init_alpha": 1.5,
+                "seed": seed,
+                "save_ckpt": True,
+                "ckpt_subdir": "histogram_counting_12k_ws8_unified",
+            })
+    return tasks
+
+
+def build_p0_2_ws4_etth2_core() -> list[dict[str, Any]]:
+    """P0-2: Core Vanilla Transformer ETTh2 closure (H=192 Tsallis+Temp + H=336 & H=720 core 6 methods x 3 seeds).
+
+    Saves formal checkpoints on H=336 seed=2021 core methods for Panel B/C counterfactual and parameter audits.
+    """
+    core_labels = {
+        "softmax",
+        "sparsemax",
+        "asentmax",
+        "tsallis1d_temp_val",
+        "shrinkmax_fixed_val",
+        "shrinkmax_2d_val",
+    }
+    ckpt_labels = {"softmax", "tsallis1d_temp_val", "shrinkmax_fixed_val", "shrinkmax_2d_val"}
+    all_w4 = build_wave4_tsf_formal_and_ablations()
+    out: list[dict[str, Any]] = []
+    for t in all_w4:
+        if t.get("backbone") == "Transformer" and t.get("dataset") == "ETTh2" and t.get("workstream") == "WS4":
+            if t.get("pred_len") in (192, 336, 720) and t.get("label") in core_labels:
+                nt = dict(t)
+                if nt.get("pred_len") == 336 and int(nt.get("seed", 0)) == 2021 and nt.get("label") in ckpt_labels:
+                    nt["keep_ckpt"] = True
+                out.append(nt)
+    out.sort(key=lambda t: (int(t["pred_len"]), str(t["label"]), int(t["seed"])))
+    return out
+
+
+def build_p0_2_pems04_core() -> list[dict[str, Any]]:
+    """P0-2: Core 3-seed TimeBridge PEMS04 H=12 matrix (6 methods x 3 seeds; reuses 3 local seed=2021 baselines)."""
+    sels = load_val_selections()
+    s_tb_2d = sels.get("tsf_TimeBridge_ETTh1_H96:shrinkmax_2d", {}).get("selected_params", {"init_beta": 0.5, "init_alpha": 1.25, "h": 0.5})
+    s_tb_fix = sels.get("tsf_TimeBridge_ETTh1_H96:shrinkmax_fixed", {}).get("selected_params", {"init_beta": 0.5, "init_alpha": 1.5, "h": 0.5})
+    s_tb_ts = sels.get("tsf_TimeBridge_ETTh1_H96:tsallis1d_temp", {}).get("selected_params", {"init_alpha": 1.0, "init_tau": 1.0})
+    local_done = load_local_tsf_keys()
+    base_args = [
+        "--d_model", "512", "--d_ff", "512", "--n_heads", "32",
+        "--ia_layers", "1", "--pd_layers", "1", "--ca_layers", "2",
+        "--period", "8", "--num_p", "4", "--stable_len", "4",
+        "--attn_dropout", "0.1", "--dropout", "0.0", "--batch_size", "16",
+        "--lradj", "type1", "--optimizer", "adam", "--weight_decay", "0", "--clip_grad", "0",
+    ]
+    specs = [
+        ("softmax", "softmax", 0.5, 0.5, 1.5, 0.5, 1.25, 1.0),
+        ("diffmax", "diffmax", 0.5, 0.5, 1.5, 0.5, 1.25, 1.0),
+        ("sparsemax", "sparsemax", 0.5, 0.5, 1.5, 0.5, 1.25, 1.0),
+        ("tsallis1d_temp", "tsallis1d_temp_val", 0.5, 0.5, 1.5, 0.5, s_tb_ts.get("init_alpha", 1.0), s_tb_ts.get("init_tau", 1.0)),
+        ("shrinkmax", "shrinkmax_fixed_val", s_tb_fix.get("h") or 0.5, s_tb_fix.get("init_beta", 0.5), s_tb_fix.get("init_alpha", 1.5), 0.5, 1.25, 1.0),
+        ("shrinkmax_learnable", "shrinkmax_2d_val", s_tb_2d.get("h") or 0.5, 0.5, 1.5, s_tb_2d.get("init_beta", 0.5), s_tb_2d.get("init_alpha", 1.25), 1.0),
+    ]
+    tasks: list[dict[str, Any]] = []
+    for norm, lbl, h_v, b, a, ib, ia, it in specs:
+        for seed in SEEDS_3:
+            if seed == 2021 and ("TimeBridge", "PEMS04", 12, norm, 2021) in local_done and norm in ("softmax", "diffmax", "sparsemax"):
+                continue
+            rid = f"ws4_TimeBridge_PEMS04_H12_{lbl}_s{seed}"
+            tasks.append({
+                "run_id": rid,
+                "workstream": "WS4",
+                "tune_group": "",
+                "ablation": "",
+                "kind": "tsf",
+                "backbone": "TimeBridge",
+                "dataset": "PEMS04",
+                "data": "PEMS",
+                "data_path": "PEMS04.npz",
+                "root_path": "./dataset/PEMS/",
+                "enc_in": 307,
+                "dec_in": 307,
+                "c_out": 307,
+                "pred_len": 12,
+                "lr": 0.001,
+                "diffmax_alpha": 1.0,
+                "base_args": base_args,
+                "extra_args": [],
+                "tslib_norm": norm,
+                "label": lbl,
+                "param_count_per_head": PARAM_COUNT_MAP.get(norm, 2),
+                "h": float(h_v),
+                "beta": float(b),
+                "alpha": float(a),
+                "init_beta": float(ib),
+                "init_alpha": float(ia),
+                "init_tau": float(it),
+                "seed": int(seed),
+                "keep_ckpt": (seed == 2021 and lbl == "shrinkmax_2d_val"),
+            })
+    return tasks
+
+
 def execute_wave_detached(
     session_name: str,
     wave_name: str,
