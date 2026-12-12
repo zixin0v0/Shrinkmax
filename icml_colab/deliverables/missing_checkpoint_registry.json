@@ -1,6 +1,6 @@
 {
-  "total_non_ws3_completed_runs_checked": 558,
-  "verified_local_checkpoints_matched": 76,
+  "total_non_ws3_completed_runs_checked": 569,
+  "verified_local_checkpoints_matched": 87,
   "missing_or_unsaved_count": 482,
   "missing_by_workstream": {
     "WS4:not_saved_by_config": 248,

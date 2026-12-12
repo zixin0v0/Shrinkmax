@@ -1,6 +1,6 @@
 # Shrinkmax ICML — Mechanism Evidence Summary (Panels A, B, C & Protocol Audit)
 
-*Generated from host-CPU checkpoint inspections (`0 CU`) and verified training records under strict scientific-integrity constraints (Step 5). All figures reflect measured observations, including null effects, cross terms, layer differences, and counterexamples, without predetermined interpretive claims. Pending final updates once in-flight `WS6 124M (390M tok)` and `WS4 Transformer ETTh2 H=336` formal checkpoints finish syncing.*
+*Final release generated from host-CPU checkpoint inspections (`0 CU`) and verified training records (`749` Colab runs + `328` audited local checkpoints, `594.49 / 600.00 CU` total Shrinkmax spend, `0` active Colab runtimes) under strict scientific-integrity constraints (Step 5). All figures reflect measured observations, including null effects, cross terms, layer differences, and counterexamples, without predetermined interpretive claims.*
 
 ---
 
@@ -13,10 +13,11 @@
   - Under the protocol-unified single initialization `init=(0.5, 1.5)` (`15` new runs + `3` verified `WS1 shrinkmax_2d_val` runs at `h=0.50`, all `12,000` steps, seeds `2021–2023`), the curve is smooth across the operating window before collapsing at `h=2.0`: `70.41 ± 12.32% (0.05)`, `78.96 ± 8.30% (0.10)`, `72.72 ± 4.98% (0.25)`, `76.97 ± 7.72% (0.50)`, **`89.33 ± 9.87% (1.00)`**, and **`7.52 ± 1.66% (2.00)`**.
   - Both curves are reported strictly separately in `table5_ablations_and_sensitivity` without splicing.
 - **Unmasked Sparsity & Non-Unit-Mass Reporting**:
-  - In causal LM evaluation (`N=512`), structural upper-triangle mask zeros account for `(N-1)/(2N) = 49.9023%` of matrix entries. `reproduction/lm/model.py` and `build_deliverables.py` exclude structural mask zeros and report exact unmasked sparsity (e.g., `Softmax = 0.00%`, `Shrinkmax 2D 51M (n=3) = 10.84 ± 1.42%`, `Tsallis+Temp 51M (n=1) = 8.09%`, `Entmax15 51M (n=1) = 93.78%`).
-  - Sub-stochastic operators (`softpick`, `cbas`) are annotated explicitly, and effective support is computed using the mass-normalized formula `m_eff = (sum_j p_j)^2 / sum_j p_j^2` (explicitly excluding all-zero rows and tracking `all_zero_row_frac` and `attn_mass_mean`).
-- **Checkpoint Coverage (`missing_checkpoint_registry.json`)**:
-  - `295` local checkpoints across algorithmic, TSF, encoder MLM, and causal LM runs were verified and audited; `457` non-WS3 completed runs without local `.pt/.pth` weights are explicitly catalogued (`439` `not_saved_by_config` during lightweight TSF/ablation sweeps and `18` `path_missing_on_local_disk`), with zero fabrication or silent substitution.
+  - In causal LM evaluation (`N=512`), structural upper-triangle mask zeros account for `(N-1)/(2N) = 49.9023%` of matrix entries. `reproduction/lm/model.py` and `build_deliverables.py` exclude structural mask zeros and report exact unmasked sparsity (e.g., 3-seed `WS5 51M`: `Softmax = 0.00%`, `AS-Smax = 0.00%`, `Shrinkmax 2D = 10.84 ± 1.42%`, `Tsallis+Temp = 7.91 ± 1.33%`, `Entmax15 = 93.52 ± 0.27%`; `WS6 124M s=2021`: `Softmax = 0.00%`, `Shrinkmax 2D = 8.25%`, `Tsallis+Temp = 8.00%`, `Entmax15 = 93.47%`).
+  - Sub-stochastic operators (`softpick`, `cbas`) are annotated explicitly, and effective support is computed using the mass-normalized formula `m_eff = (sum_j p_j)^2 / sum_j p_j^2` (explicitly excluding all-zero rows and tracking `all_zero_row_frac` and `attn_mass_mean`). Notably, on `WS5 51M (s=2021)`, sub-stochastic `softpick` matches simplex operators in-distribution (`48.75` Val PPL) but suffers severe length-extrapolation degradation (`N=1024: 54.92`, `N=2048: 82.34`), whereas all simplex operators remain stable (`44.5–48.3`).
+- **Checkpoint Coverage & Unavailable Eval Disclosure (`missing_checkpoint_registry.json`)**:
+  - `328` local checkpoints across algorithmic, TSF, encoder MLM, and causal LM runs (`32` final LM `.pt` checkpoints, including all 5 core `WS5 51M` methods across 3 seeds and all 5 `Wave 6A 124M` methods on `s=2021`) were verified and audited; `482` non-WS3 completed runs without local `.pt/.pth` weights are explicitly catalogued (`464` `not_saved_by_config` during lightweight TSF/ablation sweeps and `18` `path_missing_on_local_disk`), with zero fabrication or silent substitution.
+  - *Explicit Disclosure*: The 6-task zero-shot LM pass (`eval_lm_zeroshot_batch.py`) was not completed prior to reaching the `600.00 CU` budget cutoff (the earlier trigger hit a `colab exec` stdin flag bug, since fixed in `lm_controller.py`, and the final G4 session hit `BUDGET_STOP` at `594.49 / 600.00 CU`). All `32` LM checkpoints are preserved locally for a `< 5 min` single-GPU zero-shot pass outside this budget cap; `table4_causal_lm` leaves the zero-shot column explicitly blank (`-`).
 
 ---
 
@@ -60,7 +61,7 @@ Source: `deliverables/mechanism/panel_a_trigger_error_decomposition.csv` (`558` 
 
 ## 3. Panel B — Score Geometry & Geometry-Conditioned Intervention
 
-Sources: `deliverables/mechanism/panel_b_counting_and_tsf_geometry.csv` (`88` rows) and `deliverables/mechanism/panel_b_tsf_counterfactual.csv` (`10` rows across `5` local Shrinkmax TSF checkpoints).
+Sources: `deliverables/mechanism/panel_b_counting_and_tsf_geometry.csv` (`88` rows) and `deliverables/mechanism/panel_b_tsf_counterfactual.csv` (`14` rows across all `7` verified local Shrinkmax TSF checkpoints).
 
 ### 3.1 Counting-12k (`L=512`, `n=3` Seeds) — Gap-to-Bandwidth Window & `eta <- 0` Counterfactual
 
@@ -91,23 +92,25 @@ Sources: `deliverables/mechanism/panel_b_counting_and_tsf_geometry.csv` (`88` ro
 | `PatchTST / ETTh2 / H336` | `shrinkmax` (Fixed `b=0.75,a=2.0`) | `0.2394` | `0.2637` | **`+0.0243 (+10.16%)`** | `10.16` | `15.50` | `22.36%` |
 | `PatchTST / ETTh2 / H336` | `shrinkmax_learnable` (Formal 2D) | `0.2236` | `0.2404` | **`+0.0168 (+7.52%)`** | `4.60` | `15.08` | `12.49%` |
 | `PatchTST / ETTh2 / H96` | `shrinkmax_learnable` (Local) | `0.1560` | `0.1583` | `+0.0022 (+1.43%)` | `5.01` | `15.45` | `0.00%` |
+| `Transformer / ETTh2 / H336` | `shrinkmax_learnable` (Formal 2D) | `2.5666` | `2.5957` | `+0.0290 (+1.13%)` | **`12.55`** | `32.39` | `32.35%` |
 | `Transformer / ETTh2 / H336` | `shrinkmax_2d_temp` (Ablation A2) | `2.5234` | `2.5402` | `+0.0168 (+0.67%)` | `7.43` | `20.47` | `44.96%` |
+| `Transformer / ETTh2 / H336` | `shrinkmax` (Formal Fixed `b=0.5,a=1.0`) | `2.3268` | `2.3263` | `-0.0004 (-0.02%)` | `3.38` | `38.94` | `0.00%` |
 | `TimeBridge / ETTh1 / H96` | `shrinkmax_learnable` (Local) | `0.3142` | `0.3139` | `-0.0003 (-0.11%)` | `3.25` | `6.96` | `9.65%` |
 
 ### 3.3 Key Empirical Observations & Counterexamples (Panel B)
 
 1. **PatchTST Does NOT Exhibit Lower Multiplicity**: Contrary to a naive assumption that patching eliminates local score ties, `PatchTST ETTh2 H96` exhibits high local multiplicity (`frac_top_nh_ge_2 = 86.97%`, `median n_h(0.25) = 8.97`), exceeding `Transformer ETTh2 H96 encoder_self` (`62.95%`). Rather, the starkest geometry contrast occurs between `Transformer ETTh2 H336 decoder_self` (`median n_h = 81.34`, `delta_bg = 0.040`) and `TimeBridge PEMS04 coint_attn` (`median n_h = 1.51`, `frac >= 2 = 13.90%`, `delta_bg = 1.567`).
 2. **Nuanced Intervention vs. End-to-End Effects**:
-   - In **end-to-end training** (`Table 3` & `Table 5`), `Transformer ETTh2` shows large gains from Shrinkmax/sparse normalizers over Softmax (`H=96`: `1.8599` vs `2.6351`, `-29.4%`; `H=192`: `3.7031` vs `5.1971`, `-28.7%`), and `A3_fixed_contraction` degrades sharply back to `4.57–5.11` (matching `A1_tsallis1d = 4.55`), supporting geometry-dependent contraction over fixed contraction.
+   - In **end-to-end training** (`Table 3` & `Table 5`, now 3-seed complete across all 4 horizons `H=96/192/336/720`), `Transformer ETTh2` shows large gains from Shrinkmax 2D over Softmax (`H=96`: `1.8599` vs `2.6351`, `-29.4%`; `H=192`: `3.7031` vs `5.1971`, `-28.7%`; `H=336`: `3.3603` vs `4.2555`, `-21.0%`; `H=720`: **`3.2259`** vs `3.5816`, #1 among all 3-seed methods), and `A3_fixed_contraction` degrades sharply back to `4.57–5.11` (matching `A1_tsallis1d = 4.55`), supporting geometry-dependent contraction over fixed contraction.
    - Conversely, on `PatchTST ETTh2 H336`, **end-to-end** Shrinkmax 2D (`0.5054 ± 0.0187`) is statistically similar to Softmax (`0.5209 ± 0.0656`) and slightly behind `A3_fixed_contraction` (`0.4961 ± 0.0429`), **yet** removing `eta` post-hoc from trained PatchTST checkpoints still hurts MSE by `+7.52%` to `+10.16%` (because the model co-adapted its QKV representations to `eta > 0`).
-   - On `Transformer ETTh2 H336 (A2 shrinkmax_2d_temp)`, frozen-QKV `eta <- 0` only increases subset MSE by `+0.67%` (pending re-evaluation on the formal `shrinkmax_2d_val` checkpoint currently training on L4), and on `TimeBridge ETTh1 H96` the effect is null (`-0.11%`).
+   - On `Transformer ETTh2 H336`, frozen-QKV `eta <- 0` increases subset MSE modestly on formal `shrinkmax_2d_val` (`+1.13%`, `nh=12.55`, `32.35%` unmasked sparsity) and `A2 shrinkmax_2d_temp` (`+0.67%`, `nh=7.43`), while showing a null effect (`-0.02%`, `nh=3.38`, `0.00%` sparsity) on dense-tail `shrinkmax_fixed_val` (`alpha=1.0`, which also trails `shrinkmax_2d_val` end-to-end: `4.23` vs `3.36`), and a null effect (`-0.11%`) on `TimeBridge ETTh1 H96`.
    - **Ablation A4a Counterexample**: Compensated parametrization outperforms uncompensated at `(beta=0.5, alpha=1.5)` on both Counting (`91.66%` vs `89.76%`) and `Transformer ETTh2 H336` (`3.1607` vs `3.4214`), **but** uncompensated outperforms compensated at `(beta=0.5, alpha=2.0)` on both Counting (`31.82%` vs `15.98%`) and `Transformer ETTh2 H336` (`3.0593` vs `3.6304`).
 
 ---
 
 ## 4. Panel C — Learned Parameter Specialization Across Saved Checkpoints
 
-Sources: `deliverables/mechanism/learned_head_parameters.csv` (`1,748` head rows across `27` checkpoint groups) and `learned_head_parameters_summary.json`. All parameters recovered via exact repository parameterization (`alpha = alpha_min + softplus(raw_alpha)`, `eta = softplus(raw_eta)`, `beta = eta + 1 - alpha`).
+Sources: `deliverables/mechanism/learned_head_parameters.csv` (`2,144` head rows across `35` checkpoint groups from `328` audited checkpoints) and `learned_head_parameters_summary.json`. All parameters recovered via exact repository parameterization (`alpha = alpha_min + softplus(raw_alpha)`, `eta = softplus(raw_eta)`, `beta = eta + 1 - alpha`).
 
 | Domain & Task | Regime | `n_seeds` (Heads) | Init `(beta0, alpha0)` | Converged `alpha` (Mean `[min, max]`) | Converged `beta` (Mean `[min, max]`) | Converged `eta` | Q4 (`alpha>1 & beta>0`) | Crossed `alpha>1` from `<=1` |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: |
@@ -122,6 +125,7 @@ Sources: `deliverables/mechanism/learned_head_parameters.csv` (`1,748` head rows
 | **Max Retrieval** *(Counterexample)* | Formal | `3` (`12`) | `(0.50, 1.25)` | `1.745 [1.14, 2.26]` | **`-0.374 [-1.11, 0.66]`** | `0.371` | **`33.3%`** | — |
 | **PatchTST ETTh2 H336** | Formal (`WS4`) | `1` (`48`) | `(0.50, 1.50)` | `1.510 [1.49, 1.54]` | `0.505 [0.45, 0.54]` | `1.014` | `100.0%` *(near-init)* | — |
 | **TimeBridge ETTh1 H96** | Historical | `1` (`32`) | `(0.50, 1.25)` | `1.259 [1.24, 1.28]` | `0.496 [0.45, 0.54]` | `0.756` | `100.0%` *(near-init)* | — |
+| **Transformer ETTh2 H336** | Formal (`WS4`) | `1` (`32`) | `(0.50, 1.50)` | `1.503 [1.49, 1.52]` | `0.495 [0.47, 0.51]` | `0.998` | `100.0%` *(near-init)* | — |
 | **Transformer ETTh2 H336** | Ablation (`A2`) | `1` (`32`) | `(0.50, 1.50)` | `1.494 [1.48, 1.51]` | `0.507 [0.49, 0.52]` | `1.001` | `100.0%` *(near-init)* | — |
 
 ### 4.1 Key Empirical Observations & Distinctions (Panel C)

@@ -6,10 +6,10 @@
   "elastic_buffer_cu": 50.0,
   "hard_floor_balance_cu": 522.94,
   "soft_stop_balance_cu": 572.94,
-  "current_balance_cu": 338.61,
-  "cumulative_spent_cu": 562.2792,
-  "remaining_authorized_cu": 37.7208,
-  "remaining_primary_cu": -12.2792,
+  "current_balance_cu": 306.73,
+  "cumulative_spent_cu": 594.4876,
+  "remaining_authorized_cu": -94.4876,
+  "remaining_primary_cu": -144.4876,
   "sessions": [
     {
       "session_name": "shrinkmax-alg",
@@ -354,10 +354,12 @@
       "start_epoch": 1797016081.57,
       "start_balance_cu": 389.22,
       "observed_rate_cu_per_hr": 12.35,
-      "stopped_at": null,
-      "end_balance_cu": null,
-      "spent_cu": null,
-      "status": "ACTIVE"
+      "stopped_at": "2026-12-12T01:50:42Z",
+      "end_balance_cu": 306.73,
+      "spent_cu": 82.8855,
+      "status": "STOPPED",
+      "end_epoch": 1797040242.53,
+      "effective_rate_cu_per_hr": 12.35
     }
   ],
   "workstream_cu": {
@@ -38559,11 +38561,1865 @@
       "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
       "note": "detached_wave:wave5b_lm51m_160M:chunk0",
       "workstream": "P0_3_WS5_51M_non_shrinkmax_all"
+    },
+    {
+      "timestamp": "2026-12-11T23:14:19Z",
+      "epoch_sec": 1797030859.37,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:15:02Z",
+      "epoch_sec": 1797030902.49,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "group_admission_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:15:43Z",
+      "epoch_sec": 1797030943.15,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:15:55Z",
+      "epoch_sec": 1797030955.26,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:16:47Z",
+      "epoch_sec": 1797031007.85,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:17:27Z",
+      "epoch_sec": 1797031047.52,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:17:39Z",
+      "epoch_sec": 1797031059.25,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:18:30Z",
+      "epoch_sec": 1797031110.71,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:18:58Z",
+      "epoch_sec": 1797031138.33,
+      "balance_cu": 338.61,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 338.61 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:19:22Z",
+      "epoch_sec": 1797031162.66,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:20:44Z",
+      "epoch_sec": 1797031244.43,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:21:06Z",
+      "epoch_sec": 1797031266.92,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:21:38Z",
+      "epoch_sec": 1797031298.37,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:22:28Z",
+      "epoch_sec": 1797031348.76,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:22:40Z",
+      "epoch_sec": 1797031360.2,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:23:20Z",
+      "epoch_sec": 1797031400.18,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:24:10Z",
+      "epoch_sec": 1797031450.1,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:24:11Z",
+      "epoch_sec": 1797031451.62,
+      "balance_cu": 337.59,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 337.59 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:25:12Z",
+      "epoch_sec": 1797031512.17,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:26:03Z",
+      "epoch_sec": 1797031563.94,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:26:19Z",
+      "epoch_sec": 1797031579.96,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:26:54Z",
+      "epoch_sec": 1797031614.44,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:27:45Z",
+      "epoch_sec": 1797031665.84,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:27:51Z",
+      "epoch_sec": 1797031671.03,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:28:37Z",
+      "epoch_sec": 1797031717.84,
+      "balance_cu": 336.55,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 336.55 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:29:23Z",
+      "epoch_sec": 1797031763.01,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:29:29Z",
+      "epoch_sec": 1797031769.12,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:30:19Z",
+      "epoch_sec": 1797031819.66,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:30:55Z",
+      "epoch_sec": 1797031855.96,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:31:11Z",
+      "epoch_sec": 1797031871.49,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:32:03Z",
+      "epoch_sec": 1797031923.35,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:32:26Z",
+      "epoch_sec": 1797031946.61,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:32:55Z",
+      "epoch_sec": 1797031975.3,
+      "balance_cu": 335.52,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 335.52 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:33:48Z",
+      "epoch_sec": 1797032028.7,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:34:14Z",
+      "epoch_sec": 1797032054.96,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:34:40Z",
+      "epoch_sec": 1797032080.81,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:35:38Z",
+      "epoch_sec": 1797032138.61,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:36:10Z",
+      "epoch_sec": 1797032170.1,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:36:31Z",
+      "epoch_sec": 1797032191.1,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:37:21Z",
+      "epoch_sec": 1797032241.6,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:37:22Z",
+      "epoch_sec": 1797032242.24,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:38:14Z",
+      "epoch_sec": 1797032294.1,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:39:13Z",
+      "epoch_sec": 1797032353.5,
+      "balance_cu": 334.49,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 334.49 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:39:16Z",
+      "epoch_sec": 1797032356.39,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:40:08Z",
+      "epoch_sec": 1797032408.5,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:40:43Z",
+      "epoch_sec": 1797032443.22,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:41:01Z",
+      "epoch_sec": 1797032461.98,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:41:55Z",
+      "epoch_sec": 1797032515.88,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:42:35Z",
+      "epoch_sec": 1797032555.29,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:42:51Z",
+      "epoch_sec": 1797032571.69,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:43:46Z",
+      "epoch_sec": 1797032626.09,
+      "balance_cu": 333.46,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 333.46 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:44:16Z",
+      "epoch_sec": 1797032656.79,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:44:37Z",
+      "epoch_sec": 1797032677.27,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:45:28Z",
+      "epoch_sec": 1797032728.5,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:45:49Z",
+      "epoch_sec": 1797032749.29,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:47:03Z",
+      "epoch_sec": 1797032823.83,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:47:22Z",
+      "epoch_sec": 1797032842.59,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:48:00Z",
+      "epoch_sec": 1797032880.43,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:48:51Z",
+      "epoch_sec": 1797032931.71,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:48:53Z",
+      "epoch_sec": 1797032933.31,
+      "balance_cu": 332.43,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 332.43 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:49:42Z",
+      "epoch_sec": 1797032982.84,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:50:24Z",
+      "epoch_sec": 1797033024.9,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:50:36Z",
+      "epoch_sec": 1797033036.22,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:51:27Z",
+      "epoch_sec": 1797033088.0,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:52:10Z",
+      "epoch_sec": 1797033130.48,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:52:20Z",
+      "epoch_sec": 1797033140.9,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:53:46Z",
+      "epoch_sec": 1797033226.62,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:53:46Z",
+      "epoch_sec": 1797033226.76,
+      "balance_cu": 331.42,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 331.42 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:54:37Z",
+      "epoch_sec": 1797033277.87,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:55:16Z",
+      "epoch_sec": 1797033316.36,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:55:29Z",
+      "epoch_sec": 1797033329.72,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:56:20Z",
+      "epoch_sec": 1797033380.36,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:57:01Z",
+      "epoch_sec": 1797033421.08,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:57:22Z",
+      "epoch_sec": 1797033442.94,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:58:18Z",
+      "epoch_sec": 1797033498.58,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-11T23:58:31Z",
+      "epoch_sec": 1797033511.03,
+      "balance_cu": 330.39,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 330.39 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-11T23:59:18Z",
+      "epoch_sec": 1797033558.95,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:00:02Z",
+      "epoch_sec": 1797033602.27,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:00:10Z",
+      "epoch_sec": 1797033610.31,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:01:02Z",
+      "epoch_sec": 1797033662.24,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:01:33Z",
+      "epoch_sec": 1797033693.06,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:01:53Z",
+      "epoch_sec": 1797033713.99,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:02:45Z",
+      "epoch_sec": 1797033765.03,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:03:07Z",
+      "epoch_sec": 1797033787.04,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:03:37Z",
+      "epoch_sec": 1797033817.15,
+      "balance_cu": 329.36,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 329.36 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:04:29Z",
+      "epoch_sec": 1797033869.65,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:05:00Z",
+      "epoch_sec": 1797033900.54,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:05:21Z",
+      "epoch_sec": 1797033921.75,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:06:13Z",
+      "epoch_sec": 1797033973.0,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:06:31Z",
+      "epoch_sec": 1797033991.31,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:07:23Z",
+      "epoch_sec": 1797034043.98,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:08:09Z",
+      "epoch_sec": 1797034089.31,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:08:22Z",
+      "epoch_sec": 1797034102.89,
+      "balance_cu": 328.31,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 328.31 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:09:30Z",
+      "epoch_sec": 1797034170.11,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:09:41Z",
+      "epoch_sec": 1797034181.2,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:10:21Z",
+      "epoch_sec": 1797034221.26,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:11:13Z",
+      "epoch_sec": 1797034273.19,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:11:21Z",
+      "epoch_sec": 1797034281.66,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:12:35Z",
+      "epoch_sec": 1797034355.95,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:12:52Z",
+      "epoch_sec": 1797034372.76,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:13:27Z",
+      "epoch_sec": 1797034407.15,
+      "balance_cu": 327.29,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 327.29 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:14:18Z",
+      "epoch_sec": 1797034458.91,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:14:22Z",
+      "epoch_sec": 1797034462.58,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:15:10Z",
+      "epoch_sec": 1797034510.35,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:15:52Z",
+      "epoch_sec": 1797034552.91,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:16:02Z",
+      "epoch_sec": 1797034562.07,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:16:55Z",
+      "epoch_sec": 1797034615.85,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:17:44Z",
+      "epoch_sec": 1797034664.87,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:17:47Z",
+      "epoch_sec": 1797034667.17,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:18:43Z",
+      "epoch_sec": 1797034723.77,
+      "balance_cu": 326.27,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 326.27 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:18:54Z",
+      "epoch_sec": 1797034734.03,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:19:36Z",
+      "epoch_sec": 1797034776.57,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:20:28Z",
+      "epoch_sec": 1797034828.32,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:21:09Z",
+      "epoch_sec": 1797034869.76,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:21:20Z",
+      "epoch_sec": 1797034880.19,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:22:12Z",
+      "epoch_sec": 1797034932.21,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:22:18Z",
+      "epoch_sec": 1797034938.58,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:23:04Z",
+      "epoch_sec": 1797034984.13,
+      "balance_cu": 325.23,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 325.23 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:23:49Z",
+      "epoch_sec": 1797035029.85,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:23:55Z",
+      "epoch_sec": 1797035035.92,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:24:47Z",
+      "epoch_sec": 1797035087.97,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:25:20Z",
+      "epoch_sec": 1797035120.88,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:25:41Z",
+      "epoch_sec": 1797035141.62,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:26:48Z",
+      "epoch_sec": 1797035208.72,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:26:51Z",
+      "epoch_sec": 1797035211.98,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:27:40Z",
+      "epoch_sec": 1797035260.05,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:28:32Z",
+      "epoch_sec": 1797035312.07,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:28:44Z",
+      "epoch_sec": 1797035324.58,
+      "balance_cu": 324.21,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 324.21 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:29:30Z",
+      "epoch_sec": 1797035370.36,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:30:15Z",
+      "epoch_sec": 1797035415.13,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:30:27Z",
+      "epoch_sec": 1797035427.1,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:31:18Z",
+      "epoch_sec": 1797035478.19,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:32:09Z",
+      "epoch_sec": 1797035529.96,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:32:11Z",
+      "epoch_sec": 1797035531.17,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:33:02Z",
+      "epoch_sec": 1797035582.5,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:33:22Z",
+      "epoch_sec": 1797035602.64,
+      "balance_cu": 323.19,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 323.19 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:33:56Z",
+      "epoch_sec": 1797035636.86,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:34:48Z",
+      "epoch_sec": 1797035688.74,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:34:53Z",
+      "epoch_sec": 1797035693.86,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:35:39Z",
+      "epoch_sec": 1797035739.38,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:36:24Z",
+      "epoch_sec": 1797035784.55,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:36:31Z",
+      "epoch_sec": 1797035791.18,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:37:53Z",
+      "epoch_sec": 1797035873.33,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:38:13Z",
+      "epoch_sec": 1797035893.48,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:38:44Z",
+      "epoch_sec": 1797035924.52,
+      "balance_cu": 322.13,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 322.13 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:40:07Z",
+      "epoch_sec": 1797036007.48,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:40:16Z",
+      "epoch_sec": 1797036016.35,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:41:12Z",
+      "epoch_sec": 1797036072.61,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:41:38Z",
+      "epoch_sec": 1797036098.77,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:42:06Z",
+      "epoch_sec": 1797036126.36,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:43:10Z",
+      "epoch_sec": 1797036190.18,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:43:22Z",
+      "epoch_sec": 1797036202.08,
+      "balance_cu": 321.06,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 321.06 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:44:14Z",
+      "epoch_sec": 1797036254.01,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:44:40Z",
+      "epoch_sec": 1797036280.7,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:45:05Z",
+      "epoch_sec": 1797036305.78,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:45:57Z",
+      "epoch_sec": 1797036357.86,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T00:46:11Z",
+      "epoch_sec": 1797036371.64,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:47:44Z",
+      "epoch_sec": 1797036464.33,
+      "balance_cu": 320.1,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 320.10 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:49:19Z",
+      "epoch_sec": 1797036559.41,
+      "balance_cu": 319.07,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 319.07 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:50:50Z",
+      "epoch_sec": 1797036650.66,
+      "balance_cu": 319.07,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 319.07 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:52:43Z",
+      "epoch_sec": 1797036763.17,
+      "balance_cu": 319.07,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 319.07 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:54:37Z",
+      "epoch_sec": 1797036877.4,
+      "balance_cu": 318.02,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 318.02 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:56:08Z",
+      "epoch_sec": 1797036968.47,
+      "balance_cu": 318.02,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 318.02 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:57:39Z",
+      "epoch_sec": 1797037059.02,
+      "balance_cu": 318.02,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 318.02 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T00:59:49Z",
+      "epoch_sec": 1797037189.42,
+      "balance_cu": 317.01,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 317.01 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:01:20Z",
+      "epoch_sec": 1797037280.08,
+      "balance_cu": 317.01,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 317.01 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:02:50Z",
+      "epoch_sec": 1797037370.5,
+      "balance_cu": 317.01,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 317.01 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:04:43Z",
+      "epoch_sec": 1797037483.36,
+      "balance_cu": 315.97,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 315.97 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:06:35Z",
+      "epoch_sec": 1797037595.89,
+      "balance_cu": 315.97,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 315.97 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:08:06Z",
+      "epoch_sec": 1797037686.03,
+      "balance_cu": 315.97,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 315.97 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:09:59Z",
+      "epoch_sec": 1797037799.95,
+      "balance_cu": 314.92,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 314.92 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:11:10Z",
+      "epoch_sec": 1797037870.5,
+      "balance_cu": 314.92,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 314.92 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:12:40Z",
+      "epoch_sec": 1797037960.25,
+      "balance_cu": 314.92,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 314.92 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:14:32Z",
+      "epoch_sec": 1797038072.98,
+      "balance_cu": 313.93,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 313.93 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:16:26Z",
+      "epoch_sec": 1797038186.34,
+      "balance_cu": 313.93,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 313.93 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:17:56Z",
+      "epoch_sec": 1797038276.84,
+      "balance_cu": 313.93,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 313.93 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:19:27Z",
+      "epoch_sec": 1797038367.39,
+      "balance_cu": 312.89,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 312.89 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:21:17Z",
+      "epoch_sec": 1797038477.64,
+      "balance_cu": 312.89,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 312.89 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:23:03Z",
+      "epoch_sec": 1797038583.68,
+      "balance_cu": 312.89,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 312.89 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:24:34Z",
+      "epoch_sec": 1797038674.45,
+      "balance_cu": 311.88,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 311.88 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:26:06Z",
+      "epoch_sec": 1797038766.61,
+      "balance_cu": 311.88,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 311.88 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:27:38Z",
+      "epoch_sec": 1797038858.82,
+      "balance_cu": 311.88,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 311.88 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:29:25Z",
+      "epoch_sec": 1797038965.78,
+      "balance_cu": 310.85,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 310.85 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:30:57Z",
+      "epoch_sec": 1797039057.27,
+      "balance_cu": 310.85,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 310.85 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:32:28Z",
+      "epoch_sec": 1797039148.16,
+      "balance_cu": 310.85,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 310.85 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:34:22Z",
+      "epoch_sec": 1797039262.21,
+      "balance_cu": 309.81,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 309.81 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:35:31Z",
+      "epoch_sec": 1797039331.15,
+      "balance_cu": 309.81,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 309.81 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:37:06Z",
+      "epoch_sec": 1797039426.22,
+      "balance_cu": 309.81,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 309.81 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:38:37Z",
+      "epoch_sec": 1797039517.6,
+      "balance_cu": 309.81,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 309.81 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:40:08Z",
+      "epoch_sec": 1797039608.95,
+      "balance_cu": 308.79,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 308.79 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:41:41Z",
+      "epoch_sec": 1797039701.02,
+      "balance_cu": 308.79,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 308.79 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:43:10Z",
+      "epoch_sec": 1797039790.8,
+      "balance_cu": 308.79,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 308.79 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:45:02Z",
+      "epoch_sec": 1797039902.94,
+      "balance_cu": 307.75,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 307.75 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:46:34Z",
+      "epoch_sec": 1797039994.3,
+      "balance_cu": 307.75,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 307.75 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:48:05Z",
+      "epoch_sec": 1797040085.86,
+      "balance_cu": 307.75,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 307.75 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:49:37Z",
+      "epoch_sec": 1797040177.31,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:50:33Z",
+      "epoch_sec": 1797040233.79,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 12.35,
+      "active_assignments": 1,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 12.35/hr\nActive assignments: 1",
+      "note": "budget_check"
+    },
+    {
+      "timestamp": "2026-12-12T01:50:42Z",
+      "epoch_sec": 1797040242.49,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "session_stopped:shrinkmax-alg"
+    },
+    {
+      "timestamp": "2026-12-12T01:50:45Z",
+      "epoch_sec": 1797040245.12,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "post_stop_verify:shrinkmax-alg"
+    },
+    {
+      "timestamp": "2026-12-12T01:51:06Z",
+      "epoch_sec": 1797040266.6,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:52:50Z",
+      "epoch_sec": 1797040370.54,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:54:34Z",
+      "epoch_sec": 1797040474.07,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:56:17Z",
+      "epoch_sec": 1797040577.37,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:58:00Z",
+      "epoch_sec": 1797040680.86,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T01:59:44Z",
+      "epoch_sec": 1797040784.49,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
+    },
+    {
+      "timestamp": "2026-12-12T02:01:27Z",
+      "epoch_sec": 1797040887.02,
+      "balance_cu": 306.73,
+      "usage_rate_cu_per_hr": 0.0,
+      "active_assignments": 0,
+      "raw": "Current balance: 306.73 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+      "note": "dashboard_poll"
     }
   ],
-  "current_rate_cu_per_hr": 12.35,
-  "active_assignments": 1,
-  "last_updated": "2026-12-11T23:14:13Z",
-  "account_total_spent_cu": 684.33,
-  "shrinkmax_attributed_spent_cu": 562.2792
+  "current_rate_cu_per_hr": 0.0,
+  "active_assignments": 0,
+  "last_updated": "2026-12-12T02:01:27Z",
+  "account_total_spent_cu": 716.21,
+  "shrinkmax_attributed_spent_cu": 594.4876
 }

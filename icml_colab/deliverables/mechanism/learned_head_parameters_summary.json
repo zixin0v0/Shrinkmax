@@ -1,7 +1,7 @@
 {
   "parameterization_verified": "AdmissibleShrinkmaxMap(alpha_min=1e-3, eta_min=0.0): alpha=1e-3+softplus(raw_alpha), eta=softplus(raw_eta), beta=eta+1-alpha (compensated) or beta=eta (uncompensated)",
-  "total_checkpoints_scanned": 318,
-  "total_head_records_extracted": 2016,
+  "total_checkpoints_scanned": 328,
+  "total_head_records_extracted": 2144,
   "checkpoint_load_errors": [
     {
       "path": "reproduction/nlp/checkpoints/modernbert_diffmax_seed2021/norm_state.pt",
@@ -1326,26 +1326,28 @@
       "regime": "formal_160M",
       "operator_family": "tsallis1d_temp",
       "label": "lm_60m_N512_tsallis1d_temp_160M_tsallis1d_temp_val",
-      "n_seeds": 1,
+      "n_seeds": 3,
       "seeds": [
-        2021
+        2021,
+        2022,
+        2023
       ],
-      "total_heads_analyzed": 64,
+      "total_heads_analyzed": 192,
       "init_beta": "",
       "init_alpha": 1.0,
       "init_eta": 0.0,
-      "alpha_mean": 1.0381,
-      "alpha_min": 0.9451,
-      "alpha_max": 1.2108,
-      "beta_mean": -0.0381,
-      "beta_min": -0.2108,
-      "beta_max": 0.0549,
+      "alpha_mean": 1.0379,
+      "alpha_min": 0.9112,
+      "alpha_max": 1.2186,
+      "beta_mean": -0.0379,
+      "beta_min": -0.2186,
+      "beta_max": 0.0888,
       "eta_mean": 0.0,
       "fourth_quadrant_count": 0,
       "fourth_quadrant_pct": 0.0,
-      "alpha_gt_1_pct": 64.06,
-      "beta_gt_0_pct": 35.94,
-      "crossed_alpha_gt1_from_le1_pct": 64.06,
+      "alpha_gt_1_pct": 67.19,
+      "beta_gt_0_pct": 32.81,
+      "crossed_alpha_gt1_from_le1_pct": 67.19,
       "per_seed": {
         "2021": {
           "n_heads": 64,
@@ -1354,6 +1356,22 @@
           "mean_eta": 0.0,
           "q4_frac": 0.0,
           "alpha_gt1_frac": 0.6406
+        },
+        "2022": {
+          "n_heads": 64,
+          "mean_alpha": 1.044,
+          "mean_beta": -0.044,
+          "mean_eta": 0.0,
+          "q4_frac": 0.0,
+          "alpha_gt1_frac": 0.7188
+        },
+        "2023": {
+          "n_heads": 64,
+          "mean_alpha": 1.0317,
+          "mean_beta": -0.0317,
+          "mean_eta": 0.0,
+          "q4_frac": 0.0,
+          "alpha_gt1_frac": 0.6562
         }
       }
     },
